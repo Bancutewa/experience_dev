@@ -51,7 +51,7 @@
 |---|---|---|---|
 | Studio | Timeline | Tích hợp `react-timeline-editor` (layout ruler, video track) | 3 |
 | Studio | Timeline | Đồng bộ Playhead giữa Timeline và Video Player | 2 |
-| Studio | Timeline | Render các khối Subtitle lên Timeline track | 3                                                                                                                                                           
+| Studio | Timeline | Render các khối Subtitle lên Timeline track | 3                                                                                                                                                         
 **Tổng Ngày 5: 8h**
 
 ## Ngày 6 — Subtitle Table & Text Edit (Secondary)
