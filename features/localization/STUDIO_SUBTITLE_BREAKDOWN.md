@@ -28,6 +28,50 @@
 | Studio | UI Studio | Setup DTO và gọi API `getProject` truyền vào Context | 2 |
 **Tổng Ngày 2: 8h**
 
+## Ngày 2.5 — Studio API: lưu manual draft (MVP)
+| Module | Feature | Task | Giờ |
+|---|---|---|---|
+| Studio | Data model | Thêm `StudioDocument` 1-1 với `Project`, lưu document JSON + `revision` + timestamps; đăng ký qua `Base.metadata` và migration nhẹ hiện có | 1.5 |
+| Studio | API | Thêm `GET /api/projects/{project_id}/studio` và `PATCH /api/projects/{project_id}/studio`; reuse `get_owned_project`, không tạo owner check/service mới | 1.5 |
+| Studio | Validation | Giới hạn schema payload, loại bỏ playback/UI transient state, kiểm tra `base_revision` và trả `409` khi conflict | 0.5 |
+| Studio | Verification | Test owner boundary, empty document, PATCH tăng revision, invalid payload và revision conflict | 0.5 |
+| **Tổng Ngày 2.5** |  |  | **4h** |
+
+**Phạm vi dừng:** chỉ persist Studio document cần khôi phục sau refresh. Không thêm `StudioOperation`, generic node API, autosave, collaboration hoặc server-side undo/redo.
+
+**Tái sử dụng backend:** `get_owned_project`, SQLAlchemy `Base`, `init_db()/migrate_schema()`, JSON column và pattern application service/presenter hiện có. Không dùng `Project.assets` và không dùng legacy `/api/jobs` cho Studio.
+
+**Điều kiện nghiệm thu:** mở Studio không tạo job; project khác user trả `404`; project chưa có document trả empty document; PATCH không ghi đè revision mới hơn; API test và backend compile pass.
+
+## Ghi chú bổ sung — Load dữ liệu thật vào Studio
+
+Hiện tại không cần thêm Project API mới để load dữ liệu thật vào Studio.
+`GET /api/projects/{id}` đã trả đủ phần lớn dữ liệu read-only.
+
+| Nhóm | Dữ liệu thật | Hiển thị trong Studio |
+|---|---|---|
+| Project | `title`, `source_type`, `source_url`, `source_platform` | Tên project, nguồn video |
+| Trạng thái | `status`, `stage`, `progress`, `error_code`, `error_message` | Badge trạng thái, progress, lỗi |
+| Video | `source_media_url`, `duration_seconds` | Video player thật, thời lượng |
+| Transcript | `transcript_segments[]`: `id`, `position`, `start_seconds`, `end_seconds`, `text`, `speaker` | Bảng transcript, timeline segment, seek theo segment |
+| Localization | `localization_variants[]` | Danh sách ngôn ngữ, trạng thái subtitle/voice |
+| Subtitle/translations | Segment có `text`, `subtitle_text`, `spoken_text`, timing fields | Subtitle track hoặc bảng bản dịch |
+| Voice/timing | `voice_status`, `voice_duration`, `tempo`, `planned_start/end`, `timing_status` | Tình trạng voice và timing nếu project đã chạy localization |
+| Highlights | `highlights[]`: thời gian, title, score, selected | Highlight markers hoặc clip list |
+| Outputs | `outputs[]`: language, audio mode, status, progress, title | Danh sách output/render đã có |
+| Audio | `background_audio_url` nếu đã tách audio | Preview background audio |
+
+### Ranh giới hiển thị
+
+- Reuse `GET /api/projects/{id}` và source-media endpoint hiện có.
+- Hiển thị dữ liệu thật; nếu field không có thì hiển thị empty state.
+- Không tạo mock transcript, confidence, file size, asset file hoặc workflow status.
+- Không trộn transcript gốc với localization variant; hiển thị variant/ngôn ngữ riêng.
+- Không cần mở rộng `ProjectDto` chỉ để phục vụ Studio read-only.
+- `localStorage` hoặc Studio draft API chỉ dành cho state chỉnh sửa, không làm nguồn dữ liệu project.
+
+Đây là scope bổ sung sau Day 2, phù hợp triển khai trước timeline/editing. Khi triển khai cần loại bỏ fallback mock trong `studioSegmentStore.ts` và các giá trị hardcode trong Studio UI.
+
 ## Ngày 3 — Video Player & Subtitle Render (MVP Goal)
 | Module | Feature | Task | Giờ |
 |---|---|---|---|
@@ -40,7 +84,7 @@
 ## Ngày 4 — Export Flow & Save (Core Completion)
 | Module | Feature | Task | Giờ |
 |---|---|---|---|
-| Studio | Backend API | Tích hợp gọi API Save Draft (nếu có update) | 2 |
+| Studio | Backend API | Tích hợp UI gọi `PATCH /api/projects/{id}/studio` và xử lý saved/conflict state | 2 |
 | Studio | UI Studio | Nút Save & Status indicator (Saving, Saved, Unsaved) | 1 |
 | Studio | Export | Modal xác nhận Export & Gọi API Render | 2 |
 | Studio | Export | Polling tiến độ Render & Nút Download kết quả (MP4, ASS) | 3 |
