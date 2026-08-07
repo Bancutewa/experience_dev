@@ -73,22 +73,22 @@ Hiện tại không cần thêm Project API mới để load dữ liệu thật 
 Đây là scope bổ sung sau Day 2, phù hợp triển khai trước timeline/editing. Khi triển khai cần loại bỏ fallback mock trong `studioSegmentStore.ts` và các giá trị hardcode trong Studio UI.
 
 ## Ngày 3 — Video Player & Subtitle Render (MVP Goal)
-| Module | Feature | Task | Giờ |
-|---|---|---|---|
-| Studio | Video | Custom Video Player component (transport controls, responsive layout) | 3 |
-| Studio | Video | Đồng bộ thời gian video với Studio Context (`currentTime`) | 1 |
-| Studio | Subtitle | Parse và load Subtitle Data từ Context vào format hiển thị | 2 |
-| Studio | Subtitle | Tạo Subtitle Overlay hiển thị text lên trên Video player | 2 |
-**Tổng Ngày 3: 8h** *(Tới đây: User có thể upload, mở studio, xem video có chữ chạy)*
+| Module | Feature | Task | Giờ | Status |
+|---|---|---|---:|---|
+| Studio | Video | Custom Video Player component (transport controls, responsive layout) | 3 | **Done (MVP)** — `StudioVideoPlayer` (native `<video>`; sẵn sàng thay bằng lib sau) |
+| Studio | Video | Đồng bộ thời gian video với Studio Context (`currentTime`) | 1 | **Done** |
+| Studio | Subtitle | Parse và load Subtitle Data từ Context vào format hiển thị | 2 | **Done** |
+| Studio | Subtitle | Tạo Subtitle Overlay hiển thị text lên trên Video player | 2 | **Done** |
+**Tổng Ngày 3: 8h** *(Tới đây: User có thể upload, mở studio, xem video có chữ chạy)* — **MVP đạt** (2026-08-07).
 
 ## Ngày 4 — Export Flow & Save (Core Completion)
-| Module | Feature | Task | Giờ |
-|---|---|---|---|
-| Studio | Backend API | Tích hợp UI gọi `PATCH /api/projects/{id}/studio` và xử lý saved/conflict state | 2 |
-| Studio | UI Studio | Nút Save & Status indicator (Saving, Saved, Unsaved) | 1 |
-| Studio | Export | Modal xác nhận Export & Gọi API Render | 2 |
-| Studio | Export | Polling tiến độ Render & Nút Download kết quả (MP4, ASS) | 3 |
-**Tổng Ngày 4: 8h** *(Tới đây: Hoàn thiện luồng MVP tối thiểu mang lại end-value)*
+| Module | Feature | Task | Giờ | Status |
+|---|---|---|---:|---|
+| Studio | Backend API | Tích hợp UI gọi `PATCH /api/projects/{id}/studio` và xử lý saved/conflict state | 2 | **Deferred** — backend draft có; Save UI chưa (chấp nhận đủ end-value qua Export) |
+| Studio | UI Studio | Nút Save & Status indicator (Saving, Saved, Unsaved) | 1 | **Deferred** (Save still disabled) |
+| Studio | Export | Modal xác nhận Export & Gọi API Render | 2 | **Done** — `StudioExportModal` + Studio render operation |
+| Studio | Export | Polling tiến độ Render & Nút Download kết quả (MP4, ASS) | 3 | **Done** (+ JSON ×2, ZIP) |
+**Tổng Ngày 4: 8h** *(Tới đây: Hoàn thiện luồng MVP tối thiểu mang lại end-value)* — **Export path closed** (2026-08-07); Save draft UI optional later.
 
 ## Ngày 5 — Timeline Integration (Secondary)
 | Module | Feature | Task | Giờ |
