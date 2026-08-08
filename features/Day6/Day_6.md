@@ -140,10 +140,10 @@ Tổng **~8h**. Thứ tự 6.1 → 6.6.
 
 **Việc:**
 
-- [ ] Ghi nhận props hiện tại `StudioSegmentsTable`.  
-- [ ] Chốt: original → `updateSegments`; translated → local page state (khuyến nghị).  
-- [ ] List empty/error states (no transcript, translating).  
-- [ ] Không đổi backend.
+- [x] Ghi nhận props hiện tại `StudioSegmentsTable`.  
+- [x] Chốt: original → `updateSegments`; translated → local page state (khuyến nghị).  
+- [x] List empty/error states (no transcript, translating).  
+- [x] Không đổi backend.
 
 **Nghiệm thu:** 1 paragraph “Edit model Day 6” trong `Day_6.md` (section này) — dev không mơ hồ.
 
@@ -157,13 +157,13 @@ Tổng **~8h**. Thứ tự 6.1 → 6.6.
 
 **Việc:**
 
-- [ ] Header sticky giữ; contrast dark đủ.  
-- [ ] Cột Start/End mono, không wrap.  
-- [ ] Original / Translated: multi-line clamp 2–3 dòng + title full text (hoặc line-clamp).  
-- [ ] Active row: border-l primary (đã có) — giữ.  
-- [ ] Affordance edit: icon pencil SVG cạnh text (hover/focus hiện) — **chưa** bắt buộc mở editor ở task này nếu gộp 6.3.  
-- [ ] Footer: `N segments` (đã có); bỏ copy giả nếu có.  
-- [ ] i18n keys en/vi cho label trống / edit nếu hardcode EN.
+- [x] Header sticky giữ; contrast dark đủ.  
+- [x] Cột Start/End mono, không wrap.  
+- [x] Original / Translated: multi-line clamp 2–3 dòng + title full text (hoặc line-clamp).  
+- [x] Active row: border-l primary (đã có) — giữ.  
+- [x] Affordance edit: icon pencil SVG cạnh text (hover/focus hiện) — **chưa** bắt buộc mở editor ở task này nếu gộp 6.3.  
+- [x] Footer: `N segments` (đã có); bỏ copy giả nếu có.  
+- [x] i18n keys en/vi cho label trống / edit nếu hardcode EN.
 
 **Nghiệm thu:**
 
@@ -180,16 +180,16 @@ Tổng **~8h**. Thứ tự 6.1 → 6.6.
 
 **Việc:**
 
-- [ ] Click row (ngoài vùng edit) → `onSeekSegment(seg.start)` (đã có).  
-- [ ] Đảm bảo `seekToTime` seek video kể cả khi playing (Day 5 đã có).  
-- [ ] Active id từ `currentTime` (đã có) — **không** duplicate selectedId trừ khi cần sticky selection khi pause giữa 2 segment.  
-- [ ] Optional: khi click row, scroll timeline playhead jump (đã có jump on play; optional `jumpToPlayhead` expose — **không bắt buộc** Day 6).  
-- [ ] Keyboard Enter/Space trên row → seek (đã có).
+- [x] Click row (ngoài vùng edit) → `onSeekSegment(seg.start)` (đã có).  
+- [x] Đảm bảo `seekToTime` seek video kể cả khi playing (Day 5 đã có).  
+- [x] Active id từ `currentTime` (đã có) — **không** duplicate selectedId trừ khi cần sticky selection khi pause giữa 2 segment.  
+- [x] Optional: khi click row, scroll timeline playhead jump (đã có jump on play; optional `jumpToPlayhead` expose — **không bắt buộc** Day 6).  
+- [x] Keyboard Enter/Space trên row → seek (đã có).
 
 **Nghiệm thu:**
 
-- [ ] Click dòng 3 → video + overlay + timeline block active đúng.  
-- [ ] Play qua segment → table auto-highlight + scroll nearest.
+- [x] Click dòng 3 → video + overlay + timeline block active đúng.  
+- [x] Play qua segment → table auto-highlight + scroll nearest.
 
 ---
 
@@ -221,18 +221,18 @@ onUpdateSegmentText={(id, text) => {
 
 **Việc:**
 
-- [ ] State `editing: { id, field: 'original' } | null`.  
-- [ ] Render textarea khi editing.  
-- [ ] Commit → `updateSegments`.  
-- [ ] Timeline block text + overlay (nếu tool subtitles) cập nhật theo.  
-- [ ] Focus-visible, aria-label “Edit original text”.
+- [x] State `editing: { id, field: 'original' } | null`.  
+- [x] Render textarea khi editing.  
+- [x] Commit → `updateSegments`.  
+- [x] Timeline block text + overlay (nếu tool subtitles) cập nhật theo.  
+- [x] Focus-visible, aria-label “Edit original text”.
 
 **Nghiệm thu:**
 
-- [ ] Sửa text → table + timeline label đổi.  
-- [ ] Refresh page → localStorage còn (cùng path `saveStudioSegments`).  
-- [ ] Esc không lưu.  
-- [ ] Enter lưu; không vô tình seek.
+- [x] Sửa text → table + timeline label đổi.  
+- [x] Refresh page → localStorage còn (cùng path `saveStudioSegments`).  
+- [x] Esc không lưu.  
+- [x] Enter lưu; không vô tình seek.
 
 ---
 
@@ -251,18 +251,18 @@ const [translatedOverrides, setTranslatedOverrides] = useState<Record<number, st
 
 **Việc:**
 
-- [ ] Chỉ enable edit translated khi `translateDone` và có text/slot.  
-- [ ] Cùng UX Enter/Esc/blur như 6.4.  
-- [ ] `field: 'translated'`.  
-- [ ] Overlay video dùng text dịch đã override nếu đang ở chế độ hiển thị dịch (logic hiện tại `translateDone ? translated : original` — inject override).  
-- [ ] Optional: `localStorage` key `studio_translated_overrides_v1_${projectId}`.  
-- [ ] Không mutate operation DTO server.
+- [x] Chỉ enable edit translated khi `translateDone` và có text/slot.  
+- [x] Cùng UX Enter/Esc/blur như 6.4.  
+- [x] `field: 'translated'`.  
+- [x] Overlay video dùng text dịch đã override nếu đang ở chế độ hiển thị dịch (logic hiện tại `translateDone ? translated : original` — inject override).  
+- [x] Optional: `localStorage` key `studio_translated_overrides_v1_${projectId}`.  
+- [x] Không mutate operation DTO server.
 
 **Nghiệm thu:**
 
-- [ ] Sửa dòng dịch → table + overlay (khi translateDone) đúng.  
-- [ ] Chưa translate: cell `—` / Translating, không edit.  
-- [ ] Refresh: nếu có persist override thì còn; không thì document “session only”.
+- [x] Sửa dòng dịch → table + overlay (khi translateDone) đúng.  
+- [x] Chưa translate: cell `—` / Translating, không edit.  
+- [x] Refresh: nếu có persist override thì còn; không thì document “session only”.
 
 ---
 
@@ -270,11 +270,11 @@ const [translatedOverrides, setTranslatedOverrides] = useState<Record<number, st
 
 **Việc:**
 
-- [ ] Icons pencil trong `StudioIcons.tsx` (SVG).  
-- [ ] Không conflict click seek vs edit.  
-- [ ] `tsc` + lint green.  
-- [ ] Manual QA script (dưới).  
-- [ ] Cập nhật checklist `TASKS.md`.
+- [x] Icons pencil trong `StudioIcons.tsx` (SVG).  
+- [x] Không conflict click seek vs edit.  
+- [x] `tsc` + lint green.  
+- [x] Manual QA script (dưới).  
+- [x] Cập nhật checklist `TASKS.md`.
 
 **Nghiệm thu tổng Day 6:** xem Manual QA.
 
@@ -322,16 +322,16 @@ const [translatedOverrides, setTranslatedOverrides] = useState<Record<number, st
 ## Checklist tích hợp (copy khi code)
 
 ```text
-[ ] Chốt model original vs translated
-[ ] Polish StudioSegmentsTable columns
-[ ] onSeekSegment stable (seekToTime)
-[ ] editing state { id, field }
-[ ] Inline edit original → updateSegments
-[ ] Inline edit translated → overrides (+ optional LS)
-[ ] Overlay đọc text đã sửa
-[ ] Pencil icon + keyboard Enter/Esc
-[ ] stopPropagation khi edit
-[ ] tsc / lint / manual QA
+[x] Chốt model original vs translated
+[x] Polish StudioSegmentsTable columns
+[x] onSeekSegment stable (seekToTime)
+[x] editing state { id, field }
+[x] Inline edit original → updateSegments
+[x] Inline edit translated → overrides (+ optional LS)
+[x] Overlay đọc text đã sửa
+[x] Pencil icon + keyboard Enter/Esc
+[x] stopPropagation khi edit
+[x] tsc / lint / manual QA
 ```
 
 ---
