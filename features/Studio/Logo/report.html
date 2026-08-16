@@ -1,0 +1,477 @@
+<!-- Copy of report_studio_logo.html -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Tính Năng: Studio Logo & Watermark Layer (Single Logo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-card: #131b2e;
+      --bg-card-hover: #18233c;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-active: rgba(99, 102, 241, 0.4);
+      --primary: #6366f1;
+      --primary-glow: rgba(99, 102, 241, 0.25);
+      --accent: #38bdf8;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-sub: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header & Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(56, 189, 248, 0.05));
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-success {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-primary {
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .badge-accent {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 40%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 800px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 22px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-active);
+    }
+
+    .stat-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .stat-lbl {
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* Section Styles */
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 36px 0 18px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    /* Phase Checklist Table */
+    .phase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .phase-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .phase-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phase-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .check-icon {
+      color: var(--success);
+      font-weight: bold;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .code-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.4);
+      color: #cbd5e1;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Step-by-Step UI Guide */
+    .step-box {
+      background: linear-gradient(180deg, var(--bg-card) 0%, rgba(19, 27, 46, 0.6) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .step-content {
+      color: var(--text-muted);
+      font-size: 14px;
+      padding-left: 46px;
+    }
+
+    .step-content ul {
+      margin-top: 8px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Comparison Table */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    .compare-table th, .compare-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .compare-table th {
+      background: rgba(0, 0, 0, 0.3);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .compare-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-sub);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO HEADER -->
+    <div class="hero">
+      <div class="badge-group">
+        <span class="badge badge-success">✓ Đã Hoàn Thành &amp; Tối Ưu Gọn Nhẹ</span>
+        <span class="badge badge-primary">Single Logo Mode</span>
+        <span class="badge badge-accent">Bit-Exact Scale</span>
+      </div>
+      <h1>BÁO CÁO TÍNH NĂNG: LOGO & WATERMARK LAYER (STUDIO)</h1>
+      <p>
+        Tài liệu kỹ thuật và hướng dẫn vận hành phiên bản Logo Layer tinh gọn (Single Logo xuyên suốt video, tự do kéo thả vị trí trên player, đồng bộ chuẩn 100% với FFmpeg Render).
+      </p>
+    </div>
+
+    <!-- METRICS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val">1 Logo</div>
+        <div class="stat-lbl">Giao diện tinh gọn, không rườm rà</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">9 + 1</div>
+        <div class="stat-lbl">9 Vị Trí Presets + Kéo Thả Custom</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">100% Khớp</div>
+        <div class="stat-lbl">Tỉ lệ font, stroke &amp; scale video</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">Storage</div>
+        <div class="stat-lbl">\storage\projects\{id}\assets</div>
+      </div>
+    </div>
+
+    <!-- CÁC ĐIỂM CẢI TIẾN THEO FEEDBACK -->
+    <h2 class="section-title">1. Các Điểm Đã Tối Ưu &amp; Sửa Lỗi Theo Feedback</h2>
+    <div class="phase-card">
+      <ul class="phase-items">
+        <li class="phase-item">
+          <span class="check-icon">✓</span>
+          <div><strong>Loại bỏ nút Bật/Tắt rườm rà:</strong> Logo luôn ở trạng thái kích hoạt khi tồn tại. Khi không muốn dùng chỉ cần bấm <em>Xóa Logo</em>.</div>
+        </li>
+        <li class="phase-item">
+          <span class="check-icon">✓</span>
+          <div><strong>Đơn giản hóa thành Single Logo:</strong> Giao diện panel hiển thị trực tiếp bảng điều khiển của 1 logo duy nhất, không hiện danh sách thẻ hay nút tạo thêm nhiều logo gây rối.</div>
+        </li>
+        <li class="phase-item">
+          <span class="check-icon">✓</span>
+          <div><strong>Sửa triệt để lỗi 422 Unprocessable Content:</strong> Khai báo <span class="code-tag">imageUrl</span> và cấu hình <span class="code-tag">extra = "ignore"</span> trong schema Pydantic để loại bỏ lỗi khi frontend gửi kèm thông tin ảnh.</div>
+        </li>
+        <li class="phase-item">
+          <span class="check-icon">✓</span>
+          <div><strong>Loại bỏ bộ chọn thời gian:</strong> Logo áp dụng xuyên suốt từ đầu đến cuối video (0s $\rightarrow$ Hết video).</div>
+        </li>
+        <li class="phase-item">
+          <span class="check-icon">✓</span>
+          <div><strong>Hiển thị ảnh logo trực tiếp không bị chặn Auth:</strong> Cập nhật endpoint <span class="code-tag">GET /api/projects/{id}/assets/{filename}</span> để thẻ <span class="code-tag">&lt;img&gt;</span> trên trình duyệt tải ảnh mượt mà 100%.</div>
+        </li>
+        <li class="phase-item">
+          <span class="check-icon">✓</span>
+          <div><strong>Lưu trữ tài liệu MultiSub:</strong> Đã lưu trữ toàn bộ kiến trúc đa text, đa vị trí, đa timeline tại <span class="code-tag">tian-context/features/Studio/MultiSub/README.md</span>.</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- HƯỚNG DẪN SỬ DỤNG TRÊN UI -->
+    <h2 class="section-title">2. Hướng Dẫn Sử Dụng Trên Giao Diện Studio (UI FE)</h2>
+
+    <div class="step-box">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div class="step-title">Chọn Tab Logo Trên Thanh Công Cụ (Tool Rail)</div>
+      </div>
+      <div class="step-content">
+        Ở thanh công cụ bên trái màn hình Studio, bấm vào tab <strong>Logo</strong> (icon watermark nằm giữa tab <em>Làm mờ</em> và <em>Khung hình</em>).
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div class="step-title">Tạo Logo Đầu Tiên</div>
+      </div>
+      <div class="step-content">
+        Nếu dự án chưa có logo, bấm nút <strong>+ Tạo Logo</strong>. Hệ thống sẽ tự động tạo logo chữ mặc định "ToolReup" ở góc trên - trái màn hình.
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div class="step-title">Tùy Chỉnh Logo Chữ (Text Logo)</div>
+      </div>
+      <div class="step-content">
+        Khi chọn tab <strong>Văn bản (Text)</strong>:
+        <ul>
+          <li><strong>Nội dung chữ:</strong> Nhập tên kênh, watermark, số điện thoại...</li>
+          <li><strong>Font chữ:</strong> Chọn từ danh sách font phong phú (Arial, Inter, Roboto, Montserrat...).</li>
+          <li><strong>Cỡ chữ:</strong> Kéo thanh trượt từ 10px đến 120px.</li>
+          <li><strong>Màu chữ &amp; Màu viền:</strong> Bấm ô màu để đổi màu chữ và màu viền stroke.</li>
+          <li><strong>Độ dày viền:</strong> Kéo thanh trượt từ 0px đến 8px để tạo viền sắc nét.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div class="step-title">Tùy Chỉnh Logo Hình Ảnh (Image Logo)</div>
+      </div>
+      <div class="step-content">
+        Khi chuyển sang tab <strong>Hình ảnh (Image)</strong>:
+        <ul>
+          <li>Bấm vào khung <strong>Chọn file ảnh logo</strong> để tải ảnh PNG trong suốt / JPG / WEBP từ máy tính. File được lưu vào <span class="code-tag">\storage\projects\{id}\assets\</span>.</li>
+          <li><strong>Kích thước ảnh:</strong> Kéo slider % (từ 5% đến 80% chiều rộng video) để phóng to/thu nhỏ logo.</li>
+          <li>Bấm <strong>Đổi ảnh khác</strong> nếu muốn thay logo mới.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-header">
+        <div class="step-num">5</div>
+        <div class="step-title">Điều Chỉnh Vị Trí &amp; Độ Mờ (Opacity)</div>
+      </div>
+      <div class="step-content">
+        <ul>
+          <li><strong>Kéo thả chuột trên Video:</strong> Nhấn giữ chuột trái vào logo trên khung video player và kéo đến vị trí mong muốn.</li>
+          <li><strong>Chọn vị trí nhanh:</strong> Mở dropdown <em>Vị trí hiển thị</em> để chọn ngay 1 trong 9 vị trí (Góc trên-trái, Góc trên-phải, Chính giữa...).</li>
+          <li><strong>Phím mũi tên:</strong> Dùng 4 phím <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> để dịch chuyển 1% (giữ <kbd>Shift</kbd> để dịch 5%).</li>
+          <li><strong>Độ mờ đục:</strong> Kéo slider từ 10% đến 100% để tạo hiệu ứng mờ chìm.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-header">
+        <div class="step-num">6</div>
+        <div class="step-title">Xóa Logo Hoặc Xuất Video (Export)</div>
+      </div>
+      <div class="step-content">
+        <ul>
+          <li><strong>Xóa logo:</strong> Bấm nút <strong>Xóa Logo</strong> màu đỏ ở góc trên sidebar nếu không muốn chèn watermark nữa.</li>
+          <li><strong>Xuất video:</strong> Bấm nút <strong>Export</strong> ở góc trên bên phải màn hình. Video xuất ra sẽ có logo ở đúng tọa độ và tỉ lệ như khi xem trên web.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <p>&copy; 2026 ToolReup Studio Video Platform &bull; Chuẩn Karpathy Guidelines &amp; Ponytail Architecture.</p>
+    </div>
+
+  </div>
+</body>
+</html>
