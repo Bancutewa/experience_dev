@@ -1,13 +1,16 @@
 <!-- Copy of report_studio_logo.html -->
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Báo Cáo Tính Năng: Studio Logo & Watermark Layer (Single Logo)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --bg-dark: #0b0f19;
@@ -290,7 +293,8 @@
       font-size: 13px;
     }
 
-    .compare-table th, .compare-table td {
+    .compare-table th,
+    .compare-table td {
       padding: 12px 16px;
       text-align: left;
       border-bottom: 1px solid var(--border-color);
@@ -317,6 +321,7 @@
     }
   </style>
 </head>
+
 <body>
   <div class="container">
 
@@ -329,7 +334,8 @@
       </div>
       <h1>BÁO CÁO TÍNH NĂNG: LOGO & WATERMARK LAYER (STUDIO)</h1>
       <p>
-        Tài liệu kỹ thuật và hướng dẫn vận hành phiên bản Logo Layer tinh gọn (Single Logo xuyên suốt video, tự do kéo thả vị trí trên player, đồng bộ chuẩn 100% với FFmpeg Render).
+        Tài liệu kỹ thuật và hướng dẫn vận hành phiên bản Logo Layer tinh gọn (Single Logo xuyên suốt video, tự do kéo
+        thả vị trí trên player, đồng bộ chuẩn 100% với FFmpeg Render).
       </p>
     </div>
 
@@ -359,27 +365,35 @@
       <ul class="phase-items">
         <li class="phase-item">
           <span class="check-icon">✓</span>
-          <div><strong>Loại bỏ nút Bật/Tắt rườm rà:</strong> Logo luôn ở trạng thái kích hoạt khi tồn tại. Khi không muốn dùng chỉ cần bấm <em>Xóa Logo</em>.</div>
+          <div><strong>Loại bỏ nút Bật/Tắt rườm rà:</strong> Logo luôn ở trạng thái kích hoạt khi tồn tại. Khi không
+            muốn dùng chỉ cần bấm <em>Xóa Logo</em>.</div>
         </li>
         <li class="phase-item">
           <span class="check-icon">✓</span>
-          <div><strong>Đơn giản hóa thành Single Logo:</strong> Giao diện panel hiển thị trực tiếp bảng điều khiển của 1 logo duy nhất, không hiện danh sách thẻ hay nút tạo thêm nhiều logo gây rối.</div>
+          <div><strong>Đơn giản hóa thành Single Logo:</strong> Giao diện panel hiển thị trực tiếp bảng điều khiển của 1
+            logo duy nhất, không hiện danh sách thẻ hay nút tạo thêm nhiều logo gây rối.</div>
         </li>
         <li class="phase-item">
           <span class="check-icon">✓</span>
-          <div><strong>Sửa triệt để lỗi 422 Unprocessable Content:</strong> Khai báo <span class="code-tag">imageUrl</span> và cấu hình <span class="code-tag">extra = "ignore"</span> trong schema Pydantic để loại bỏ lỗi khi frontend gửi kèm thông tin ảnh.</div>
+          <div><strong>Sửa triệt để lỗi 422 Unprocessable Content:</strong> Khai báo <span
+              class="code-tag">imageUrl</span> và cấu hình <span class="code-tag">extra = "ignore"</span> trong schema
+            Pydantic để loại bỏ lỗi khi frontend gửi kèm thông tin ảnh.</div>
         </li>
         <li class="phase-item">
           <span class="check-icon">✓</span>
-          <div><strong>Loại bỏ bộ chọn thời gian:</strong> Logo áp dụng xuyên suốt từ đầu đến cuối video (0s $\rightarrow$ Hết video).</div>
+          <div><strong>Loại bỏ bộ chọn thời gian:</strong> Logo áp dụng xuyên suốt từ đầu đến cuối video (0s
+            $\rightarrow$ Hết video).</div>
         </li>
         <li class="phase-item">
           <span class="check-icon">✓</span>
-          <div><strong>Hiển thị ảnh logo trực tiếp không bị chặn Auth:</strong> Cập nhật endpoint <span class="code-tag">GET /api/projects/{id}/assets/{filename}</span> để thẻ <span class="code-tag">&lt;img&gt;</span> trên trình duyệt tải ảnh mượt mà 100%.</div>
+          <div><strong>Hiển thị ảnh logo trực tiếp không bị chặn Auth:</strong> Cập nhật endpoint <span
+              class="code-tag">GET /api/projects/{id}/assets/{filename}</span> để thẻ <span
+              class="code-tag">&lt;img&gt;</span> trên trình duyệt tải ảnh mượt mà 100%.</div>
         </li>
         <li class="phase-item">
           <span class="check-icon">✓</span>
-          <div><strong>Lưu trữ tài liệu MultiSub:</strong> Đã lưu trữ toàn bộ kiến trúc đa text, đa vị trí, đa timeline tại <span class="code-tag">tian-context/features/Studio/MultiSub/README.md</span>.</div>
+          <div><strong>Lưu trữ tài liệu MultiSub:</strong> Đã lưu trữ toàn bộ kiến trúc đa text, đa vị trí, đa timeline
+            tại <span class="code-tag">tian-context/features/Studio/MultiSub/README.md</span>.</div>
         </li>
       </ul>
     </div>
@@ -393,7 +407,8 @@
         <div class="step-title">Chọn Tab Logo Trên Thanh Công Cụ (Tool Rail)</div>
       </div>
       <div class="step-content">
-        Ở thanh công cụ bên trái màn hình Studio, bấm vào tab <strong>Logo</strong> (icon watermark nằm giữa tab <em>Làm mờ</em> và <em>Khung hình</em>).
+        Ở thanh công cụ bên trái màn hình Studio, bấm vào tab <strong>Logo</strong> (icon watermark nằm giữa tab <em>Làm
+          mờ</em> và <em>Khung hình</em>).
       </div>
     </div>
 
@@ -403,7 +418,8 @@
         <div class="step-title">Tạo Logo Đầu Tiên</div>
       </div>
       <div class="step-content">
-        Nếu dự án chưa có logo, bấm nút <strong>+ Tạo Logo</strong>. Hệ thống sẽ tự động tạo logo chữ mặc định "ToolReup" ở góc trên - trái màn hình.
+        Nếu dự án chưa có logo, bấm nút <strong>+ Tạo Logo</strong>. Hệ thống sẽ tự động tạo logo chữ mặc định "Text" ở
+        góc trên - trái màn hình.
       </div>
     </div>
 
@@ -432,8 +448,10 @@
       <div class="step-content">
         Khi chuyển sang tab <strong>Hình ảnh (Image)</strong>:
         <ul>
-          <li>Bấm vào khung <strong>Chọn file ảnh logo</strong> để tải ảnh PNG trong suốt / JPG / WEBP từ máy tính. File được lưu vào <span class="code-tag">\storage\projects\{id}\assets\</span>.</li>
-          <li><strong>Kích thước ảnh:</strong> Kéo slider % (từ 5% đến 80% chiều rộng video) để phóng to/thu nhỏ logo.</li>
+          <li>Bấm vào khung <strong>Chọn file ảnh logo</strong> để tải ảnh PNG trong suốt / JPG / WEBP từ máy tính. File
+            được lưu vào <span class="code-tag">\storage\projects\{id}\assets\</span>.</li>
+          <li><strong>Kích thước ảnh:</strong> Kéo slider % (từ 5% đến 80% chiều rộng video) để phóng to/thu nhỏ logo.
+          </li>
           <li>Bấm <strong>Đổi ảnh khác</strong> nếu muốn thay logo mới.</li>
         </ul>
       </div>
@@ -446,9 +464,12 @@
       </div>
       <div class="step-content">
         <ul>
-          <li><strong>Kéo thả chuột trên Video:</strong> Nhấn giữ chuột trái vào logo trên khung video player và kéo đến vị trí mong muốn.</li>
-          <li><strong>Chọn vị trí nhanh:</strong> Mở dropdown <em>Vị trí hiển thị</em> để chọn ngay 1 trong 9 vị trí (Góc trên-trái, Góc trên-phải, Chính giữa...).</li>
-          <li><strong>Phím mũi tên:</strong> Dùng 4 phím <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> để dịch chuyển 1% (giữ <kbd>Shift</kbd> để dịch 5%).</li>
+          <li><strong>Kéo thả chuột trên Video:</strong> Nhấn giữ chuột trái vào logo trên khung video player và kéo đến
+            vị trí mong muốn.</li>
+          <li><strong>Chọn vị trí nhanh:</strong> Mở dropdown <em>Vị trí hiển thị</em> để chọn ngay 1 trong 9 vị trí
+            (Góc trên-trái, Góc trên-phải, Chính giữa...).</li>
+          <li><strong>Phím mũi tên:</strong> Dùng 4 phím <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> để dịch
+            chuyển 1% (giữ <kbd>Shift</kbd> để dịch 5%).</li>
           <li><strong>Độ mờ đục:</strong> Kéo slider từ 10% đến 100% để tạo hiệu ứng mờ chìm.</li>
         </ul>
       </div>
@@ -461,17 +482,20 @@
       </div>
       <div class="step-content">
         <ul>
-          <li><strong>Xóa logo:</strong> Bấm nút <strong>Xóa Logo</strong> màu đỏ ở góc trên sidebar nếu không muốn chèn watermark nữa.</li>
-          <li><strong>Xuất video:</strong> Bấm nút <strong>Export</strong> ở góc trên bên phải màn hình. Video xuất ra sẽ có logo ở đúng tọa độ và tỉ lệ như khi xem trên web.</li>
+          <li><strong>Xóa logo:</strong> Bấm nút <strong>Xóa Logo</strong> màu đỏ ở góc trên sidebar nếu không muốn chèn
+            watermark nữa.</li>
+          <li><strong>Xuất video:</strong> Bấm nút <strong>Export</strong> ở góc trên bên phải màn hình. Video xuất ra
+            sẽ có logo ở đúng tọa độ và tỉ lệ như khi xem trên web.</li>
         </ul>
       </div>
     </div>
 
     <!-- FOOTER -->
     <div class="footer">
-      <p>&copy; 2026 ToolReup Studio Video Platform &bull; Chuẩn Karpathy Guidelines &amp; Ponytail Architecture.</p>
+      <p>&copy; 2026 Text Studio Video Platform &bull; Chuẩn Karpathy Guidelines &amp; Ponytail Architecture.</p>
     </div>
 
   </div>
 </body>
+
 </html>

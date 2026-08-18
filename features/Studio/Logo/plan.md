@@ -41,7 +41,7 @@ class StudioLogoRegion(BaseModel):
     scale: float = Field(ge=0.05, le=1.0, default=0.25)             # % chiều rộng video (vd: 0.25 = 25% width)
 
     # Cấu hình riêng cho Logo Chữ (Text)
-    text: str | None = Field(default="ToolReup", max_length=200)
+    text: str | None = Field(default="Text", max_length=200)
     font_family: str = Field(default="Arial", alias="fontFamily")
     font_size: int = Field(default=24, ge=10, le=150, alias="fontSize")  # Tham chiếu px tại 1080p
     color: str = Field(default="#ffffff")                               # Màu chữ HEX
@@ -125,7 +125,7 @@ flowchart TD
 ```
 
 ### 3.1. Khởi tạo (Init)
-- **Logo Chữ:** Mặc định sinh `id = "logo_default"`, `enabled = false`, `text = "ToolReup"`, `type = "text"`. Không cần tải asset.
+- **Logo Chữ:** Mặc định sinh `id = "logo_default"`, `enabled = false`, `text = "Text"`, `type = "text"`. Không cần tải asset.
 - **Logo Ảnh:** Khi user bấm "Chọn file ảnh...", client gửi file multipart lên server để lưu vào `storage/projects/{id}/studio/logo_asset.{ext}`. Server trả về `{ imageFile: "logo_asset.png" }`.
 
 ### 3.2. Cập nhật (Live Preview & Dirty Tracking)
