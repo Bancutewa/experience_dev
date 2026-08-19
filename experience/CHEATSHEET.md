@@ -1,6 +1,6 @@
 # ClipFlow / Studio — Cheatsheet
 
-Đọc 1 buổi. Toàn bảng. Chi tiết dài nằm ở `blur.md`, `Logo/plan.md`, `tech/architect.md`.
+Đọc 1 buổi. Toàn bảng. Chi tiết dài nằm ở `blur.md`, `media_auth_and_thumbnails.md`, `Logo/plan.md`, `tech/architect.md`.
 
 ---
 
