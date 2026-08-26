@@ -122,7 +122,10 @@ Dự án hỗ trợ 2 chế độ chạy: **Dev Mode** (dành cho phát triển/
 Tại thư mục gốc của dự án (`c:\project\tool-cutclip\tool-reup-video`):
 
 ```bash
-./start.sh
+  cd backend
+  source .venv/Scripts/activate   # Windows Git Bash (Linux/Mac: source .venv/bin/activate)
+  uvicorn app.main:app --reload --port 8000
+  python -m app.compute_services.main
 ```
 *Lệnh này sẽ tự động bật PO Token Provider (giúp tải video YouTube 1080p) và khởi chạy FastAPI backend Uvicorn ở cổng **8000**.*
 
