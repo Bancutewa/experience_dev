@@ -223,8 +223,8 @@ startStudioOperation({
 | **F1** | FE | `AddSourceModal.tsx`, `Studio.tsx` | Thêm 3 field vào `AutoTranscriptConfig` (2 nơi). Nhánh `visual_ocr` trong effect auto của `Studio.tsx` + nới comment UX-lock. | 1.0h | ✅ done 2026-09-05 |
 | **F2** | FE | `AddSourceModal.tsx` | Radiogroup Whisper/OCR (copy pattern `StudioInspector.tsx`). Select ngôn ngữ OCR (dùng lại `transcriptLanguages`, `DEFAULT_OCR_LANGUAGE`). State `transcriptProvider`, `ocrLanguage`, `ocrRoi`. Ghép vào object `autoConfig`. | 1.0h | ✅ done 2026-09-05 |
 | **F3** | FE | `AddSourceModal.tsx`, `frontend/src/features/studio/RoiVideoPicker.tsx` (mới, nhỏ) | Panel "Vùng quét phụ đề" tab **Upload**: `<video src={filePreviewUrl} controls>` + `<RoiOverlay>`. Component `RoiVideoPicker` = `<video>` + `RoiOverlay` tái dùng cho cả 2 tab. | 1.5h | ✅ done 2026-09-05 |
-| **F4** | FE | `AddSourceModal.tsx`, `frontend/src/api/roiPreview.ts` (mới) | Panel tab **URL**: gọi `POST /api/roi-preview/start`, poll `GET /api/roi-preview/{id}` (tái dùng UI `downloadProgress`), khi ready render `RoiVideoPicker` với `src` = endpoint `/file?token=`. | 2.0h |
-| **F5** | FE | `frontend/src/i18n/locales/vi.json`, `en.json` | Key mới: nút "Vùng quét phụ đề", trạng thái tải, hint OCR, nút "Xác nhận vùng", reset. Provider/mode/ngôn ngữ đã có key. | 0.5h |
+| **F4** | FE | `AddSourceModal.tsx`, `frontend/src/api/roiPreview.ts` (mới) | Panel tab **URL**: gọi `POST /api/roi-preview/start`, poll `GET /api/roi-preview/{id}` (tái dùng UI `downloadProgress`), khi ready render `RoiVideoPicker` với `src` = endpoint `/file?token=`. | 2.0h | ✅ done 2026-09-05 |
+| **F5** | FE | `frontend/src/i18n/locales/vi.json`, `en.json` | Key mới: nút "Vùng quét phụ đề", trạng thái tải, hint OCR, nút "Xác nhận vùng", reset. Provider/mode/ngôn ngữ đã có key. | 0.5h | ✅ done 2026-09-05 |
 | **V** | — | — | `npm run build` (typecheck) + `pytest -q tests/test_roi_preview.py tests/test_studio_operations.py` + Manual QA (§7). | 0.5h |
 
 **Tổng:** ~13h nếu tính rời; thực tế ~9–10h do nhiều phần chỉ ghép.
@@ -383,41 +383,59 @@ Regression: `test_studio_operations*.py` + `test_studio_api.py` + `test_download
 - [x] Xác nhận → `setOcrRoi(next)` + đóng panel; nút tóm tắt tự cập nhật %
 - [x] i18n: thêm `ocrRegionButton/Summary/Hint/Confirm` vào `vi.json` + `en.json` (F5 sẽ rà lại wording, không để dangling key)
 
-**Done when:** Tab Upload + OCR → mở panel thấy video local phát/tua được (native controls dùng được cả lúc pause lẫn play), kéo vẽ khung khi pause, xác nhận → ROI lưu, nút tóm tắt đổi %. *(Build+lint xanh; chưa click-through tay qua UI thật.)*
-
 **Verify:** `npm run build` ✓ · `npx oxlint AddSourceModal.tsx RoiVideoPicker.tsx` → 0 warning.
+
+> **Fix từ manual QA (2026-09-05), sau khi build xong tới F5:**
+> 1. **Bỏ % khỏi nút "Vùng quét phụ đề"** — nút hiện "Vùng quét: 78% → 99% chiều cao khung hình", vừa thừa (đã có `<label>` cùng nội dung ngay trên) vừa không cần thiết theo yêu cầu người dùng. Xoá `<label>` trùng lặp (giữ 1 label ẩn `invisible` để canh hàng với 2 ô select cùng grid row), nút chỉ còn text tĩnh `ocrRegionButton`. Xoá key `ocrRegionSummary` (không còn dùng).
+> 2. **Không kéo được thanh tua video khi mở panel ROI** — lỗi thiết kế ở bản gốc: overlay chỉ ẩn khi `video` đang **play** (`onPlay`/`onPause`), nhưng **kéo thanh tua lúc video đang pause không bắn sự kiện `play`** → overlay vẫn che thanh điều khiển gốc, không tua được ở đúng lúc cần tua nhất (đang pause để canh khung). Bỏ hẳn heuristic play/pause, thay bằng **toggle tường minh 2 trạng thái** (theo đúng đề xuất người dùng "phải có cái gì đó để bật tắt"): nút nổi góc trên-trái video — "Chỉnh vùng quét" (chưa bật, overlay ẩn, tua thoải mái) ↔ "Tua video" (đã bật, overlay hiện, kéo khung). Thêm key `ocrRegionEditToggleOn/Off`, cập nhật `ocrRegionHint` nhắc tới nút bấm.
+>
+> 3. **Nút "Vùng quét phụ đề" chiếm chỗ "Dịch sang"** — nút này được nhét làm phần tử thứ 2 trong `grid grid-cols-2` cùng hàng với 2 select ngôn ngữ. Ở chế độ OCR, thứ tự phần tử grid trở thành `[Ngôn ngữ OCR][nút ROI]` hàng 1, đẩy `[Dịch sang]` xuống hàng 2 một mình — đúng như ảnh chụp màn hình cho thấy. Sửa: đưa nút ra **khỏi grid**, làm 1 hàng full-width riêng ngay dưới grid 2 select (đúng vị trí panel `RoiVideoPicker` vẫn đang render) — `grid gap-3 sm:grid-cols-2` giờ chỉ còn đúng 2 phần tử gốc `[Ngôn ngữ gốc/OCR][Dịch sang]`, không đổi bố cục dù chọn Whisper hay OCR.
+>
+> 4. **"Xác nhận vùng này" không nên ẩn video/panel** — trước đó `onConfirm` vừa `setOcrRoi(next)` vừa `setRoiPickerOpen(false)`, đóng cả panel ngay sau khi bấm. Người dùng muốn thấy video + khung ROI **giữ nguyên** sau khi xác nhận để biết đang quét đúng vùng nào, không cần ẩn. Bỏ `setRoiPickerOpen(false)` khỏi cả 2 nhánh (Upload/URL); `onConfirm` giờ chỉ còn `setOcrRoi` (truyền thẳng setter, không cần bọc arrow function — `RoiOverlay` đã `normalizeRoi` mọi lần kéo nên giá trị đã chuẩn sẵn). Đóng panel vẫn làm được qua nút "Hủy" (không revert ROI đã xác nhận, chỉ ẩn panel).
+>
+> 5. **"Xác nhận" cần phản hồi đã lưu** — vì Confirm không còn đóng panel (mục 4), bấm xong không thấy gì đổi = trông như không hoạt động. Bản đầu dùng `setTimeout` tự ẩn sau 1.5s — người dùng phản hồi thêm: **giữ "Đã lưu" cho tới khi thực sự đổi vùng khác**, không tự hết hạn theo thời gian. Đổi sang **dirty-state**: lưu `lastConfirmed` (giá trị ROI lúc bấm xác nhận gần nhất); nút so `roi` hiện tại với `lastConfirmed` (so từng field x/y/width/height — cả hai đã qua `normalizeRoi` nên so trực tiếp an toàn, không lệch float) → khớp thì hiện "✓ Đã lưu" (màu `success`, `disabled`, không phải nút bấm nữa) → kéo/reset đổi ROI thì tự động lệch khỏi `lastConfirmed`, nút quay lại "Xác nhận vùng này" (primary, bấm được). Bỏ hẳn timer/`useEffect` cleanup của bản trước — thay state suy ra bằng so sánh, không cần side-effect nào.
+>
+> Verify lại: `npm run build` ✓ · `oxlint` 0 warning · script đối chiếu key i18n → tất cả resolve, `ocrRegionSummary` đã xoá sạch (không còn tham chiếu).
 
 **Done when:** Tab Upload + OCR → mở panel thấy video local phát/tua được, kéo vẽ khung, xác nhận → ROI lưu.
 
 ---
 
-### Task F4 — Panel tab URL (nối `roi-preview`)
+### Task F4 — Panel tab URL (nối `roi-preview`) — ✅ DONE 2026-09-05
 **Est:** 2.0h · **P0** · **Files:** `frontend/src/api/roiPreview.ts` (mới), `frontend/src/components/projects/AddSourceModal.tsx`
 
-- [ ] `roiPreview.ts`: `startRoiPreview({sourceUrl, quality})`, `getRoiPreview(taskId)`, `roiPreviewFileUrl(taskId, token)`
-- [ ] Bấm "[Vùng quét phụ đề]" (tab URL, đã `analyze` xong):
-  - [ ] gọi `startRoiPreview({ sourceUrl: url, quality: selectedQuality })`
-  - [ ] poll `getRoiPreview` mỗi 1s → hiển thị "Đang chuẩn bị video để chọn vùng ({progress}%)" bằng UI thanh tiến trình sẵn có (`downloadProgress` style)
-  - [ ] `status === 'ready'` → render `RoiVideoPicker src={roiPreviewFileUrl(taskId, stream_token)}`
-  - [ ] `status === 'failed'` → hiện lỗi + nút thử lại
-- [ ] Xác nhận vùng → `setOcrRoi(roi)`
-- [ ] Bấm [Thêm video] vẫn gọi `createProjectFromUrl` như cũ (source.py tự HIT cache)
-- [ ] Đóng modal/huỷ giữa chừng → chỉ dừng poll; không gọi gì thêm
+> **Khác plan gốc — không dùng `useEffect`/`setInterval`:** poll bằng vòng lặp async `while` có `guard` số nguyên tăng dần (`roiPollGuardRef`), giống hệt idiom while-loop-với-sleep mà `handleSubmit` của chính file này đã dùng cho tiến trình tải URL (dòng ~264-283). Lý do không dùng `useEffect` theo kiểu "key theo `taskId`": nếu người dùng đóng panel rồi mở lại và backend trả **cùng `task_id`** (do `_find_reusable_task` phía BE), effect sẽ không re-run vì dependency không đổi → poll bị kẹt. Guard tăng ở mỗi lần mở/thử lại giải quyết việc này gọn hơn.
 
-**Done when:** Tab URL + OCR → bấm nút → progress bar → video thật hiện ra → vẽ ROI → [Thêm video] vào Studio KHÔNG tải lại video (kiểm log `source_cache` HIT).
+- [x] `roiPreview.ts`: `startRoiPreview({sourceUrl, quality})`, `getRoiPreview(taskId)`, `roiPreviewFileUrl(taskId, token)` — mirror pattern `download.ts` (`apiRequest`, path trả về dùng thẳng làm `<video src>` như `downloadFilePath`)
+- [x] Bấm "[Vùng quét phụ đề]" (tab URL, cần `analysis` đã có — cùng điều kiện với hiện nút): `handleOpenRoiPicker()` → `startRoiPreview({sourceUrl, quality: selectedQuality})` → `pollRoiPreview(taskId, guard)`
+  - [x] poll 1s/lần → `urlRoiProgress` → hiển thị `t('ocrRegionPreparing', {progress})` + thanh progress bar (style giống `downloadProgress` có sẵn trong modal)
+  - [x] `status === 'ready'` → render `RoiVideoPicker src={roiPreviewFileUrl(taskId, stream_token)}`
+  - [x] `status === 'failed'` (kể cả lỗi network khi gọi `/start` hoặc poll) → hiện `urlRoiError` + nút **Thử lại** (gọi lại `handleOpenRoiPicker`) + **Hủy**
+- [x] Xác nhận vùng → `setOcrRoi(next)`, đóng panel
+- [x] [Thêm video] không đổi — vẫn `createProjectFromUrl` như cũ, `source.py` tự `lookup` → HIT (đã warm ở bước trên)
+- [x] Đóng panel/thử lại → `roiPollGuardRef.current += 1` vô hiệu hoá poll đang chạy; KHÔNG gọi endpoint hủy nào (task cứ để backend GC theo TTL, đúng thiết kế "cache dùng chung")
+
+**Done when:** Tab URL + OCR → bấm nút → progress bar → video thật hiện ra (native controls dùng được) → vẽ ROI → [Thêm video] vào Studio. *(Build+lint xanh; chưa kiểm bằng mắt log `source_cache` HIT qua browser thật — cần chạy app.)*
+
+**Verify:** `npm run build` ✓ · `npx oxlint AddSourceModal.tsx roiPreview.ts` → 0 warning.
 
 ---
 
-### Task F5 — i18n
+### Task F5 — i18n — ✅ DONE 2026-09-05
 **Est:** 0.5h · **P1** · **Files:** `frontend/src/i18n/locales/vi.json`, `frontend/src/i18n/locales/en.json`
 
-- [ ] `projects.source.ocrRegionButton` ("Vùng quét phụ đề" / "Subtitle scan region")
-- [ ] `projects.source.ocrRegionPreparing` ("Đang chuẩn bị video để chọn vùng ({{progress}}%)")
-- [ ] `projects.source.ocrRegionConfirm` ("Xác nhận vùng này")
-- [ ] `projects.source.ocrRegionReset` / `ocrRegionFailed` / `ocrRegionHint`
-- [ ] Reuse: `studio.transcript.providerWhisper`, `providerOcr`, `ocrLanguage`
+> Thêm key **ngay khi giới thiệu chuỗi mới** ở F2–F4 thay vì dồn lại cuối — CLAUDE.md cấm hardcode string hiển thị, không thể ship build trung gian với key thiếu. F5 giờ là: rà lại không sót key nào + reuse thay vì tạo trùng.
 
-**Done when:** Không còn chuỗi hardcode; đổi ngôn ngữ app → text đúng.
+- [x] `projects.source.ocrRegionButton` — "Vùng quét phụ đề" / "Subtitle scan region"
+- [x] `projects.source.ocrRegionSummary` — "Vùng quét: {{top}}% → {{bottom}}%..." (thay cho nhãn tĩnh, hiện % thật)
+- [x] `projects.source.ocrRegionPreparing` — "Đang chuẩn bị video để chọn vùng ({{progress}}%)..."
+- [x] `projects.source.ocrRegionConfirm` — "Xác nhận vùng này"
+- [x] `projects.source.ocrRegionHint` — "Tua tới đoạn có phụ đề, tạm dừng rồi kéo khung..."
+- [x] `projects.source.ocrRegionPreviewFailed` — dùng chung cho cả state lỗi hiển thị lẫn fallback lỗi network (không tách `ocrRegionReset`/`ocrRegionFailed` riêng — xem dưới)
+- [x] **Không** tạo `ocrRegionReset` mới — `RoiVideoPicker` reuse `studio.transcript.resetRoi` ("Đặt lại ROI") đã có sẵn cho nút reset tường minh (double-click trên `RoiOverlay` vẫn reset được nhưng không có gợi ý — nút tường minh cần cho modal ít dùng, không phải power-user panel)
+- [x] Reuse đã xác nhận: `studio.transcript.provider/providerWhisper/providerOcr/ocrLanguage`, `common.cancel`, `common.retry`
+
+**Done when:** Không còn chuỗi hardcode; đổi ngôn ngữ app → text đúng. ✅ Verify bằng script đối chiếu mọi `t('...')` trong 2 file đổi (`AddSourceModal.tsx`, `RoiVideoPicker.tsx`) với `vi.json`/`en.json` — toàn bộ key mới resolve ở cả 2 ngôn ngữ.
 
 ---
 
