@@ -220,9 +220,9 @@ startStudioOperation({
 | **B3** | BE | `app/api/roi_preview.py` | `stream_token` ngắn hạn + endpoint `/file` stream có `Range`. Tái dùng logic token của `app/api/download/media.py`. | 1.0h | ✅ done 2026-09-04 |
 | **B4** | BE | `app/api/roi_preview.py`, `app/main.py` startup | Startup-sweep `temp_dir/roi-preview/*` cũ hơn 1h (~10 dòng). Verify xem đã có temp-sweep chung chưa, có thì gắn vào. | 0.5h | ✅ done 2026-09-05 |
 | **B5** | BE | `backend/tests/test_roi_preview.py` (mới) | Test: cache HIT trả ready ngay; MISS gọi downloader + `source_cache.put`; token sai → 403; task_id lạ → 404. | 1.0h | ✅ done 2026-09-04 (18 test, viết cùng B1–B3) |
-| **F1** | FE | `AddSourceModal.tsx`, `Studio.tsx` | Thêm 3 field vào `AutoTranscriptConfig` (2 nơi). Nhánh `visual_ocr` trong effect auto của `Studio.tsx` + nới comment UX-lock. | 1.0h |
-| **F2** | FE | `AddSourceModal.tsx` | Radiogroup Whisper/OCR (copy pattern `StudioInspector.tsx`). Select ngôn ngữ OCR (dùng lại `transcriptLanguages`, `DEFAULT_OCR_LANGUAGE`). State `transcriptProvider`, `ocrLanguage`, `ocrRoi`. Ghép vào object `autoConfig`. | 1.0h |
-| **F3** | FE | `AddSourceModal.tsx`, `frontend/src/features/studio/RoiVideoPicker.tsx` (mới, nhỏ) | Panel "Vùng quét phụ đề" tab **Upload**: `<video src={filePreviewUrl} controls>` + `<RoiOverlay>`. Component `RoiVideoPicker` = `<video>` + `RoiOverlay` tái dùng cho cả 2 tab. | 1.5h |
+| **F1** | FE | `AddSourceModal.tsx`, `Studio.tsx` | Thêm 3 field vào `AutoTranscriptConfig` (2 nơi). Nhánh `visual_ocr` trong effect auto của `Studio.tsx` + nới comment UX-lock. | 1.0h | ✅ done 2026-09-05 |
+| **F2** | FE | `AddSourceModal.tsx` | Radiogroup Whisper/OCR (copy pattern `StudioInspector.tsx`). Select ngôn ngữ OCR (dùng lại `transcriptLanguages`, `DEFAULT_OCR_LANGUAGE`). State `transcriptProvider`, `ocrLanguage`, `ocrRoi`. Ghép vào object `autoConfig`. | 1.0h | ✅ done 2026-09-05 |
+| **F3** | FE | `AddSourceModal.tsx`, `frontend/src/features/studio/RoiVideoPicker.tsx` (mới, nhỏ) | Panel "Vùng quét phụ đề" tab **Upload**: `<video src={filePreviewUrl} controls>` + `<RoiOverlay>`. Component `RoiVideoPicker` = `<video>` + `RoiOverlay` tái dùng cho cả 2 tab. | 1.5h | ✅ done 2026-09-05 |
 | **F4** | FE | `AddSourceModal.tsx`, `frontend/src/api/roiPreview.ts` (mới) | Panel tab **URL**: gọi `POST /api/roi-preview/start`, poll `GET /api/roi-preview/{id}` (tái dùng UI `downloadProgress`), khi ready render `RoiVideoPicker` với `src` = endpoint `/file?token=`. | 2.0h |
 | **F5** | FE | `frontend/src/i18n/locales/vi.json`, `en.json` | Key mới: nút "Vùng quét phụ đề", trạng thái tải, hint OCR, nút "Xác nhận vùng", reset. Provider/mode/ngôn ngữ đã có key. | 0.5h |
 | **V** | — | — | `npm run build` (typecheck) + `pytest -q tests/test_roi_preview.py tests/test_studio_operations.py` + Manual QA (§7). | 0.5h |
@@ -333,41 +333,59 @@ Regression: `test_studio_operations*.py` + `test_studio_api.py` + `test_download
 
 ---
 
-### Task F1 — `AutoTranscriptConfig` + hand-off Studio
+### Task F1 — `AutoTranscriptConfig` + hand-off Studio — ✅ DONE 2026-09-05
 **Est:** 1.0h · **P0** · **Files:** `frontend/src/components/projects/AddSourceModal.tsx`, `frontend/src/pages/Studio.tsx`
 
-- [ ] Thêm `transcriptProvider?`, `ocrLanguage?`, `ocrRoi?` vào type `AutoTranscriptConfig` ở **cả 2** file
-- [ ] `Studio.tsx` effect auto (≈ dòng 920): thêm nhánh `if (autoConfig.transcriptProvider === "visual_ocr" && autoConfig.ocrRoi) { … startStudioOperation({node:"whisper", options:{provider:"visual_ocr", language, roi, mode: DEFAULT_OCR_MODE, sample_fps: DEFAULT_OCR_SAMPLE_FPS}}) }`
-- [ ] Set state OCR (`setTranscriptProvider`, `setOcrLanguage`, `setOcrRoi`) trước khi dispatch để UI Studio khớp
-- [ ] Nới comment "UX lock" (≈ dòng 926) → auto-OCR hợp lệ khi có provider + ROI từ modal
-- [ ] Verify nhánh translate/dub phía dưới vẫn chạy sau OCR (đọc segment `sourceNode === "whisper"`)
+- [x] Thêm `transcriptProvider?: StudioTranscriptProvider`, `ocrLanguage?: string`, `ocrRoi?: StudioNormalizedRoi` vào type `AutoTranscriptConfig` ở **cả 2** file (optional — modal chưa gán giá trị tới F2, object literal cũ vẫn compile)
+- [x] `Studio.tsx` effect auto (dòng ~920): thêm nhánh `if (autoConfig.transcriptProvider === "visual_ocr" && autoConfig.ocrRoi) { … startStudioOperation({node:"whisper", options:{provider:"visual_ocr", language, roi, mode: DEFAULT_OCR_MODE, sample_fps: DEFAULT_OCR_SAMPLE_FPS}}) }` — dùng `normalizeRoi` + default `DEFAULT_OCR_LANGUAGE` khi thiếu `ocrLanguage`
+- [x] Set state OCR (`setTranscriptProvider`, `setOcrLanguage`, `setOcrRoi`) trước khi dispatch để UI Studio khớp (tool Transcript hiện đúng tab OCR nếu user mở ra xem)
+- [x] Nới comment "UX lock" → `// Auto-OCR only when the Add-video modal set an explicit provider + ROI.`
+- [x] Verify nhánh translate/dub: đọc `whisperOperation?.status` — provider-agnostic, OCR dispatch cũng `node:"whisper"` (xem `sourceNode === "whisper"` dòng ~787) → chuỗi auto dịch/dub chạy tiếp không cần sửa
 
-**Done when:** Set `location.state` thủ công với `transcriptProvider:"visual_ocr"` + `ocrRoi` → mở Studio → OCR tự chạy → dịch → dub, không bấm gì.
+**Done when:** Set `location.state` thủ công với `transcriptProvider:"visual_ocr"` + `ocrRoi` → mở Studio → OCR tự chạy → dịch → dub, không bấm gì. *(Chưa test tay qua UI thật — cần app chạy; logic mirror đúng payload OCR đã test ở `startTranscript`.)*
+
+**Verify:** `npm run build` (tsc -b + vite build) ✓ · `npx oxlint` trên 2 file đổi → chỉ 2 warning **có sẵn từ trước** (không liên quan, đã diff-check với `git stash`), không warning mới phát sinh.
 
 ---
 
-### Task F2 — Radiogroup + ngôn ngữ OCR trong modal
+### Task F2 — Radiogroup + ngôn ngữ OCR trong modal — ✅ DONE 2026-09-05
 **Est:** 1.0h · **P0** · **Files:** `frontend/src/components/projects/AddSourceModal.tsx`
 
-- [ ] State: `transcriptProvider` (`'whisper'|'visual_ocr'`, default `'whisper'`), `ocrLanguage` (default `DEFAULT_OCR_LANGUAGE`), `ocrRoi` (default `DEFAULT_BOTTOM_BAND_ROI`)
-- [ ] Trong khối `autoTranscript` (≈ dòng 592–722): radiogroup 2 nút — copy markup `StudioInspector.tsx` ≈ 121–152 (`role="radiogroup"`, `role="radio"`, `aria-checked`)
-- [ ] `provider === 'whisper'` → giữ select "Ngôn ngữ gốc" hiện tại
-- [ ] `provider === 'visual_ocr'` → ẩn "ngôn ngữ gốc", hiện select "Ngôn ngữ OCR" (dùng lại `transcriptLanguages` + `transcriptLanguageOptionText`) + nút "[Vùng quét phụ đề]" (Task F3/F4)
-- [ ] Object `autoConfig` (≈ dòng 208–217): thêm `transcriptProvider`, `ocrLanguage`, `ocrRoi` (chỉ gắn khi `provider === 'visual_ocr'`)
+> **Đổi phạm vi so với plan:** nút "[Vùng quét phụ đề]" **dời sang Task F3** thay vì render ở đây. Lý do: nút này chưa có gì để mở (chưa có `RoiVideoPicker`) — render trước sẽ là nút chết hoặc phải bịa `roiPickerOpen` state không dùng vào đâu (`noUnusedLocals: true` trong tsconfig sẽ fail build nếu khai báo mà không đọc). F3 thêm state đó CÙNG lúc với panel nó mở — state và UI đi theo nhau, không tách rời.
 
-**Done when:** Toggle OCR → thấy select ngôn ngữ OCR + nút vùng quét; `whisper` → UI như cũ. Build FE pass.
+- [x] State: `transcriptProvider` (`'whisper'|'visual_ocr'`, default `'whisper'`), `ocrLanguage` (default `DEFAULT_OCR_LANGUAGE`)
+- [x] `ocrRoi` — **hằng số** `DEFAULT_BOTTOM_BAND_ROI` (chưa phải `useState`) vì chưa ai mutate nó ở F2; F3 sẽ nâng thành `useState` khi `RoiVideoPicker` cần `onChange`
+- [x] Trong khối `autoTranscript`: `<fieldset role="radiogroup">` 2 nút Whisper/OCR — copy markup `StudioInspector.tsx:121-152` (`role="radio"`, `aria-checked`, cùng class pattern active/inactive)
+- [x] 1 ô `AppSelect` dùng chung cho cả 2 provider (label/value/onChange đổi theo `transcriptProvider`) thay vì render 2 select riêng — ít code hơn, cùng catalog `transcriptLanguages` + `transcriptLanguageOptionText`
+- [x] Object `autoConfig`: thêm `transcriptProvider` luôn; `ocrLanguage`/`ocrRoi` chỉ gắn khi `transcriptProvider === 'visual_ocr'` (spread có điều kiện)
+
+**Done when:** Toggle OCR → select đổi label "Ngôn ngữ" + value sang `ocrLanguage`; `whisper` → UI như cũ. Build FE pass. ✅
+
+**Verify:** `npm run build` (tsc -b + vite build) ✓ · `npx oxlint src/components/projects/AddSourceModal.tsx` → 0 warning.
 
 ---
 
-### Task F3 — `RoiVideoPicker` + panel tab Upload
-**Est:** 1.5h · **P0** · **Files:** `frontend/src/features/studio/RoiVideoPicker.tsx` (mới), `frontend/src/components/projects/AddSourceModal.tsx`
+### Task F3 — `RoiVideoPicker` + panel tab Upload — ✅ DONE 2026-09-05
+**Est:** 1.5h · **P0** · **Files:** `frontend/src/features/studio/RoiVideoPicker.tsx` (mới), `frontend/src/components/projects/AddSourceModal.tsx`, `vi.json`/`en.json`
 
-- [ ] `RoiVideoPicker`: props `{ src: string; roi: NormalizedRoi; onChange; onConfirm; onCancel }`
-  - [ ] `<div class="relative">` chứa `<video src={src} controls playsInline>` + `<RoiOverlay roi onChange onReset={() => onChange(DEFAULT_BOTTOM_BAND_ROI)} />` (absolute inset-0)
-  - [ ] Nút "[Xác nhận vùng này]" → `onConfirm(normalizeRoi(roi))`; "[Huỷ]" → `onCancel()`
-  - [ ] `RoiOverlay` fill container theo % → toạ độ đã là chuẩn 0–1, không cần scale
-- [ ] Modal tab Upload: bấm "[Vùng quét phụ đề]" → render `RoiVideoPicker src={filePreviewUrl}` (inline panel hoặc lớp phủ trong modal — KHÔNG modal lồng modal)
-- [ ] Xác nhận → `setOcrRoi(roi)`, đóng panel, hiện tóm tắt "vùng: y a→b"
+> **Nhận từ F2:** nút "[Vùng quét phụ đề]" + state `roiPickerOpen` (đi cùng panel nó mở). `ocrRoi` nâng từ hằng số (F2) lên `useState` vì `RoiVideoPicker.onChange` cần mutate nó.
+>
+> **Phát hiện khi build — vá luôn:** ROI mặc định là dải đáy (`y 0.78→0.99`), đúng chỗ thanh điều khiển gốc của `<video controls>` nằm. Nếu overlay luôn hiện, nó **chặn hết click vào nút play/tua** của trình duyệt (2 lớp `absolute inset-0` chồng nhau, overlay ở trên ăn hết pointer event). Đây là đúng vấn đề mà `BlurOverlay` trong Studio đã giải quyết — theo `tian-context/experience/blur.md` §3: overlay "Chỉ hiện khi ... đang pause". Áp dụng lại quy tắc đó cho `RoiVideoPicker`: `RoiOverlay` chỉ render khi `video.onPause` đã bắn (state `paused`, mặc định `true`); play thì overlay biến mất, controls gốc dùng bình thường; pause lại thì overlay quay lại để vẽ. Không phải scope-creep — không làm thì nút play/tua của video mặc định không bấm được.
+
+- [x] `RoiVideoPicker.tsx`: props `{ src, roi, onChange, onConfirm, onCancel }`
+  - [x] `<div className="relative mx-auto w-fit">` (không phải `w-full`) — để khung bao khít đúng kích thước video đã scale (video dọc 9:16 không bị vỡ layout modal), `<video className="block max-h-[45vh] w-auto max-w-full">` + `<RoiOverlay>` đè lên
+  - [x] Overlay pause-gated (xem trên) — khác 1 dòng so với plan gốc (`{paused ? <RoiOverlay .../> : null}`), KHÔNG phải `absolute inset-0` cố định luôn hiện
+  - [x] Nút "[Xác nhận vùng này]" (`t('projects.source.ocrRegionConfirm')`) → `onConfirm(normalizeRoi(roi))`; "[Huỷ]" (`t('common.cancel')`, key có sẵn) → `onCancel()`
+  - [x] `RoiOverlay` (component có sẵn, không sửa) fill container theo % — không cần scale vì `roi` đã chuẩn 0–1
+- [x] `ocrRoi`: `const` → `useState<StudioNormalizedRoi>(DEFAULT_BOTTOM_BAND_ROI)`
+- [x] `roiPickerOpen` state + nút "[Vùng quét phụ đề]" — chỉ hiện khi `transcriptProvider === 'visual_ocr' && tab === 'upload' && filePreviewUrl` (tab URL chưa có gì để mở — đúng ranh giới F3/F4). Nút hiển thị tóm tắt `t('ocrRegionSummary', {top, bottom})` thay vì nhãn tĩnh
+- [x] Modal: `{roiPickerOpen && filePreviewUrl ? <RoiVideoPicker .../> : null}` — panel inline trong content cuộn của modal, KHÔNG modal lồng modal
+- [x] Xác nhận → `setOcrRoi(next)` + đóng panel; nút tóm tắt tự cập nhật %
+- [x] i18n: thêm `ocrRegionButton/Summary/Hint/Confirm` vào `vi.json` + `en.json` (F5 sẽ rà lại wording, không để dangling key)
+
+**Done when:** Tab Upload + OCR → mở panel thấy video local phát/tua được (native controls dùng được cả lúc pause lẫn play), kéo vẽ khung khi pause, xác nhận → ROI lưu, nút tóm tắt đổi %. *(Build+lint xanh; chưa click-through tay qua UI thật.)*
+
+**Verify:** `npm run build` ✓ · `npx oxlint AddSourceModal.tsx RoiVideoPicker.tsx` → 0 warning.
 
 **Done when:** Tab Upload + OCR → mở panel thấy video local phát/tua được, kéo vẽ khung, xác nhận → ROI lưu.
 
