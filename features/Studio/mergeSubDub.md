@@ -100,12 +100,60 @@ thông báo "Đã đổi bản dịch — cần tạo lại giọng" phía trên
 - **Icon dropdown Giọng**: `VoiceSelectDropdown` đổi `▼` (ký tự tam giác) → SVG chevron
   `m6 9 6 6 6-6` giống `AppSelect`.
 
+## Vòng 5 — "dub không đúng với sub" khi thêm/xoá segment
+
+Kiểm tra `translate.json` + `tts_manifest.json` của project 50: **khớp hoàn toàn** (75=75
+đoạn, id trùng kể cả gap 21–28/35/37, text + timing khớp). ⇒ state đã lưu không hỏng; bug
+là transient lúc edit, tự khỏi sau khi gen lại giọng. 2 nguyên nhân:
+
+1. **2 nút thùng rác / dòng**, cùng tooltip "Xóa đoạn": nút header xoá cả đoạn (sub+dub),
+   nút ở dải lồng tiếng chỉ xoá **giọng** → bấm nhầm nút dưới = sub còn, dub mất. **Fix:**
+   gỡ nút thùng rác ở dải lồng tiếng (+ prop `onDeleteDub` + handler `deleteDubSegment`).
+   Trong mô hình gộp, giọng bám theo dòng — không xoá riêng.
+2. **Race persist:** `onDeleteRow` gọi `flushDubSegments()` ngay (ghi `tts_manifest.json`
+   tức thì) trong khi `translate.json` đợi hết debounce 3s ⇒ cửa sổ 3s đĩa có ít dub hơn
+   translate; đóng tab trong lúc đó = mismatch trên đĩa. **Fix:** bỏ `flushDubSegments()` eager
+   — cả 2 dùng chung debounce 3s (`DUB_PERSIST_DEBOUNCE_MS == SUBTITLE_PERSIST_DEBOUNCE_MS ==
+   3000`), persist cùng nhau.
+
+3. **Voiceover artifact lỗi thời sau xoá:** render tự dựng lại `voiceover.wav` từ danh sách
+   dub hiện tại (`run_build_custom_voiceover`) nên MP4 xuất ra ĐÚNG — nhưng file
+   `voiceover.wav` cũ trong tts op / ZIP export vẫn còn đoạn đã xoá cho tới khi bấm "Tạo
+   giọng đọc". **Fix (trigger):** cờ `dubSetChanged` = so id-set của `dubSegments` với
+   `ttsResult.segments` (manifest lần gen gần nhất). Khác ⇒ banner vàng trong
+   `StudioDialoguePanel`: "Đã thêm/xoá câu thoại từ lần tạo giọng — bấm Tạo giọng đọc để
+   đồng bộ". Không chặn export (render vẫn đúng). i18n: `studio.dialogue.dubSetChanged`.
+
+## Vòng 6 — banner `dubSetChanged` giữ ở đầu bảng
+
+Thử dời banner lên khu cấu hình (sticky trong `StudioInspector`, rồi vào 2 div config
+`h-[12rem]`) để user không phải cuộn — đều không ưng. **Chốt:** revert hết, banner về vị trí
+cũ ở đầu `<section>` của `StudioDialoguePanel` (ngay trước banner `needsRevoice`). Prop
+`dubSetChanged` chỉ còn ở `StudioDialoguePanel`; `StudioInspector` + `StudioDubConfig` sạch.
+`dubSetChangedSinceGen` (useMemo trong `Studio.tsx`) giữ nguyên, truyền thẳng cho panel.
+
+## Vòng 7 — nút thêm đoạn ở đầu video
+
+Lúc merge, `StudioDialoguePanel` chỉ port nút "+" chèn-sau-dòng + chèn-cuối, **sót** nút
+chèn ở đầu (khoảng chết `0 → segment #1`) — `StudioSegmentsTable` (tab Bản ghi) vẫn có.
+Handler `onAddSegment` trong `Studio.tsx` đã sẵn nhánh `afterId === -1` (tạo
+`{start:0, end:min(1, first.start)}` rồi prepend). **Fix:** thêm nút "+" phía trên `rows[0]`
+trong panel, hiện khi `rows[0].start >= 0.49`, gọi `onAddSegment(-1)` — đúng pattern
+`StudioSegmentsTable.tsx:136`. +2 test (`StudioDialoguePanel.test.tsx`).
+
 ## Lệch so với plan (deferred, không blocking)
 
 - **Timeline split: subtitle-first** trên tab gộp thay vì phân giải theo
   `action.effectId === VOICE_EFFECT_ID`. Split dub lẻ chỉ khi playhead không nằm trên
   subtitle nào. Đủ cho v1 (dub 1:1 với subtitle).
 - `DUB_AUDIO_LAYER_ENABLED = false` toàn project ⇒ nút ▶ play per-row ẩn (giống panel cũ).
+- **`dubSetChanged` chỉ sống trong phiên.** `ttsResult` (mốc "đã gen") đóng băng trong RAM,
+  nhưng F5 hydrate lại từ `studio/{op_id}/tts_manifest.json` — file này bị `write_dub_segments`
+  ghi đè mỗi lần persist edit/xoá ⇒ sau F5 id-set khớp, banner tắt. Chấp nhận tạm: cảnh báo
+  soft, render vẫn đúng. Fix thật cần chạm BE (bản manifest per-op chỉ `run_tts` được ghi,
+  hoặc lưu riêng `generated_segment_ids` / mtime `voiceover.wav`) — ngoài scope FE-only.
+  `needsRevoice` (sửa text) KHÔNG dính lỗi này vì so `translate.json` ↔ `tts_manifest.json`,
+  hai bản text độc lập cùng nằm trên đĩa.
 
 ---
 
