@@ -1,6 +1,6 @@
 # HandleVibiSRT — gửi cả file SRT cho Vibi thay vì gọi từng câu
 
-> Trạng thái: **PLAN** — chưa code gì. Đọc xong duyệt rồi mới làm.
+> Trạng thái: **T1 + T2 + T3 + T4 ĐÃ LÀM** — chưa commit, bạn đọc diff rồi tự commit.
 
 ## Tóm tắt
 
@@ -10,13 +10,26 @@
 | | Luồng 1<br>gọi từng câu (hiện tại) | Luồng 2<br>lấy file Vibi ghép sẵn | Luồng 3<br>lấy `turn_audios[]` tự ghép |
 |---|---|---|---|
 | Số request | 20 | 1 | 1 |
-| Thời gian | 35.7s | ~15s | **~17s** |
+| Thời gian | 35.7s | ~15s | **11.9s** |
 | Ký tự tính tiền | 961 | 961 | 961 |
 | Credits | **20** | **10** | **10** |
 | Chạy được? | 20/20 ✓ | ✓ | ✓ |
 
-**Chọn luồng 3.** Rẻ bằng nửa luồng 1, nhanh gấp đôi, chất lượng bằng luồng 1 và
-hơn luồng 2. Lý do ở mục "So 3 luồng" bên dưới.
+**Chọn luồng 3.** Lý do ở mục "So 3 luồng" bên dưới.
+
+Đo lại sau khi code xong, chạy thật qua `create_tts_engine_callback` trên SRT của
+project 49:
+
+| | Trước | Sau |
+|---|---|---|
+| Request POST tới Vibi | 20 | **1** |
+| Thời gian | 35.7s | **11.9s** |
+| Credits | 20 | **10** |
+
+**Lý do chính không phải tốc độ mà là số request.** N người dùng dub cùng lúc thì
+đường cũ bắn 20–51 request mỗi video × N. Vibi có `concurrency_group: "standard"`
+— chạm trần là xếp hàng hoặc 429, mà mỗi lần hỏng tốn ~6 phút (retry 2 lượt ×
+180s poll timeout). Bulk giảm 20–50 lần số request đồng thời.
 
 Luồng 1 tốn gấp đôi credit vì Vibi làm tròn lên từng request: 20 câu ngắn ×
 `ceil` = 20 credits, gửi gộp 1 lần chỉ 10.
@@ -59,7 +72,8 @@ luồng 3 rồi, không cần file gộp nữa.
 
 **Bẫy đã dính:** thiếu field `provider` thì Vibi mặc định chạy ElevenLabs. Voice
 CapCut sẽ fail `"The selected voice was not found."` mà **vẫn trừ credit**
-(mất 1268 credits một lần vì cái này). Phải gửi `provider` + `model_id`.
+(mất 1268 credits một lần vì cái này). Phải gửi `provider`.
+`model_id` thì không cần — Vibi tự điền default theo engine (đã thử).
 
 ### ⚠️ SRT là tính năng KHÔNG CÓ TÀI LIỆU
 
@@ -167,9 +181,61 @@ truyền thêm đường dẫn file.
 
 ## Task
 
-### T1 — Sửa bug thiếu `provider` (làm trước, độc lập)
+### T1 — Sửa bug thiếu `provider` — ✅ ĐÃ LÀM
 
-Hiện `vibi.py:133` gửi đúng 2 field:
+**Đã sửa (3 file + 2 file env):**
+
+| File | Thay đổi |
+|---|---|
+| `tts_providers/vibi.py` | class attr `engine` (`vibi` → `capcut`, `vibi_community` → `elevenlabs`), `_engine()` đọc `VIBI_PROVIDER`, `_create_task` nhận `engine` và gửi field `provider` |
+| `core/config.py` | thêm `settings.vibi_provider` (env `VIBI_PROVIDER`) |
+| `tests/test_tts_providers.py` | sửa assert payload; +2 test (community dùng elevenlabs, env ghi đè engine) |
+| `backend/.env.example`, `.env.docker.example` | ghi chú `VIBI_PROVIDER` |
+
+**Không gửi `model_id`.** Docs ghi nó có default theo từng engine ("capcut" khi
+provider là capcut, `eleven_multilingual_v2` cho ElevenLabs) — thử thật đúng như
+vậy, task trả về `model_id: "capcut"`. Bớt được 1 field.
+
+**Đường backup:** `VIBI_PROVIDER` — set env là ép engine cho mọi request, không
+cần sửa code. Để trống thì mỗi class tự khai engine khớp catalog picker của nó.
+
+**Verify — chạy thật qua `VibiTTSProvider`, cả 6 giọng ghim trong picker:**
+
+```
+OK   7252594014782755330    Sweet Little Girl       9.0s   <- trước fail 268 lần
+OK   7102355709945188865    Cute Female             6.2s   <- trước fail 124 lần
+OK   7264854897953083905    Giọng nữ phổ thông      6.2s
+OK   7102355803792740865    Confident Male          4.7s
+OK   7369525170723099153    Adam                   10.9s
+OK   7491607775621943824    Trung Caha             10.9s
+```
+
+Test: 152 passed (`test_tts_providers` + `test_free_tier` + `test_projects_api`
++ `test_billing_pricing`).
+
+#### Đã thử rồi bỏ: fallback đổi engine
+
+Ban đầu có thêm `_ENGINE_FALLBACK = {"capcut": "elevenlabs", ...}` — gặp lỗi
+`"voice was not found"` thì thử lại bằng engine kia, để cứu voice_id ElevenLabs
+còn lưu trong project cũ (proj 48/49/51/52).
+
+**Chạy thật thì nó không bao giờ kích hoạt.** Voice ElevenLabs gửi kèm
+`provider=capcut` **không** trả lỗi "voice not found" — nó treo ở `PROCESSING`
+cho tới hết `VIBI_POLL_TIMEOUT` (180s), rồi retry lượt 2 treo thêm 180s nữa.
+Nhánh fallback bắt `_FatalVibiError` nên không chạm tới.
+
+Đã xoá. Ai còn project lưu voice_id ElevenLabs thì **chọn lại giọng** trong
+picker — picker giờ chỉ phục vụ voice CapCut.
+
+*Ghi nhận thêm:* 180s × 2 lượt = ~6 phút cho mỗi đoạn hỏng, khớp với proj 59
+trong `app.db` mất 351s. Nếu muốn fail nhanh hơn thì chỉnh `VIBI_POLL_TIMEOUT` —
+ngoài phạm vi T1.
+
+---
+
+#### Bối cảnh (giữ lại để tra cứu)
+
+Trước khi sửa, `vibi.py:133` gửi đúng 2 field:
 
 ```python
 payload = {"text": text, "language_code": ...}
@@ -218,69 +284,118 @@ lượt phải chờ hết poll timeout.
 
 ---
 
-### T2 — Thêm `synthesize_srt()` vào `VibiTTSProvider`
+### T2 + T3 + T4 — ✅ ĐÃ LÀM
 
-Một method mới, nhận list item, trả về không có gì (ghi thẳng file).
+Gộp làm một lần vì cùng đụng 2 file.
 
-```
-synthesize_srt(items, language) -> None
-  1. dựng SRT từ items (dùng lại SrtItem + get_srt_from_list có sẵn
-     trong app/nodes/tts — đừng viết lại parser)
-  2. POST text=<srt>, provider, model_id, language_code
-  3. poll /history/{id} tới completed   (dùng lại _poll_until_ready)
-  4. assert len(turn_audios) == len(items), lệch thì raise
-  5. tải turn_audios[i] → items[i]["filename"]
-```
+| File | Thay đổi |
+|---|---|
+| `tts_providers/vibi.py` | `synthesize_srt()` + `_synthesize_srt_chunk()` + `_chunk_by_spoken_chars()`; `_poll_until_ready` trả về cả body thay vì chỉ `audio_url` |
+| `tts_services/engines/adapter.py` | "Pass 0" trong `engine()`: gọi bulk trước, phần nào thiếu rơi xuống vòng per-segment cũ |
+| `core/config.py` | `settings.vibi_srt_bulk` (env `VIBI_SRT_BULK`) |
+| `tests/test_tts_providers.py` | +5 test cho bulk |
 
-**Verify:** `test_tts_providers.py` — mock 1 response có 3 `turn_audios`,
-check 3 file được ghi đúng tên, và check lệch số lượng thì raise.
-
-Ghi chú:
-- timestamp trong SRT gửi đi **không ảnh hưởng** `turn_audios` (đã đo: luôn
-  tốc độ tự nhiên). Nhưng cứ dùng timestamp thật cho đơn giản.
-- `turn_audios` trả mp3, pipeline cần wav → dùng lại `convert_to_wav`
-  (`audio_utils.py:71`), đúng như `_synthesize_one` đang làm.
-
----
-
-### T3 — Cắm vào `engine()`
-
-Trong `adapter.py:182`, sau khi đã có list `pending`:
+**Cắm ở đâu.** `engine()` trong `adapter.py` vốn đã nhận cả queue một lần và đã
+lọc cache sẵn vào `pending`. Thêm "Pass 0" ngay trước `_run_batch`:
 
 ```python
 bulk = getattr(tts, "synthesize_srt", None)
-if bulk and len(pending) > 1:
+if bulk is not None and len(pending) > 1 and not trim_silence_enabled:
     try:
-        bulk(pending, language)
-        pending = [i for i in pending if not _is_ready(Path(i["filename"]))]
+        bulk(pending, language, voice)
     except Exception:
-        log.warning("Vibi SRT bulk lỗi, quay về gọi từng câu", exc_info=True)
+        log.warning("TTS bulk lỗi, quay về gọi từng đoạn: %s", provider_name, exc_info=True)
+    remaining = [i for i in pending if not _is_ready(Path(str(i.get("filename", ""))))]
+    bulk_done = len(pending) - len(remaining)
+    pending = remaining
 ```
 
-Rồi để vòng `_run_batch` cũ chạy tiếp với `pending` còn lại. Vậy là:
-- bulk fail → tự động rơi về đường cũ, không gãy
-- câu nào bulk trả thiếu → đường cũ nhặt nốt
-- cache vẫn hoạt động y nguyên (đã lọc trước khi vào)
-- `len(pending) > 1` → regenerate 1 câu vẫn đi đường cũ (bulk 1 câu vô nghĩa)
+`run_tts`, `TtsSpeedRate`, `tts_manifest.json`, `run_build_custom_voiceover`
+không đổi dòng nào.
 
-**Verify:** chạy dub thật 1 project, so `tts_manifest.json` mới với file cũ —
-`raw_duration` phải xấp xỉ nhau (cùng giọng, cùng tốc độ tự nhiên).
+- Lọc lại theo file có sẵn trên đĩa → bulk thành công một phần cũng không gọi lại
+- `bulk_done` cộng vào `done_base` để thanh tiến trình không tụt
+- `not trim_silence_enabled`: trim chạy theo từng đoạn, Studio luôn truyền
+  `trim_silence=False` (`studio_nodes.py:186`) nên đường bulk vẫn vào bình thường
 
----
+#### Bốn chốt chặn (vì SRT là tính năng không có tài liệu)
 
-### T4 — Chia lô theo giới hạn ký tự
+| Chốt | Bắt được gì |
+|---|---|
+| `VIBI_SRT_BULK=0` | Kill switch, tắt ngay không cần deploy |
+| `is_srt == true` sau khi poll | **Quan trọng nhất.** Vibi âm thầm đọc SRT thành văn bản thường — nó sẽ đọc thành tiếng cả timestamp và tính tiền theo cả file thô |
+| `len(turn_audios) == len(items)` | Lệch số câu; `turns` sort theo `index` trước khi ghép |
+| `try/except` → per-segment | Mọi thứ còn lại |
 
-`VIBI_MAX_TEXT_CHARS` mặc định 5000 (`config.py:338`). File SRT của P32 là
-3675 byte, P49 là 2105 — video dài hơn sẽ vượt.
+#### T4 — chia lô: giới hạn tính theo **chữ thoại**, không phải file thô
 
-**Làm:** trong `synthesize_srt`, cắt `items` thành từng lô sao cho SRT của mỗi
-lô ≤ giới hạn. Vòng for đơn giản, cộng dồn độ dài.
+Đo thật: SRT **6,099 ký tự thô** vẫn `completed`, 102 cue, `characters_used: 2536`.
+Nên `_chunk_by_spoken_chars` cộng dồn `len(text)` của từng cue, không phải độ dài
+SRT đã render. Giới hạn lấy từ `VIBI_MAX_TEXT_CHARS` (mặc định 5000) — cỡ ~200 cue
+mỗi request.
 
-**Verify:** test với list item giả dài 12000 ký tự → check gọi POST 3 lần và
-số file ghi ra vẫn đủ.
+#### Tải song song — không làm thì mất gần hết phần lợi
 
-> Chưa rõ Vibi tính 5000 theo byte của cả file SRT hay chỉ chữ thoại
-> (`characters_used` chỉ đếm chữ thoại). Cứ chặn theo độ dài SRT thô cho an toàn.
+Bản đầu tải 20 clip tuần tự: **31.3s**, chỉ nhanh hơn đường cũ 12%. Đổi sang
+`ThreadPoolExecutor` (`tts_concurrency × 2`, trần 8) còn **11.9s**.
+
+Phần lớn thời gian nằm ở tải file chứ không phải tổng hợp giọng — Vibi xử lý xong
+trong ~14s.
+
+#### Thanh tiến trình — "1 request" không có nghĩa là không theo dõi được
+
+Dễ hiểu nhầm: bulk gọi **1 POST**, không phải tổng cộng 1 lệnh HTTP. Thực tế mỗi
+lô là:
+
+```
+POST /v1/text-to-speech/{voice_id}   1 lần   -> {id, status: pending}
+GET  /v1/history/{id}                lặp     -> có field `progress`
+GET  turn_audios[i].url              N lần   -> tải từng clip
+```
+
+Vòng poll vốn đã có sẵn, nên tiến trình **không tốn thêm request nào** — chỉ là
+đọc field `progress` có sẵn trong mỗi response poll. Đo thật: nó chạy
+**0 → 50 → 100**, thô nhưng đủ dùng.
+
+Chia đôi thang để không chạy ngược:
+
+| Giai đoạn | Nguồn | Phần thang |
+|---|---|---|
+| Vibi tổng hợp | `progress` trong poll | 0 → 50% |
+| Tải + convert | đếm file xong | 50 → 100% |
+
+*Bug bắt được khi đo:* bản đầu để poll đẩy tới 95% rồi giai đoạn tải đếm lại từ 1
+→ thanh tụt **95% → 5%**. `_tts_progress` ở `studio_operations.py` có `max()` nên
+người dùng không thấy, nhưng callback vẫn sai. Đã sửa + thêm test
+`test_vibi_srt_bulk_progress_never_goes_backwards`.
+
+#### Verify
+
+Chạy thật `create_tts_engine_callback(provider_name="vibi", ...)` trên 20 cue của
+project 49, đếm request HTTP thật:
+
+```
+20/20 file wav, 11.9s, 1 request POST
+```
+
+Test: 42 passed trong `test_tts_providers.py`.
+
+**So baseline toàn suite** (chạy `git worktree` ở HEAD, không đụng cây làm việc):
+
+| | Baseline | Sau khi sửa |
+|---|---:|---:|
+| passed | 3,421 | **3,429** |
+| failed | 95 | **94** |
+
+Diff danh sách fail: không có test nào liên quan TTS/Vibi/adapter đổi trạng thái.
+Một test `test_ocr_asset_cache.py::test_overlapping_resolve_dest_passes_checksum`
+chỉ fail ở lần chạy mới — chạy lại 4 lần trên **baseline chưa sửa** cũng fail 1/4,
+tức flaky sẵn, không phải regression. Hai test khác (`test_spa_cutover`,
+`test_studio_profiles_api`) fail ở baseline nhưng pass lần này, cùng kiểu flaky.
+
+*Lưu ý khi chạy lại:* suite local fail sẵn ~95 test vì thiếu dep (`rapidfuzz`,
+s3…) — phải so baseline mới kết luận được. Worktree cần copy `backend/.env` sang
+vì file này gitignored, nhớ xoá sau khi chạy.
 
 ---
 
