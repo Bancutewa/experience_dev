@@ -1,6 +1,6 @@
-# HandleVibiSRT — gửi cả file SRT cho Vibi thay vì gọi từng câu
+# Phase 1: Fix Vibi SRT API - Send Full SRT instead of One-by-One (Done)
 
-> Trạng thái: **T1 + T2 + T3 + T4 ĐÃ LÀM** — chưa commit, bạn đọc diff rồi tự commit.
+**Status:** **ALL PHASES COMPLETED** — chưa commit, bạn đọc diff rồi tự commit.
 
 ## Tóm tắt
 
@@ -453,3 +453,5 @@ T1  (sửa bug, độc lập, làm ngay — đang fail thật trên proj 40 & 59
 ```
 
 T1 đứng độc lập: làm xong là voice CapCut chạy được ngay, kể cả khi bỏ T2–T4.
+
+
