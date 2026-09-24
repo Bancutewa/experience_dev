@@ -1,0 +1,285 @@
+{
+  "info": {
+    "name": "Google Cloud TTS - smoke test",
+    "_postman_id": "6f1c2d4e-9b7a-4c1e-8f3d-2a5b7c9e1d01",
+    "description": "Smoke test Cloud Text-to-Speech cho 4KStudio.\n\n1. Tab Variables của collection: điền `apiKey` (Current value) = GOOGLE_TTS_API_KEY trong backend/.env.\n2. Auth của collection đã cấu hình sẵn: API Key → header `X-Goog-Api-Key: {{apiKey}}`. Các request con để Auth = Inherit.\n3. Chạy từng request; request synthesize có tab Visualize để nghe audio ngay trong Postman.\n\nKhông commit giá trị apiKey — chỉ điền vào Current value.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      { "key": "key", "value": "X-Goog-Api-Key", "type": "string" },
+      { "key": "value", "value": "{{apiKey}}", "type": "string" },
+      { "key": "in", "value": "header", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "apiKey", "value": "", "type": "string" },
+    { "key": "baseUrl", "value": "https://texttospeech.googleapis.com", "type": "string" },
+    { "key": "languageCode", "value": "vi-VN", "type": "string" },
+    { "key": "voice", "value": "vi-VN-Chirp3-HD-Aoede", "type": "string" },
+    { "key": "text", "value": "Xin chào, đây là bài test giọng đọc tiếng Việt từ Google Cloud.", "type": "string" }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Chạy sau MỌI request: in lỗi Google (nếu có) ra Console cho dễ đọc.",
+          "if (pm.response.code >= 400) {",
+          "  const err = (pm.response.json() || {}).error || {};",
+          "  console.log(`[${pm.info.requestName}] ${pm.response.code} ${err.status}: ${err.message}`);",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "1. List voices (vi-VN)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const voices = pm.response.json().voices || [];",
+              "pm.test('có giọng vi-VN', () => pm.expect(voices.length).to.be.above(0));",
+              "const byType = {};",
+              "voices.forEach(v => { const t = v.name.split('-')[2]; byType[t] = (byType[t] || 0) + 1; });",
+              "console.log('Số giọng theo loại:', JSON.stringify(byType));",
+              "pm.visualizer.set(`",
+              "<table border=1 cellpadding=4 style='border-collapse:collapse;font-family:sans-serif'>",
+              "<tr><th>name</th><th>gender</th><th>sampleRate</th></tr>",
+              "{{#each voices}}<tr><td>{{name}}</td><td>{{ssmlGender}}</td><td>{{naturalSampleRateHertz}}</td></tr>{{/each}}",
+              "</table>`, { voices });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/v1/voices?languageCode={{languageCode}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "voices"],
+          "query": [{ "key": "languageCode", "value": "{{languageCode}}" }]
+        },
+        "description": "GET /v1/voices?languageCode=vi-VN → 40 giọng (30 Chirp3-HD, 2 Neural2, 4 Wavenet, 4 Standard). Tab Visualize hiện bảng."
+      }
+    },
+    {
+      "name": "2. Synthesize - WAV (LINEAR16)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const b64 = pm.response.json().audioContent || '';",
+              "pm.test('có audioContent', () => pm.expect(b64.length).to.be.above(0));",
+              "// LINEAR16 = WAV có header: 4 byte đầu là 'RIFF' (base64 'UklGR').",
+              "pm.test('là file WAV (RIFF)', () => pm.expect(b64.startsWith('UklGR')).to.be.true);",
+              "const bytes = Math.floor(b64.length * 3 / 4);",
+              "// 24kHz * 16bit mono = 48000 byte/giây (trừ 44 byte header).",
+              "console.log(`WAV ~${bytes} bytes ≈ ${((bytes - 44) / 48000).toFixed(2)}s audio, latency ${pm.response.responseTime}ms`);",
+              "pm.visualizer.set(`<p style='font-family:sans-serif'>{{voice}} — {{ms}} ms</p><audio controls autoplay src='data:audio/wav;base64,{{b64}}'></audio>`,",
+              "  { b64, voice: pm.variables.get('voice'), ms: pm.response.responseTime });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input\": { \"text\": \"{{text}}\" },\n  \"voice\": {\n    \"languageCode\": \"{{languageCode}}\",\n    \"name\": \"{{voice}}\"\n  },\n  \"audioConfig\": {\n    \"audioEncoding\": \"LINEAR16\",\n    \"speakingRate\": 1.0\n  }\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/text:synthesize",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "text:synthesize"]
+        },
+        "description": "Đồng bộ: response chứa luôn audio base64, không poll. Tab Visualize để nghe. Đổi biến `voice` để thử giọng khác (vd vi-VN-Neural2-A, vi-VN-Wavenet-B, vi-VN-Standard-A)."
+      }
+    },
+    {
+      "name": "3. Synthesize - MP3",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const b64 = pm.response.json().audioContent || '';",
+              "pm.visualizer.set(`<audio controls src='data:audio/mpeg;base64,{{b64}}'></audio>`, { b64 });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input\": { \"text\": \"{{text}}\" },\n  \"voice\": { \"languageCode\": \"{{languageCode}}\", \"name\": \"{{voice}}\" },\n  \"audioConfig\": { \"audioEncoding\": \"MP3\" }\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/text:synthesize",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "text:synthesize"]
+        }
+      }
+    },
+    {
+      "name": "4. v1beta1 - SSML <mark> + timepoints",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const tp = pm.response.json().timepoints || [];",
+              "console.log('timepoints:', JSON.stringify(tp));",
+              "// Standard/Neural2/Wavenet trả mốc thời gian; Chirp3-HD trả [] (bỏ qua <mark>).",
+              "pm.test('có timepoints (sẽ FAIL với Chirp3-HD — đúng như kỳ vọng)', () => pm.expect(tp.length).to.be.above(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input\": { \"ssml\": \"<speak>Câu thứ nhất.<mark name=\\\"s2\\\"/>Câu thứ hai dài hơn một chút.<mark name=\\\"s3\\\"/>Câu ba.</speak>\" },\n  \"voice\": { \"languageCode\": \"vi-VN\", \"name\": \"vi-VN-Neural2-A\" },\n  \"audioConfig\": { \"audioEncoding\": \"MP3\" },\n  \"enableTimePointing\": [\"SSML_MARK\"]\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1beta1/text:synthesize",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1beta1", "text:synthesize"]
+        },
+        "description": "Chỉ v1beta1 có enableTimePointing. Đổi voice sang vi-VN-Chirp3-HD-Aoede để thấy timepoints = []."
+      }
+    },
+    {
+      "name": "5. Lỗi - sai tên giọng (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 INVALID_ARGUMENT', () => {",
+              "  pm.response.to.have.status(400);",
+              "  pm.expect(pm.response.json().error.message).to.include('does not exist');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input\": { \"text\": \"Test\" },\n  \"voice\": { \"languageCode\": \"vi-VN\", \"name\": \"vi-VN-Chirp3-HD-KhongCo\" },\n  \"audioConfig\": { \"audioEncoding\": \"MP3\" }\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/text:synthesize",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "text:synthesize"]
+        }
+      }
+    },
+    {
+      "name": "6. Lỗi - text vượt 5000 bytes (400)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// 5200 ký tự tiếng Việt có dấu = 7360 bytes UTF-8 (> 5000).",
+              "const s = 'Đây là câu tiếng Việt có dấu đầy đủ để đo giới hạn byte của API. '.repeat(80);",
+              "pm.variables.set('longText', s);",
+              "// Sandbox Postman không có TextEncoder: đếm byte UTF-8 qua encodeURIComponent.",
+              "const bytes = unescape(encodeURIComponent(s)).length;",
+              "console.log(`longText: ${s.length} ký tự, ${bytes} bytes`);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 vượt 5000 bytes', () => {",
+              "  pm.response.to.have.status(400);",
+              "  pm.expect(pm.response.json().error.message).to.include('5000 bytes');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input\": { \"text\": \"{{longText}}\" },\n  \"voice\": { \"languageCode\": \"vi-VN\", \"name\": \"vi-VN-Standard-A\" },\n  \"audioConfig\": { \"audioEncoding\": \"MP3\" }\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/text:synthesize",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "text:synthesize"]
+        }
+      }
+    },
+    {
+      "name": "7. Lỗi - API key sai (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 API key not valid (không phải 401/403)', () => {",
+              "  pm.response.to.have.status(400);",
+              "  pm.expect(pm.response.json().error.message).to.include('API key not valid');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            { "key": "key", "value": "X-Goog-Api-Key", "type": "string" },
+            { "key": "value", "value": "AIzaSyINVALID000000000000000000000000", "type": "string" },
+            { "key": "in", "value": "header", "type": "string" }
+          ]
+        },
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/v1/voices?languageCode=vi-VN",
+          "host": ["{{baseUrl}}"],
+          "path": ["v1", "voices"],
+          "query": [{ "key": "languageCode", "value": "vi-VN" }]
+        }
+      }
+    }
+  ]
+}
