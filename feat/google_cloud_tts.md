@@ -1,3 +1,4 @@
+claude --resume 8c983c6f-5660-4acf-b3e7-ee404da63cd8
 # Plan: tích hợp Google Cloud Text-to-Speech
 
 > Trạng thái: **PLAN, chưa code provider**. Viết 2026-09-24. Mọi link đã kiểm tra còn sống (HTTP 200) ngày 2026-09-24.
