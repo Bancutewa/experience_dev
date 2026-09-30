@@ -1,0 +1,1651 @@
+# 4K Studio — Translation Engine V2
+
+> **Scope:** Nâng độ tin cậy của pipeline dịch subtitle/transcript trong 4K Studio.  
+> **Input:** Transcript/segments đã có sẵn.  
+> **Out of scope:** Whisper, OCR segmentation, audio transcription, subtitle re-segmentation.  
+> **Target branch context:** `develop` — current translation flow centered around `backend/app/pipeline/translator.py`.
+
+---
+
+## 1. Bối cảnh
+
+Translation flow hiện tại của 4K Studio đã có một số điểm mạnh:
+
+- Dịch theo batch.
+- Có global context cho video dài:
+  - `summary`
+  - `glossary`
+  - `tone_and_pronouns`
+- Có `translate_style`.
+- Có previous translated context giữa các batch.
+- Có rule riêng theo target language.
+- Có repair cho trường hợp output không đọc được bởi TTS.
+- Global context được giữ lại để tái sử dụng cho các bước AI sau như shorten dub line.
+
+Flow hiện tại cũng có legacy fallback: sau khi retry cả batch nhiều lần vẫn lỗi, hệ thống gọi `translate_one()` cho toàn bộ batch. Translation Engine V2 **phải loại bỏ fallback này**.
+
+Tuy nhiên, pipeline hiện vẫn phụ thuộc khá nhiều vào việc LLM phải trả về **đúng số phần tử, đúng thứ tự và đúng mapping theo vị trí mảng**.
+
+Đây là nguồn gây lỗi chính khi LLM:
+
+- bỏ sót câu;
+- gộp hai câu thành một;
+- trả thiếu phần tử;
+- trả đủ số phần tử nhưng mapping bị lệch;
+- trả JSON malformed;
+- trả một vài câu rỗng;
+- copy nguyên source ở một số dòng;
+- vi phạm script/rule ở một số dòng.
+
+Translation Engine V2 nhằm chuyển translation từ mô hình:
+
+> “Tin rằng output array của LLM đúng nếu đủ length”
+
+sang mô hình:
+
+> “Mỗi segment có identity riêng; output của LLM phải được validate, repair, retry và checkpoint trước khi được chấp nhận.”
+
+---
+
+# 2. Vấn đề hiện tại
+
+## 2.1. Mapping theo vị trí array là không đủ an toàn
+
+Hiện tại input về cơ bản là:
+
+```json
+[
+  "source 1",
+  "source 2",
+  "source 3"
+]
+```
+
+và yêu cầu LLM trả:
+
+```json
+[
+  "translation 1",
+  "translation 2",
+  "translation 3"
+]
+```
+
+Backend chỉ có thể kiểm tra:
+
+```text
+len(output) == len(input)
+```
+
+Trường hợp sau được phát hiện:
+
+```text
+Input:  40 câu
+Output: 38 câu
+```
+
+Nhưng backend **không biết chính xác segment nào bị thiếu**.
+
+Nguy hiểm hơn, trường hợp sau có thể không được phát hiện:
+
+```text
+Input:  40 câu
+Output: 40 câu
+```
+
+nhưng model:
+
+- gộp câu #12 và #13;
+- bỏ #14;
+- sinh thêm một câu ở vị trí khác.
+
+Length vẫn bằng 40, nhưng mapping đã sai.
+
+---
+
+## 2.2. Retry hiện tại quá coarse-grained
+
+Flow hiện tại:
+
+```text
+Batch 40
+  ↓
+LLM trả sai count
+  ↓
+Retry lại 40
+  ↓
+Retry lại 40
+  ↓
+Retry lại 40
+  ↓
+Fallback translate_one cho toàn bộ batch
+```
+
+Nếu chỉ có 1–2 câu lỗi thì cách này:
+
+- tốn token;
+- tăng latency;
+- tăng số request;
+- tăng chi phí;
+- làm lại các câu đã đúng;
+- vẫn có thể làm kết quả giữa các retry thiếu nhất quán.
+
+**Quyết định V2:** bỏ hoàn toàn legacy fallback:
+
+```text
+retry whole batch × N
+↓
+translate_one() cho toàn bộ batch
+```
+
+V2 không được quay lại dịch lại toàn bộ batch chỉ vì một vài segment lỗi.
+
+---
+
+## 2.3. Contract JSON hiện tại chưa đồng nhất với provider
+
+Translation prompt đang yêu cầu:
+
+```text
+JSON array
+```
+
+Trong khi provider JSON mode của một số backend dùng semantic kiểu:
+
+```json
+{
+  "response_format": {
+    "type": "json_object"
+  }
+}
+```
+
+Tức là contract giữa translation layer và provider layer chưa hoàn toàn khớp.
+
+Đây là một nguồn gây:
+
+- malformed output;
+- retry không cần thiết;
+- behavior khác nhau giữa provider;
+- khó tận dụng structured output/schema về sau.
+
+---
+
+## 2.4. Context hiện mới có chiều quá khứ
+
+Hiện translation batch có:
+
+- global context;
+- previous translated sentences.
+
+Nhưng không có future source context.
+
+Một số câu subtitle chỉ rõ nghĩa khi nhìn câu sau, đặc biệt:
+
+- đại từ;
+- chủ thể;
+- quan hệ nhân vật;
+- câu bỏ chủ ngữ;
+- câu đang dang dở;
+- câu hỏi/trả lời ngắn;
+- tên riêng hoặc thuật ngữ xuất hiện ngay sau đó.
+
+---
+
+## 2.5. Không có retry theo segment identity
+
+Khi output thiếu câu, hệ thống không thể nói:
+
+```text
+missing segment_ids = [seg_103, seg_188]
+```
+
+nên cũng không thể:
+
+```text
+retry only seg_103, seg_188
+```
+
+Đây là hạn chế kiến trúc lớn nhất của flow hiện tại.
+
+---
+
+## 2.6. Resume/checkpoint chưa đủ granular cho translation batch
+
+Nếu process chết giữa translation dài, mục tiêu của V2 là:
+
+- không dịch lại các batch đã validate;
+- không tốn credit/token lại;
+- không mất partial result;
+- có thể tiếp tục từ checkpoint.
+
+Checkpoint phải nằm trong kiến trúc Studio/PostgreSQL hiện tại, không dùng progress file local.
+
+---
+
+# 3. Mục tiêu
+
+## 3.1. Functional goals
+
+Translation Engine V2 phải:
+
+1. Gắn stable identity cho từng segment trong request/response.
+2. Không phụ thuộc vào vị trí array để map translation.
+3. Detect chính xác:
+   - missing ID;
+   - duplicate ID;
+   - unknown ID;
+   - empty translation;
+   - malformed response;
+   - copy-through source;
+   - unspeakable/script-invalid output.
+4. Retry đúng segment lỗi thay vì retry cả batch.
+5. Tự giảm batch khi batch bị malformed hoặc provider không ổn định.
+6. Giữ global context hiện tại.
+8. Bổ sung previous source + translation và future source context.
+9. Persist partial result/checkpoint theo batch đã validate.
+10. Resume được sau crash/restart.
+11. Có thể trả partial success và `failed_segment_ids`.
+12. Không để một vài câu lỗi làm mất toàn bộ kết quả đã dịch thành công.
+
+---
+
+## 3.2. Reliability goals
+
+- Không chấp nhận output chỉ vì `len(output) == len(input)`.
+- Không để duplicate/unknown ID silently overwrite segment.
+- Không dịch lại segment đã hoàn tất nếu không cần.
+- Không checkpoint batch chưa validate.
+- Retry phải bounded, không loop vô hạn.
+- Provider failure phải có degradation path rõ ràng.
+
+---
+
+# 4. Non-goals
+
+Không nằm trong scope này:
+
+- Whisper / WhisperX.
+- OCR.
+- Transcript segmentation.
+- Audio context.
+- SRT/ASS parser.
+- Gemini-native SDK migration.
+- API-key rotation.
+- CLI resume file.
+- Thay đổi TTS pipeline.
+- Thay đổi billing model ngoài việc đảm bảo retry không tính toán sai usage nếu hệ thống hiện có metering theo call/token.
+
+---
+
+# 5. Kiến trúc đề xuất
+
+```text
+Transcript segments
+        │
+        ▼
+Global Context
+summary / glossary / tone & pronouns
+        │
+        ▼
+Context-aware Batch Builder
+previous source + previous translation
+current segments
+future source
+        │
+        ▼
+LLM Provider
+DeepSeek / Gemini / compatible backend
+        │
+        ▼
+Structured Response
+{id, text}
+        │
+        ▼
+Strict Validator
+        │
+        ├── valid
+        │      ↓
+        │   checkpoint
+        │
+        ├── partial missing/error
+        │      ↓
+        │   retry only failed IDs
+        │
+        └── malformed / provider failure
+               ↓
+          adaptive split
+          40 → 20 → 10 → 5 → 1
+        │
+        ▼
+Merge validated results
+        │
+        ▼
+Next batch
+```
+
+---
+
+# 6. Data contract mới
+
+## 6.1. Input nội bộ
+
+Không dùng `List[str]` thuần làm contract chính.
+
+Ví dụ:
+
+```json
+{
+  "segments": [
+    {
+      "id": "seg_101",
+      "text": "你去哪儿"
+    },
+    {
+      "id": "seg_102",
+      "text": "我不知道"
+    }
+  ]
+}
+```
+
+`id` phải là stable segment ID đã có trong Studio flow.
+
+Nếu source upstream hiện chưa đảm bảo string ID ở mọi path, translation layer cần normalize ID trước khi gọi LLM.
+
+Không dùng array index làm identity dài hạn.
+
+---
+
+## 6.2. Output bắt buộc
+
+```json
+{
+  "translations": [
+    {
+      "id": "seg_101",
+      "text": "Bạn đi đâu vậy?"
+    },
+    {
+      "id": "seg_102",
+      "text": "Tôi không biết"
+    }
+  ]
+}
+```
+
+LLM prompt phải ghi rõ:
+
+- chỉ trả JSON object;
+- key chính là `translations`;
+- mỗi item bắt buộc có `id` và `text`;
+- `id` phải giữ nguyên từ input;
+- không tự sinh ID;
+- không bỏ item;
+- không gộp item;
+- không split item;
+- không đổi thứ tự logic;
+- không dịch context-only segments.
+
+---
+
+# 7. Strict validator
+
+Sau mỗi LLM response:
+
+```python
+expected_ids = set(input_ids)
+received_ids = [...]
+```
+
+Phải validate tối thiểu:
+
+## 7.1. Structural validation
+
+- response parse được JSON object;
+- `translations` là list;
+- item là object;
+- `id` là string;
+- `text` là string.
+
+## 7.2. Identity validation
+
+Detect:
+
+```text
+missing_ids
+duplicate_ids
+unknown_ids
+```
+
+Rule:
+
+- `unknown_ids`: không merge.
+- `duplicate_ids`: segment đó bị coi là invalid và retry.
+- `missing_ids`: retry.
+- chỉ merge item có ID hợp lệ và text hợp lệ.
+
+## 7.3. Content validation
+
+Mỗi translation:
+
+- không empty/whitespace-only;
+- không chứa marker lỗi nội bộ;
+- không copy nguyên source nếu target language khác source;
+- với target Latin, không để output toàn script không speakable;
+- áp dụng các language-specific rule hiện có.
+
+Không cần reject cả batch nếu chỉ 1–2 item invalid.
+
+---
+
+# 8. Retry strategy
+
+## 8.1. Retry missing/invalid only
+
+Ví dụ:
+
+```text
+expected:
+seg_1
+seg_2
+seg_3
+seg_4
+
+received:
+seg_1
+seg_3
+seg_4
+
+missing:
+seg_2
+```
+
+Flow:
+
+```text
+save/keep seg_1, seg_3, seg_4
+retry only seg_2
+```
+
+Không retry lại cả 4.
+
+---
+
+## 8.2. Retry context
+
+Translation Engine V2 **không dùng legacy `translate_one()` như một fallback riêng**.
+
+Mọi retry, kể cả khi cuối cùng chỉ còn 1 segment, vẫn đi qua cùng một structured translation contract và vẫn nhận đầy đủ context.
+
+Payload retry cần:
+
+```text
+GLOBAL CONTEXT
+summary
+glossary
+tone_and_pronouns
+
+PREVIOUS CONTEXT
+source + translated
+
+TARGET
+failed segment(s)
+
+FOLLOWING CONTEXT
+source only
+```
+
+Nếu retry group vẫn thất bại thì recovery engine giảm dần đến batch size `1`.
+
+Batch size `1` **không phải legacy fallback**; nó chỉ là bước cuối của cùng recovery algorithm:
+
+```text
+structured request
++ same global context
++ previous context
++ future context
++ same validator
+```
+
+Nếu single-segment attempt vẫn hết retry budget thì segment được đưa vào `failed_segment_ids`.
+
+---
+
+## 8.3. Retry budget đề xuất
+
+### Case A — response parse được và chỉ thiếu/invalid ít item
+
+```text
+batch 40
+↓
+missing 2
+↓
+retry 2
+↓
+nếu còn lỗi
+retry từng item
+```
+
+### Case B — malformed response / mapping hỏng nặng
+
+```text
+40
+↓
+20 + 20
+↓
+10
+↓
+5
+↓
+1
+```
+
+### Case C — provider 429 / 503 / timeout
+
+```text
+backoff
++
+shrink batch
+```
+
+### Case D — unspeakable/copy-through 1–2 item
+
+```text
+repair only invalid item
+```
+
+---
+
+## 8.4. Loại bỏ legacy fallback
+
+V2 **MUST remove** flow cũ trong `_translate_batch()`:
+
+```text
+attempt 1: retry whole batch
+attempt 2: retry whole batch
+attempt 3: retry whole batch
+↓
+[translate_one(t) for t in texts]
+```
+
+Yêu cầu triển khai:
+
+- không retry nguyên batch cố định 3 lần chỉ vì count/mapping sai;
+- không gọi `translate_one()` cho toàn bộ batch;
+- không có hai translation contract khác nhau giữa batch mode và single mode;
+- recovery engine phải giữ các item valid và chỉ xử lý các item invalid;
+- khi cần xuống 1 segment, dùng cùng structured `{id,text}` contract;
+- single-segment request vẫn nhận global/previous/future context;
+- hết retry budget thì mark failed, không tiếp tục fallback vô hạn.
+
+Nếu hàm `translate_one()` còn được code khác sử dụng, có thể giữ lại tạm thời cho backward compatibility, nhưng **Translation Engine V2 không được gọi nó trong batch recovery path**.
+
+Nếu muốn dọn code hoàn toàn, thay primitive cuối bằng internal function dạng:
+
+```python
+_translate_single_segment_with_context(...)
+```
+
+Function này phải dùng cùng prompt contract/validator với batch V2, không phải một prompt dịch độc lập kiểu legacy.
+
+---
+
+# 9. Adaptive batching
+
+## 9.1. Default
+
+Giữ behavior hiện tại gần nhất:
+
+```text
+max_items_per_batch = 40
+token limit = MAX_TOKENS_PER_BATCH
+```
+
+Không giảm mặc định toàn hệ thống chỉ để chữa lỗi.
+
+---
+
+## 9.2. Split ladder
+
+```text
+40 → 20 → 10 → 5 → 1
+```
+
+Không nhất thiết hard-code theo 40; implementation nên nhận current batch size và halve gần tương đương.
+
+Pseudo:
+
+```python
+def next_smaller_batch_size(size: int) -> int:
+    if size > 20:
+        return 20
+    if size > 10:
+        return 10
+    if size > 5:
+        return 5
+    return 1
+```
+
+---
+
+## 9.3. Khi nào split
+
+Split khi:
+
+- JSON malformed nhiều lần;
+- response identity mismatch lớn;
+- provider repeatedly truncates output;
+- finish reason cho thấy response bị cắt;
+- timeout/overload lặp lại.
+
+Không split chỉ vì 1–2 item thiếu nếu có thể retry riêng.
+
+---
+
+# 10. Context model
+
+## 10.1. Giữ global context hiện tại
+
+Không thay phần đang tốt:
+
+```json
+{
+  "summary": "...",
+  "glossary": [
+    {
+      "src": "...",
+      "target": "..."
+    }
+  ],
+  "tone_and_pronouns": "..."
+}
+```
+
+Global context tiếp tục là source of truth cho:
+
+- terminology;
+- names;
+- pronouns;
+- tone;
+- consistency toàn video.
+
+---
+
+## 10.2. Previous context mới
+
+Thay vì chỉ gửi previous translated strings:
+
+```json
+[
+  "câu đã dịch 1",
+  "câu đã dịch 2"
+]
+```
+
+nên gửi pair:
+
+```json
+[
+  {
+    "source": "原文 1",
+    "translation": "Bản dịch 1"
+  },
+  {
+    "source": "原文 2",
+    "translation": "Bản dịch 2"
+  }
+]
+```
+
+Đề xuất:
+
+```text
+previous_context = 5 pairs
+```
+
+---
+
+## 10.3. Future context
+
+Thêm:
+
+```json
+[
+  {
+    "id": "seg_141",
+    "text": "..."
+  },
+  {
+    "id": "seg_142",
+    "text": "..."
+  }
+]
+```
+
+Các item này:
+
+- chỉ để tham khảo;
+- không được đưa vào output;
+- không được dịch trong batch hiện tại.
+
+Đề xuất:
+
+```text
+future_context = 3–5 source segments
+```
+
+---
+
+## 10.4. Prompt layout
+
+```text
+[ROLE & RULES]
+
+[TRANSLATION STYLE]
+
+[GLOBAL CONTEXT]
+summary
+glossary
+tone/pronouns
+
+[PREVIOUS CONTEXT]
+source -> translation pairs
+
+[SEGMENTS TO TRANSLATE]
+id + source text
+
+[FUTURE CONTEXT]
+source only
+
+[OUTPUT CONTRACT]
+JSON object:
+{
+  "translations": [
+    {"id": "...", "text": "..."}
+  ]
+}
+```
+
+---
+
+# 11. Checkpoint / Resume
+
+## 11.1. Mục tiêu
+
+Sau mỗi batch đã validate:
+
+```text
+validated result
+↓
+atomic persist
+↓
+progress update
+↓
+next batch
+```
+
+Nếu process chết:
+
+```text
+restart
+↓
+load checkpoint
+↓
+verify source revision
+↓
+skip completed IDs
+↓
+continue pending IDs
+```
+
+---
+
+## 11.2. Không dùng local progress file
+
+Checkpoint phải nằm trong:
+
+- PostgreSQL;
+- Studio operation architecture hiện tại.
+
+Không dùng `.progress` file theo kiểu CLI tool.
+
+---
+
+## 11.3. Suggested checkpoint state
+
+Có thể lưu ở bảng/state phù hợp với architecture hiện tại, với semantic tương đương:
+
+```json
+{
+  "operation_id": "...",
+  "source_revision_hash": "...",
+  "target_lang": "vi",
+  "translate_style_hash": "...",
+  "global_context": {},
+  "completed_segment_ids": [],
+  "translations": {},
+  "failed_segment_ids": [],
+  "updated_at": "..."
+}
+```
+
+Không bắt buộc schema phải đúng nguyên dạng trên; đây là logical contract.
+
+---
+
+## 11.4. Resume validity
+
+Checkpoint chỉ được reuse nếu:
+
+```text
+source_revision_hash match
+target_lang match
+translate_style match
+```
+
+Nếu transcript/source draft đã đổi:
+
+```text
+invalidate checkpoint
+```
+
+Không merge translation cũ vào source revision mới một cách im lặng.
+
+---
+
+## 11.5. Concurrency safety
+
+Do hệ thống đã chuyển PostgreSQL, checkpoint update phải:
+
+- partial update;
+- atomic;
+- tránh read-old-row → save-whole-row.
+
+Không lặp lại pattern lost update từng xảy ra ở `compute_jobs`.
+
+Ưu tiên:
+
+```sql
+UPDATE ... SET checkpoint_json = ..., updated_at = ...
+WHERE id = ...
+```
+
+hoặc optimistic/versioned update nếu state có nhiều writer.
+
+---
+
+# 12. Partial failure
+
+## 12.1. Không fail toàn bộ nếu chỉ vài segment hỏng
+
+Ví dụ:
+
+```text
+498 / 500 translated
+2 failed
+```
+
+Operation output vẫn nên giữ 498 câu thành công.
+
+Output logical:
+
+```json
+{
+  "segments": [],
+  "failed_segment_ids": [
+    "seg_173",
+    "seg_284"
+  ]
+}
+```
+
+---
+
+## 12.2. UI behavior
+
+Studio có thể hiển thị:
+
+```text
+Dịch hoàn tất 498/500 câu
+
+Chưa dịch được:
+#173
+#284
+
+[Thử lại 2 câu]
+```
+
+Có thể reuse UX pattern hiện đã dùng cho per-row TTS failure.
+
+---
+
+## 12.3. Retry failed operation
+
+Retry action:
+
+- lấy đúng `failed_segment_ids`;
+- build context xung quanh;
+- gọi translation core;
+- merge thành công vào draft/result;
+- giữ nguyên các segment đã tốt.
+
+---
+
+# 13. Long transcript handling
+
+Hiện global context dùng full transcript.
+
+Giữ behavior đó cho transcript nhỏ/trung bình.
+
+Với transcript vượt threshold, phase sau có thể dùng hierarchical context:
+
+```text
+chunk 1 → local context
+chunk 2 → local context
+chunk 3 → local context
+...
+↓
+merge
+↓
+global summary
+global glossary
+tone/pronouns
+```
+
+Không ưu tiên sampling đơn giản nếu có thể làm hierarchical extraction, vì sampling có thể bỏ mất:
+
+- tên riêng;
+- thuật ngữ;
+- nhân vật;
+- sự kiện chỉ xuất hiện ở một đoạn.
+
+Đây là optimization phase sau, không block Translation Engine V2 core.
+
+---
+
+# 14. Provider abstraction
+
+Core translation contract phải provider-independent.
+
+```text
+translator
+↓
+localization backend
+↓
+Gemini / DeepSeek / OpenAI-compatible / ...
+```
+
+Core chỉ yêu cầu:
+
+```json
+{
+  "translations": [
+    {
+      "id": "...",
+      "text": "..."
+    }
+  ]
+}
+```
+
+Provider-specific optimization có thể bổ sung sau:
+
+- Gemini response schema;
+- JSON schema;
+- structured output API;
+- provider-specific finish reason.
+
+Không để translation core phụ thuộc Gemini SDK.
+
+---
+
+# 15. Error classification
+
+Đề xuất normalize lỗi thành các nhóm:
+
+```text
+PROVIDER_RATE_LIMIT
+PROVIDER_TIMEOUT
+PROVIDER_OVERLOADED
+MALFORMED_JSON
+INVALID_RESPONSE_SHAPE
+MISSING_SEGMENTS
+DUPLICATE_SEGMENTS
+UNKNOWN_SEGMENTS
+EMPTY_TRANSLATION
+COPY_THROUGH
+UNSPEAKABLE_OUTPUT
+RETRY_EXHAUSTED
+```
+
+Mục đích:
+
+- chọn retry strategy đúng;
+- logging;
+- observability;
+- debug production;
+- UI message nếu cần.
+
+---
+
+# 16. Observability
+
+Log mỗi batch tối thiểu:
+
+```text
+operation_id
+batch_index
+batch_size
+segment_ids
+attempt
+provider
+model
+response_status
+missing_count
+duplicate_count
+invalid_count
+split_depth
+retry_type
+duration_ms
+```
+
+Không log full transcript nếu production privacy policy không cho phép.
+
+Metrics hữu ích:
+
+```text
+translation.batch.success
+translation.batch.retry
+translation.batch.split
+translation.segment.retry
+translation.segment.failed
+translation.response.malformed
+translation.response.missing
+translation.resume.used
+```
+
+---
+
+# 17. Billing / usage considerations
+
+Retry missing only giúp giảm:
+
+- token input;
+- token output;
+- latency;
+- provider cost.
+
+Nếu usage hiện được bill theo operation/call, implementation cần đảm bảo:
+
+- retry nội bộ không double-charge user nếu pricing product không yêu cầu;
+- checkpoint resume không charge lại phần đã hoàn tất;
+- provider usage vẫn được ghi chính xác phục vụ cost accounting.
+
+Billing behavior cụ thể nên giữ tương thích với policy hiện tại của Studio.
+
+---
+
+# 18. Suggested implementation structure
+
+## 18.1. `backend/app/pipeline/translator.py`
+
+Refactor thành các responsibility nhỏ hơn:
+
+```text
+build_global_context()
+build_translation_batch()
+build_translation_prompt()
+parse_translation_response()
+validate_translation_response()
+translate_batch_with_recovery()
+retry_failed_segments()
+_translate_single_segment_with_context()
+translate_segments()
+```
+
+Có thể thêm internal dataclass/type:
+
+```python
+@dataclass
+class TranslationItem:
+    id: str
+    source: str
+
+@dataclass
+class TranslationResult:
+    id: str
+    text: str
+```
+
+Không bắt buộc expose ra public API.
+
+---
+
+## 18.2. `backend/app/pipeline/llm/*`
+
+Bảo đảm JSON object mode phù hợp với contract mới.
+
+Optional:
+
+```text
+supports_structured_schema = True/False
+```
+
+Phase đầu chưa cần.
+
+---
+
+## 18.3. `backend/app/application/studio_operations.py`
+
+Cần:
+
+- load source segments;
+- pass stable IDs;
+- receive progress;
+- checkpoint partial result;
+- persist `global_context`;
+- persist `failed_segment_ids`;
+- resume nếu checkpoint valid.
+
+Không giữ DB transaction dài trong lúc chờ LLM.
+
+Giữ pattern hiện tại:
+
+```text
+commit/release DB
+↓
+LLM call
+↓
+short transaction để update progress/checkpoint
+```
+
+---
+
+# 19. Pseudo-flow chi tiết
+
+```python
+def translate_segments(segments, target_lang, ...):
+    context = load_or_build_global_context(...)
+
+    completed = load_checkpoint_if_valid(...)
+
+    pending = [
+        seg for seg in segments
+        if seg.id not in completed
+    ]
+
+    for batch in build_batches(pending):
+        result = translate_batch_with_recovery(
+            batch=batch,
+            global_context=context,
+            previous_context=...,
+            future_context=...,
+        )
+
+        # translate_batch_with_recovery() đã tự xử lý:
+        # - retry missing/invalid only
+        # - adaptive split
+        # - single-segment recovery
+        # - bounded retry budget
+        validated = result.valid
+        unresolved = result.failed
+
+        persist_validated_results_atomic(validated)
+        persist_failed_ids_atomic(unresolved)
+
+        update_progress()
+
+    final_failed = collect_unresolved_segments()
+
+    return {
+        "segments": merge_all_results(),
+        "failed_segment_ids": final_failed,
+        "global_context": context,
+    }
+```
+
+---
+
+# 20. Recovery algorithm
+
+Pseudo:
+
+```python
+def translate_batch_with_recovery(batch, size, retry_budget):
+    response = call_llm_with_structured_contract(batch)
+
+    parsed = parse(response)
+
+    if parsed is malformed:
+        if retry_budget > 0:
+            return translate_batch_with_recovery(
+                batch,
+                size,
+                retry_budget=retry_budget - 1,
+            )
+
+        if size == 1:
+            return failed(batch)
+
+        return split_and_translate(batch)
+
+    validation = validate(parsed, batch)
+
+    keep(validation.valid_items)
+
+    if validation.valid_all:
+        return success(validation.items)
+
+    failed_items = validation.failed_items
+
+    if len(failed_items) == 1:
+        return merge(
+            validation.valid_items,
+            _translate_single_segment_with_context(
+                failed_items[0],
+                same_context=True,
+                bounded_retry=True,
+            ),
+        )
+
+    if len(failed_items) <= SMALL_RETRY_THRESHOLD:
+        return merge(
+            validation.valid_items,
+            retry_only(failed_items),
+        )
+
+    return merge(
+        validation.valid_items,
+        split_and_translate(failed_items),
+    )
+```
+
+Đề xuất:
+
+```text
+SMALL_RETRY_THRESHOLD = 5
+```
+
+Có thể tune sau bằng production metrics.
+
+---
+
+# 21. Test plan
+
+## 21.1. Structured contract
+
+Test:
+
+- exact IDs;
+- shuffled IDs;
+- missing ID;
+- duplicate ID;
+- unknown ID;
+- empty text;
+- malformed JSON;
+- wrong top-level shape.
+
+---
+
+## 21.2. Missing response
+
+Input:
+
+```text
+A B C D
+```
+
+LLM:
+
+```text
+A C D
+```
+
+Expect:
+
+- A/C/D được giữ;
+- B được retry;
+- không gọi lại A/C/D.
+
+---
+
+## 21.3. Duplicate ID
+
+LLM:
+
+```json
+[
+  {"id": "B", "text": "..."},
+  {"id": "B", "text": "..."}
+]
+```
+
+Expect:
+
+- B invalid;
+- retry B;
+- không silently lấy bản cuối.
+
+---
+
+## 21.4. Unknown ID
+
+LLM trả:
+
+```text
+A B X
+```
+
+Expect:
+
+- X bị ignore/reject;
+- missing IDs được retry;
+- không tạo segment mới.
+
+---
+
+## 21.5. Same-count wrong mapping
+
+Tạo fixture:
+
+```text
+expected IDs: A B C
+received IDs: A C X
+```
+
+Count vẫn = 3.
+
+Expect validator fail.
+
+Đây là regression test quan trọng để chứng minh V2 tốt hơn length-check hiện tại.
+
+---
+
+## 21.6. Adaptive split
+
+Mock provider:
+
+```text
+40 → malformed
+20 → malformed
+10 → success
+```
+
+Expect:
+
+- đúng split sequence;
+- final result đủ ID;
+- không infinite retry.
+
+---
+
+## 21.7. Partial invalid output
+
+40 item:
+
+- 38 valid;
+- 1 empty;
+- 1 copy-through.
+
+Expect:
+
+- 38 giữ nguyên;
+- retry đúng 2.
+
+---
+
+## 21.8. Previous + future context
+
+Assert prompt có:
+
+- previous source;
+- previous translation;
+- current IDs;
+- future source;
+- future IDs không xuất hiện trong expected output contract.
+
+---
+
+## 21.9. Checkpoint resume
+
+Simulate:
+
+```text
+batch 1 complete
+batch 2 complete
+process dies
+```
+
+Restart.
+
+Expect:
+
+- batch 1/2 không gọi LLM lại;
+- tiếp tục batch 3.
+
+---
+
+## 21.10. Checkpoint invalidation
+
+Thay:
+
+```text
+source_revision_hash
+```
+
+Expect:
+
+- checkpoint cũ không được reuse.
+
+---
+
+## 21.11. PostgreSQL lost update regression
+
+Simulate progress update concurrent với checkpoint/result update.
+
+Expect:
+
+- không field nào bị reset về state cũ;
+- partial update không overwrite unrelated column.
+
+---
+
+# 22. Rollout plan
+
+## Phase 1 — Reliability core
+
+Ưu tiên cao nhất.
+
+Implement:
+
+- `{id,text}` structured input/output;
+- JSON object contract;
+- strict validator;
+- retry missing only;
+- previous source + translation;
+- future source context;
+- adaptive split;
+- **remove legacy whole-batch retry + `translate_one()` fallback**;
+- single-segment recovery dùng cùng structured contract/context;
+- regression tests.
+
+Không cần DB migration nếu chưa làm checkpoint.
+
+---
+
+## Phase 2 — Durable execution
+
+Implement:
+
+- translation checkpoint;
+- resume;
+- source revision validation;
+- partial output persistence;
+- `failed_segment_ids`.
+
+Có thể cần migration tùy vị trí lưu state.
+
+---
+
+## Phase 3 — Studio UX
+
+Implement:
+
+- partial translation status;
+- row markers;
+- `Retry failed translations`;
+- navigate tới failed rows;
+- error classification thân thiện.
+
+---
+
+## Phase 4 — Long transcript optimization
+
+Optional:
+
+- hierarchical global context;
+- metrics-based threshold;
+- provider structured schema optimization.
+
+---
+
+# 23. Acceptance criteria
+
+Translation Engine V2 được xem là hoàn tất khi:
+
+1. LLM trả thiếu 1 segment trong batch 40:
+   - hệ thống biết chính xác ID nào thiếu;
+   - chỉ retry segment đó.
+
+2. LLM trả đủ 40 item nhưng có duplicate/unknown ID:
+   - response không được coi là valid.
+
+3. Segment hợp lệ trong partial response:
+   - không bị dịch lại chỉ vì segment khác lỗi.
+
+4. JSON mode:
+   - prompt và provider đều dùng JSON object contract.
+
+5. Retry:
+   - bounded;
+   - không infinite loop;
+   - không retry lại toàn bộ batch khi chỉ một phần lỗi;
+   - không fallback sang `translate_one()` cho toàn bộ batch.
+
+6. Legacy fallback:
+   - flow `retry whole batch × N → translate_one() toàn batch` đã bị loại khỏi Translation Engine V2;
+   - batch size `1` vẫn dùng cùng structured contract và context;
+   - hết retry budget thì đưa segment vào `failed_segment_ids`.
+
+7. Batch malformed:
+   - tự split nhỏ dần.
+
+7. Previous context:
+   - có source + translation.
+
+8. Future context:
+   - có source;
+   - không bị dịch nhầm.
+
+9. Global context:
+   - summary/glossary/tone hiện tại vẫn được giữ.
+
+10. Crash giữa operation:
+    - sau Phase 2, resume không dịch lại batch đã checkpoint.
+
+11. Partial failure:
+    - operation không mất các câu thành công;
+    - expose được `failed_segment_ids`.
+
+13. Test suite:
+    - có regression test cho missing, duplicate, unknown, same-count wrong mapping, adaptive split và resume.
+
+---
+
+# 24. Quyết định kiến trúc
+
+## Giữ lại từ 4K Studio hiện tại
+
+- global context;
+- glossary;
+- tone/pronouns;
+- translate style;
+- language/script rules;
+- unspeakable repair;
+- provider abstraction;
+- reuse global context cho AI shorten;
+- release DB transaction trước long LLM call.
+
+## Học từ `gemini-srt-translator`
+
+- structured item identity;
+- strict output validation;
+- adaptive batch reduction;
+- durable resume/checkpoint semantics.
+
+## Học từ `Caption-Trans`
+
+- future source context;
+- retry failed segments only;
+- partial translation result/UX.
+
+## Loại bỏ khỏi translation flow hiện tại
+
+- retry nguyên batch cố định nhiều lần chỉ vì response thiếu/mismatch;
+- fallback `[translate_one(t) for t in texts]` cho toàn bộ batch;
+- prompt/contract riêng cho single fallback;
+- mapping translation theo array position.
+
+## Không mang vào
+
+- Whisper/WhisperX;
+- subtitle segmentation;
+- audio context ở phase này;
+- CLI progress file;
+- native Gemini-only architecture;
+- SRT/ASS file workflow;
+- API key rotation.
+
+---
+
+# 25. Kết luận
+
+Translation Engine V2 không nhằm đổi model hay viết lại toàn bộ translator.
+
+Mục tiêu chính là thay đổi cách 4K Studio **tin và xử lý output của LLM**.
+
+Nguyên tắc mới:
+
+```text
+LLM output ≠ accepted result
+
+LLM output
+    ↓
+parse
+    ↓
+validate identity
+    ↓
+validate content
+    ↓
+repair / retry
+    ↓
+checkpoint
+    ↓
+accepted result
+```
+
+Khi hoàn tất, lỗi “LLM hay trả thiếu câu” sẽ không còn là lỗi làm batch thất bại mù mờ.
+
+Hệ thống sẽ biết:
+
+```text
+câu nào thiếu
+câu nào sai
+câu nào đã đúng
+câu nào cần retry
+```
+
+và xử lý đúng phần lỗi thay vì dịch lại toàn bộ.
+
+**Không còn legacy fallback toàn batch.** Bước cuối của recovery chỉ là batch size `1` trong cùng engine, cùng context, cùng structured contract và cùng validator; nếu vẫn không đạt thì fail đúng segment đó.
