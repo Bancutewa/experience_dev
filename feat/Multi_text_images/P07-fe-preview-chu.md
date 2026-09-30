@@ -8,48 +8,55 @@
 - Các tab khác: chữ hiện theo thời gian.
 
 **File:**
+- mới `frontend/src/features/studio/StudioTextLayer.tsx`
 - `frontend/src/features/studio/StudioVideoPlayer.tsx`
+- `frontend/src/features/studio/LogoOverlay.tsx`
 - `frontend/src/features/studio/studioLogo.ts`
-- `frontend/src/features/studio/studioSubtitleEffects.ts` (chỉ dùng lại)
-- `frontend/src/features/studio/studioSubtitleLayout.ts` (chỉ dùng lại)
+
+## Cách làm (khác plan ở phần kéo thả, gọn hơn)
+Plan định làm một lớp khung kéo riêng cho chữ (như khung kéo phụ đề). Thay vào đó:
+- **`StudioTextLayer`** vẽ chữ trong lớp scale 640 y như phụ đề và **đo** kích thước chữ.
+- **Kéo, resize, chọn, xoá dùng lại `LogoOverlay`**: với vùng chữ, overlay vẽ một khung trong suốt **đúng bằng kích thước chữ đã đo** (`textBoxes`). Chữ có sẵn khung chọn, 4 góc resize, thanh "#n • Xoá", phím Delete/Esc, tự kẹp trong khung, bản mobile góc to, y như logo ảnh, không phải viết thêm lớp kéo thả thứ hai.
 
 ## Checklist
 
-### Lớp chữ (dùng đúng cấu trúc DOM của lớp phụ đề, để 4 quy tắc libass ↔ CSS vẫn đúng)
-- [ ] Một lớp `div` cỡ `canvasWidth × STUDIO_PREVIEW_HEIGHT`, `transform: scale(videoLayout.scale)`, gốc trên-trái (như lớp phụ đề `StudioVideoPlayer.tsx:1472`)
-- [ ] Mỗi vùng chữ:
-  - wrapper `absolute`, `left: x%`, `top: y%`, rộng 90% canvas, `display: flex`, `justify-content: flex-start`;
-  - `<span className="studio-subtitle-text">` với `studioSubtitleTextStyle(textStyleOf(region))`, `text-wrap: balance`, `white-space: pre-wrap` (cho Enter), `applyStudioSubtitleTextCase`, độ mờ `opacity/100`.
-- [ ] Vùng chữ chưa có nội dung: không vẽ
-- [ ] Ngoài tab chữ: lọc theo thời gian giống ảnh ở P6. Trong tab chữ: hiện hết.
-- [ ] Bỏ đường vẽ chữ cũ (`fontSize × height/1080`, `StudioVideoPlayer.tsx:1560-1575`)
+### Lớp chữ (`StudioTextLayer.tsx`, dùng đúng cấu trúc DOM của lớp phụ đề)
+- [x] Một lớp `div` cỡ `canvasWidth × STUDIO_PREVIEW_HEIGHT`, `transform: scale(videoLayout.scale)`, gốc trên-trái
+- [x] Mỗi vùng chữ:
+  - wrapper `absolute`, `left: x%`, `top: y%`, rộng 90% canvas (`w-[90%]`), `flex justify-start`, `textAlign` theo `align`, độ mờ;
+  - `<span className="studio-subtitle-text">` với `studioSubtitleTextStyle(textStyleOf(region))`. Hàm này đã có sẵn `text-wrap: balance`, `white-space: pre-line` (giữ Enter), `overflow-wrap: break-word`, `data-background`, và `applyStudioSubtitleTextCase`.
+- [x] Đo kích thước **layout** (chưa scale) bằng `offsetWidth/offsetHeight` + `ResizeObserver` (font tải xong, xuống dòng, sửa chữ); player tự nhân với `scale`, nên đổi cỡ cửa sổ không cần đo lại. Chỉ đo khi đang ở tab Chèn chữ.
+- [x] Tab Chèn chữ: vẽ **mọi** chữ. Tab khác hoặc đang phát: chỉ chữ đang trong khoảng thời gian (`isLogoVisibleAt`).
+- [x] Lớp chữ nằm **trên phụ đề, dưới ảnh**, cùng thứ tự với video xuất ra.
+- [x] Bỏ đường vẽ chữ cũ (`fontSize × height/1080`) ở **cả hai** chỗ: preview trong `StudioVideoPlayer` (giờ chỉ còn vẽ ảnh) và nhánh chữ trong `LogoOverlay`. Bỏ luôn prop `displayHeight` của `LogoOverlay` và import `STROKE_OFF` không còn dùng.
 
-### Khung kéo (dùng lại cách đã làm cho phụ đề: khung ngoài lớp scale, đo theo chữ)
-- [ ] Mỗi vùng chữ khi ở tab chữ và không phát: một khung `absolute z-20`, vị trí và kích thước đo từ `span` (`getBoundingClientRect` / `ResizeObserver`), nới 4px
-- [ ] Class giống vùng blur:
-  - chưa chọn: `border border-dashed border-accent/40 hover:border-accent hover:bg-accent/10`;
-  - đang chọn hoặc đang kéo: `border-2 border-accent bg-accent/10 ring-2 ring-accent/30`;
-  - `cursor-move`, `touchAction: 'none'`.
-- [ ] Kéo thân khung (`usePointerGesture`): đổi `x` **và** `y` (góc trên-trái), kẹp bằng `clampLogoPosition` với kích thước khung đo được
-- [ ] 4 góc resize (như `LogoOverlay`): đổi `fontSize` theo **đơn vị mới**. Sửa nhánh chữ của `applyLogoPointerDelta` (`studioLogo.ts:132`), kẹp 8–170.
-- [ ] Bấm khung → chọn vùng (`onLogoRegionSelect`). Vùng đang chọn có thanh nhỏ `#n • Xoá` như `LogoOverlay`.
-- [ ] Mọi `onChange` gộp về mảng đầy đủ (như P6)
-- [ ] Chữ xuống dòng làm khung rộng hơn → tự kẹp lại `x` để không tràn canvas (như hiệu ứng kẹp của `LogoOverlay`)
+### Khung kéo (`LogoOverlay.tsx`)
+- [x] Prop mới `textBoxes: Record<id, {width, height}>` (px trên màn hình = kích thước đo × `scale`)
+- [x] Vùng chữ = `<div data-testid="logo-text-box">` đúng kích thước đó; phần tử bọc dùng `flex` chứ không `inline-flex` (inline-flex chừa thêm khoảng baseline làm khung cao hơn chữ; đã gặp và sửa khi kiểm tra Chrome)
+- [x] Hiệu ứng tự kẹp vị trí chạy lại khi `textBoxes` đổi, nên chữ xuống dòng rộng ra sẽ tự kéo `x` vào trong
+- [x] Kéo thân: `x` và `y` (góc trên-trái). 4 góc: đổi `fontSize`, kẹp **8–170** (đơn vị phụ đề; trước là 10–200 đơn vị 1080). Dùng lại `applyLogoPointerDelta`.
+- [x] Mọi `onChange` gộp về mảng đầy đủ (từ P6)
 
 ## Test
-- [ ] Style span chữ = `studioSubtitleTextStyle` của cùng style (so sánh object)
-- [ ] Kéo chữ #2: chỉ `x/y` của #2 đổi, đủ vùng ảnh
-- [ ] Kéo góc: `fontSize` đổi theo đơn vị mới, trong 8–170
-- [ ] Ngoài tab chữ: chữ hiện đúng khoảng thời gian
+- [x] `StudioVideoPlayer.logos.test.tsx` (+3, P6 sửa helper để gom cả lớp chữ):
+  - [x] chữ vẽ bằng CSS phụ đề: class `studio-subtitle-text`, chữ hoa theo `textCase`, `fontSize 30px`, đậm, nền bật, wrapper `left 25% / top 40%`
+  - [x] tab Chèn chữ: 1 khung kéo; khung **200×40px** đúng bằng kích thước đo của chữ (scale 1 trong jsdom); ảnh chỉ ở preview
+  - [x] kéo chữ #2 → đủ 3 vùng, ảnh và chữ #1 y nguyên, chỉ chữ #2 đổi `x/y`
+- [x] `studioLogo.test.ts` (+1): resize chữ kẹp 170 (to) và 8 (nhỏ)
+- [x] `LogoOverlay.test.tsx`: bỏ `displayHeight`; các test kéo/resize chữ cũ vẫn pass
 
 ## Verify
 ```bash
-cd frontend && npx tsc -b --noEmit && npx vitest run src/features/studio
+cd frontend && npx tsc -b --noEmit && npx vitest run src/features/studio src/pages/Studio src/components/projects
 ```
-Chrome:
-- đặt cùng style cho 1 chữ và cho phụ đề, 2 chữ trông giống hệt (font, nền, viền, cách xuống dòng);
-- kéo và resize nhiều chữ;
-- chữ dài tự xuống dòng như phụ đề.
+- `tsc` sạch; nhóm Studio **749/749 pass**
+- Toàn bộ frontend: 1690 pass, 2 fail có sẵn (`seoCrawlFiles`); `npm run build` pass
 
-## Xong khi
-Test pass, kiểm tra Chrome đúng 3 ý trên.
+**Chrome** (project 18, vùng chữ "Text"):
+- tab Chèn chữ: khung kéo **trùng khít** chữ (577, 143, 26×16 px), lớp chữ `scale(0.70)`, font Arial 20px (đơn vị phụ đề)
+- gõ câu dài: chữ tự xuống **3 dòng**, khung chữ rộng đúng **90% khung hình**, khung kéo theo đúng (226×48); đã trả nội dung về "Text"
+- tab Phụ đề: chữ vẫn vẽ, không có overlay hay khung kéo
+- không có lỗi console
+
+## Xong khi ✅ (2026-09-30)
+Test pass, kiểm tra Chrome như trên. So chữ với phụ đề cùng style trên cùng khung hình (và với video xuất ra) để tới P10, khi có ASS chữ.

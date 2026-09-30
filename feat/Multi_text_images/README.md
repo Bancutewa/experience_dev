@@ -17,9 +17,9 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ user
 | [P2](P02-be-profile-nhieu-anh-copy.md) | BE: profile lưu nhiều ảnh + copy ảnh sang project (+ endpoint chọn profile trong Studio) | P1 | pytest profile/apply | ✅ ⏸ chờ user review diff |
 | [P3](P03-be-migration-anh-profile.md) | ~~BE: script copy ảnh profile vào project cũ~~ | — | — | ❌ không làm (user bỏ, 2026-09-30) |
 | [P4](P04-be-render-chu-ass.md) | BE: render chữ bằng file ASS riêng | P1 | pytest editor/dispatch/worker + render thật | ✅ ⏸ chờ user review diff |
-| [P5](P05-fe-du-lieu-context-tab.md) | FE: dữ liệu, context, 2 tab trên thanh công cụ | P1 | tsc + vitest studio | ⬜ |
-| [P6](P06-fe-preview-anh.md) | FE: preview + kéo thả nhiều ảnh, hiện theo thời gian | P5 | vitest + Chrome | ⬜ |
-| [P7](P07-fe-preview-chu.md) | FE: preview + kéo thả nhiều chữ (style + wrap như phụ đề) | P5 | vitest + Chrome | ⬜ |
+| [P5](P05-fe-du-lieu-context-tab.md) | FE: dữ liệu, context, 2 tab trên thanh công cụ | P1 | tsc + vitest studio | ✅ ⏸ chờ user review diff |
+| [P6](P06-fe-preview-anh.md) | FE: preview + kéo thả nhiều ảnh, hiện theo thời gian | P5 | vitest + Chrome | ✅ ⏸ chờ user review diff |
+| [P7](P07-fe-preview-chu.md) | FE: preview + kéo thả nhiều chữ (style + wrap như phụ đề) | P5 | vitest + Chrome | ✅ ⏸ chờ user review diff |
 | [P8](P08-fe-panel-chen-anh.md) | FE: panel Chèn ảnh (danh sách thẻ) | P6 | vitest + Chrome | ⬜ |
 | [P9](P09-fe-panel-chen-chu.md) | FE: panel Chèn chữ (style đầy đủ như phụ đề) | P7 | vitest + Chrome | ⬜ |
 | [P10](P10-fe-ass-chu-va-render.md) | FE: dựng ASS chữ, gửi kèm render, chặn ảnh thiếu file | P4, P9 | vitest + render thật | ⬜ |
@@ -27,6 +27,8 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ user
 | [P12](P12-nghiem-thu.md) | Nghiệm thu toàn bộ, dừng cho user review | P0–P11 | checklist cuối | ⬜ |
 
 Thứ tự gợi ý: P0 → P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 → P10 → P11 → P12.
+
+⚠️ **Deploy:** P5 tới P11 (toàn bộ FE) phải lên production **cùng một lần**. P5 đổi cỡ chữ sang đơn vị mới; preview đúng lại ở P7, video xuất ra đúng lại ở P10, và P11 mới gọi endpoint copy ảnh khi chọn profile.
 P2/P3 và P4 độc lập với nhau (cùng phụ thuộc P1). P6 và P7 độc lập với nhau (cùng phụ thuộc P5).
 
 ## Quyết định đã chốt (tóm tắt, chi tiết ở plan §1 và §8)
