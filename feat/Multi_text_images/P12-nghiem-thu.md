@@ -39,10 +39,7 @@
 - [ ] Đổi 1 ảnh trong profile → project đã tạo không đổi
 - [ ] Xoá profile → project vẫn render đủ ảnh
 - [ ] Project nguồn (nơi lưu profile) không bị trỏ sang key profile
-
-### Migration
-- [ ] Dry-run `--all-projects` ra báo cáo, gửi user
-- [ ] ⏸ User duyệt rồi mới `--apply`
+- [ ] Chọn profile trong modal Setting cho project đang mở → ảnh là asset của project (endpoint `profile-logos`); sửa profile sau đó, project không đổi
 
 ### Đóng lại
 - [ ] Ghi bảng "Nghiệm thu" vào `Multi_Texts_Images.claude.md` (theo mẫu `../fliphorizontal.claude.md`), kèm các test fail có sẵn không liên quan

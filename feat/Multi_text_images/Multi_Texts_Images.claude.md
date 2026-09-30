@@ -22,7 +22,7 @@ Trạng thái: **plan đã chốt hết, chưa code** (2026-09-30). Task chia th
 | 10 | Tên tab: **Chèn chữ** / **Chèn ảnh** (mục 5.2). |
 | 11 | **Ảnh cũng hiển thị theo khoảng thời gian** như chữ. |
 | 12 | Chữ dài **xuống dòng y như phụ đề**: khung tối đa 90% canvas, tự wrap kiểu balance, hộp nền theo đúng quy tắc của phụ đề; vẫn cho Enter để tự xuống dòng. |
-| 13 | **Chạy migration 1 lần**: copy ảnh profile vào các project cũ đang trỏ thẳng vào profile. |
+| 13 | ~~Chạy migration 1 lần~~ → **Không migrate, không tương thích ảnh profile kiểu cũ** (đổi quyết định 2026-09-30, xem 5.6 và P3). |
 
 ---
 
@@ -213,7 +213,7 @@ Backend giữ nguyên kiểm tra ở `studio_operations.py:1418` làm chốt ch�
 - Mỗi vùng ảnh chưa nằm dưới prefix `studio-profiles/{pid}/` thì copy bytes lên key **mới, ngẫu nhiên** `studio-profiles/{pid}/logo_{token}` và ghi key đó vào `imageFile` trong config của profile.
 - Vùng đã nằm trên key của chính profile này thì để nguyên (lưu lại mà không đổi ảnh).
 - **Bỏ `_repoint_source_project`.** Project nguồn giữ asset riêng của nó, không trỏ sang profile nữa.
-- Sau khi lưu, **xoá các object dưới prefix profile không còn vùng nào dùng** (đổi hoặc xoá ảnh trong profile), trừ key cũ `…/logo` cho tới khi migration chạy xong.
+- Sau khi lưu, **xoá các object dưới prefix profile không còn vùng nào dùng** (đổi hoặc xoá ảnh trong profile).
 - Thời gian: giữ quyết định cũ, profile **luôn lưu full video** (`startTime=0, endTime=0`), vì thời gian gắn với từng video (`StudioSettingsModal.tsx:237`).
 
 **Tạo project từ profile** (`apply_profile_layers`, `studio_profile_apply.py:67`, cả 3 đường tạo project đều đi qua):
@@ -222,11 +222,15 @@ Backend giữ nguyên kiểm tra ở `studio_operations.py:1418` làm chốt ch�
 - Vùng chữ copy thẳng (không dính file).
 - Kết quả: **sửa hoặc xoá profile không ảnh hưởng project đã tạo.** Render của project mới đi đường asset thường (`_require_s3_asset`), không cần `_profile_logo_artifact`.
 
-**Tương thích ngược:**
-- `parse_profile_logo_id` nhận cả `studio-profiles/{pid}/logo` (cũ) lẫn `studio-profiles/{pid}/logo_{token}` (mới).
-- `GET /api/studio-profiles/{pid}/logo` giữ nguyên, thêm `GET /api/studio-profiles/{pid}/logo/{name}`.
-- `_profile_logo_artifact` / `_local_logo_assets` giữ lại cho project cũ còn trỏ vào profile. File tải về phải đặt tên theo key, không dùng `profile_{id}` chung.
-- **Migration 1 lần (đề xuất):** duyệt `logo.json` của mọi project; vùng nào trỏ vào key profile thì copy thành asset của project và ghi lại. Chạy xong thì không project nào còn phụ thuộc profile, và key cũ `…/logo` mới xoá được an toàn.
+**Chọn profile trong Studio cho project đang mở** (phát hiện khi làm P2):
+- Modal Setting Studio có nút chọn profile, hiện gán thẳng `config.logo` (key ảnh profile) vào project (`StudioSettingsModal.tsx:261`). Sau khi profile tự dọn ảnh cũ, project đó sẽ mất ảnh.
+- Đã thêm endpoint `POST /api/projects/{id}/studio/profile-logos` `{profile_id}`: copy ảnh y như lúc tạo project, ghi `logo.json`, trả `logoRegions` (P2 §2.6).
+- FE gọi endpoint này ở P11.
+
+**Không tương thích ngược, không migration** (user chốt 2026-09-30, ưu tiên code đơn giản; chi tiết ở P3):
+- Chỉ một dạng key `studio-profiles/{pid}/logo_{token}`, chỉ một route `GET /api/studio-profiles/{pid}/logo/{name}`.
+- Đường render bỏ hẳn phần xử lý key profile (`_profile_logo_artifact` đã xoá). Mọi logo là asset của project.
+- Profile cũ có ảnh ở key `…/logo`: ảnh không hiện, tạo project thì vùng ảnh bị bỏ. Project cũ còn trỏ key profile (tối đa ~24h vì project tự xoá sau 24h không hoạt động): render báo lỗi. Người dùng upload lại ảnh là xong, app không crash.
 
 ---
 
@@ -238,18 +242,17 @@ Backend giữ nguyên kiểm tra ở `studio_operations.py:1418` làm chốt ch�
 |---|---|---|
 | Thêm `text`, `image` vào `STUDIO_TOOLS` (giữ `logo`) | `models/schemas.py` | Rất nhỏ |
 | Khai báo field style chữ mới trong `StudioLogoRegion` (+ alias camelCase, nới `text` max_length nếu cần) | `models/schemas.py` | Nhỏ |
-| Profile: key ảnh ngẫu nhiên theo từng ảnh, bỏ repoint, dọn object thừa, parse cả key cũ lẫn mới, endpoint `GET …/logo/{name}` | `storage/profile_assets.py`, `api/studio_profiles.py` | Vừa |
-| Copy ảnh profile thành asset project lúc tạo project | `application/studio_profile_apply.py`, `application/ancillary_persistence.py` | Vừa |
-| Tên file stage theo key cho ảnh profile (project cũ) | `application/studio_operations.py` (`_profile_logo_artifact`, `_local_logo_assets`) | Nhỏ |
+| Profile: key ảnh ngẫu nhiên theo từng ảnh, bỏ repoint, dọn object thừa, endpoint `GET …/logo/{name}` (bỏ route cũ) | `storage/profile_assets.py`, `api/studio_profiles.py` | Vừa |
+| Copy ảnh profile thành asset project lúc tạo project + endpoint chọn profile trong Studio | `application/studio_profile_apply.py`, `api/projects_studio.py` | Vừa |
+| Gỡ xử lý key profile ở đường render | `application/studio_operations.py` (`_render_logo_input`, `_local_logo_assets`) | Nhỏ |
 | Bỏ vẽ Pillow cho chữ của user (giữ watermark) | `pipeline/editor.py` hoặc lọc ở dispatch | Nhỏ |
 | Nhận ASS chữ trong options render, truyền xuống worker, thêm filter `ass=` thứ 2 (sau phụ đề, trước ảnh) | `models/schemas.py` (render options), `studio_operations.py`, `compute_services/render/run.py`, `nodes/render/__init__.py`, `pipeline/editor.py` | Vừa |
-| Migration: copy ảnh profile vào project cũ | script `migrations/` hoặc lệnh admin | Vừa |
 
 ### Frontend
 
 | Việc | File | Độ khó |
 |---|---|---|
-| `StudioTool` thêm `text`/`image`, map `logo` cũ sang `text` | `StudioContextValue.ts`, `StudioContext.tsx` | Nhỏ |
+| `StudioTool` thêm `text`/`image`, bỏ `logo` (FE không đọc lại `active_tool` nên không cần map) | `StudioContextValue.ts`, `StudioContext.tsx` | Nhỏ |
 | Tool rail desktop + mobile, icon, i18n vi/en, analytics | `StudioToolRail.tsx`, `mobile/MobileStudioToolRail.tsx`, `StudioIcons.tsx`, `i18n/locales/*`, `analytics/events.ts` | Nhỏ |
 | `addLogoRegion(type)` nối thêm, không giới hạn 1 | `StudioContext.tsx`, `studioLogo.ts` | Nhỏ |
 | Panel Chèn chữ (list thẻ + form style như phụ đề + thời gian) | mới `StudioTextPanel.tsx`, tách khối từ `StudioSubtitleStyleForm.tsx` | Lớn |
@@ -274,8 +277,8 @@ Backend giữ nguyên kiểm tra ở `studio_operations.py:1418` làm chốt ch�
 4. Chữ burn 2 lần nếu vừa đi ASS vừa đi Pillow.
 5. Watermark chữ free-tier (`FREE_TEXT_REGION`) vẫn phải đi Pillow, đừng bỏ nhầm.
 6. Chữ cũ đổi đơn vị cỡ chữ (1080 → 640). Không normalize thì chữ cũ to gấp ~1.7 lần.
-7. Profile: key cũ `studio-profiles/{pid}/logo` vẫn có project trỏ vào. **Không xoá** trước khi migration chạy xong.
-8. `logo_asset_name` của key profile cũ luôn là `logo`: tên file stage phải lấy từ phần duy nhất của key.
+7. ~~Key cũ `studio-profiles/{pid}/logo`~~: không còn áp dụng, đã bỏ tương thích (5.6).
+8. ~~Tên file stage của key profile~~: không còn áp dụng, render không nhận key profile nữa.
 9. `STUDIO_TOOLS` thiếu key mới thì PATCH document trả 422 khi đang đứng ở tab mới.
 10. Chữ trong ASS: tên font phải dùng `familyName` trong file `.ttf` (như builder phụ đề đang làm), nếu không libass âm thầm dùng font khác.
 11. Wrap chữ chèn phải đi **đúng hàm đo/wrap của phụ đề** (4 quy tắc đã đo: cỡ chữ ASS ≠ px, line-height của Chrome, `text-wrap: balance`, hộp nền rộng hết khung khi xuống dòng). Tự viết lại cách wrap là preview lệch render.
@@ -296,7 +299,7 @@ Backend giữ nguyên kiểm tra ở `studio_operations.py:1418` làm chốt ch�
 | B | Tên tab? | **Chèn chữ / Chèn ảnh.** |
 | C | Ảnh có khoảng thời gian không? | **Có**, như chữ và blur. |
 | D | Chữ dài có tự xuống dòng không? | **Xử lý như phụ đề**: wrap balance trong khung 90% canvas, vẫn cho Enter. |
-| E | Migration copy ảnh profile vào project cũ? | **Có.** |
+| E | Migration copy ảnh profile vào project cũ? | ~~Có~~ → **Không** (đổi 2026-09-30: project tự xoá sau 24h, lỗi thì upload lại ảnh; bỏ luôn tương thích key cũ). |
 | F | Chặn render ở FE khi ảnh chưa có file? | **Có**, báo đúng ảnh nào (`Ảnh #n`). |
 
 Không còn câu mở. Chờ lệnh để bắt đầu code.
@@ -308,7 +311,7 @@ Không còn câu mở. Chờ lệnh để bắt đầu code.
 **Backend**
 - `test_studio_profiles_api.py`: lưu profile có 2 ảnh + 2 chữ ra 2 key khác nhau. Đổi 1 ảnh thì key cũ bị xoá, key còn lại giữ nguyên.
 - Tạo project từ profile: ảnh thành asset **của project** (`s3:asset:{id}`). Xoá hoặc sửa profile thì project vẫn render đúng ảnh cũ.
-- Project cũ trỏ key `…/logo` vẫn render được. Migration ghi lại đúng.
+- Region còn trỏ key profile → render báo lỗi rõ ràng, không crash.
 - `StudioLogoRegion` giữ đủ field style mới sau khi lưu rồi đọc lại.
 - Render: 3 ảnh cùng lúc, mỗi ảnh đúng vị trí và thời gian. Chữ không bị burn 2 lần. Watermark chữ free-tier vẫn có.
 - Worker nhận ASS chữ và burn sau phụ đề, trước ảnh; không có ASS chữ thì graph ffmpeg y như cũ.

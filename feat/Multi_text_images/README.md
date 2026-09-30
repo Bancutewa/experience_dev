@@ -14,8 +14,8 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ user
 |---|---|---|---|---|
 | [P0](P00-chuan-bi.md) | Chuẩn bị: nhánh, baseline test | — | có số test fail sẵn BE/FE | ✅ |
 | [P1](P01-be-schema-tab.md) | BE: tên tab mới + field style chữ | P0 | pytest schema/document | ✅ ⏸ chờ user review diff |
-| [P2](P02-be-profile-nhieu-anh-copy.md) | BE: profile lưu nhiều ảnh + copy ảnh sang project | P1 | pytest profile/apply | ⬜ |
-| [P3](P03-be-migration-anh-profile.md) | BE: script copy ảnh profile vào project cũ | P2 | dry-run có báo cáo | ⬜ |
+| [P2](P02-be-profile-nhieu-anh-copy.md) | BE: profile lưu nhiều ảnh + copy ảnh sang project (+ endpoint chọn profile trong Studio) | P1 | pytest profile/apply | ✅ ⏸ chờ user review diff |
+| [P3](P03-be-migration-anh-profile.md) | ~~BE: script copy ảnh profile vào project cũ~~ | — | — | ❌ không làm (user bỏ, 2026-09-30) |
 | [P4](P04-be-render-chu-ass.md) | BE: render chữ bằng file ASS riêng | P1 | pytest editor/dispatch/worker | ⬜ |
 | [P5](P05-fe-du-lieu-context-tab.md) | FE: dữ liệu, context, 2 tab trên thanh công cụ | P1 | tsc + vitest studio | ⬜ |
 | [P6](P06-fe-preview-anh.md) | FE: preview + kéo thả nhiều ảnh, hiện theo thời gian | P5 | vitest + Chrome | ⬜ |
@@ -36,7 +36,8 @@ P2/P3 và P4 độc lập với nhau (cùng phụ thuộc P1). P6 và P7 độc 
 - Chữ có style đầy đủ như phụ đề và xuống dòng như phụ đề (khung 90% canvas, wrap balance, vẫn cho Enter).
 - Chữ render bằng **file ASS riêng**, không gộp vào ASS phụ đề. Ảnh giữ ffmpeg `overlay`.
 - Profile lưu nhiều chữ + nhiều ảnh, mỗi ảnh một key ngẫu nhiên `studio-profiles/{pid}/logo_{token}`.
-- Tạo project từ profile thì **copy** ảnh thành asset của project. Có migration cho project cũ.
+- Tạo project từ profile (hoặc chọn profile trong Studio) thì **copy** ảnh thành asset của project.
+- **Không** migrate, **không** tương thích ảnh profile kiểu cũ `studio-profiles/{id}/logo` (user chốt 2026-09-30, ưu tiên code đơn giản). Profile/project cũ lỗi ảnh thì upload lại.
 - FE chặn render khi có ảnh chưa có file, báo đúng "Ảnh #n".
 - Dữ liệu vẫn là **một mảng `logoRegions` / `logo.json`**, lọc theo `type`.
 
