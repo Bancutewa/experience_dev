@@ -16,7 +16,7 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ user
 | [P1](P01-be-schema-tab.md) | BE: tên tab mới + field style chữ | P0 | pytest schema/document | ✅ ⏸ chờ user review diff |
 | [P2](P02-be-profile-nhieu-anh-copy.md) | BE: profile lưu nhiều ảnh + copy ảnh sang project (+ endpoint chọn profile trong Studio) | P1 | pytest profile/apply | ✅ ⏸ chờ user review diff |
 | [P3](P03-be-migration-anh-profile.md) | ~~BE: script copy ảnh profile vào project cũ~~ | — | — | ❌ không làm (user bỏ, 2026-09-30) |
-| [P4](P04-be-render-chu-ass.md) | BE: render chữ bằng file ASS riêng | P1 | pytest editor/dispatch/worker | ⬜ |
+| [P4](P04-be-render-chu-ass.md) | BE: render chữ bằng file ASS riêng | P1 | pytest editor/dispatch/worker + render thật | ✅ ⏸ chờ user review diff |
 | [P5](P05-fe-du-lieu-context-tab.md) | FE: dữ liệu, context, 2 tab trên thanh công cụ | P1 | tsc + vitest studio | ⬜ |
 | [P6](P06-fe-preview-anh.md) | FE: preview + kéo thả nhiều ảnh, hiện theo thời gian | P5 | vitest + Chrome | ⬜ |
 | [P7](P07-fe-preview-chu.md) | FE: preview + kéo thả nhiều chữ (style + wrap như phụ đề) | P5 | vitest + Chrome | ⬜ |

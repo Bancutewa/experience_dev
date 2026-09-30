@@ -125,14 +125,13 @@ Tại thư mục gốc của dự án (`c:\project\tool-cutclip\tool-reup-video`
   cd backend
   source .venv/Scripts/activate   # Windows Git Bash (Linux/Mac: source .venv/bin/activate)
   uvicorn app.main:app --reload --port 8000
-  python -m app.compute_services.main
 ```
-
 ```bash
   cd backend
   source .venv/Scripts/activate   # Windows Git Bash (Linux/Mac: source .venv/bin/activate)
   python -m app.compute_services.main
 ```
+
 *Lệnh này sẽ tự động bật PO Token Provider (giúp tải video YouTube 1080p) và khởi chạy FastAPI backend Uvicorn ở cổng **8000**.*
 
 - Swagger API Specs: `http://localhost:8000/docs`

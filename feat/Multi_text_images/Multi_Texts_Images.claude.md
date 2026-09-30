@@ -285,7 +285,7 @@ Backend giữ nguyên kiểm tra ở `studio_operations.py:1418` làm chốt ch�
 12. Builder ASS chữ **tách khỏi** ASS phụ đề: tắt phụ đề (`enabled=false`, builder phụ đề không xuất cue và có thể throw khi không có chữ) không được làm mất hay chặn ASS chữ.
 13. Kiểm tra "ảnh chưa có file" ở FE phải chạy **trước** `flush…` / `createSubtitleSnapshot`, để không tạo subtitle snapshot thừa khi render bị chặn.
 14. Validator `options` của render (`schemas.py:~206`) có `set(self.options) - {"canvas"}`: **bất kỳ key nào khác `canvas`** đều bị bắt kèm đủ bộ audio mix. Thêm `text_overlay_ass` mà không sửa dòng này thì render không lồng tiếng + có chữ sẽ bị 422.
-15. Ngoài worker còn đường render chạy trực tiếp trên Main (`run_operation`, nhánh `render`, `studio_operations.py:1906`). Cũng phải lọc chữ và truyền ASS chữ qua đó.
+15. ~~Đường render chạy trực tiếp trên Main (`run_operation`, nhánh `render`)~~: kiểm tra ở P4 thì đây là **code chết** từ #183 (render luôn dispatch sang worker; nhánh này cũng chưa từng truyền `hflip`/`canvas`), nên không sửa.
 16. Deploy compute worker **cùng lúc hoặc trước Main**: worker cũ bỏ qua `text_overlay_ass`, video xuất ra sẽ thiếu chữ.
 17. Thiếu `styleVersion` thì normalize chữ cũ chạy lại ở mỗi lần mở project (xem 5.1).
 
