@@ -21,7 +21,7 @@ Trạng thái: **plan đã chốt hết, chưa code** (2026-09-30). Task chia th
 | 9 | Chữ chèn render qua **file ASS riêng** (cách A2, mục 4), không gộp vào ASS phụ đề. |
 | 10 | Tên tab: **Chèn chữ** / **Chèn ảnh** (mục 5.2). |
 | 11 | **Ảnh cũng hiển thị theo khoảng thời gian** như chữ. |
-| 12 | Chữ dài **xuống dòng y như phụ đề**: khung tối đa 90% canvas, tự wrap kiểu balance, hộp nền theo đúng quy tắc của phụ đề; vẫn cho Enter để tự xuống dòng. |
+| 12 | Chữ dài **xuống dòng y như phụ đề**: khung tối đa 90% canvas, tự wrap kiểu balance, hộp nền theo đúng quy tắc của phụ đề; vẫn tự xuống dòng được (Ctrl/Alt+Enter; Enter là lưu, như sửa câu ở tab Dịch & Lồng tiếng). |
 | 13 | ~~Chạy migration 1 lần~~ → **Không migrate, không tương thích ảnh profile kiểu cũ** (đổi quyết định 2026-09-30, xem 5.6 và P3). |
 
 ---
@@ -146,7 +146,7 @@ Backend giữ nguyên kiểm tra ở `studio_operations.py:1418` làm chốt ch�
 - `type` của vùng **cố định từ lúc tạo** (không còn nút đổi Chữ/Ảnh). Tab Chèn chữ lọc `type === 'text'`, tab Chèn ảnh lọc `type === 'image'`.
 - **Vùng chữ thêm bộ style như phụ đề:** `isBold, isItalic, isUnderline, textCase, outlineColor, outlineWidth, backgroundColor, backgroundOpacity, characterSpacing, align, presetStyle` (tên field lấy theo `SubtitleStyle`). Giữ `text, fontFamily, fontSize, color, opacity, x, y, startTime, endTime`.
   - BE `StudioLogoRegion` phải **khai báo đủ field mới** (vì `extra: "ignore"`).
-  - `text` cho phép Enter để xuống dòng (textarea); dòng dài **tự wrap như phụ đề** (mục 5.4).
+  - `text` cho phép tự xuống dòng bằng Ctrl/Alt+Enter (Enter là lưu); dòng dài **tự wrap như phụ đề** (mục 5.4).
 - **Vị trí:** giữ `x, y` = góc trên-trái (0–1 của canvas) như logo hiện tại, để dùng lại code kéo, căn chỉnh và kẹp biên.
 - **Dữ liệu cũ, không cần migrate schema:**
   - Vùng `type: 'text'` cũ hiện ở tab Chèn chữ, vùng `type: 'image'` cũ hiện ở tab Chèn ảnh.

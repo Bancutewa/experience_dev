@@ -20,8 +20,8 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ user
 | [P5](P05-fe-du-lieu-context-tab.md) | FE: dữ liệu, context, 2 tab trên thanh công cụ | P1 | tsc + vitest studio | ✅ ⏸ chờ user review diff |
 | [P6](P06-fe-preview-anh.md) | FE: preview + kéo thả nhiều ảnh, hiện theo thời gian | P5 | vitest + Chrome | ✅ ⏸ chờ user review diff |
 | [P7](P07-fe-preview-chu.md) | FE: preview + kéo thả nhiều chữ (style + wrap như phụ đề) | P5 | vitest + Chrome | ✅ ⏸ chờ user review diff |
-| [P8](P08-fe-panel-chen-anh.md) | FE: panel Chèn ảnh (danh sách thẻ) | P6 | vitest + Chrome | ⬜ |
-| [P9](P09-fe-panel-chen-chu.md) | FE: panel Chèn chữ (style đầy đủ như phụ đề) | P7 | vitest + Chrome | ⬜ |
+| [P8](P08-fe-panel-chen-anh.md) | FE: panel Chèn ảnh (danh sách thẻ) | P6 | vitest + Chrome | ✅ ⏸ chờ user review diff |
+| [P9](P09-fe-panel-chen-chu.md) | FE: panel Chèn chữ (style đầy đủ như phụ đề) | P7 | vitest + Chrome | ✅ ⏸ chờ user review diff |
 | [P10](P10-fe-ass-chu-va-render.md) | FE: dựng ASS chữ, gửi kèm render, chặn ảnh thiếu file | P4, P9 | vitest + render thật | ⬜ |
 | [P11](P11-fe-setting-profile-mobile.md) | FE: modal Setting Studio + mobile | P2, P8, P9 | vitest + Chrome | ⬜ |
 | [P12](P12-nghiem-thu.md) | Nghiệm thu toàn bộ, dừng cho user review | P0–P11 | checklist cuối | ⬜ |
@@ -35,7 +35,7 @@ P2/P3 và P4 độc lập với nhau (cùng phụ thuộc P1). P6 và P7 độc 
 
 - 2 tab trên thanh công cụ trên cùng: **Chèn chữ** (`text`) / **Chèn ảnh** (`image`), thay tab Logo.
 - Nhiều vùng mỗi loại, như blur. Mỗi vùng (chữ **và** ảnh) có khoảng thời gian riêng.
-- Chữ có style đầy đủ như phụ đề và xuống dòng như phụ đề (khung 90% canvas, wrap balance, vẫn cho Enter).
+- Chữ có style đầy đủ như phụ đề và xuống dòng như phụ đề (khung 90% canvas, wrap balance). Ô nội dung: Enter để lưu, Ctrl/Alt+Enter để xuống dòng (chốt 2026-09-30).
 - Chữ render bằng **file ASS riêng**, không gộp vào ASS phụ đề. Ảnh giữ ffmpeg `overlay`.
 - Profile lưu nhiều chữ + nhiều ảnh, mỗi ảnh một key ngẫu nhiên `studio-profiles/{pid}/logo_{token}`.
 - Tạo project từ profile (hoặc chọn profile trong Studio) thì **copy** ảnh thành asset của project.

@@ -27,7 +27,7 @@
   - [ ] chỉ lấy vùng `type === 'text'`, `enabled`, `text.trim()` khác rỗng. Không còn vùng nào → trả `''`.
   - [ ] cùng `PlayResY = 1920`, `PlayResX` theo tỉ lệ canvas, như phụ đề
   - [ ] mỗi vùng một Style riêng (`T1`, `T2`…) từ `textStyleOf(region)`, cộng độ mờ vùng vào alpha
-  - [ ] xuống dòng như phụ đề: khung tối đa 90% `PlayResX` (`TEXT_AREA_RATIO`), balance, giữ dòng Enter người dùng gõ
+  - [ ] xuống dòng như phụ đề: khung tối đa 90% `PlayResX` (`TEXT_AREA_RATIO`), balance, giữ dòng người dùng tự xuống (Ctrl/Alt+Enter)
   - [ ] vị trí: góc trên-trái = `(x·PlayResX, y·1920)`. Tính điểm neo từng dòng theo `align` giống cách phụ đề tính từ khung.
   - [ ] hộp nền khi `backgroundOpacity > 0`: vẽ như phụ đề, rộng hết khung khi đã xuống dòng
   - [ ] `Start/End` = `startTime` / (`endTime > 0 ? endTime : duration`)
@@ -53,7 +53,8 @@
 - [ ] `studioAssBuilder.textOverlay.test.ts` (dùng `measureText` giả như test phụ đề):
   - [ ] 2 vùng → 2 Style + 2 Dialogue, đúng thời gian (`endTime` 0 → `duration`)
   - [ ] chữ dài → số dòng và bề rộng hộp nền giống phụ đề cùng style
-  - [ ] Enter trong nội dung được giữ
+  - [ ] dòng người dùng tự xuống (`
+` trong nội dung) được giữ
   - [ ] không có vùng chữ → `''`
   - [ ] vị trí `\pos` đúng với `x/y` và `align`
 - [ ] Test ASS phụ đề hiện có vẫn pass (output không đổi)
