@@ -240,7 +240,7 @@ Translation Engine V2 phải:
    - copy-through source;
    - unspeakable/script-invalid output.
 4. Retry đúng segment lỗi thay vì retry cả batch.
-5. Tự giảm batch khi batch bị malformed hoặc provider không ổn định.
+5. Tự giảm batch khi response bị malformed. Lỗi provider thì abort (§8.3 Case C).
 6. Giữ global context hiện tại.
 8. Bổ sung previous source + translation và future source context.
 9. Persist partial result/checkpoint theo batch đã validate.
@@ -541,13 +541,16 @@ retry từng item
 1
 ```
 
-### Case C — provider 429 / 503 / timeout
+### Case C — lỗi provider (429 / 503 / timeout / auth)
+
+OpenAI SDK đã tự retry 2 lần kèm backoff. Sau đó `llm/*` gói mọi lỗi thành một `LLMError` chung, nên translator không phân biệt được loại lỗi.
 
 ```text
-backoff
-+
-shrink batch
+abort operation
+không split, không retry thêm
 ```
+
+Hiện tại gặp `LLMError` thì operation cũng fail, nên cách này không tệ hơn. Từ Phase 2, phần đã dịch nằm trong checkpoint. Muốn timeout thì split (thay vì abort) phải phân loại lỗi trong `llm/*`, để phase sau.
 
 ### Case D — unspeakable/copy-through 1–2 item
 
@@ -636,8 +639,9 @@ Split khi:
 - JSON malformed nhiều lần;
 - response identity mismatch lớn;
 - provider repeatedly truncates output;
-- finish reason cho thấy response bị cắt;
-- timeout/overload lặp lại.
+- finish reason cho thấy response bị cắt (phase sau — `chat()` hiện chưa trả finish reason).
+
+Lỗi provider (timeout/overload) không split, abort theo §8.3 Case C.
 
 Không split chỉ vì 1–2 item thiếu nếu có thể retry riêng.
 
@@ -788,16 +792,19 @@ next batch
 Nếu process chết:
 
 ```text
-restart
+startup: recover_orphaned_operations() đánh operation translate là failed
+và release charge (code hiện có, không đổi)
 ↓
-load checkpoint
+user/automation chạy lại translate → operation MỚI (operation_id mới)
 ↓
-verify source revision
+tìm checkpoint theo khóa nội dung (§11.4)
 ↓
 skip completed IDs
 ↓
 continue pending IDs
 ```
+
+Operation bị abort vì lỗi provider (§8.3 Case C) cũng đi đúng đường này.
 
 ---
 
@@ -818,7 +825,7 @@ Có thể lưu ở bảng/state phù hợp với architecture hiện tại, vớ
 
 ```json
 {
-  "operation_id": "...",
+  "project_id": 123,
   "source_revision_hash": "...",
   "target_lang": "vi",
   "translate_style_hash": "...",
@@ -839,10 +846,13 @@ Không bắt buộc schema phải đúng nguyên dạng trên; đây là logical
 Checkpoint chỉ được reuse nếu:
 
 ```text
+project_id match
 source_revision_hash match
 target_lang match
 translate_style match
 ```
+
+Bộ này cũng chính là khóa để tìm checkpoint. **Không dùng `operation_id`**, vì mỗi lần chạy lại là một operation mới. Khi reuse thì dùng luôn `global_context` trong checkpoint, không trích lại.
 
 Nếu transcript/source draft đã đổi:
 
@@ -886,7 +896,13 @@ Ví dụ:
 2 failed
 ```
 
-Operation output vẫn nên giữ 498 câu thành công.
+Operation vẫn thành công và giữ 498 câu. **Có từ Phase 1.** Dòng failed để `text = ""`, không copy source vào.
+
+Contract cho caller của `translate_segments` (thêm callback `on_failed`, cùng kiểu `on_context` đang có):
+
+- vẫn trả list đủ độ dài, đúng thứ tự;
+- Studio truyền `on_failed` → ghi `failed_segment_ids` vào output operation;
+- caller không truyền `on_failed` (localize workflow, `project_orchestrator`, admin node) mà có câu failed → raise `TranslationIncomplete`, không âm thầm nhận câu rỗng.
 
 Output logical:
 
@@ -1076,13 +1092,11 @@ Retry missing only giúp giảm:
 - latency;
 - provider cost.
 
-Nếu usage hiện được bill theo operation/call, implementation cần đảm bảo:
+**Billing không đổi:**
 
-- retry nội bộ không double-charge user nếu pricing product không yêu cầu;
-- checkpoint resume không charge lại phần đã hoàn tất;
-- provider usage vẫn được ghi chính xác phục vụ cost accounting.
-
-Billing behavior cụ thể nên giữ tương thích với policy hiện tại của Studio.
+- Studio translate tính phí theo số ký tự nguồn của mỗi operation (`_translate_quantity`), không theo call/token, nên retry nội bộ không ảnh hưởng phí user.
+- Operation chết do restart, hoặc fail vì `LLMError`, đã được release charge. Lần chạy lại tính phí đủ như bình thường, nên user trả đúng 1 lần.
+- **Không** giảm phí theo phần đã checkpoint, nếu giảm sẽ thu thiếu.
 
 ---
 
@@ -1212,54 +1226,33 @@ def translate_segments(segments, target_lang, ...):
 Pseudo:
 
 ```python
-def translate_batch_with_recovery(batch, size, retry_budget):
-    response = call_llm_with_structured_contract(batch)
+def translate_batch_with_recovery(items):
+    """Trả (valid: {id: text}, failed: [id]). Đường dịch duy nhất — size 1 cũng đi qua đây."""
+    valid, bad = attempt(items)        # 1 call, contract {id,text} + global/previous/future context
+                                       # malformed ⇒ valid = {}, bad = items
+    if bad and (len(items) == 1 or not valid):
+        more, bad = attempt(bad)       # thử lại cùng size đúng 1 lần
+        valid.update(more)
 
-    parsed = parse(response)
+    if not bad:
+        return valid, []
+    if len(items) == 1:
+        return valid, [items[0].id]    # hết budget → failed_segment_ids
 
-    if parsed is malformed:
-        if retry_budget > 0:
-            return translate_batch_with_recovery(
-                batch,
-                size,
-                retry_budget=retry_budget - 1,
-            )
+    if len(bad) < len(items) and len(bad) <= SMALL_RETRY_THRESHOLD:
+        parts = [bad]                  # retry đúng nhóm lỗi
+    else:
+        parts = split(bad)             # ladder §9.2: 40 → 20 → 10 → 5 → 1
 
-        if size == 1:
-            return failed(batch)
-
-        return split_and_translate(batch)
-
-    validation = validate(parsed, batch)
-
-    keep(validation.valid_items)
-
-    if validation.valid_all:
-        return success(validation.items)
-
-    failed_items = validation.failed_items
-
-    if len(failed_items) == 1:
-        return merge(
-            validation.valid_items,
-            _translate_single_segment_with_context(
-                failed_items[0],
-                same_context=True,
-                bounded_retry=True,
-            ),
-        )
-
-    if len(failed_items) <= SMALL_RETRY_THRESHOLD:
-        return merge(
-            validation.valid_items,
-            retry_only(failed_items),
-        )
-
-    return merge(
-        validation.valid_items,
-        split_and_translate(failed_items),
-    )
+    failed = []
+    for part in parts:
+        more, lost = translate_batch_with_recovery(part)
+        valid.update(more)
+        failed += lost
+    return valid, failed
 ```
+
+**Luôn dừng:** mỗi lần đệ quy chạy trên list nhỏ hơn hẳn list cha, nên không thể lặp vô hạn. Worst case một batch 40 malformed liên tục tốn 110 call. Malformed thì retry cùng size 1 lần rồi mới split; §8.3 Case B và §9.3 hiểu theo thuật toán này.
 
 Đề xuất:
 
@@ -1468,6 +1461,7 @@ Implement:
 - adaptive split;
 - **remove legacy whole-batch retry + `translate_one()` fallback**;
 - single-segment recovery dùng cùng structured contract/context;
+- `on_failed` + `failed_segment_ids` trong output Studio (§12.1); lỗi provider → abort;
 - regression tests.
 
 Không cần DB migration nếu chưa làm checkpoint.
@@ -1478,11 +1472,11 @@ Không cần DB migration nếu chưa làm checkpoint.
 
 Implement:
 
-- translation checkpoint;
-- resume;
+- translation checkpoint, khóa theo nội dung (§11.4);
+- lần chạy lại tự dùng checkpoint;
 - source revision validation;
 - partial output persistence;
-- `failed_segment_ids`.
+- persist `failed_segment_ids` vào checkpoint.
 
 Có thể cần migration tùy vị trí lưu state.
 
@@ -1519,7 +1513,8 @@ Translation Engine V2 được xem là hoàn tất khi:
    - chỉ retry segment đó.
 
 2. LLM trả đủ 40 item nhưng có duplicate/unknown ID:
-   - response không được coi là valid.
+   - ID duplicate bị coi invalid và retry, ID unknown bị bỏ;
+   - các item hợp lệ khác trong response vẫn được giữ (đúng §7.2).
 
 3. Segment hợp lệ trong partial response:
    - không bị dịch lại chỉ vì segment khác lỗi.
@@ -1633,7 +1628,7 @@ repair / retry
 checkpoint
     ↓
 accepted result
-```
+```1
 
 Khi hoàn tất, lỗi “LLM hay trả thiếu câu” sẽ không còn là lỗi làm batch thất bại mù mờ.
 

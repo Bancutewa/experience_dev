@@ -1,3 +1,4 @@
+claude --resume db0a337a-b905-4c19-9484-8ba39cd74231
 # Chèn nhiều chữ & nhiều ảnh (thay tab Logo) — Studio
 
 Thay tab **Logo** (chỉ được 1 logo, bấm qua lại giữa Chữ/Ảnh) bằng **2 tab trên thanh công cụ**: **Chèn chữ** và **Chèn ảnh**. Mỗi tab thêm được **nhiều vùng**, giống cách thêm nhiều vùng Làm mờ. Mỗi vùng có khoảng thời gian hiển thị riêng. Setting Profile lưu được nhiều chữ và nhiều ảnh. Project tạo từ profile **copy** ảnh sang project, không trỏ thẳng vào ảnh của profile nữa.
