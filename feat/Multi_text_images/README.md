@@ -13,18 +13,18 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ user
 | Phase | Nội dung | Phụ thuộc | Verify chính | Trạng thái |
 |---|---|---|---|---|
 | [P0](P00-chuan-bi.md) | Chuẩn bị: nhánh, baseline test | — | có số test fail sẵn BE/FE | ✅ |
-| [P1](P01-be-schema-tab.md) | BE: tên tab mới + field style chữ | P0 | pytest schema/document | ✅ ⏸ chờ user review diff |
-| [P2](P02-be-profile-nhieu-anh-copy.md) | BE: profile lưu nhiều ảnh + copy ảnh sang project (+ endpoint chọn profile trong Studio) | P1 | pytest profile/apply | ✅ ⏸ chờ user review diff |
+| [P1](P01-be-schema-tab.md) | BE: tên tab mới + field style chữ | P0 | pytest schema/document | ✅ đã commit |
+| [P2](P02-be-profile-nhieu-anh-copy.md) | BE: profile lưu nhiều ảnh + copy ảnh sang project (+ endpoint chọn profile trong Studio) | P1 | pytest profile/apply | ✅ đã commit |
 | [P3](P03-be-migration-anh-profile.md) | ~~BE: script copy ảnh profile vào project cũ~~ | — | — | ❌ không làm (user bỏ, 2026-09-30) |
-| [P4](P04-be-render-chu-ass.md) | BE: render chữ bằng file ASS riêng | P1 | pytest editor/dispatch/worker + render thật | ✅ ⏸ chờ user review diff |
-| [P5](P05-fe-du-lieu-context-tab.md) | FE: dữ liệu, context, 2 tab trên thanh công cụ | P1 | tsc + vitest studio | ✅ ⏸ chờ user review diff |
-| [P6](P06-fe-preview-anh.md) | FE: preview + kéo thả nhiều ảnh, hiện theo thời gian | P5 | vitest + Chrome | ✅ ⏸ chờ user review diff |
-| [P7](P07-fe-preview-chu.md) | FE: preview + kéo thả nhiều chữ (style + wrap như phụ đề) | P5 | vitest + Chrome | ✅ ⏸ chờ user review diff |
-| [P8](P08-fe-panel-chen-anh.md) | FE: panel Chèn ảnh (danh sách thẻ) | P6 | vitest + Chrome | ✅ ⏸ chờ user review diff |
-| [P9](P09-fe-panel-chen-chu.md) | FE: panel Chèn chữ (style đầy đủ như phụ đề) | P7 | vitest + Chrome | ✅ ⏸ chờ user review diff |
-| [P10](P10-fe-ass-chu-va-render.md) | FE: dựng ASS chữ, gửi kèm render, chặn ảnh thiếu file | P4, P9 | vitest + render thật | ⬜ |
-| [P11](P11-fe-setting-profile-mobile.md) | FE: modal Setting Studio + mobile | P2, P8, P9 | vitest + Chrome | ⬜ |
-| [P12](P12-nghiem-thu.md) | Nghiệm thu toàn bộ, dừng cho user review | P0–P11 | checklist cuối | ⬜ |
+| [P4](P04-be-render-chu-ass.md) | BE: render chữ bằng file ASS riêng | P1 | pytest editor/dispatch/worker + render thật | ✅ đã commit |
+| [P5](P05-fe-du-lieu-context-tab.md) | FE: dữ liệu, context, 2 tab trên thanh công cụ | P1 | tsc + vitest studio | ✅ đã commit |
+| [P6](P06-fe-preview-anh.md) | FE: preview + kéo thả nhiều ảnh, hiện theo thời gian | P5 | vitest + Chrome | ✅ đã commit |
+| [P7](P07-fe-preview-chu.md) | FE: preview + kéo thả nhiều chữ (style + wrap như phụ đề) | P5 | vitest + Chrome | ✅ đã commit |
+| [P8](P08-fe-panel-chen-anh.md) | FE: panel Chèn ảnh (danh sách thẻ) | P6 | vitest + Chrome | ✅ đã commit |
+| [P9](P09-fe-panel-chen-chu.md) | FE: panel Chèn chữ (style đầy đủ như phụ đề) | P7 | vitest + Chrome | ✅ đã commit |
+| [P10](P10-fe-ass-chu-va-render.md) | FE: dựng ASS chữ, gửi kèm render, chặn ảnh thiếu file | P4, P9 | vitest + render thật | ✅ (đã render thật ở P12) |
+| [P11](P11-fe-setting-profile-mobile.md) | FE: modal Setting Studio + mobile | P2, P8, P9 | vitest + Chrome | ✅ (luồng profile đã thử ở P12) |
+| [P12](P12-nghiem-thu.md) | Nghiệm thu toàn bộ, dừng cho user review | P0–P11 | checklist cuối | ✅ ⏸ (3 mục ⚠️: mobile thật, watermark free, xoá profile) |
 
 Thứ tự gợi ý: P0 → P1 → P2 → P3 → P4 → P5 → P6 → P7 → P8 → P9 → P10 → P11 → P12.
 

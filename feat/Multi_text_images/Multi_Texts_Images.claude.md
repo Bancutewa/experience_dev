@@ -331,3 +331,48 @@ Không còn câu mở. Chờ lệnh để bắt đầu code.
 **Thật trên Chrome + render thật:**
 - So preview với video xuất ra cho chữ có nền, đậm, viền, preset.
 - Vị trí và thời gian của từng chữ/ảnh.
+
+---
+
+## Nghiệm thu (30/09/2026)
+
+Làm trên dữ liệu test riêng, không đụng project 18: project **21** "P12 nghiem thu A (h264)" (nguồn H.264 720×1280, 22,8s), project **22** tạo từ profile, project **20** (nguồn HEVC, dùng cho chọn profile trong Studio và chữ kiểu cũ), profile **"P12 profile"** (id 6).
+
+| Test case | Kết quả |
+|---|---|
+| Thanh công cụ | ✅ Có "Chèn chữ", "Chèn ảnh"; không còn "Logo" |
+| Thêm 3 chữ + 3 ảnh, thời gian khác nhau | ✅ Chữ 0–8s / 5–15s / 12s–hết; ảnh 0–10s / 6–18s / 14s–hết. Upload ảnh vào thẻ nào thì chỉ thẻ đó nhận |
+| Kéo / resize / kéo dãn | ✅ Kéo chữ #3 xuống; có 6 ô kéo (4 góc + trái/phải); kéo 2 cạnh → khung 121→200px, chữ căn phải nằm sát mép phải khung. Sửa ảnh không làm mất chữ |
+| Style chữ như phụ đề | ✅ Hộp đen, truyện tranh (viền, chữ dài tự xuống 3–4 dòng), hộp vàng |
+| Tua ở tab khác | ✅ 3s/7s/13s/16s/20s: đúng chữ và ảnh đang trong khoảng thời gian |
+| Căn X/Y cho vùng không phải vùng đầu | ✅ Ảnh #2 căn phải: mép phải 0,999, tâm Y 0,5; ảnh #3 căn trái, tâm Y 0,5 |
+| Ảnh trống rồi bấm render | ✅ "Ảnh #3 chưa có file.", thẻ #3 được chọn, **0 request API** sau khi bấm |
+| Chữ kiểu cũ (v1, 54px / khung 1080) | ✅ Mở ra 32px (= 54 × 640/1080), viền 3 → 1,8; lưu thành v2 32; mở lại lần 2 vẫn 32px |
+| Tab Phụ đề | ✅ Khung kéo phụ đề vẫn có, con trỏ `move` |
+| Console | ✅ Không lỗi |
+| Mobile | ✅ (P11, iframe 390px) 2 tab mới hiện đúng panel. ⚠️ Chưa thử thêm/sửa/kéo trên mobile thật; có test tự động |
+| Render thật | ✅ Request render có `text_overlay_ass`. So preview với khung hình video xuất ra ở 3s/7s/13s/16s: chữ và ảnh khớp vị trí, cỡ, style, xuống dòng, thời gian ([ảnh](p12-preview-vs-render.png)) |
+| Thứ tự lớp | ✅ Phụ đề → chữ → ảnh (IMG2 đè lên chữ #2 ở cả preview lẫn video) |
+| Tắt phụ đề vẫn ra chữ | ✅ Render lần 2 không phụ đề, còn đủ chữ + ảnh ([ảnh](p12-render-subtitle-off.png)) |
+| Watermark tài khoản free | ⚠️ Không thử được (tài khoản admin, không tạo tài khoản mới). Test BE P4 phủ nhánh này |
+| Lưu profile 3 chữ + 3 ảnh | ✅ 3 key khác nhau `studio-profiles/6/logo_{token}`, chữ lưu thời gian 0/0 |
+| Project nguồn | ✅ Project 21 vẫn trỏ asset của nó (`projects/21/artifacts/...`), không trỏ key profile |
+| Tạo project từ profile | ✅ Modal thêm video tóm tắt "3 chữ · 3 ảnh · style phụ đề"; project 22 nhận 3 asset riêng (`projects/22/artifacts/...`), chữ giữ `boxWidth` |
+| Sửa ảnh trong profile | ✅ Profile ra 3 key mới, 3 key cũ bị xoá; 3 asset của project 22 không đổi, vẫn còn |
+| Xoá profile | ⚠️ Không bấm xoá (thao tác xoá vĩnh viễn, để user làm). Ý tương đương đã thấy ở dòng trên: key profile cũ biến mất mà project 22 không mất ảnh |
+| Chọn profile trong modal Setting | ✅ Gọi `POST /projects/20/studio/profile-logos` (200); ảnh là asset của project 20 (`s3:asset:196–198`) |
+| Test tự động | ✅ BE 42F + 26E (baseline 50F + 68E); các test "mới" chạy riêng đều pass trừ 1 test demucs có sẵn trong baseline → **không lỗi mới**. FE 1725 pass, 2 fail `seoCrawlFiles` có sẵn. `npm run build` pass |
+
+**Phát hiện khi nghiệm thu (chưa sửa):**
+- Trong thẻ chữ có **hai bộ nút cùng tên** "Căn trái" / "Căn phải": một bộ căn các dòng chữ (`studio.subtitleStyle.align*`), một bộ căn vị trí trên video (`studio.logo.align.*`). Người dùng trình đọc màn hình không phân biệt được.
+- Phụ đề trong video xuất ra mảnh hơn và xuống dòng khác preview: lỗi asset font Montserrat (bản Thin) đã biết, không thuộc tính năng này.
+- Tiện ích Chrome: tab chạy nền thì video không tải (trình duyệt hoãn media), và sau vài lần chụp màn hình bị treo thì khung trang có thể kẹt ở cỡ nhỏ. Mở tab mới là hết.
+
+**Các test fail có sẵn, không liên quan:** 2 test `seoCrawlFiles` (CRLF trên Windows); BE baseline như bảng ở README.
+
+**Dọn sau nghiệm thu (user tự làm):** project 20, 21, 22 và profile "P12 profile" là dữ liệu test. `storage/temp/p12/` (video + 3 ảnh thử, nằm trong `.gitignore`).
+
+## Lưu ý deploy
+
+- **Worker (P4) deploy cùng lúc hoặc trước Main.** Worker cũ không biết `text_overlay_ass`, nên chữ chèn sẽ không được burn.
+- **FE P5 → P11 lên production cùng một lần** (đổi đơn vị cỡ chữ ở P5, preview đúng lại ở P7, video đúng lại ở P10, endpoint copy ảnh dùng ở P11).
