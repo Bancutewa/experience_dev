@@ -18,17 +18,18 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ user
 | [P03](P03-be-context.md) | 1 | BE: previous pairs + future context | P01 | pytest prompt | ✅ |
 | [P04](P04-be-contract-caller.md) | 1 | BE: `translate_segments` + `on_failed`, caller cũ, output Studio | P02, P03 | pytest + full suite | ✅ |
 | [P04b](P04b-be-chot-xung-ho.md) | 1 | BE: chốt danh xưng/xưng hô trong global context theo phong cách | P03 | pytest + đo thật | ✅ |
-| [P05](P05-fe-canh-bao-failed.md) | 1 | FE: cảnh báo tối thiểu khi có `failed_segment_ids` | P04 | vitest + Chrome | ⬜ |
-| [P06](P06-be-checkpoint-storage.md) | 2 | BE: bảng checkpoint + migration + update atomic | P04 | pytest + migration | ⬜ |
-| [P07](P07-be-checkpoint-resume.md) | 2 | BE: ghi checkpoint mỗi batch, chạy lại thì dùng tiếp | P06 | pytest resume | ⬜ |
+| [P05](P05-fe-canh-bao-failed.md) | 1 | FE: cảnh báo tối thiểu khi có câu chưa dịch | P04 | vitest + Chrome | ✅ (mobile chưa thử bằng mắt) |
+| [P05b](P05b-be-automation-dung-khi-chua-dich.md) | 1 | BE: automation dừng lồng tiếng khi còn câu chưa dịch | P05 | pytest | ⬜ |
+| [P06](P06-be-checkpoint-storage.md) | 2 | BE: bảng checkpoint + migration + update atomic | P04 | pytest + migration | ✅ |
+| [P07](P07-be-checkpoint-resume.md) | 2 | BE: ghi checkpoint mỗi batch, chạy lại thì dùng tiếp | P06 | pytest resume | ✅ |
 | [P08](P08-be-retry-failed.md) | 3 | BE: operation dịch lại riêng các câu failed | P04 | pytest | ⬜ |
 | [P09](P09-fe-ux-failed.md) | 3 | FE: đánh dấu dòng lỗi, nút "Thử lại N câu" | P05, P08 | vitest + Chrome | ⬜ |
 | [P10](P10-toi-uu-optional.md) | 4 | Optional: phân loại lỗi provider, context phân cấp | — | — | ⬜ |
-| [P11](P11-nghiem-thu.md) | — | Nghiệm thu, dừng cho user review | P00–P09 | checklist cuối | ⬜ |
+| [P11](P11-nghiem-thu.md) | — | Nghiệm thu, dừng cho user review | P00–P09, P05b | checklist cuối | ⬜ |
 
-Thứ tự gợi ý: P00 → P01 → (P02, P03 độc lập nhau) → P04 → P05 → P06 → P07 → P08 → P09 → P11.
+Thứ tự gợi ý: P00 → P01 → (P02, P03 độc lập nhau) → P04 → P05 → P05b → P06 → P07 → P08 → P09 → P11.
 
-- **Phase 1 = P01–P05.** Deploy P04 và P05 cùng lúc: P04 bắt đầu trả câu rỗng cho dòng failed, P05 là chỗ user nhìn thấy cảnh báo.
+- **Phase 1 = P01–P05.** Deploy P04 và P05 cùng lúc: P04 bắt đầu trả câu rỗng cho dòng failed, P05 là chỗ user nhìn thấy cảnh báo. P05b nối thêm cho automation, chưa code.
 - **Phase 2 = P06–P07.** Có migration.
 - **Phase 3 = P08–P09.**
 - **Phase 4 = P10**, chỉ làm khi metrics cho thấy cần.
@@ -45,7 +46,8 @@ Thứ tự gợi ý: P00 → P01 → (P02, P03 độc lập nhau) → P04 → P0
 - **Bỏ** retry cả batch × 3 + fallback `translate_one()` toàn batch. `translate_one()` **giữ lại** cho `translation_review.retranslate_segment`.
 - Lỗi provider (`LLMError`) → abort operation, không split (§8.3 Case C).
 - Câu failed có từ Phase 1: `text = ""` + `failed_segment_ids`. Studio truyền `on_failed`; caller khác (localize, orchestrator, admin node) không truyền thì raise `TranslationIncomplete` (§12.1).
-- Checkpoint khóa theo **project + source hash + target_lang + style hash**, không theo `operation_id`. Chạy lại thì dùng tiếp và reuse `global_context` (§11).
+- Automation, khi còn dòng có câu nguồn mà bản dịch rỗng, **dừng ở bước lồng tiếng** và báo "Còn N câu chưa có bản dịch…", cùng câu với Studio. Không bỏ qua im rồi lồng các câu còn lại (chốt 2026-10-02, §12.2). Chưa code — P05b.
+- Checkpoint khóa theo **project + source hash + target_lang + style hash**, không theo `operation_id`. Chạy lại thì dùng tiếp và reuse `global_context` (§11). Chỗ lưu là bảng `translation_checkpoints` (P06, đã có). P07 mới nối vào luồng dịch.
 - Billing không đổi (§17).
 
 ## Việc spec để mở (quyết định khi làm tới)
