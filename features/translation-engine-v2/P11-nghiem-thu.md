@@ -18,18 +18,18 @@
 - [ ] 4. Mọi lần gọi đều JSON object contract
 - [ ] 5. Retry có giới hạn, không lặp vô hạn, không retry cả batch khi chỉ một phần lỗi
 - [ ] 6. Không còn fallback `translate_one()` toàn batch; size 1 dùng cùng contract; hết budget → `failed_segment_ids`
-- [ ] 7. Batch malformed tự split nhỏ dần
+- [ ] 7. Batch malformed: vòng 2 gửi lại cả nhóm, vòng 3 gửi từng câu, tối đa 42 call cho batch 40
 - [ ] 8. Previous context có source + translation
 - [ ] 9. Future context có source, không bị dịch nhầm
 - [ ] 10. Global context giữ nguyên
 - [ ] 11. Crash giữa chừng → chạy lại không dịch lại batch đã checkpoint
 - [ ] 12. Partial failure: không mất câu thành công, có `failed_segment_ids`
-- [ ] 13. Có regression test cho missing, duplicate, unknown, same-count wrong mapping, adaptive split, resume
+- [ ] 13. Có regression test cho missing, duplicate, unknown, same-count wrong mapping, retry 3 vòng, resume
 
 ### Dịch thật (project ở P00)
 - [ ] zh → vi: chất lượng không tệ hơn trước (so vài đoạn với bản dịch cũ)
 - [ ] Tên riêng/xưng hô nhất quán cả video
-- [ ] Log: số call, số retry, số split trong mức hợp lý; không có `translate_one`
+- [ ] Log: số call, số câu vào vòng 2/vòng 3 trong mức hợp lý; không có `translate_one`
 - [ ] Tắt backend giữa chừng rồi chạy lại → dùng checkpoint
 - [ ] Giả lập 1 câu failed → cảnh báo, "Thử lại N câu" hoạt động, lồng tiếng chặn đúng khi còn dòng rỗng
 - [ ] Luồng localize cũ (không phải Studio) vẫn dịch được; có failed thì project fail với `translation_failed`

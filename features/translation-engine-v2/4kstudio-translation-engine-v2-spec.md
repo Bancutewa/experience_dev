@@ -240,7 +240,7 @@ Translation Engine V2 phải:
    - copy-through source;
    - unspeakable/script-invalid output.
 4. Retry đúng segment lỗi thay vì retry cả batch.
-5. Tự giảm batch khi response bị malformed. Lỗi provider thì abort (§8.3 Case C).
+5. Retry 3 vòng: cả batch → nhóm câu lỗi → từng câu riêng (§20). Lỗi provider thì abort (§8.3 Case C).
 6. Giữ global context hiện tại.
 8. Bổ sung previous source + translation và future source context.
 9. Persist partial result/checkpoint theo batch đã validate.
@@ -308,14 +308,15 @@ Strict Validator
         │      ↓
         │   checkpoint
         │
-        ├── partial missing/error
+        ├── câu lỗi (missing / invalid / malformed = lỗi cả nhóm)
         │      ↓
-        │   retry only failed IDs
+        │   vòng 2: gửi lại đúng nhóm câu lỗi
+        │   vòng 3: câu còn lỗi → gửi riêng từng câu
+        │   vẫn lỗi → failed_segment_ids
         │
-        └── malformed / provider failure
+        └── provider failure
                ↓
-          adaptive split
-          40 → 20 → 10 → 5 → 1
+          abort operation
         │
         ▼
 Merge validated results
@@ -496,7 +497,7 @@ FOLLOWING CONTEXT
 source only
 ```
 
-Nếu retry group vẫn thất bại thì recovery engine giảm dần đến batch size `1`.
+Câu nào vẫn lỗi sau vòng retry theo nhóm thì được gửi riêng từng câu (vòng 3, §20).
 
 Batch size `1` **không phải legacy fallback**; nó chỉ là bước cuối của cùng recovery algorithm:
 
@@ -512,34 +513,35 @@ Nếu single-segment attempt vẫn hết retry budget thì segment được đư
 
 ---
 
-## 8.3. Retry budget đề xuất
+## 8.3. Retry budget
 
-### Case A — response parse được và chỉ thiếu/invalid ít item
+Mọi lỗi của LLM output (trừ lỗi provider) đi chung **3 vòng** ở §20. Không chia nhỏ batch theo thang.
+
+### Case A — response parse được, một phần câu lỗi (2 câu hay 12 câu đều như nhau)
 
 ```text
-batch 40
+vòng 1: batch 40 → 38 đúng (giữ), 2 lỗi
 ↓
-missing 2
+vòng 2: gửi lại đúng 2 câu đó trong 1 request
 ↓
-retry 2
+vòng 3: câu nào vẫn lỗi → gửi riêng từng câu
 ↓
-nếu còn lỗi
-retry từng item
+vẫn lỗi → failed_segment_ids
 ```
 
 ### Case B — malformed response / mapping hỏng nặng
 
+Không lấy được câu nào, nên cả nhóm đều là câu lỗi. Vẫn đi đúng 3 vòng:
+
 ```text
-40
+vòng 1: batch 40 → JSON hỏng
 ↓
-20 + 20
+vòng 2: gửi lại 40 câu (vì cả 40 đều lỗi)
 ↓
-10
-↓
-5
-↓
-1
+vòng 3: câu còn lỗi → gửi riêng từng câu
 ```
+
+Vòng 3 tách được câu "độc" (câu làm hỏng/bị chặn cả response) khỏi các câu còn lại.
 
 ### Case C — lỗi provider (429 / 503 / timeout / auth)
 
@@ -547,16 +549,14 @@ OpenAI SDK đã tự retry 2 lần kèm backoff. Sau đó `llm/*` gói mọi l�
 
 ```text
 abort operation
-không split, không retry thêm
+không retry thêm
 ```
 
-Hiện tại gặp `LLMError` thì operation cũng fail, nên cách này không tệ hơn. Từ Phase 2, phần đã dịch nằm trong checkpoint. Muốn timeout thì split (thay vì abort) phải phân loại lỗi trong `llm/*`, để phase sau.
+Hiện tại gặp `LLMError` thì operation cũng fail, nên cách này không tệ hơn. Từ Phase 2, phần đã dịch nằm trong checkpoint. Muốn xử lý riêng timeout thì phải phân loại lỗi trong `llm/*`, để phase sau.
 
 ### Case D — unspeakable/copy-through 1–2 item
 
-```text
-repair only invalid item
-```
+Là lỗi content, đi đúng 3 vòng như Case A.
 
 ---
 
@@ -594,7 +594,7 @@ Function này phải dùng cùng prompt contract/validator với batch V2, khôn
 
 ---
 
-# 9. Adaptive batching
+# 9. Batching
 
 ## 9.1. Default
 
@@ -609,41 +609,17 @@ Không giảm mặc định toàn hệ thống chỉ để chữa lỗi.
 
 ---
 
-## 9.2. Split ladder
+## 9.2. Không chia nhỏ batch theo thang khi retry
 
-```text
-40 → 20 → 10 → 5 → 1
-```
+Đã chốt (2026-10-02): **không** dùng thang chia 40 → 20 → 10 → 5 → 1. Retry đi theo 3 vòng cố định (§20): request vòng 2 tự nhỏ đi vì chỉ chứa câu lỗi, còn vòng 3 gửi từng câu.
 
-Không nhất thiết hard-code theo 40; implementation nên nhận current batch size và halve gần tương đương.
+Lý do:
 
-Pseudo:
+- Batch đã bị giới hạn theo token (`MAX_TOKENS_PER_BATCH`), nên câu dài thì batch tự ít câu đi. Request không bao giờ quá to, và output (`max_tokens=65536`) không bị cắt.
+- Thang chia chỉ có lợi khi model hỏng **vì request quá to** ở cả vòng 1 lẫn vòng 2, mà trường hợp này hiếm.
+- Code 3 vòng là một vòng lặp, số call đoán trước được; thang chia cần đệ quy, ngưỡng và gộp kết quả, khó đọc và khó test.
 
-```python
-def next_smaller_batch_size(size: int) -> int:
-    if size > 20:
-        return 20
-    if size > 10:
-        return 10
-    if size > 5:
-        return 5
-    return 1
-```
-
----
-
-## 9.3. Khi nào split
-
-Split khi:
-
-- JSON malformed nhiều lần;
-- response identity mismatch lớn;
-- provider repeatedly truncates output;
-- finish reason cho thấy response bị cắt (phase sau — `chat()` hiện chưa trả finish reason).
-
-Lỗi provider (timeout/overload) không split, abort theo §8.3 Case C.
-
-Không split chỉ vì 1–2 item thiếu nếu có thể retry riêng.
+Nếu log hay thấy "vòng 2 vẫn hỏng toàn bộ" (§16), đặc biệt với subtitle dài, thì **hạ `MAX_TOKENS_PER_BATCH`** cho batch nhỏ lại từ đầu, chứ không thêm thang chia vào retry.
 
 ---
 
@@ -716,27 +692,23 @@ Thêm:
 
 ```json
 [
-  {
-    "id": "seg_141",
-    "text": "..."
-  },
-  {
-    "id": "seg_142",
-    "text": "..."
-  }
+  "câu nguồn tiếp theo 1",
+  "câu nguồn tiếp theo 2",
+  "câu nguồn tiếp theo 3"
 ]
 ```
 
 Các item này:
 
 - chỉ để tham khảo;
+- **không mang `id`** (chốt 2026-10-02): `id` chỉ dùng để ghép kết quả, mà câu context không bao giờ có trong kết quả. Gửi kèm `id` giống hệt câu cần dịch thì model dễ dịch nhầm luôn. Chỉ câu cần dịch mới có `id`; previous context cũng không có `id`;
 - không được đưa vào output;
 - không được dịch trong batch hiện tại.
 
-Đề xuất:
+Chốt:
 
 ```text
-future_context = 3–5 source segments
+future_context = 3 source segments
 ```
 
 ---
@@ -1061,7 +1033,7 @@ response_status
 missing_count
 duplicate_count
 invalid_count
-split_depth
+round              (1 / 2 / 3)
 retry_type
 duration_ms
 ```
@@ -1073,7 +1045,7 @@ Metrics hữu ích:
 ```text
 translation.batch.success
 translation.batch.retry
-translation.batch.split
+translation.batch.round2_all_failed   (vòng 2 vẫn hỏng toàn bộ → cân nhắc hạ MAX_TOKENS_PER_BATCH, §9.2)
 translation.segment.retry
 translation.segment.failed
 translation.response.malformed
@@ -1112,7 +1084,7 @@ build_translation_batch()
 build_translation_prompt()
 parse_translation_response()
 validate_translation_response()
-translate_batch_with_recovery()
+_translate_batch()
 retry_failed_segments()
 _translate_single_segment_with_context()
 translate_segments()
@@ -1190,17 +1162,16 @@ def translate_segments(segments, target_lang, ...):
     ]
 
     for batch in build_batches(pending):
-        result = translate_batch_with_recovery(
+        result = _translate_batch(
             batch=batch,
             global_context=context,
             previous_context=...,
             future_context=...,
         )
 
-        # translate_batch_with_recovery() đã tự xử lý:
+        # _translate_batch() đã tự xử lý:
         # - retry missing/invalid only
-        # - adaptive split
-        # - single-segment recovery
+        # - 3 vòng: cả batch → nhóm câu lỗi → từng câu
         # - bounded retry budget
         validated = result.valid
         unresolved = result.failed
@@ -1225,42 +1196,37 @@ def translate_segments(segments, target_lang, ...):
 
 Pseudo:
 
+Đã chốt (2026-10-02): **3 vòng cố định**, không đệ quy, không thang chia.
+
+Giữ tên hàm cũ `_translate_batch()` và thay ruột bên trong (chốt 2026-10-02): hàm chỉ dùng nội bộ trong `translator.py`, tên vẫn đúng việc của nó, diff nhỏ và giữ được lịch sử git.
+
 ```python
-def translate_batch_with_recovery(items):
-    """Trả (valid: {id: text}, failed: [id]). Đường dịch duy nhất — size 1 cũng đi qua đây."""
+def _translate_batch(items):
+    """Trả (valid: {id: text}, failed: [id]). Đường dịch duy nhất cho cả batch lẫn từng câu."""
+    # Vòng 1: cả batch
     valid, bad = attempt(items)        # 1 call, contract {id,text} + global/previous/future context
                                        # malformed ⇒ valid = {}, bad = items
-    if bad and (len(items) == 1 or not valid):
-        more, bad = attempt(bad)       # thử lại cùng size đúng 1 lần
+
+    # Vòng 2: gửi lại đúng nhóm câu lỗi trong 1 request
+    if bad:
+        more, bad = attempt(bad)
         valid.update(more)
 
-    if not bad:
-        return valid, []
-    if len(items) == 1:
-        return valid, [items[0].id]    # hết budget → failed_segment_ids
-
-    if len(bad) < len(items) and len(bad) <= SMALL_RETRY_THRESHOLD:
-        parts = [bad]                  # retry đúng nhóm lỗi
-    else:
-        parts = split(bad)             # ladder §9.2: 40 → 20 → 10 → 5 → 1
-
+    # Vòng 3: câu nào vẫn lỗi → gửi riêng từng câu
     failed = []
-    for part in parts:
-        more, lost = translate_batch_with_recovery(part)
+    for item in bad:
+        more, still_bad = attempt([item])
         valid.update(more)
-        failed += lost
+        failed += [i.id for i in still_bad]   # vẫn lỗi → failed_segment_ids
+
     return valid, failed
 ```
 
-**Luôn dừng:** mỗi lần đệ quy chạy trên list nhỏ hơn hẳn list cha, nên không thể lặp vô hạn. Worst case một batch 40 malformed liên tục tốn 110 call. Malformed thì retry cùng size 1 lần rồi mới split; §8.3 Case B và §9.3 hiểu theo thuật toán này.
-
-Đề xuất:
-
-```text
-SMALL_RETRY_THRESHOLD = 5
-```
-
-Có thể tune sau bằng production metrics.
+- **Câu đúng giữ ngay**, không bao giờ bị gửi lại.
+- **Số call luôn đoán trước được:** tối đa `2 + số câu còn lỗi sau vòng 2`. Batch 40 hỏng hoàn toàn thì tốn 42 call.
+- **Malformed** không cần nhánh riêng: không lấy được câu nào thì cả nhóm là câu lỗi, vòng 2 tự gửi lại.
+- **Câu "độc"** (làm hỏng hoặc bị chặn cả response) được tách ra ở vòng 3, nên chỉ câu đó failed.
+- `LLMError` (lỗi provider) không bị bắt ở đây: operation abort (§8.3 Case C).
 
 ---
 
@@ -1355,21 +1321,22 @@ Expect validator fail.
 
 ---
 
-## 21.6. Adaptive split
+## 21.6. Retry 3 vòng
 
-Mock provider:
+Mock provider, 3 kịch bản:
 
 ```text
-40 → malformed
-20 → malformed
-10 → success
+a) vòng 1: 40 câu, 12 lỗi → vòng 2: 12 câu, đúng hết
+b) vòng 1: malformed      → vòng 2: 40 câu, đúng hết
+c) mọi request ≥ 2 câu đều malformed, request 1 câu thì đúng
 ```
 
 Expect:
 
-- đúng split sequence;
-- final result đủ ID;
-- không infinite retry.
+- a) đúng 2 call; vòng 2 chỉ chứa 12 câu lỗi, 28 câu đúng không bị gửi lại;
+- b) đúng 2 call, đủ 40 ID;
+- c) đúng 42 call (1 + 1 + 40), đủ 40 ID;
+- câu lỗi cả 3 vòng → vào `failed`, không có vòng thứ 4.
 
 ---
 
@@ -1458,7 +1425,7 @@ Implement:
 - retry missing only;
 - previous source + translation;
 - future source context;
-- adaptive split;
+- retry 3 vòng (§20);
 - **remove legacy whole-batch retry + `translate_one()` fallback**;
 - single-segment recovery dùng cùng structured contract/context;
 - `on_failed` + `failed_segment_ids` trong output Studio (§12.1); lỗi provider → abort;
@@ -1534,7 +1501,7 @@ Translation Engine V2 được xem là hoàn tất khi:
    - hết retry budget thì đưa segment vào `failed_segment_ids`.
 
 7. Batch malformed:
-   - tự split nhỏ dần.
+   - vòng 2 gửi lại cả nhóm, vòng 3 gửi từng câu; tối đa 42 call cho batch 40.
 
 7. Previous context:
    - có source + translation.
@@ -1554,7 +1521,7 @@ Translation Engine V2 được xem là hoàn tất khi:
     - expose được `failed_segment_ids`.
 
 13. Test suite:
-    - có regression test cho missing, duplicate, unknown, same-count wrong mapping, adaptive split và resume.
+    - có regression test cho missing, duplicate, unknown, same-count wrong mapping, retry 3 vòng và resume.
 
 ---
 
@@ -1576,7 +1543,7 @@ Translation Engine V2 được xem là hoàn tất khi:
 
 - structured item identity;
 - strict output validation;
-- adaptive batch reduction;
+- gửi lại request nhỏ hơn khi lỗi (V2 làm đơn giản: nhóm câu lỗi → từng câu, không dùng thang chia);
 - durable resume/checkpoint semantics.
 
 ## Học từ `Caption-Trans`
