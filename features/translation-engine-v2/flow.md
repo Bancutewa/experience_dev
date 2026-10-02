@@ -245,4 +245,5 @@ Output này được ghi vào `translate_output.json` và `studio/translate.json
 ## Ghi chú
 
 - **Sẽ đổi ở các task sau:**
-  - P07: checkpoint.
+  - P05b: automation dừng ở bước lồng tiếng nếu `studio/translate.json` còn dòng có câu nguồn mà bản dịch rỗng. Không bỏ qua im. Báo "Còn N câu chưa có bản dịch…".
+- **Checkpoint (P07, đã làm):** Studio tính khoá `project + hash nguồn + ngôn ngữ + hash style`, load checkpoint (nếu có) rồi truyền `checkpoint` vào `translate_segments`. Có checkpoint thì bỏ qua câu đã dịch, dùng lại `global_context` (không trích lại), thanh tiến độ bắt đầu từ chỗ cũ. Sau bước context và sau mỗi batch, `on_checkpoint` lưu toàn bộ trạng thái vào bảng `translation_checkpoints` (session riêng). Dịch xong thì xoá checkpoint.
