@@ -906,6 +906,20 @@ Chưa dịch được:
 
 Có thể reuse UX pattern hiện đã dùng cho per-row TTS failure.
 
+Bản tối thiểu (P05, đã làm): không đọc `failed_segment_ids`. Dòng có câu nguồn mà `text` rỗng là "chưa dịch". Studio khoá nút tạo lồng tiếng và hiện "Còn N câu chưa có bản dịch…".
+
+### Automation (chốt 2026-10-02, chưa code — P05b)
+
+Hai luồng phải cư xử giống nhau. Automation hiện bỏ qua im các dòng `text` rỗng trong `studio/translate.json` rồi vẫn tạo giọng cho các câu còn lại (`studio_automation_runner._build_dub_segments`).
+
+Chốt: còn ít nhất một dòng có câu nguồn (`original_text` hoặc `originalText`) mà bản dịch rỗng thì **dừng ở bước lồng tiếng**. Không dispatch TTS và Separate. Báo cùng câu với Studio:
+
+```text
+Còn N câu chưa có bản dịch. Điền bản dịch cho các câu này trước khi tạo lồng tiếng.
+```
+
+Dòng nguồn cũng rỗng thì không tính. User điền bản dịch xong rồi Resume thì bước dub chạy lại.
+
 ---
 
 ## 12.3. Retry failed operation
@@ -1429,6 +1443,7 @@ Implement:
 - **remove legacy whole-batch retry + `translate_one()` fallback**;
 - single-segment recovery dùng cùng structured contract/context;
 - `on_failed` + `failed_segment_ids` trong output Studio (§12.1); lỗi provider → abort;
+- automation dừng ở lồng tiếng khi còn câu chưa dịch, không bỏ qua im (§12.2, P05b);
 - regression tests.
 
 Không cần DB migration nếu chưa làm checkpoint.

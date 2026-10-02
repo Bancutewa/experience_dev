@@ -1,6 +1,6 @@
 # P11: Nghiệm thu toàn bộ
 
-> Spec: §23. Phụ thuộc: P00–P09.
+> Spec: §23. Phụ thuộc: P00–P09, gồm P05b.
 
 **Mục tiêu:** kiểm tra cả tính năng bằng test tự động và dịch thật, ghi kết quả, rồi **dừng để user review diff và tự commit**.
 
@@ -32,6 +32,7 @@
 - [ ] Log: số call, số câu vào vòng 2/vòng 3 trong mức hợp lý; không có `translate_one`
 - [ ] Tắt backend giữa chừng rồi chạy lại → dùng checkpoint
 - [ ] Giả lập 1 câu failed → cảnh báo, "Thử lại N câu" hoạt động, lồng tiếng chặn đúng khi còn dòng rỗng
+- [ ] Automation (P05b): còn câu chưa dịch thì dừng ở bước lồng tiếng, báo "Còn N câu chưa có bản dịch…", không tạo giọng cho các câu còn lại
 - [ ] Luồng localize cũ (không phải Studio) vẫn dịch được; có failed thì project fail với `translation_failed`
 - [ ] Nút "dịch lại 1 câu" trong translation review (luồng localize) vẫn chạy (`translate_one`)
 
