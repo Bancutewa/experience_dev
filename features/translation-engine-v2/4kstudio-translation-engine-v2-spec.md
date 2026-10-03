@@ -1626,3 +1626,19 @@ câu nào cần retry
 và xử lý đúng phần lỗi thay vì dịch lại toàn bộ.
 
 **Không còn legacy fallback toàn batch.** Bước cuối của recovery chỉ là batch size `1` trong cùng engine, cùng context, cùng structured contract và cùng validator; nếu vẫn không đạt thì fail đúng segment đó.
+
+---
+
+## Nghiệm thu (2026-10-03)
+
+Chi tiết: [P11-nghiem-thu.md](P11-nghiem-thu.md).
+
+| Hạng mục | Kết quả |
+|---|---|
+| 13 acceptance criteria §23 | ✅ đủ, mỗi tiêu chí có regression test |
+| BE full suite | 20 failed + 1 error, toàn bộ có sẵn từ baseline P00 (2 mục lệch chạy riêng pass) |
+| FE vitest / build | 2 fail có sẵn (`seoCrawlFiles`, CRLF) / pass |
+| Dịch thật 10 project (2.112 câu) | 73 call LLM, 1 câu failed, 0 lẫn chữ Hán, 0 `translate_one`, tone không còn "hoặc" |
+| Resume checkpoint | chết sau 3 batch → resume 4 call, 0 trích context, 279/279 |
+| Câu "OK" bị `COPY_THROUGH` (§7.3) | ✅ sửa: vòng 3 câu nguồn chữ Latin chép nguyên thì giữ nguyên |
+| Còn mở | automation P05b chưa chạy qua UI; P10 bỏ |

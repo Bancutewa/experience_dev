@@ -1,5 +1,7 @@
 # P10: Optional: tối ưu (Phase 4)
 
+> **⏭ Bỏ (user chốt 2026-10-03).** Đo thật (12 vòng × 5 video + 10 project ở P11): 0 lần timeout/lỗi provider, 0 lần JSON hỏng làm câu fail, video dài nhất 533 câu chạy ổn → không mục nào có số liệu cần làm.
+
 > Spec: §13, §14, §22 Phase 4. Chỉ làm khi log/metrics từ Phase 1–3 cho thấy cần. **Hỏi user trước khi bắt đầu từng mục.**
 
 ## Ứng viên

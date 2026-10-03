@@ -25,8 +25,8 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ user
 | [P07](P07-be-checkpoint-resume.md) | 2 | BE: ghi checkpoint mỗi batch, chạy lại thì dùng tiếp | P06 | pytest resume | ✅ |
 | [P08](P08-be-retry-failed.md) | 3 | BE: operation dịch lại riêng các câu failed | P04 | pytest | ✅ |
 | [P09](P09-fe-ux-failed.md) | 3 | FE: đánh dấu dòng lỗi, nút "Thử lại N câu" | P05, P08 | vitest + Chrome | ✅ |
-| [P10](P10-toi-uu-optional.md) | 4 | Optional: phân loại lỗi provider, context phân cấp | — | — | ⬜ |
-| [P11](P11-nghiem-thu.md) | — | Nghiệm thu, dừng cho user review | P00–P09, P05b | checklist cuối | ⬜ |
+| [P10](P10-toi-uu-optional.md) | 4 | Optional: phân loại lỗi provider, context phân cấp | — | — | ⏭ bỏ (user chốt 2026-10-03) |
+| [P11](P11-nghiem-thu.md) | — | Nghiệm thu, dừng cho user review | P00–P09, P05b | checklist cuối | ✅ |
 
 Thứ tự gợi ý: P00 → P01 → (P02, P03 độc lập nhau) → P04 → P05 → P05b → P06 → P07 → P08 → P09 → P11.
 
@@ -54,7 +54,7 @@ Thứ tự gợi ý: P00 → P01 → (P02, P03 độc lập nhau) → P04 → P0
 
 ## Việc spec để mở (quyết định khi làm tới)
 
-- Spec §7.3 coi copy-through là lỗi. Tên riêng, số, "OK" có thể bị tính failed sai → theo dõi ở P02, báo user nếu gặp.
+- ~~Spec §7.3 coi copy-through là lỗi; "OK" có thể bị tính failed sai.~~ Gặp thật ở P11 (project 33) → đã sửa: vòng 3 câu nguồn chữ Latin chép nguyên thì giữ nguyên.
 - ~~Future context có `id`?~~ Đã chốt: không gửi `id` (2026-10-02, spec §10.3).
 - Gộp câu (#12 chứa ý #13) chưa có cách bắt (§25) → ghi nhận, chưa làm.
 - Dịch cụt (vd "我马上去安排" → "tui", gặp 2 lần khi đo P04b): validator không bắt được vì câu không rỗng, không trùng nguồn → ghi nhận, có thể tách task kiểm độ dài bản dịch/nguồn.
