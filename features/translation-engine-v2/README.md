@@ -24,7 +24,7 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ user
 | [P06](P06-be-checkpoint-storage.md) | 2 | BE: bảng checkpoint + migration + update atomic | P04 | pytest + migration | ✅ |
 | [P07](P07-be-checkpoint-resume.md) | 2 | BE: ghi checkpoint mỗi batch, chạy lại thì dùng tiếp | P06 | pytest resume | ✅ |
 | [P08](P08-be-retry-failed.md) | 3 | BE: operation dịch lại riêng các câu failed | P04 | pytest | ✅ |
-| [P09](P09-fe-ux-failed.md) | 3 | FE: đánh dấu dòng lỗi, nút "Thử lại N câu" | P05, P08 | vitest + Chrome | ⬜ |
+| [P09](P09-fe-ux-failed.md) | 3 | FE: đánh dấu dòng lỗi, nút "Thử lại N câu" | P05, P08 | vitest + Chrome | ✅ |
 | [P10](P10-toi-uu-optional.md) | 4 | Optional: phân loại lỗi provider, context phân cấp | — | — | ⬜ |
 | [P11](P11-nghiem-thu.md) | — | Nghiệm thu, dừng cho user review | P00–P09, P05b | checklist cuối | ⬜ |
 
