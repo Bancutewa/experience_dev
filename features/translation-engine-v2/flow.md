@@ -54,9 +54,9 @@ Mỗi batch tối đa 40 câu, và tổng chữ không vượt `MAX_TOKENS_PER_B
 **1d. Global context (chỉ khi có từ 2 batch trở lên)**
 Gọi LLM một lần để đọc cả transcript, trả về:
 ```python
-{"summary": "...", "glossary": [{"src": "鲲鹏", "target": "Côn Bằng"}], "tone_and_pronouns": "..."}
+{"summary": "...", "glossary": [{"src": "鲲鹏", "am": "côn bằng", "target": "Côn Bằng"}], "tone_and_pronouns": "..."}
 ```
-Đây là "bảng tra" chung cho cả video: tên riêng dịch thế nào, xưng hô ra sao. Ví dụ chỉ có 1 batch nên bỏ qua, `global_context = {}`.
+Đây là "bảng tra" chung cho cả video: tên riêng dịch thế nào, xưng hô ra sao. Gọi với `temperature=0`; tone còn "X/Y" hay "X hoặc Y" thì code giữ X (`_one_pronoun_form`). `am` (âm Hán-Việt từng chữ) chỉ để model chọn target đúng, không gửi sang bước dịch (P04c). Ví dụ chỉ có 1 batch nên bỏ qua, `global_context = {}`.
 
 **1e. Dịch từng batch**
 ```python
@@ -105,11 +105,13 @@ build_translation_messages → LLM chat → parse_translation_response → valid
 ```python
 [
  {"role": "system", "content":
-    "Bạn là dịch giả phụ đề... KHÔNG dùng dấu . và , ...
+    "Bạn là dịch giả phụ đề lồng tiếng... 7 luật (P04c): dịch đúng câu mình, không thêm ý,
+     dịch theo ý, chữ ASR sai thì đoán theo âm, số viết chữ số + đổi 万/亿, glossary, xưng hô
+     KHÔNG dùng dấu . và , ...
      [luật hệ chữ: chữ Hán → âm Hán-Việt, vd 鲲鹏 → Côn Bằng]
      CHỈ trả về JSON object dạng {"translations": [{"id": "...", "text": "..."}]}...
      Không bỏ câu, không gộp câu, không tách câu...
-     [PHONG CÁCH DỊCH] ... [GLOBAL CONTEXT] ...
+     [PHONG CÁCH DỊCH] ... [GLOBAL CONTEXT] ...   ← glossary chỉ gồm mục có src xuất hiện trong request/ngữ cảnh (P04c)
      [PREVIOUS CONTEXT] [{"source": "原文", "translation": "Bản dịch"}, ...]   ← 5 câu ngay trước
      [FUTURE CONTEXT]   ["câu nguồn sau 1", "câu nguồn sau 2", "câu nguồn sau 3"]"},
  {"role": "user", "content":
@@ -156,12 +158,12 @@ Với mỗi câu đã gửi, hàm kiểm tra theo thứ tự này:
 | Có bản dịch cho id này không? | `MISSING_SEGMENTS` |
 | Id này có bị trả 2 lần không? | `DUPLICATE_SEGMENTS` |
 | Bản dịch có rỗng không? | `EMPTY_TRANSLATION` |
-| Dịch sang vi/en mà không có chữ Latin nào? | `UNSPEAKABLE_OUTPUT` |
+| Dịch sang vi/en mà không có chữ Latin nào, hoặc còn lẫn chữ Hán/kana/hangul/Thái/Cyrillic? | `UNSPEAKABLE_OUTPUT` |
 | Bản dịch y hệt câu nguồn? | `COPY_THROUGH` |
 
 Ngoài ra: id lạ (model tự bịa) thì bỏ qua và ghi log. `parsed = None` thì mọi câu đều mang mã `MALFORMED_JSON`.
 
-Trong ví dụ, "鲲鹏 tới rồi" vẫn có chữ Latin ("tới rồi") nên **qua được** kiểm tra. Giả sử lần này model trả "鲲鹏来" (không có chữ Latin nào) thì:
+Trong ví dụ, "鲲鹏 tới rồi" có chữ Latin nhưng còn lẫn chữ Hán nên **không qua** (P04c thêm; trước đó câu lẫn kiểu "cảm察" lọt qua, TTS đọc sai):
 
 ```python
 valid   = {"1": "Xin chào", "2": "Tôi không biết"}
@@ -244,6 +246,5 @@ Output này được ghi vào `translate_output.json` và `studio/translate.json
 
 ## Ghi chú
 
-- **Sẽ đổi ở các task sau:**
-  - P05b: automation dừng ở bước lồng tiếng nếu `studio/translate.json` còn dòng có câu nguồn mà bản dịch rỗng. Không bỏ qua im. Báo "Còn N câu chưa có bản dịch…".
+- **Câu chưa dịch (P05 + P05b, đã làm):** dòng có câu nguồn mà bản dịch rỗng. Studio hiện "Chưa dịch N" và khoá nút Tạo lồng tiếng; automation dừng ở bước lồng tiếng với lỗi "Còn N câu chưa có bản dịch…" (`_start_dub` trong `studio_automation_runner.py`). Không bỏ qua im.
 - **Checkpoint (P07, đã làm):** Studio tính khoá `project + hash nguồn + ngôn ngữ + hash style`, load checkpoint (nếu có) rồi truyền `checkpoint` vào `translate_segments`. Có checkpoint thì bỏ qua câu đã dịch, dùng lại `global_context` (không trích lại), thanh tiến độ bắt đầu từ chỗ cũ. Sau bước context và sau mỗi batch, `on_checkpoint` lưu toàn bộ trạng thái vào bảng `translation_checkpoints` (session riêng). Dịch xong thì xoá checkpoint.

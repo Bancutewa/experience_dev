@@ -107,3 +107,5 @@ Ghi nhận thêm:
 ## Chốt (2026-10-02) ✅
 
 User chốt dừng ở hướng 1: tự xưng không cần nhất quán 100% ("hạ thần"/"tại hạ" đều được), giữ đúng ý là đủ. **Không làm** hướng 2 (gọi lại khi tone còn "hoặc") và hướng 3 (model riêng cho bước trích context). Dịch cụt (hướng 4) ghi vào việc để mở trong README.
+
+> **Cập nhật P04c (2026-10-03):** tone "X/Y", "X hoặc Y" giờ được code làm sạch (giữ X, `_one_pronoun_form`), vẫn không gọi lại LLM. Xem [P04c](P04c-be-toi-uu-prompt-dich.md).

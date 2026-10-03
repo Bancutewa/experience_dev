@@ -1,6 +1,6 @@
 # P05b: Backend: automation dừng lồng tiếng khi còn câu chưa dịch
 
-> Spec: §12.2. Phụ thuộc: P05. Chưa code.
+> Spec: §12.2. Phụ thuộc: P05.
 
 **Mục tiêu:** luồng tự chạy dịch → lồng tiếng cư xử giống nút ở Studio. Còn câu chưa dịch thì dừng, có báo. Không bỏ qua im rồi vẫn tạo giọng.
 
@@ -26,7 +26,13 @@ Không còn dòng trống thì luồng y như hiện tại.
 
 ## Checklist
 
-- [ ] Đếm dòng chưa dịch trước khi tạo segment lồng tiếng
-- [ ] Có dòng chưa dịch thì `record_pricing_failure` ở step `dub`, không tạo operation TTS/Separate
-- [ ] pytest: draft còn 1 câu trống → status failed, message đúng, không có operation tts/separate
-- [ ] pytest: draft dịch đủ → vẫn dispatch dub như cũ
+- [x] Đếm dòng chưa dịch trước khi tạo segment lồng tiếng: `_untranslated_count` (nguồn `original_text` hoặc `originalText` không rỗng, `text` rỗng). Đọc cùng nguồn với `_build_dub_segments` qua hàm tách ra `_translate_rows`
+- [x] Có dòng chưa dịch (và TTS chưa chạy) thì `record_pricing_failure(step="dub", code="automation_input_missing", message=...)`, không tạo operation TTS/Separate. Dùng lại mã lỗi có sẵn; FE hiện thẳng `last_error_message`
+- [x] pytest: 1/3 câu dịch rỗng → automation `failed` ở `dub`, đúng câu báo, không có operation tts/separate
+- [x] pytest: câu nguồn cũng rỗng → không tính, vẫn dispatch tts + separate như cũ
+- [x] Test cũ `test_translate_success_advances_to_dub_when_enabled` vẫn pass (dịch đủ → dispatch như cũ)
+
+## Kết quả (2026-10-02) ✅
+- File đổi: `backend/app/application/studio_automation_runner.py` (+44/−8), `backend/tests/test_studio_automation.py` (2 test + helper).
+- Nhóm automation + studio + translate (5 file): **211 passed**.
+- Không thử qua UI: không project local nào bật automation, và câu "chưa dịch" thật trong automation khó tạo (automation dispatch lồng tiếng ngay sau khi dịch xong, câu lỗi thật hiếm). Runner đã được test với DB thật qua pytest.

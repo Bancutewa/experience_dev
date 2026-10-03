@@ -27,21 +27,37 @@ FE bấm [Dịch lại N câu]
 - [x] **Không** làm partial settle (trừ một phần) cho lần dịch đầu.
 
 ### Thực hiện
-- [ ] `resolve_studio_billing` (node `translate`): có `target_segment_ids` thì quantity = tổng ký tự nguồn của đúng các câu đó (hiện `_translate_quantity` tính cả transcript); snapshot id vào metadata quote như TTS
-- [ ] `create_operation` nhận `target_segment_ids` cho translate (hiện chỉ đọc cho tts)
-- [ ] Nhận `target_segment_ids`, kiểm tra id có trong transcript hiện tại
-- [ ] Chỉ dịch các id đó qua cùng `translate_segments` / recovery, context lấy từ draft hiện tại (previous kèm bản dịch đang có)
-- [ ] Dùng lại `global_context` của lần dịch trước (output operation translate trước), không trích lại
-- [ ] Merge kết quả vào draft `studio/translate.json`: chỉ ghi đè đúng các dòng đó, giữ nguyên dòng user đã sửa
-- [ ] Câu vẫn failed → giữ trong `failed_segment_ids` mới
-- [ ] Không xoá operation translate cũ theo kiểu dịch lại toàn bộ (`studio_operations.py:2096-2116`) nếu làm vậy mất dữ liệu; xác nhận khi làm
+- [x] `schemas.py`: node translate nhận option `target_segment_ids`
+- [x] Báo giá (`resolve_studio_billing` → `_translate_quantity`): có `target_segment_ids` thì quantity = ký tự nguồn của đúng các câu đó; id không có trong transcript → lỗi 400. Ghi id vào metadata quote như TTS, nên billing từ chối operation có id khác quote (`quote_input_mismatch`)
+- [x] `create_operation` đọc `target_segment_ids` cho cả translate (trước chỉ tts)
+- [x] `_run_node`: có `target_segment_ids` thì `_translate_retry_seed` tạo `checkpoint` gồm **mọi dòng không được chọn** với chữ đang có trong draft (kể cả dòng sửa tay, dòng trống khác) + `global_context` của lần dịch trước. Translator (cơ chế P07) bỏ qua các dòng đó và chỉ gửi đúng câu được chọn, vẫn có 5 câu trước / 3 câu sau làm ngữ cảnh. Không sửa translator
+- [x] Output vẫn đủ danh sách → draft được ghi lại như cũ, chỉ các dòng được chọn đổi. Operation dịch cũ bị xoá như mọi lần dịch thành công (không mất dữ liệu vì output đầy đủ)
+- [x] Câu vẫn lỗi → nằm trong `failed_segment_ids` mới
+- [x] Lần dịch lại không dùng checkpoint resume của P07 (khoá của cả transcript)
+- [x] Dịch cả video (không truyền id) không đổi gì
 
 ## Test
-- [ ] Dịch lại 2 id → chỉ 2 dòng đổi, dòng khác giữ nguyên (kể cả dòng đã sửa tay)
-- [ ] Id không tồn tại → lỗi `_invalid`
-- [ ] Vẫn failed → còn trong `failed_segment_ids`
-- [ ] Báo giá dịch lại 2 câu = đúng ký tự nguồn của 2 câu đó, không phải cả transcript
-- [ ] Lần dịch đầu có câu failed vẫn settle đủ (không đổi)
+- [x] pytest: dịch lại câu #2 → báo giá đúng 2 ký tự, LLM chỉ nhận câu "2", không trích lại context, draft `["Xin chào", "Cảm ơn", "Tạm biệt (sửa tay)"]`
+- [x] pytest: id không tồn tại → `AppError`
+- [x] Lần dịch đầu có câu failed vẫn settle đủ (code billing của lần đầu không đổi)
+- [x] Nhóm studio + automation + translate + billing (9 file): **271 passed**
+
+### Thử thật (2026-10-02, project 30, Gemini, gọi API thật của server từ Chrome bằng phiên Admin)
+Chuẩn bị: draft xoá trắng #5, #100 (giả câu lỗi), sửa tay #6 = "SỬA TAY - TEST P08".
+
+| Ca | Kết quả |
+|---|---|
+| Báo giá id `999` | ✅ 400 `target_segment_ids không tồn tại trong transcript hiện tại.` |
+| Báo giá `["5","100"]` | ✅ quantity **8** (5 + 3 ký tự nguồn); dịch cả video = 1676 |
+| Quote 2 câu → tạo operation 1 câu | ✅ 400 `quote_input_mismatch` |
+| Quote 2 câu → tạo operation cả video | ✅ 400 `quote_input_mismatch` |
+| Quote 2 câu → tạo operation đúng 2 câu | ✅ `done` sau **1,75 giây** (dịch cả video ~30 giây) |
+
+Sau khi chạy:
+- Chỉ dòng **#5, #100** thay đổi: `正宗老广位 → "chuẩn vị Quảng Xưa"`, `好香哦 → "thơm quá đi"`. 277 dòng còn lại y nguyên, **#6 vẫn "SỬA TAY - TEST P08"**.
+- `global_context` của operation mới **giống hệt** lần dịch trước (dùng lại, không trích). `failed_segment_ids = []`.
+- Charge `settled` (giá translate local đang 0 credit).
+- Sau test: đã trả chữ mọi dòng về như trước test (giữ phần đầu file trỏ tới operation mới).
 
 ## Verify
 ```bash
