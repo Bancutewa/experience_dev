@@ -1,3 +1,4 @@
+claude --resume c3eb5bf7-3ff9-4c69-8908-411f911ccc0f
 # 4K Studio — Character Intelligence & Translation Knowledge Base
 
 **Status:** Proposed  
