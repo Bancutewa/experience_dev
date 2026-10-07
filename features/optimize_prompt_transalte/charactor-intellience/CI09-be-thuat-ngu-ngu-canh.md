@@ -21,7 +21,7 @@
 - [ ] Luật §12.3: không áp bản dịch cố định; chọn theo người được nhắc (giới tính, vai trò trong danh sách nhân vật); không rõ người → cách trung tính hợp ngữ cảnh.
 
 ## Không làm
-- Không gán "老板 trong câu này chỉ ai" từng câu (bỏ CI10). Model tự chọn dựa trên danh sách nhân vật trong prompt; nhân vật chưa rõ giới tính thì dùng cách trung tính.
+- Chưa gán "老板 trong câu này chỉ ai" từng câu (CI10). Ở task này model tự chọn dựa trên danh sách nhân vật trong prompt; nhân vật chưa rõ giới tính thì dùng cách trung tính.
 - Chưa validator (CI12).
 
 ## Test

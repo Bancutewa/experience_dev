@@ -17,7 +17,7 @@
 - [ ] 6. Sửa transcript làm KB hết hiệu lực
 - [ ] 7. Đổi style không bắt phân tích lại
 - [ ] 8. Video 1 batch dùng được dữ liệu nhân vật
-- [ ] ~~9. Suy luận người nói có confidence và cho phép unknown~~ (bỏ, D4 = c)
+- [ ] 9. Suy luận người nói có confidence và cho phép unknown
 - [ ] 10. Contract `{id, text}` giữ nguyên
 - [ ] 11. Retry từng phần giữ nguyên
 - [ ] 12. Checkpoint recovery vẫn chạy

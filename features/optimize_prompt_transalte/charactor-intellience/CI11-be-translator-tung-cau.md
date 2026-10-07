@@ -1,9 +1,8 @@
 # CI11: Backend: mỗi batch nhận người nói / người nghe của từng câu
 
-> ⏭ **BỎ (user chốt D4 = (c), 2026-10-07).** Spike CI01: dữ liệu từng câu không ổn định (101 vs 10 entry giữa 2 lần), confidence luôn 0.9, chỉ đọc chữ thì sai ~50% người nói. Giữ file để tham khảo, không làm.
+> **LÀM LẠI (user đổi ý 2026-10-07):** số đo CI01 cảnh báo dữ liệu từng câu không ổn định (101 vs 10 entry, confidence luôn 0.9, sai khoảng một nửa người nói). User muốn có bản chạy được để test thật rồi phản hồi.
 
 > Spec: §11.2 (`segment_semantics`), §12.2–§12.3, §24, §29.2, §30.5. Phụ thuộc: CI10. Size: M. **Cổng dừng ⏸.**
-> D4 = (c) thì task này ⏭.
 
 **Làm gì:** mỗi batch nhận speaker / addressee / mentions của đúng các id trong batch (≥ 0.85 là bắt buộc, 0.60–0.84 là gợi ý, dưới thì bỏ). Nhân vật và cặp xưng hô lọc theo người có mặt trong batch.
 

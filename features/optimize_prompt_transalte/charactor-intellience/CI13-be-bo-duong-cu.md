@@ -1,9 +1,9 @@
 # CI13: Backend: bỏ đường cũ `extract_global_context` / `tone_and_pronouns`
 
 > Spec: §23, §33.12. Phụ thuộc: CI07, D2. Size: S.
-> **D2 = bỏ ngay thì task này gộp vào CI05–CI07, đánh dấu ⏭ ở đây.**
+> ⏭ **D2 = bỏ ngay (2026-10-07): task này gộp vào CI05–CI07.** CI05 bỏ gọi `extract_global_context` và đổi nguồn context sang KB; CI06 bỏ `global_context` khỏi output/checkpoint/retry; CI07 đổi `studio_shorten`/`duration_adapter`. File giữ để kiểm grep sạch ở cuối.
 
-**Làm gì:** bỏ `extract_global_context`, `_one_pronoun_form`, `_glossary_pairs` (nếu không còn dùng), trường `global_context` trong output dịch mới, và test của prompt extract cũ.
+**Làm gì:** (CI05 đã xoá `extract_global_context`, `_glossary_pairs`, `on_context`; `_one_pronoun_form` **giữ** vì `translation_knowledge` dùng) bỏ phần còn lại: (nếu không còn dùng), trường `global_context` trong output dịch mới, và test của prompt extract cũ.
 
 **Đạt được gì:** chỉ còn một nguồn context (KB); đổi prompt không phải sửa hai chỗ.
 

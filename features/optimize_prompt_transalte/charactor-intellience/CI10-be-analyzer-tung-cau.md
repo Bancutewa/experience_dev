@@ -1,9 +1,8 @@
 # CI10: Backend: analyzer suy ra ai nói / nói với ai / nhắc tới ai cho từng câu
 
-> ⏭ **BỎ (user chốt D4 = (c), 2026-10-07).** Spike CI01: dữ liệu từng câu không ổn định (101 vs 10 entry giữa 2 lần), confidence luôn 0.9, chỉ đọc chữ thì sai ~50% người nói. Giữ file để tham khảo, không làm.
+> **LÀM LẠI (user đổi ý 2026-10-07):** số đo CI01 cảnh báo dữ liệu từng câu không ổn định (101 vs 10 entry, confidence luôn 0.9, sai khoảng một nửa người nói). User muốn có bản chạy được để test thật rồi phản hồi.
 
-> Spec: §6.7, §9.9–§9.11, §10, §26, §30.1. Gộp Phase 3 (mention) + Phase 4 của spec. Phụ thuộc: CI09, **D4**. Size: L.
-> D4 = (c) thì task này ⏭.
+> Spec: §6.7, §9.9–§9.11, §10, §26, §30.1. Gộp Phase 3 (mention) + Phase 4 của spec. Phụ thuộc: CI09. Size: L.
 
 **Làm gì:** analyzer trả `segment_semantics`:
 `{id: {speaker_id, speaker_confidence, addressee_ids, addressee_confidence, mentions: [{source_term, entity_id, confidence}]}}`

@@ -1,10 +1,10 @@
 # CI12: Backend: validator ngữ nghĩa + retry câu vi phạm
 
-> Spec: §13.1, §13.4, §26, §30.6. Phụ thuộc: CI05 (fixed term), CI09, **D5**. Size: S.
-> **D4 = (c) đã chốt: chỉ làm `FIXED_TERM_VIOLATION`.** `ADDRESS_RULE_VIOLATION` và `CONTEXTUAL_TERM_VIOLATION` bỏ vì cần dữ liệu từng câu (đã bỏ CI10). Các mục ADDRESS / CONTEXTUAL bên dưới không làm.
+> Spec: §13, §26, §30.4, §30.6. Phụ thuộc: CI11 (xưng hô, ngữ cảnh), CI05 (fixed term), **D5**. Size: M.
+> D4 đổi (2026-10-07): CI10, CI11 làm lại nên 3 mã lỗi trở lại phạm vi. Nếu số đo CI11 vẫn thấp (người nói sai), `ADDRESS_RULE_VIOLATION` và `CONTEXTUAL_TERM_VIOLATION` sẽ báo sai nhiều: đo tỉ lệ báo sai trước khi giữ.
 > Chỉ làm khi sau CI09 còn vi phạm thuật ngữ cố định đáng kể (memory: lỗi hành vi LLM thì siết prompt trước, validator sau).
 
-**Làm gì:** sau khi dịch, kiểm thêm 1 lỗi: `FIXED_TERM_VIOLATION` (hai mã còn lại bỏ, D4 = c). Câu vi phạm đi vào vòng retry hiện có, chỉ gửi lại câu đó.
+**Làm gì:** sau khi dịch, kiểm thêm 3 lỗi: `FIXED_TERM_VIOLATION`, `ADDRESS_RULE_VIOLATION`, `CONTEXTUAL_TERM_VIOLATION`. Câu vi phạm đi vào vòng retry hiện có, chỉ gửi lại câu đó.
 
 **Đạt được gì:** tên / xưng hô sai chắc chắn (theo KB có confidence cao) được gửi lại sửa, không lọt vào bản dịch.
 

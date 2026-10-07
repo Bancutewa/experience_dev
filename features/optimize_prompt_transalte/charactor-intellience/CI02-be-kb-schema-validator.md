@@ -29,7 +29,7 @@
 - [x] Trường ngoài schema → bỏ.
 
 ## Không làm
-- Chưa có `contextual_terms` (CI09) và `segment_semantics` (đã bỏ, D4 = c).
+- Chưa có `contextual_terms` (CI09) và `segment_semantics` (CI10).
 - Không gọi LLM, không đụng DB, không sửa `translator.py`.
 
 ## Test (`backend/tests/test_translation_knowledge.py`)
