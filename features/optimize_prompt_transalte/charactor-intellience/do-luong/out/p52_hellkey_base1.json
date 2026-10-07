@@ -1,0 +1,5180 @@
+{
+ "meta": {
+  "transcript": "p52_hellkey",
+  "tag": "base1",
+  "style": "default",
+  "segments": 1014,
+  "total_seconds": 96.4,
+  "llm_calls": 7,
+  "extract_calls": 1,
+  "extract_seconds": 6.3,
+  "extract_tokens_est": 13068,
+  "translate_prompt_tokens_avg": 6096,
+  "has_global_context": true,
+  "glossary_entries": 8,
+  "failed": 0
+ },
+ "calls": [
+  {
+   "kind": "extract",
+   "seconds": 6.34,
+   "prompt_tokens_est": 12529,
+   "output_tokens_est": 539
+  },
+  {
+   "kind": "translate",
+   "seconds": 16.73,
+   "prompt_tokens_est": 6285,
+   "output_tokens_est": 5481
+  },
+  {
+   "kind": "translate",
+   "seconds": 15.86,
+   "prompt_tokens_est": 6487,
+   "output_tokens_est": 5489
+  },
+  {
+   "kind": "translate",
+   "seconds": 16.38,
+   "prompt_tokens_est": 6538,
+   "output_tokens_est": 5619
+  },
+  {
+   "kind": "translate",
+   "seconds": 16.88,
+   "prompt_tokens_est": 6975,
+   "output_tokens_est": 5594
+  },
+  {
+   "kind": "translate",
+   "seconds": 15.77,
+   "prompt_tokens_est": 6504,
+   "output_tokens_est": 5603
+  },
+  {
+   "kind": "translate",
+   "seconds": 8.42,
+   "prompt_tokens_est": 3789,
+   "output_tokens_est": 2432
+  }
+ ],
+ "global_context": {
+  "summary": "Thánh Cơ cùng các đồng minh địa ngục bước vào giai đoạn giữa của trò chơi tử thần do địa ngục chủ Lucifer khởi xướng. Để sinh tồn, họ phải liên minh, điều tra lẫn nhau, tận dụng quy tắc tội danh để tống cổ các đối thủ khác xuống địa ngục. Hết kẻ thù này đến kẻ thù khác bị loại bỏ, nhưng những mối nguy hiểm mới, những cuộc thanh toán đẫm máu từ các thế lực tội phạm và những âm mưu phản bội ngầm vẫn tiếp tục chực chờ.",
+  "glossary": [
+   {
+    "src": "圣姬",
+    "am": "thánh cơ",
+    "target": "Thánh Cơ"
+   },
+   {
+    "src": "巴罕木客",
+    "am": "ba hãn mộc khách",
+    "target": "Baha Muke"
+   },
+   {
+    "src": "徐明采",
+    "am": "từ minh thải",
+    "target": "Từ Minh Thái"
+   },
+   {
+    "src": "李尚实",
+    "am": "lý thượng thật",
+    "target": "Lý Thượng Thực"
+   },
+   {
+    "src": "柳能涵",
+    "am": "liễu năng hàm",
+    "target": "Liễu Năng Hàm"
+   },
+   {
+    "src": "蔡武珍",
+    "am": "thái võ trân",
+    "target": "Thái Võ Trân"
+   },
+   {
+    "src": "加加卡",
+    "am": "gia gia tạp",
+    "target": "Gaga Card"
+   },
+   {
+    "src": "全人汉",
+    "am": "toàn nhân hán",
+    "target": "Toàn Nhân Hán"
+   }
+  ],
+  "tone_and_pronouns": "Characters: Thánh Cơ (nam, học sinh trung học, trầm mặc, mưu mô); Baha Muke (ác ma, đồng hành cùng Thánh Cơ); Từ Minh Thái (nữ, thông minh, đồng minh của Thánh Cơ); Lý Thượng Thực (nam, cảnh sát, đồng minh của Thánh Cơ); Liễu Năng Hàm (nam, tài phiệt, đối thủ; Thái Võ Trân (nữ, thủ lĩnh băng đảng, đối thủ).\nAddress: Thánh Cơ: calls themself tôi, calls Baha Muke mày; Thánh Cơ: calls themself tôi, calls Từ Minh Thái cậu; Thánh Cơ: calls themself tôi, calls Lý Thượng Thực anh; Thánh Cơ: calls themself tôi, calls Liễu Năng Hàm anh."
+ },
+ "failed": [],
+ "rows": [
+  {
+   "id": 1,
+   "src": "首尔上空金线十二柄死亡钥匙",
+   "text": "Bầu trời Seoul xuất hiện 12 chìa khóa tử thần màu vàng kim"
+  },
+  {
+   "id": 2,
+   "src": "得到它的人即可亲手创造地狱",
+   "text": "Kẻ nào có được nó có thể tự tay tạo ra địa ngục"
+  },
+  {
+   "id": 3,
+   "src": "十二高的恶魔各自选中看好的人类",
+   "text": "Những ác ma của trường trung học số 12 đã chọn ra những con người mà họ ưng ý"
+  },
+  {
+   "id": 4,
+   "src": "地狐才能由罪名赋予",
+   "text": "Chỉ có thể ban tội danh thông qua chìa khóa địa ngục"
+  },
+  {
+   "id": 5,
+   "src": "反足触发条件便可以将对方打入地狑",
+   "text": "Kích hoạt điều kiện tương ứng là có thể đày đối phương xuống địa ngục"
+  },
+  {
+   "id": 6,
+   "src": "创作者要在隐藏身份与全能的同时",
+   "text": "Người sáng tạo vừa phải che giấu thân phận và sự toàn năng"
+  },
+  {
+   "id": 7,
+   "src": "窥探对手的罪命规则",
+   "text": "vừa phải dò xét quy tắc tội danh của đối thủ"
+  },
+  {
+   "id": 8,
+   "src": "绞尽脑池先一步将对手拖进深渊",
+   "text": "vắt óc kéo đối thủ xuống vực sâu trước một bước"
+  },
+  {
+   "id": 9,
+   "src": "唯有活到最后的地狭",
+   "text": "Chỉ có kẻ sống sót đến cuối cùng"
+  },
+  {
+   "id": 10,
+   "src": "才能得到地狍之主路西法的认可",
+   "text": "mới có được sự công nhận của chúa tể địa ngục Lucifer"
+  },
+  {
+   "id": 11,
+   "src": "恶模巴罕木客选重高中生宅男圣姬",
+   "text": "Ác ma Baha Muke đã chọn nam sinh otaku Thánh Cơ"
+  },
+  {
+   "id": 12,
+   "src": "这位我的世界地图创建高手分享了资源",
+   "text": "Cao thủ tạo bản đồ Minecraft này đã chia sẻ tài nguyên"
+  },
+  {
+   "id": 13,
+   "src": "而她给自己建造的地狱命名为",
+   "text": "Và địa ngục mà cậu tự xây dựng cho mình có tên là"
+  },
+  {
+   "id": 14,
+   "src": "被判地狑",
+   "text": "Địa ngục Phản bội"
+  },
+  {
+   "id": 15,
+   "src": "是要亲手让所有背叛之人承受永世折磨",
+   "text": "Chính là muốn tự tay bắt tất cả kẻ phản bội chịu đựng sự tra tấn vĩnh viễn"
+  },
+  {
+   "id": 16,
+   "src": "首先是为金钱害妈妈",
+   "text": "Đầu tiên là kẻ vì tiền mà hãm hại mẹ"
+  },
+  {
+   "id": 17,
+   "src": "被赶走了狐狸精",
+   "text": "kẻ tiểu tam đã bị đuổi đi"
+  },
+  {
+   "id": 18,
+   "src": "巴罕木客提醒",
+   "text": "Baha Muke nhắc nhở"
+  },
+  {
+   "id": 19,
+   "src": "只有犯了背参之罪的人",
+   "text": "chỉ những kẻ phạm tội phản bội"
+  },
+  {
+   "id": 20,
+   "src": "才能被囚禁到地狭",
+   "text": "mới có thể bị giam cầm vào địa ngục"
+  },
+  {
+   "id": 21,
+   "src": "死亡钥匙感应到罪责",
+   "text": "Chìa khóa tử thần cảm nhận được tội lỗi"
+  },
+  {
+   "id": 22,
+   "src": "才能打开地狒之门",
+   "text": "thì mới có thể mở cửa địa ngục"
+  },
+  {
+   "id": 23,
+   "src": "将范围内的罪人拉进地�",
+   "text": "kéo những kẻ tội đồ trong phạm vi xuống địa ngục"
+  },
+  {
+   "id": 24,
+   "src": "一辈子",
+   "text": "vĩnh viễn"
+  },
+  {
+   "id": 25,
+   "src": "可圣姬突然这么做实在惹人怀疑",
+   "text": "Nhưng hành động đột ngột này của Thánh Cơ thực sự khiến người ta nghi ngờ"
+  },
+  {
+   "id": 26,
+   "src": "狐狸精质问他",
+   "text": "Tiểu tam chất vấn cậu"
+  },
+  {
+   "id": 27,
+   "src": "为什么要这么做",
+   "text": "tại sao lại làm như vậy"
+  },
+  {
+   "id": 28,
+   "src": "斗大的泪珠滚落在地",
+   "text": "Những giọt nước mắt to bằng hạt đậu lăn xuống đất"
+  },
+  {
+   "id": 29,
+   "src": "圣姬痛哭道",
+   "text": "Thánh Cơ khóc lóc nói"
+  },
+  {
+   "id": 30,
+   "src": "只要阿姨您离开",
+   "text": "chỉ cần dì rời đi"
+  },
+  {
+   "id": 31,
+   "src": "我妈妈就能回来",
+   "text": "mẹ tôi có thể quay về"
+  },
+  {
+   "id": 32,
+   "src": "无论怎样都好",
+   "text": "Dù thế nào cũng được"
+  },
+  {
+   "id": 33,
+   "src": "拿着钱从我们的世界消失好吗",
+   "text": "cầm tiền biến khỏi thế giới của bọn tôi được chứ?"
+  },
+  {
+   "id": 34,
+   "src": "这当然是狐犁精求之不得的好事",
+   "text": "Đây tất nhiên là điều tốt mà tiểu tam mong ước từ lâu"
+  },
+  {
+   "id": 35,
+   "src": "背叛爸爸的罪名",
+   "text": "Tội danh phản bội bố"
+  },
+  {
+   "id": 36,
+   "src": "就此成立",
+   "text": "từ đó được thiết lập"
+  },
+  {
+   "id": 37,
+   "src": "收拾行李的狐丽晶",
+   "text": "Tiểu tam đang thu dọn hành lý"
+  },
+  {
+   "id": 38,
+   "src": "还在为银行卡密码是多少",
+   "text": "vẫn đang bận tâm mật khẩu thẻ ngân hàng là bao nhiêu"
+  },
+  {
+   "id": 39,
+   "src": "可在地狱里才不需要这些",
+   "text": "Nhưng ở địa ngục thì chẳng cần đến những thứ này"
+  },
+  {
+   "id": 40,
+   "src": "地狑之门出现",
+   "text": "Cửa địa ngục xuất hiện"
+  },
+  {
+   "id": 41,
+   "src": "无数征零触手缠住狐利金往里托",
+   "text": "vô số xúc tu linh hồn quấn lấy tiểu tam kéo vào trong"
+  },
+  {
+   "id": 42,
+   "src": "这里是圣基亲手创造了地狒",
+   "text": "Nơi này là địa ngục do Thánh Cơ tự tay tạo ra"
+  },
+  {
+   "id": 43,
+   "src": "两边剧场逐渐朝狐利金撵去",
+   "text": "Hai bức tường dần khép lại hướng về phía tiểu tam"
+  },
+  {
+   "id": 44,
+   "src": "直至最后完全闭合",
+   "text": "cho đến khi hoàn toàn đóng lại ở giây cuối cùng"
+  },
+  {
+   "id": 45,
+   "src": "圣基怕觉得恶心转过头去",
+   "text": "Thánh Cơ thấy ghê tởm nên quay đầu đi"
+  },
+  {
+   "id": 46,
+   "src": "巴海木客疑惑",
+   "text": "Baha Muke thắc mắc"
+  },
+  {
+   "id": 47,
+   "src": "你这是有了罪恶感吗",
+   "text": "cậu cảm thấy có tội sao?"
+  },
+  {
+   "id": 48,
+   "src": "原来是在痛快的笑啊",
+   "text": "Hóa ra là đang cười hả hê đây mà"
+  },
+  {
+   "id": 49,
+   "src": "为了寻找下一个背叛者",
+   "text": "Để tìm kiếm kẻ phản bội tiếp theo"
+  },
+  {
+   "id": 50,
+   "src": "圣姬毫不犹豫重返校园",
+   "text": "Thánh Cơ không do dự quay lại trường học"
+  },
+  {
+   "id": 51,
+   "src": "有囚犯的悲鸣才能算是地狱",
+   "text": "Phải có tiếng kêu thảm thiết của tù nhân mới có thể gọi là địa ngục"
+  },
+  {
+   "id": 52,
+   "src": "肖爸一伙人常年霸凌着圣记",
+   "text": "Bọn đám người Xiao Ba năm lần bảy lượt bạo lực học đường Thánh Cơ"
+  },
+  {
+   "id": 53,
+   "src": "就连他从小最好的朋友",
+   "text": "Ngay cả người bạn thân nhất từ nhỏ của cậu ta"
+  },
+  {
+   "id": 54,
+   "src": "金城坏",
+   "text": "là Kim Thành Hoài"
+  },
+  {
+   "id": 55,
+   "src": "为了不被视为蠢货",
+   "text": "vì để không bị coi là đồ ngốc"
+  },
+  {
+   "id": 56,
+   "src": "也跟着肖爸爸一起欺负圣机",
+   "text": "cũng hùa theo Xiao Ba bắt nạt Thánh Cơ"
+  },
+  {
+   "id": 57,
+   "src": "才敢反效果然又被堵在厕所",
+   "text": "Thánh Cơ lại một lần nữa bị chặn ở trong nhà vệ sinh"
+  },
+  {
+   "id": 58,
+   "src": "在教训的圣基没有还手",
+   "text": "Bị dạy dỗ nhưng Thánh Cơ không hề đánh trả"
+  },
+  {
+   "id": 59,
+   "src": "双方本就不是互相信任关系",
+   "text": "Cả hai vốn không phải mối quan hệ tin tưởng lẫn nhau"
+  },
+  {
+   "id": 60,
+   "src": "背叛之罪当然无法轻易成立",
+   "text": "tội danh phản bội đương nhiên không thể dễ dàng thiết lập"
+  },
+  {
+   "id": 61,
+   "src": "但人类一直以来都擅长使用道具",
+   "text": "Nhưng con người từ trước đến nay vẫn giỏi sử dụng công cụ"
+  },
+  {
+   "id": 62,
+   "src": "并以此捕食比自身大几倍的野兽",
+   "text": "và nhờ đó săn bắt những dã thú lớn hơn mình mấy lần"
+  },
+  {
+   "id": 63,
+   "src": "圣机直接掏出500万作为定金",
+   "text": "Thánh Cơ trực tiếp móc ra 5 triệu làm tiền cọc"
+  },
+  {
+   "id": 64,
+   "src": "只要肖爸一起教讯金城坏",
+   "text": "Chỉ cần Xiao Ba chịu dạy dỗ Kim Thành Hoài cùng cậu"
+  },
+  {
+   "id": 65,
+   "src": "钱不是问题",
+   "text": "tiền bạc không thành vấn đề"
+  },
+  {
+   "id": 66,
+   "src": "陷阱已就绪",
+   "text": "Bẫy đã giăng sẵn"
+  },
+  {
+   "id": 67,
+   "src": "狩猎时间到了",
+   "text": "thời gian săn mồi đã đến"
+  },
+  {
+   "id": 68,
+   "src": "肖爸爸才不会管狗腿子死活",
+   "text": "Xiao Ba sẽ chẳng thèm quan tâm sống chết của tên đàn em"
+  },
+  {
+   "id": 69,
+   "src": "金城话愤怒质问",
+   "text": "Kim Thành Hoài tức giận chất vấn"
+  },
+  {
+   "id": 70,
+   "src": "圣姬为什么这样对待朋友",
+   "text": "tại sao Thánh Cơ lại đối xử với bạn bè như vậy"
+  },
+  {
+   "id": 71,
+   "src": "得到的回答却只有诡异微笑",
+   "text": "Nhưng câu trả lời nhận được chỉ là nụ cười quỷ dị"
+  },
+  {
+   "id": 72,
+   "src": "死亡之时出现反应",
+   "text": "Chìa khóa tử thần xuất hiện phản ứng"
+  },
+  {
+   "id": 73,
+   "src": "因为肖父被判了金城昏",
+   "text": "vì bố của Xiao Ba bị phán tội"
+  },
+  {
+   "id": 74,
+   "src": "像他们这种垃圾才是真正的恶魔",
+   "text": "Những tên rác rưởi như chúng mới chính là ác ma thực thụ"
+  },
+  {
+   "id": 75,
+   "src": "地狱是适合垃围的甜蜜小屋",
+   "text": "Địa ngục chính là ngôi nhà ngọt ngào dành cho rác rưởi"
+  },
+  {
+   "id": 76,
+   "src": "目睹一切金城幻",
+   "text": "Chứng kiến tất cả Kim Thành Hoài"
+  },
+  {
+   "id": 77,
+   "src": "惊恐不已",
+   "text": "vô cùng hoảng sợ"
+  },
+  {
+   "id": 78,
+   "src": "圣机直接告诉他",
+   "text": "Thánh Cơ thẳng thừng nói với hắn"
+  },
+  {
+   "id": 79,
+   "src": "这是开启地狐之门的钥匙",
+   "text": "đây là chiếc chìa khóa mở cửa địa ngục"
+  },
+  {
+   "id": 80,
+   "src": "演员曾是最好的朋友",
+   "text": "Cả hai từng là bạn thân nhất"
+  },
+  {
+   "id": 81,
+   "src": "虽然不知道金城坏是怎么想的",
+   "text": "Dù không biết Kim Thành Hoài nghĩ gì"
+  },
+  {
+   "id": 82,
+   "src": "但圣基依然把她当朋友",
+   "text": "nhưng Thánh Cơ vẫn coi cô ấy là bạn"
+  },
+  {
+   "id": 83,
+   "src": "往后就慢慢恢复关系吧",
+   "text": "Sau này từ từ khôi phục lại mối quan hệ nhé"
+  },
+  {
+   "id": 84,
+   "src": "说完圣姬静止离开厕所",
+   "text": "Nói xong Thánh Cơ thản nhiên rời khỏi nhà vệ sinh"
+  },
+  {
+   "id": 85,
+   "src": "手中的钧匙却悄然滑落",
+   "text": "Chìa khóa trong tay lại lặng lẽ rơi xuống"
+  },
+  {
+   "id": 86,
+   "src": "金城昏立刻朝它扑去",
+   "text": "Kim Thành Hoài lập tức lao về phía nó"
+  },
+  {
+   "id": 87,
+   "src": "微微得到了死亡知识",
+   "text": "thoáng nhận được tri thức tử thần"
+  },
+  {
+   "id": 88,
+   "src": "可张开手却发现",
+   "text": "Nhưng xòe tay ra thì phát hiện"
+  },
+  {
+   "id": 89,
+   "src": "抓到的只是普通钥石",
+   "text": "thứ chộp được chỉ là một hòn đá bình thường"
+  },
+  {
+   "id": 90,
+   "src": "背叛之罪就此成立",
+   "text": "Tội danh phản bội từ đó được thiết lập"
+  },
+  {
+   "id": 91,
+   "src": "惨照过后一切重归死计",
+   "text": "Sau cảnh tượng thảm khốc mọi thứ trở lại tĩnh mịch"
+  },
+  {
+   "id": 92,
+   "src": "地狱依旧朗朗千千",
+   "text": "Địa ngục vẫn vắng vẻ yên tĩnh"
+  },
+  {
+   "id": 93,
+   "src": "圣基得快点让它热闹起来",
+   "text": "Thánh Cơ phải nhanh chóng làm cho nó trở nên náo nhiệt hơn"
+  },
+  {
+   "id": 94,
+   "src": "下一个目标是垃圾爸爸",
+   "text": "Mục tiêu tiếp theo là người bố rác rưởi"
+  },
+  {
+   "id": 95,
+   "src": "他和笑爸一样",
+   "text": "Ông ta cũng giống như Xiao Ba"
+  },
+  {
+   "id": 96,
+   "src": "跟圣机没有任何信任可言",
+   "text": "không hề có chút lòng tin nào với Thánh Cơ"
+  },
+  {
+   "id": 97,
+   "src": "用钱这招也行不通",
+   "text": "Dùng tiền chiêu này cũng không có tác dụng"
+  },
+  {
+   "id": 98,
+   "src": "父亲毫不留情抛弃妈妈",
+   "text": "Người bố nhẫn tâm vứt bỏ mẹ"
+  },
+  {
+   "id": 99,
+   "src": "还残忍对待自己的亲生儿子",
+   "text": "lại còn đối xử tàn nhẫn với chính con ruột của mình"
+  },
+  {
+   "id": 100,
+   "src": "这次圣积没打算设陷阱",
+   "text": "Lần này Thánh Cơ không định giăng bẫy"
+  },
+  {
+   "id": 101,
+   "src": "因为爸爸",
+   "text": "vì bố"
+  },
+  {
+   "id": 102,
+   "src": "是保险支付防御率非常高的公司老板",
+   "text": "là chủ tịch công ty có tỷ lệ bồi thường bảo hiểm rất cao"
+  },
+  {
+   "id": 103,
+   "src": "职业就是专门欺骗那些按时交保际的人",
+   "text": "nghề nghiệp chính là chuyên lừa gạt những người đóng bảo hiểm định kỳ"
+  },
+  {
+   "id": 104,
+   "src": "所以她每天都在背叮别人",
+   "text": "Cho nên ngày nào ông ta cũng phản bội người khác"
+  },
+  {
+   "id": 105,
+   "src": "地狱之门自动开启",
+   "text": "Cửa địa ngục tự động mở ra"
+  },
+  {
+   "id": 106,
+   "src": "圣基希望爸爸能痛苦的离开",
+   "text": "Thánh Cơ hy vọng bố có thể rời đi trong đau khổ"
+  },
+  {
+   "id": 107,
+   "src": "巴罕木克金鸡有味",
+   "text": "Baha Muke xem vô cùng hào hứng"
+  },
+  {
+   "id": 108,
+   "src": "看着地狐中挣扎的人们",
+   "text": "nhìn những kẻ đang giãy giụa trong địa ngục"
+  },
+  {
+   "id": 109,
+   "src": "复仇已经结束",
+   "text": "Việc trả thù đã kết thúc"
+  },
+  {
+   "id": 110,
+   "src": "他很好奇圣机今后有什么打算",
+   "text": "hắn rất tò mò Thánh Cơ có dự tính gì trong thời gian tới"
+  },
+  {
+   "id": 111,
+   "src": "是想将这世上所有的背叛者都定罪吗",
+   "text": "có phải muốn kết tội tất cả những kẻ phản bội trên thế giới này không?"
+  },
+  {
+   "id": 112,
+   "src": "可圣吉却主动来到警察局报案",
+   "text": "Nhưng Thánh Cơ lại chủ động đến đồn cảnh sát báo án"
+  },
+  {
+   "id": 113,
+   "src": "毕竟同一区域短时间内失踪了这么多人",
+   "text": "Dẫu sao trong một thời gian ngắn mà cùng một khu vực lại mất tích nhiều người như vậy"
+  },
+  {
+   "id": 114,
+   "src": "而和所有失踠者",
+   "text": "mà người duy nhất từng tiếp xúc"
+  },
+  {
+   "id": 115,
+   "src": "有过接触的就只有圣姬",
+   "text": "với tất cả những kẻ mất tích lại chỉ có Thánh Cơ"
+  },
+  {
+   "id": 116,
+   "src": "主动走进警察组",
+   "text": "Chủ động bước vào đồn cảnh sát"
+  },
+  {
+   "id": 117,
+   "src": "才能扰乱警方的调查",
+   "text": "mới có thể làm rối loạn cuộc điều tra của cảnh sát"
+  },
+  {
+   "id": 118,
+   "src": "而圣季之所以敢这么肆无忌惮的行事",
+   "text": "Và sở dĩ Thánh Cơ dám hành động càn quấy như vậy"
+  },
+  {
+   "id": 119,
+   "src": "就是因为不管失踩者",
+   "text": "là vì bất kể những kẻ mất tích"
+  },
+  {
+   "id": 120,
+   "src": "是否和他有过接触",
+   "text": "có từng tiếp xúc với cậu ta hay không"
+  },
+  {
+   "id": 121,
+   "src": "警察都不会有任何证据",
+   "text": "cảnh sát cũng sẽ không có bất kỳ bằng chứng nào"
+  },
+  {
+   "id": 122,
+   "src": "并没有人看到过她打开地狱之门",
+   "text": "Chẳng có ai từng nhìn thấy cậu ta mở cửa địa ngục"
+  },
+  {
+   "id": 123,
+   "src": "当然也无法找到尸体和凶器",
+   "text": "tự nhiên cũng không thể tìm thấy thi thể và hung khí"
+  },
+  {
+   "id": 124,
+   "src": "警察不可能这么简单就将它逮捕",
+   "text": "Cảnh sát không thể đơn giản bắt giữ cậu ta như vậy được"
+  },
+  {
+   "id": 125,
+   "src": "请警李尚实让手架关掉调查室的麦克风",
+   "text": "Cậu bảo cảnh sát Lý Thượng Thực bảo tay chân tắt micro phòng thẩm vấn đi"
+  },
+  {
+   "id": 126,
+   "src": "还要单独跟圣基聊两句",
+   "text": "còn muốn nói chuyện riêng với Thánh Cơ hai câu"
+  },
+  {
+   "id": 127,
+   "src": "李尝时相信圣机",
+   "text": "Lý Thượng Thực tin Thánh Cơ"
+  },
+  {
+   "id": 128,
+   "src": "没有伤及失踪者的性命",
+   "text": "không hại tính mạng những kẻ mất tích"
+  },
+  {
+   "id": 129,
+   "src": "因为你把他们送进了地狐",
+   "text": "vì cậu đã đưa họ vào địa ngục"
+  },
+  {
+   "id": 130,
+   "src": "李上石同样是地狈工程师",
+   "text": "Lý Thượng Thực cũng là một kỹ sư địa ngục"
+  },
+  {
+   "id": 131,
+   "src": "圣吉立刻握住死亡之使",
+   "text": "Thánh Cơ lập tức nắm lấy sứ giả tử thần"
+  },
+  {
+   "id": 132,
+   "src": "飞速思索能让对方犯背叛之罪的办法",
+   "text": "nhanh chóng suy nghĩ cách khiến đối phương phạm tội phản bội"
+  },
+  {
+   "id": 133,
+   "src": "双方恶魔同时出现",
+   "text": "Ác ma của cả hai bên đồng thời xuất hiện"
+  },
+  {
+   "id": 134,
+   "src": "恶魔家部门警告圣基收起敌意",
+   "text": "Ác ma bên Lý Thượng Thực cảnh cáo Thánh Cơ thu lại địch ý"
+  },
+  {
+   "id": 135,
+   "src": "因为游戏还没开始",
+   "text": "vì trò chơi vẫn chưa bắt đầu"
+  },
+  {
+   "id": 136,
+   "src": "12名地狱建造者",
+   "text": "Trò chơi tử thần chọn ra một kẻ ưu tú nhất"
+  },
+  {
+   "id": 137,
+   "src": "选出一名最优者的死亡游剧即将开始",
+   "text": "trong 12 người xây dựng địa ngục sắp bắt đầu rồi"
+  },
+  {
+   "id": 138,
+   "src": "这里不适合动手",
+   "text": "Nơi này không thích hợp ra tay"
+  },
+  {
+   "id": 139,
+   "src": "大家都是使用相同手法的步伐分子",
+   "text": "Mọi người đều là những kẻ phá hoại dùng chung thủ pháp"
+  },
+  {
+   "id": 140,
+   "src": "在可能会变成长期对峙的生存游击中",
+   "text": "Trong cuộc chiến sinh tồn có thể kéo dài thành đối đầu lâu dài"
+  },
+  {
+   "id": 141,
+   "src": "一开始就消耗太多力气可不是好事",
+   "text": "ngay từ đầu đã tiêu tốn quá nhiều sức lực thì không phải chuyện hay"
+  },
+  {
+   "id": 142,
+   "src": "李尚实的罪名比任何地狈都好用",
+   "text": "Tội danh của Lý Thượng Thực dễ dùng hơn bất kỳ địa ngục nào"
+  },
+  {
+   "id": 143,
+   "src": "拉圣机当猎犬",
+   "text": "Kéo Thánh Cơ làm chó săn"
+  },
+  {
+   "id": 144,
+   "src": "等没用了再吃掉也不迟",
+   "text": "đợi hết giá trị lợi dụng rồi ăn thịt cũng không muộn"
+  },
+  {
+   "id": 145,
+   "src": "只有他活到最后才能实现正义社会",
+   "text": "Chỉ có cậu ta sống đến cuối cùng mới có thể thực hiện xã hội công chính"
+  },
+  {
+   "id": 146,
+   "src": "恶模不能使用路西法赋予全能",
+   "text": "Ác ma không thể sử dụng sự toàn năng mà Lucifer ban cho"
+  },
+  {
+   "id": 147,
+   "src": "但可以用自身能力帮助人类",
+   "text": "nhưng có thể dùng năng lực của bản thân để giúp đỡ con người"
+  },
+  {
+   "id": 148,
+   "src": "不管用什么卑鄙握车的手段都无所谓",
+   "text": "Dù dùng thủ đoạn đê hèn nào đi nữa cũng không sao"
+  },
+  {
+   "id": 149,
+   "src": "只要能把对方囚禁到自己地狱即可",
+   "text": "chỉ cần có thể giam cầm đối phương vào địa ngục của mình là được"
+  },
+  {
+   "id": 150,
+   "src": "最终恶魔也只能存活一个",
+   "text": "Cuối cùng ác ma cũng chỉ có thể sống sót một kẻ"
+  },
+  {
+   "id": 151,
+   "src": "其余全部消亡",
+   "text": "tất cả những kẻ còn lại đều sẽ diệt vong"
+  },
+  {
+   "id": 152,
+   "src": "圣基并不关心巴罕木克死活",
+   "text": "Thánh Cơ không quan tâm sống chết của Baha Muke"
+  },
+  {
+   "id": 153,
+   "src": "他想知道如果自己的地狀消失",
+   "text": "Cậu muốn biết nếu địa ngục của mình biến mất"
+  },
+  {
+   "id": 154,
+   "src": "里面的人会怎样",
+   "text": "thì những người bên trong sẽ thế nào"
+  },
+  {
+   "id": 155,
+   "src": "巴海木客回答",
+   "text": "Baha Muke trả lời"
+  },
+  {
+   "id": 156,
+   "src": "当然是和地狐一起消失",
+   "text": "tất nhiên là sẽ biến mất cùng với địa ngục"
+  },
+  {
+   "id": 157,
+   "src": "那么圣机就不能轻易放弃",
+   "text": "Vậy thì Thánh Cơ không thể dễ dàng bỏ cuộc"
+  },
+  {
+   "id": 158,
+   "src": "决不能让关在里面的家伙轻松解脱",
+   "text": "tuyệt đối không thể để những kẻ bị nhốt bên trong được giải thoát dễ dàng"
+  },
+  {
+   "id": 159,
+   "src": "巴海牧客很欣赏这种理念",
+   "text": "Baha Muke rất đánh giá cao quan điểm này"
+  },
+  {
+   "id": 160,
+   "src": "握手达成合作的他们不知道",
+   "text": "Bắt tay đạt được hợp tác nhưng họ không biết rằng"
+  },
+  {
+   "id": 161,
+   "src": "这一切都是正在被监视",
+   "text": "tất cả những chuyện này đang bị giám sát"
+  },
+  {
+   "id": 162,
+   "src": "地独拥有者徐明采找到了第一个目标",
+   "text": "Chủ nhân địa ngục Từ Minh Thái đã tìm thấy mục tiêu đầu tiên"
+  },
+  {
+   "id": 163,
+   "src": "首先圣机要知道巴海牧客有什么能力",
+   "text": "Trước tiên Thánh Cơ phải biết Baha Muke có năng lực gì"
+  },
+  {
+   "id": 164,
+   "src": "除了路西法赋予恶魔们的全能",
+   "text": "Ngoài sự toàn năng mà Lucifer ban cho các ác ma"
+  },
+  {
+   "id": 165,
+   "src": "每个恶模都拥有一种天生库有能力",
+   "text": "mỗi ác ma đều sở hữu một năng lực bẩm sinh"
+  },
+  {
+   "id": 166,
+   "src": "这并不是单纯地猜罪名游戏",
+   "text": "Đây không đơn thuần là trò chơi đoán tội danh"
+  },
+  {
+   "id": 167,
+   "src": "巴海木克的能力是感知死亡",
+   "text": "Năng lực của Baha Muke là cảm nhận cái chết"
+  },
+  {
+   "id": 168,
+   "src": "就在这时 圣基的屋门被敲响",
+   "text": "Đúng lúc này cửa phòng Thánh Cơ vang lên tiếng gõ"
+  },
+  {
+   "id": 169,
+   "src": "对讲机中出现一个女孩身影",
+   "text": "Trên bộ đàm xuất hiện bóng dáng của một cô gái"
+  },
+  {
+   "id": 170,
+   "src": "还不等圣击反应过来",
+   "text": "Còn chưa để Thánh Cơ phản ứng lại"
+  },
+  {
+   "id": 171,
+   "src": "他直接脱下衣服",
+   "text": "cậu ta liền cởi quần áo ra"
+  },
+  {
+   "id": 172,
+   "src": "圣肌立刻关闭对讲機",
+   "text": "Thánh Cơ lập tức tắt bộ đàm"
+  },
+  {
+   "id": 173,
+   "src": "巴海目客闻到了死云的味道",
+   "text": "Baha Muke ngửi thấy mùi vị của cái chết"
+  },
+  {
+   "id": 174,
+   "src": "对方是地狱使用者",
+   "text": "Đối phương là người sử dụng địa ngục"
+  },
+  {
+   "id": 175,
+   "src": "徐明采的死争池出现反映",
+   "text": "Chìa khóa tử thần của Từ Minh Thái xuất hiện phản ứng"
+  },
+  {
+   "id": 176,
+   "src": "刚才短暂的眼神接触就是偷窥罪成立",
+   "text": "Ánh mắt tiếp xúc ngắn ngủi ban nãy chính là tội danh rình mò được thiết lập"
+  },
+  {
+   "id": 177,
+   "src": "接下来徐明采只要把这扇碍事的门砸掉",
+   "text": "Tiếp theo Từ Minh Thái chỉ cần đập nát cánh cửa vướng víu này"
+  },
+  {
+   "id": 178,
+   "src": "就可以把圣机扔进地狱",
+   "text": "là có thể ném Thánh Cơ xuống địa ngục"
+  },
+  {
+   "id": 179,
+   "src": "又摩萨迪乌斯兴奋着卫西鼓掌",
+   "text": "Ác ma Madius đang hào hứng vỗ tay cổ vũ"
+  },
+  {
+   "id": 180,
+   "src": "他的观测能力是最大功臣",
+   "text": "Năng lực quan sát của hắn là công thần lớn nhất"
+  },
+  {
+   "id": 181,
+   "src": "听着战尔玉龙的砸门声",
+   "text": "Lắng nghe tiếng đập cửa của Từ Minh Thái"
+  },
+  {
+   "id": 182,
+   "src": "圣基不眠感到错愕",
+   "text": "Thánh Cơ không khỏi cảm thấy ngỡ ngàng"
+  },
+  {
+   "id": 183,
+   "src": "对方敢这么大胆说明已经具备启动钥匙的条件",
+   "text": "Đối phương dám làm liều như vậy chứng tỏ đã có đủ điều kiện kích hoạt chìa khóa"
+  },
+  {
+   "id": 184,
+   "src": "只是在队长机中绊录了一个部位居然就可以定罪",
+   "text": "Chỉ vì rình mò một bộ phận qua màn hình mà đã có thể kết tội"
+  },
+  {
+   "id": 185,
+   "src": "圣级判断罪名应该是偷亏",
+   "text": "Thánh Cơ phán đoán tội danh nên là rình mò"
+  },
+  {
+   "id": 186,
+   "src": "再不知道对方是地狑使用者的情况下被骗",
+   "text": "Bị lừa khi không biết đối phương là người sử dụng địa ngục"
+  },
+  {
+   "id": 187,
+   "src": "圣基问巴罕木克这还不足以构成背叛呢",
+   "text": "Thánh Cơ hỏi Baha Muke điều này vẫn chưa đủ cấu thành tội phản bội sao?"
+  },
+  {
+   "id": 188,
+   "src": "巴网木克说明必须是对方被其信任",
+   "text": "Baha Muke giải thích bắt buộc phải là đối phương được cậu ta tin tưởng"
+  },
+  {
+   "id": 189,
+   "src": "才能成立背变之罪",
+   "text": "thì mới có thể thiết lập tội danh phản bội"
+  },
+  {
+   "id": 190,
+   "src": "地狱的标准不可能那么简单",
+   "text": "Tiêu chuẩn của địa ngục không thể đơn giản như vậy được"
+  },
+  {
+   "id": 191,
+   "src": "既然对方是因为具备启动钥匙条件",
+   "text": "Đã vì đối phương có đủ điều kiện kích hoạt chìa khóa"
+  },
+  {
+   "id": 192,
+   "src": "才这么大胆",
+   "text": "nên mới lớn mật như vậy"
+  },
+  {
+   "id": 193,
+   "src": "那么圣机要让他相信",
+   "text": "thì Thánh Cơ phải khiến hắn tin rằng"
+  },
+  {
+   "id": 194,
+   "src": "在开门那一瞬间就会死",
+   "text": "vừa mở cửa ra là sẽ chết"
+  },
+  {
+   "id": 195,
+   "src": "就在徐敏采砸烂门所想闯入时",
+   "text": "Ngay lúc Từ Minh Thái đập nát cửa muốn xông vào"
+  },
+  {
+   "id": 196,
+   "src": "圣接警告进来的话你也会掉进地狑",
+   "text": "Thánh Cơ cảnh cáo nếu bước vào thì cậu ta cũng sẽ rơi xuống địa ngục"
+  },
+  {
+   "id": 197,
+   "src": "徐明采不理解将死的她为什么",
+   "text": "Từ Minh Thái không hiểu tại sao người sắp chết như cậu ta lại"
+  },
+  {
+   "id": 198,
+   "src": "能这么冷静",
+   "text": "có thể bình tĩnh như vậy"
+  },
+  {
+   "id": 199,
+   "src": "一时间周围陷入死地",
+   "text": "Trong chốc lát bầu không khí rơi vào bế tắc"
+  },
+  {
+   "id": 200,
+   "src": "圣记明白对方上钩了",
+   "text": "Thánh Cơ hiểu rõ đối phương đã cắn câu"
+  },
+  {
+   "id": 201,
+   "src": "他直言身为宅男的自己",
+   "text": "Cậu thẳng thắn nói bản thân là một otaku"
+  },
+  {
+   "id": 202,
+   "src": "能开启的是侵犯地狱",
+   "text": "có thể mở ra địa ngục xâm phạm"
+  },
+  {
+   "id": 203,
+   "src": "这是一个再简单不过的骗术",
+   "text": "Đây là một trò lừa bịp đơn giản hết mức"
+  },
+  {
+   "id": 204,
+   "src": "徐敏采拥有能被恶魔选中的高智商",
+   "text": "Từ Minh Thái sở hữu chỉ số IQ cao được ác ma chọn trúng"
+  },
+  {
+   "id": 205,
+   "src": "自然也能推断出这个事实",
+   "text": "tự nhiên cũng có thể suy luận ra sự thật này"
+  },
+  {
+   "id": 206,
+   "src": "但就算欺诈的可能性高于99%",
+   "text": "Nhưng cho dù khả năng lừa bịp cao hơn 99%"
+  },
+  {
+   "id": 207,
+   "src": "徐明采也不敢赌那剩下的1%",
+   "text": "Từ Minh Thái cũng không dám đánh cược 1% còn lại"
+  },
+  {
+   "id": 208,
+   "src": "游戏才刚刚开始",
+   "text": "Trò chơi chỉ vừa mới bắt đầu"
+  },
+  {
+   "id": 209,
+   "src": "这时候没必要冒风险",
+   "text": "lúc này không cần thiết phải mạo hiểm"
+  },
+  {
+   "id": 210,
+   "src": "可如果这样撤退的话",
+   "text": "Nhưng nếu cứ rút lui như vậy"
+  },
+  {
+   "id": 211,
+   "src": "圣机不会在轻易上当",
+   "text": "Thánh Cơ sẽ không dễ dàng mắc lừa nữa"
+  },
+  {
+   "id": 212,
+   "src": "徐聆采的罪名还会被敌人掌握",
+   "text": "Tội danh của Từ Minh Thái còn bị đối thủ nắm thóp"
+  },
+  {
+   "id": 213,
+   "src": "这在日后很可能成为致命弱点",
+   "text": "Việc này rất có thể sẽ trở thành điểm yếu chí mạng trong tương lai"
+  },
+  {
+   "id": 214,
+   "src": "此时圣基给出双眼提议",
+   "text": "Lúc này Thánh Cơ đưa ra đề nghị"
+  },
+  {
+   "id": 215,
+   "src": "我们结盟吧",
+   "text": "Chúng ta kết minh đi"
+  },
+  {
+   "id": 216,
+   "src": "虽然最后为了活下去",
+   "text": "Dù cuối cùng vì để sống sót"
+  },
+  {
+   "id": 217,
+   "src": "总有背叛彼此的一天",
+   "text": "sẽ luôn có ngày phản bội lẫn nhau"
+  },
+  {
+   "id": 218,
+   "src": "至少在处理掉其余十人之前",
+   "text": "nhưng ít nhất trước khi xử lý xong mười kẻ còn lại"
+  },
+  {
+   "id": 219,
+   "src": "他们是可以维持同盟关系的",
+   "text": "họ có thể duy trì mối quan hệ đồng minh"
+  },
+  {
+   "id": 220,
+   "src": "徐敏采也并没有把握",
+   "text": "Từ Minh Thái cũng không nắm chắc phần thắng"
+  },
+  {
+   "id": 221,
+   "src": "独自面对实名未知的参与者",
+   "text": "khi đối đầu đơn độc với những người tham gia chưa rõ danh tính"
+  },
+  {
+   "id": 222,
+   "src": "这在他犹豫之际",
+   "text": "Ngay lúc cô ta đang do dự"
+  },
+  {
+   "id": 223,
+   "src": "圣基主动爆出自己的号码",
+   "text": "Thánh Cơ chủ động tung ra số điện thoại của mình"
+  },
+  {
+   "id": 224,
+   "src": "线上对话",
+   "text": "Trò chuyện trực tuyến"
+  },
+  {
+   "id": 225,
+   "src": "就不用担心触发侵犯罪名",
+   "text": "thì không cần lo lắng sẽ kích hoạt tội danh xâm phạm nữa"
+  },
+  {
+   "id": 226,
+   "src": "徐明采闹出很大动静",
+   "text": "Từ Minh Thái gây ra động tĩnh lớn như vậy"
+  },
+  {
+   "id": 227,
+   "src": "警察应该很快就会赶到",
+   "text": "cảnh sát chắc sẽ nhanh chóng đến nơi"
+  },
+  {
+   "id": 228,
+   "src": "现在撤退似乎就是最佳选择",
+   "text": "Bây giờ rút lui hình như chính là lựa chọn tối ưu"
+  },
+  {
+   "id": 229,
+   "src": "确认对方走远",
+   "text": "Xác nhận đối phương đã đi xa"
+  },
+  {
+   "id": 230,
+   "src": "圣机才松了口气",
+   "text": "Thánh Cơ mới thở phào nhẹ nhõm"
+  },
+  {
+   "id": 231,
+   "src": "巴海木克感知死亡能力比想象中有用",
+   "text": "Năng lực cảm nhận cái chết của Baha Muke hữu ích hơn tưởng tượng"
+  },
+  {
+   "id": 232,
+   "src": "日后也许能探索出更好的运用方法",
+   "text": "Sau này có lẽ có thể khai thác ra phương pháp vận dụng tốt hơn"
+  },
+  {
+   "id": 233,
+   "src": "当天晚上徐敏采就发来了短信",
+   "text": "Tối hôm đó Từ Minh Thái đã gửi tin nhắn tới"
+  },
+  {
+   "id": 234,
+   "src": "结盟成立",
+   "text": "Liên minh chính thức thành lập"
+  },
+  {
+   "id": 235,
+   "src": "这是意料之外的巨大收获",
+   "text": "Đây là một thu hoạch bất ngờ to lớn"
+  },
+  {
+   "id": 236,
+   "src": "至少在面对徐明采",
+   "text": "Ít nhất là khi đối mặt với Từ Minh Thái"
+  },
+  {
+   "id": 237,
+   "src": "圣机已经立于不败之地",
+   "text": "Thánh Cơ đã đứng ở vị trí bất bại"
+  },
+  {
+   "id": 238,
+   "src": "前景李尚实正利用职务之便",
+   "text": "Phía trước Lý Thượng Thực đang lợi dụng chức vụ"
+  },
+  {
+   "id": 239,
+   "src": "查找最近的失踪名单",
+   "text": "Tra cứu danh sách mất tích gần đây"
+  },
+  {
+   "id": 240,
+   "src": "以此判断其他地狱使用者的位置",
+   "text": "Qua đó phán đoán vị trí của những người dùng địa ngục khác"
+  },
+  {
+   "id": 241,
+   "src": "手下汇报有个疯女人砸烂了圣基的门",
+   "text": "Thuộc hạ báo cáo có một người phụ nữ điên đã đập phá cửa nhà Thánh Cơ"
+  },
+  {
+   "id": 242,
+   "src": "警察接到邻居的报警电话后",
+   "text": "Cảnh sát nhận được điện thoại báo án của hàng xóm xong"
+  },
+  {
+   "id": 243,
+   "src": "赶到圣機本人却说没事",
+   "text": "Đến nơi thì bản thân Thánh Cơ lại nói không có gì"
+  },
+  {
+   "id": 244,
+   "src": "那位嫌疑女人也已不见踪影",
+   "text": "Người phụ nữ khả nghi đó cũng đã biến mất tăm"
+  },
+  {
+   "id": 245,
+   "src": "以上时瞬间猜到他是地狈使用",
+   "text": "Lý Thượng Thực lập tức đoán ra cậu là người sử dụng địa ngục"
+  },
+  {
+   "id": 246,
+   "src": "圣机很好的扮演了猎犬的角色",
+   "text": "Thánh Cơ làm rất tốt vai trò của một con chó săn"
+  },
+  {
+   "id": 247,
+   "src": "李尚实下手下要来了",
+   "text": "Lý Thượng Thực đòi thuộc hạ"
+  },
+  {
+   "id": 248,
+   "src": "拍到那个女人的监控物像",
+   "text": "Đoạn phim giám sát quay được người phụ nữ đó"
+  },
+  {
+   "id": 249,
+   "src": "并下令这周派一人跟踪圣基",
+   "text": "Và ra lệnh tuần này phái một người theo dõi Thánh Cơ"
+  },
+  {
+   "id": 250,
+   "src": "与此同时死亡游戏出现了第一个淘汰者",
+   "text": "Cùng lúc đó trò chơi tử thần đã xuất hiện kẻ bị loại đầu tiên"
+  },
+  {
+   "id": 251,
+   "src": "无能大叔让恶魔朱比快点解释",
+   "text": "Gã chú vô dụng bảo ác ma Jubi giải thích mau"
+  },
+  {
+   "id": 252,
+   "src": "自己不是会犯罪的人",
+   "text": "Rằng bản thân không phải là người sẽ phạm tội"
+  },
+  {
+   "id": 253,
+   "src": "可有时存在本身就是一种罪",
+   "text": "Nhưng đôi khi sự tồn tại bản thân đã là một tội lỗi"
+  },
+  {
+   "id": 254,
+   "src": "大背头受不了无能家伙浪费氧气",
+   "text": "Gã đầu chải ngược chịu không nổi kẻ vô dụng lãng phí oxy"
+  },
+  {
+   "id": 255,
+   "src": "禁狱之门开启",
+   "text": "Cửa ngục cấm mở ra"
+  },
+  {
+   "id": 256,
+   "src": "恶模朱皮随着大叔一起消亡",
+   "text": "Ác ma Jubi cùng tiêu vong với gã chú"
+  },
+  {
+   "id": 257,
+   "src": "他告诉对方的恶谋兰多",
+   "text": "Hắn bảo ác ma Lando của đối phương"
+  },
+  {
+   "id": 258,
+   "src": "也只是运气好靠人类才赢得",
+   "text": "Cũng chỉ là gặp may nhờ con người mới thắng được"
+  },
+  {
+   "id": 259,
+   "src": "患意未落",
+   "text": "Lời chưa dứt"
+  },
+  {
+   "id": 260,
+   "src": "朱皮便被一脚踩散",
+   "text": "Jubi đã bị giẫm cho tan nát"
+  },
+  {
+   "id": 261,
+   "src": "大背头吃小真是个无能的恶魔",
+   "text": "Gã đầu chải ngược mắng quả là một ác ma vô dụng"
+  },
+  {
+   "id": 262,
+   "src": "找了一个无能的人",
+   "text": "Lại đi chọn một kẻ vô dụng"
+  },
+  {
+   "id": 263,
+   "src": "论模兰多提醒",
+   "text": "Lando liền nhắc nhở"
+  },
+  {
+   "id": 264,
+   "src": "就算这样你也不该侮辱高等恶谋的尸体",
+   "text": "Dù vậy anh cũng không nên sỉ nhục thi thể của ác ma cao cấp"
+  },
+  {
+   "id": 265,
+   "src": "大背頭却冷冷到",
+   "text": "Gã đầu chải ngược lại lạnh lùng nói"
+  },
+  {
+   "id": 266,
+   "src": "如果你不想变成这样",
+   "text": "Nếu mày không muốn biến thành thế này"
+  },
+  {
+   "id": 267,
+   "src": "就给我好好干",
+   "text": "Thì hãy làm việc cho đàng hoàng vào"
+  },
+  {
+   "id": 268,
+   "src": "只要干掉剩下的10人",
+   "text": "Chỉ cần tiêu diệt 10 người còn lại"
+  },
+  {
+   "id": 269,
+   "src": "大背就可以建造出梦中的乌托邦",
+   "text": "Gã đầu chải ngược có thể xây dựng nên một không tưởng trong mơ"
+  },
+  {
+   "id": 270,
+   "src": "接下来三天",
+   "text": "Ba ngày tiếp theo"
+  },
+  {
+   "id": 271,
+   "src": "圣机都宅在家养精蓄锐",
+   "text": "Thánh Cơ đều ở nhà dưỡng sức"
+  },
+  {
+   "id": 272,
+   "src": "死亡游戏临近半场",
+   "text": "Trò chơi tử thần sắp đến nửa chặng đường"
+  },
+  {
+   "id": 273,
+   "src": "可能就没有休息时间",
+   "text": "Có lẽ sẽ không còn thời gian nghỉ ngơi"
+  },
+  {
+   "id": 274,
+   "src": "等大家耐心消磨殆尽之后",
+   "text": "Đợi đến khi sự kiên nhẫn của mọi người mài mòn sạch sẽ"
+  },
+  {
+   "id": 275,
+   "src": "一定会出现闯祸的家伙",
+   "text": "Nhất định sẽ xuất hiện kẻ gây chuyện"
+  },
+  {
+   "id": 276,
+   "src": "毕竟总有傻瓜会认为",
+   "text": "Dù sao thì luôn có những tên ngốc cho rằng"
+  },
+  {
+   "id": 277,
+   "src": "单场战斗胜利比战争的胜力更重要",
+   "text": "Chiến thắng trong một trận đấu quan trọng hơn chiến thắng của cuộc chiến"
+  },
+  {
+   "id": 278,
+   "src": "这是徐明采打来电话",
+   "text": "Lúc này Từ Minh Thái gọi điện tới"
+  },
+  {
+   "id": 279,
+   "src": "因为发生需要一起行动的事件",
+   "text": "Vì xảy ra sự việc cần phải hành động cùng nhau"
+  },
+  {
+   "id": 280,
+   "src": "随后他传来一个视频链接",
+   "text": "Sau đó cậu ấy gửi qua một đường link video"
+  },
+  {
+   "id": 281,
+   "src": "百万粉丝主播加加卡",
+   "text": "Streamer triệu fan Gaga Card"
+  },
+  {
+   "id": 282,
+   "src": "直接在网络上曝光死亡游戏",
+   "text": "Đang trực tiếp phơi bày trò chơi tử thần trên mạng"
+  },
+  {
+   "id": 283,
+   "src": "这种暗宾不动等待别人露出破绽",
+   "text": "Kiểu ẩn mình bất động chờ người khác lộ sơ hở này"
+  },
+  {
+   "id": 284,
+   "src": "实在无聊",
+   "text": "Thật sự quá nhàm chán"
+  },
+  {
+   "id": 285,
+   "src": "加加要主动成为目标",
+   "text": "Gaga muốn chủ động trở thành mục tiêu"
+  },
+  {
+   "id": 286,
+   "src": "想拿到钥匙就来她家参加派对",
+   "text": "Muốn lấy chìa khóa thì hãy đến nhà cô ta tham gia tiệc"
+  },
+  {
+   "id": 287,
+   "src": "一直会于今晚12点至顶评论公开",
+   "text": "Địa chỉ sẽ được công khai ở bình luận ghim vào lúc 12 giờ tối nay"
+  },
+  {
+   "id": 288,
+   "src": "不过大多普通的人都以为",
+   "text": "Nhưng đại đa số người bình thường đều nghĩ"
+  },
+  {
+   "id": 289,
+   "src": "这是魏博流量的恶作剧",
+   "text": "Đây là trò đùa câu tương tác trên mạng"
+  },
+  {
+   "id": 290,
+   "src": "这是圣机掌握更多地狱信息",
+   "text": "Đối với Thánh Cơ thì đây là cơ hội nắm giữ thêm thông tin về địa ngục"
+  },
+  {
+   "id": 291,
+   "src": "顺便减少人数的机会",
+   "text": "Và nhân tiện giảm bớt số người"
+  },
+  {
+   "id": 292,
+   "src": "八海木客的无聊就到此为止了",
+   "text": "Sự nhàm chán của Baha Muke đến đây là kết thúc"
+  },
+  {
+   "id": 293,
+   "src": "圣机约徐明采在人多的咖啡厅见面",
+   "text": "Thánh Cơ hẹn Từ Minh Thái gặp ở một quán cà phê đông người"
+  },
+  {
+   "id": 294,
+   "src": "这个视频播放量很高",
+   "text": "Video này có lượt phát rất cao"
+  },
+  {
+   "id": 295,
+   "src": "至少有几个地狱使用者看过",
+   "text": "Ít nhất có vài người sử dụng địa ngục đã xem"
+  },
+  {
+   "id": 296,
+   "src": "肯定有人会为了突袭而去那里",
+   "text": "Chắc chắn sẽ có người vì muốn tập kích mà đến đó"
+  },
+  {
+   "id": 297,
+   "src": "徐敏采问圣基打算怎么办",
+   "text": "Từ Minh Thái hỏi Thánh Cơ tính làm thế nào"
+  },
+  {
+   "id": 298,
+   "src": "为加强侵犯地域真实性",
+   "text": "Để tăng tính chân thực của việc xâm phạm địa ngục"
+  },
+  {
+   "id": 299,
+   "src": "圣奇假装为难",
+   "text": "Thánh Cơ giả vờ làm khó"
+  },
+  {
+   "id": 300,
+   "src": "清单罪名在变更场所后",
+   "text": "Tội danh liệt kê sau khi thay đổi địa điểm"
+  },
+  {
+   "id": 301,
+   "src": "可能不太好用",
+   "text": "Có lẽ sẽ không dễ dùng cho lắm"
+  },
+  {
+   "id": 302,
+   "src": "但这次确实是一个获取信息的好机会",
+   "text": "Nhưng lần này quả thực là cơ hội tốt để thu thập thông tin"
+  },
+  {
+   "id": 303,
+   "src": "所以最好等那个主播公布地址再做考虑",
+   "text": "Cho nên tốt nhất nên đợi streamer đó công bố địa chỉ rồi mới tính tiếp"
+  },
+  {
+   "id": 304,
+   "src": "话一味落 圣鸡突然意惊",
+   "text": "Lời chưa dứt Thánh Cơ bỗng giật mình"
+  },
+  {
+   "id": 305,
+   "src": "因为李尚明居然也出现在这里",
+   "text": "Vì Lý Thượng Thực vậy mà cũng xuất hiện ở đây"
+  },
+  {
+   "id": 306,
+   "src": "他很好奇两个小家伙大白天聚在一起密谋什么呢",
+   "text": "Anh ta rất tò mò hai nhóc con ban ngày ban mặt tụ tập ở đây mưu tính gì chứ"
+  },
+  {
+   "id": 307,
+   "src": "圣鸡根本没注意到自己有被跟踪",
+   "text": "Thánh Cơ hoàn toàn không chú ý tới bản thân bị theo dõi"
+  },
+  {
+   "id": 308,
+   "src": "李上敏敢如此从容现身",
+   "text": "Lý Thượng Thực dám đường hoàng xuất hiện như vậy"
+  },
+  {
+   "id": 309,
+   "src": "说不定已经满足开启地狱之门的条件",
+   "text": "Nói không chừng đã thỏa mãn điều kiện mở cửa địa ngục rồi"
+  },
+  {
+   "id": 310,
+   "src": "转过头了她陈生开口停止动作",
+   "text": "Quay đầu lại anh cất tiếng bảo dừng động đậy"
+  },
+  {
+   "id": 311,
+   "src": "徐敏采和圣基的身体一顿",
+   "text": "Cơ thể Từ Minh Thái và Thánh Cơ khựng lại"
+  },
+  {
+   "id": 312,
+   "src": "从现在开始他们要是再敢动一下",
+   "text": "Từ bây giờ nếu bọn họ còn dám động đậy lần nữa"
+  },
+  {
+   "id": 313,
+   "src": "立刻就会丧命",
+   "text": "Lập tức sẽ mất mạng"
+  },
+  {
+   "id": 314,
+   "src": "地狭拥有者加加卡正在编辑地址",
+   "text": "Người sở hữu địa ngục Gaga Card đang chỉnh sửa địa chỉ"
+  },
+  {
+   "id": 315,
+   "src": "恶魔真机匠人节节巴巴询问",
+   "text": "Ác ma Trân Cơ Kiếm Nhân ấp úng hỏi"
+  },
+  {
+   "id": 316,
+   "src": "计划真的能进行下去吗",
+   "text": "Kế hoạch thực sự có thể tiến hành được sao"
+  },
+  {
+   "id": 317,
+   "src": "现在加加完全在这个局里占据主导权",
+   "text": "Bây giờ Gaga hoàn toàn chiếm chủ đạo trong ván này"
+  },
+  {
+   "id": 318,
+   "src": "附近到处都是不好的监控",
+   "text": "Xung quanh đâu đâu cũng là camera không tốt"
+  },
+  {
+   "id": 319,
+   "src": "再加上真机匠人的欺诈能力",
+   "text": "Cộng thêm năng lực lừa gạt của Trân Cơ Kiếm Nhân"
+  },
+  {
+   "id": 320,
+   "src": "死亡游戏第一次大规模活动",
+   "text": "Hoạt động quy mô lớn đầu tiên của trò chơi tử thần"
+  },
+  {
+   "id": 321,
+   "src": "加加卡攻略站准备完毕",
+   "text": "Trạm công lược Gaga Card đã chuẩn bị xong"
+  },
+  {
+   "id": 322,
+   "src": "她对厅内圣鸡想不通自己触发了什么罪名",
+   "text": "Cậu ta ở trong sảnh nghĩ mãi không ra bản thân đã vướng tội danh gì"
+  },
+  {
+   "id": 323,
+   "src": "自从宣布死�",
+   "text": "Kể từ khi tuyên bố tử"
+  },
+  {
+   "id": 324,
+   "src": "即使是再小的罪他都在尽量避免",
+   "text": "Cho dù là tội nhỏ đến đâu cậu cũng đang cố gắng tránh né"
+  },
+  {
+   "id": 325,
+   "src": "哪怕是深夜偏僻小路的红绿灯",
+   "text": "Ngay cả đèn giao thông ở con hẻm nhỏ lúc nửa đêm"
+  },
+  {
+   "id": 326,
+   "src": "都不会闯",
+   "text": "Cũng không vượt qua"
+  },
+  {
+   "id": 327,
+   "src": "上次在警察局时",
+   "text": "Lần trước ở đồn cảnh sát"
+  },
+  {
+   "id": 328,
+   "src": "李尚实钥匙是没有反应",
+   "text": "Chìa khóa của Lý Thượng Thực không có phản ứng"
+  },
+  {
+   "id": 329,
+   "src": "有可能徐敏采让钥石有了反应",
+   "text": "Có khả năng là Từ Minh Thái đã làm cho chìa khóa có phản ứng"
+  },
+  {
+   "id": 330,
+   "src": "可它也是完全摸不着头脑的表情",
+   "text": "Nhưng cậu ấy cũng mang vẻ mặt hoàn toàn không nắm bắt được gì"
+  },
+  {
+   "id": 331,
+   "src": "圣基脑海中突然浮现一种可能",
+   "text": "Trong đầu Thánh Cơ bỗng lóe lên một khả năng"
+  },
+  {
+   "id": 332,
+   "src": "随即直接起身要去咖啡厅外",
+   "text": "Lập tức đứng dậy định ra ngoài quán cà phê"
+  },
+  {
+   "id": 333,
+   "src": "李尚实立刻晨声道",
+   "text": "Lý Thượng Thực liền trầm giọng nói"
+  },
+  {
+   "id": 334,
+   "src": "海洞是想死吗",
+   "text": "Nhóc con muốn chết à"
+  },
+  {
+   "id": 335,
+   "src": "圣基却直言",
+   "text": "Thánh Cơ lại thẳng thừng nói"
+  },
+  {
+   "id": 336,
+   "src": "那只是欺骗而已对吧",
+   "text": "Đó chỉ là lừa bịp thôi phải không"
+  },
+  {
+   "id": 337,
+   "src": "你是不是把某个罪犯安插到了这家咖沟厅",
+   "text": "Anh có phải đã bố trí một tội phạm nào đó vào quán cà phê này không"
+  },
+  {
+   "id": 338,
+   "src": "只有这种假设能解释一切",
+   "text": "Chỉ có giả thiết này mới giải thích được mọi thứ"
+  },
+  {
+   "id": 339,
+   "src": "李上时从进门起就没检查过钥匙",
+   "text": "Lý Thượng Thực từ lúc bước vào chưa từng kiểm tra chìa khóa"
+  },
+  {
+   "id": 340,
+   "src": "这意味着他早知道钥石会有反应",
+   "text": "Điều này có nghĩa là anh ta sớm biết chìa khóa sẽ có phản ứng"
+  },
+  {
+   "id": 341,
+   "src": "圣机之所以如此确信",
+   "text": "Sở dĩ Thánh Cơ chắc chắn như vậy"
+  },
+  {
+   "id": 342,
+   "src": "还有一个原因",
+   "text": "Còn có một nguyên nhân nữa"
+  },
+  {
+   "id": 343,
+   "src": "旁边的男人莫名一味紧张在不断抖腿",
+   "text": "Người đàn ông bên cạnh vô cớ vô cùng căng thẳng cứ liên tục run chân"
+  },
+  {
+   "id": 344,
+   "src": "你是因为被那个刑警威胁才来到这里的吧",
+   "text": "Mày là vì bị tên cảnh sát đó uy hiếp nên mới đến đây đúng không"
+  },
+  {
+   "id": 345,
+   "src": "欺騙这种手段",
+   "text": "Thủ đoạn lừa bịp kiểu này"
+  },
+  {
+   "id": 346,
+   "src": "也得看对方是什么人",
+   "text": "Cũng phải xem đối phương là loại người gì"
+  },
+  {
+   "id": 347,
+   "src": "被识破的罪犯小声请刑警先生不要反悔",
+   "text": "Tên tội phạm bị vạch trần nhỏ giọng xin ngài cảnh sát đừng nuốt lời"
+  },
+  {
+   "id": 348,
+   "src": "随即匆忙离开此地",
+   "text": "Rồi vội vàng rời khỏi nơi này"
+  },
+  {
+   "id": 349,
+   "src": "可李尚实却突然笑了起来",
+   "text": "Nhưng Lý Thượng Thực lại bất ngờ bật cười"
+  },
+  {
+   "id": 350,
+   "src": "刚才那只不过是个测试",
+   "text": "Chuyện lúc nãy chẳng qua chỉ là một bài kiểm tra"
+  },
+  {
+   "id": 351,
+   "src": "毕竟他可不想跟猪头结盟",
+   "text": "Dù sao anh ta cũng không muốn kết minh với một kẻ ngốc"
+  },
+  {
+   "id": 352,
+   "src": "圣基愿意听李上时接下来的话",
+   "text": "Thánh Cơ sẵn sàng nghe những lời tiếp theo của Lý Thượng Thực"
+  },
+  {
+   "id": 353,
+   "src": "因为这家伙是刑绩",
+   "text": "Vì tên này là cảnh sát"
+  },
+  {
+   "id": 354,
+   "src": "刑局能以案件数据为基础推理出地狱使用者",
+   "text": "Cảnh sát có thể dựa trên cơ sở dữ liệu vụ án để suy luận ra người sử dụng địa ngục"
+  },
+  {
+   "id": 355,
+   "src": "情况允许还可以使用公权力强行拘禁或跟踪",
+   "text": "Hoàn cảnh cho phép còn có thể dùng quyền lực công để cưỡng chế giam giữ hoặc theo dõi"
+  },
+  {
+   "id": 356,
+   "src": "更只能依赖地域能力",
+   "text": "Hơn là chỉ có thể dựa dẫm vào năng lực địa ngục"
+  },
+  {
+   "id": 357,
+   "src": "这一张牌的使用人不同",
+   "text": "Một lá bài này do người sử dụng khác nhau"
+  },
+  {
+   "id": 358,
+   "src": "李上十是一开始就手握两張牌子的存在",
+   "text": "Lý Thượng Thực là sự tồn tại nắm giữ sẵn hai lá bài ngay từ đầu"
+  },
+  {
+   "id": 359,
+   "src": "用这种人结盟存在巨大价值",
+   "text": "Kết minh với kiểu người này có giá trị cực lớn"
+  },
+  {
+   "id": 360,
+   "src": "对即将到来的团战有利",
+   "text": "Có lợi cho trận chiến đồng đội sắp tới"
+  },
+  {
+   "id": 361,
+   "src": "只要他肯说出自己的罪名",
+   "text": "Chỉ cần anh ta chịu nói ra tội danh của mình"
+  },
+  {
+   "id": 362,
+   "src": "圣基就接受同盟提议",
+   "text": "Thánh Cơ sẽ chấp nhận đề nghị đồng minh"
+  },
+  {
+   "id": 363,
+   "src": "这个要求对李尚实来说太过为难",
+   "text": "Yêu cầu này quá làm khó Lý Thượng Thực"
+  },
+  {
+   "id": 364,
+   "src": "但它可以给盟友提供有用信息",
+   "text": "Nhưng cậu ta có thể cung cấp thông tin hữu ích cho đồng minh"
+  },
+  {
+   "id": 365,
+   "src": "徐林彩和圣机送进地狱的人还是各位数",
+   "text": "Số người Từ Minh Thái và Thánh Cơ đưa vào địa ngục vẫn là con số một chữ số"
+  },
+  {
+   "id": 366,
+   "src": "李上十却已经送117人下地狀",
+   "text": "Lý Thượng Thực lại đã đưa 117 người xuống địa ngục"
+  },
+  {
+   "id": 367,
+   "src": "所以她对钥匙的启动情况 距离",
+   "text": "Cho nên cậu ta đối với tình hình kích hoạt chìa khóa khoảng cách"
+  },
+  {
+   "id": 368,
+   "src": "以及一次最多能送进多少人等等",
+   "text": "Cũng như một lần tối đa có thể đưa bao nhiêu người vào v v"
+  },
+  {
+   "id": 369,
+   "src": "进行了试验",
+   "text": "Đã tiến hành thí nghiệm"
+  },
+  {
+   "id": 370,
+   "src": "她可以把这些数据交给盲友",
+   "text": "Cậu ta có thể giao những dữ liệu này cho đồng minh"
+  },
+  {
+   "id": 371,
+   "src": "条件是他们要在今晚的囤站中站在同一边",
+   "text": "Điều kiện là họ phải đứng cùng một chiến tuyến trong trận chiến đồng đội tối nay"
+  },
+  {
+   "id": 372,
+   "src": "这是个非常不错的交易",
+   "text": "Đây là một cuộc giao dịch rất tuyệt vời"
+  },
+  {
+   "id": 373,
+   "src": "家部盟疑惑",
+   "text": "Gaga Card nghi ngờ"
+  },
+  {
+   "id": 374,
+   "src": "有些重要数据已经被稍作修改",
+   "text": "Một số dữ liệu quan trọng đã được sửa đổi đôi chút"
+  },
+  {
+   "id": 375,
+   "src": "如果那两个家伙在关键时刻背叛的话",
+   "text": "Nếu hai tên đó phản bội vào thời khắc mấu chốt"
+  },
+  {
+   "id": 376,
+   "src": "李尚实就可以张开大嘴把他们吃掉",
+   "text": "Lý Thượng Thực có thể há miệng to nuốt chửng bọn chúng"
+  },
+  {
+   "id": 377,
+   "src": "地狱之主路西法开启死亡游戏",
+   "text": "Chúa tể địa ngục Lucifer khởi động trò chơi tử thần"
+  },
+  {
+   "id": 378,
+   "src": "十二大恶魔选中的人类最终只能存活一人",
+   "text": "Con người do mười hai đại ác ma lựa chọn cuối cùng chỉ có thể sống sót một người"
+  },
+  {
+   "id": 379,
+   "src": "必须搅劲脑汁先送对手下地狭",
+   "text": "Phải vắt óc suy nghĩ đưa đối thủ xuống địa ngục trước"
+  },
+  {
+   "id": 380,
+   "src": "殖民彩的追踪能力是共享最近的对手视角",
+   "text": "Năng lực theo dõi của Từ Minh Thái là chia sẻ góc nhìn của đối thủ gần nhất"
+  },
+  {
+   "id": 381,
+   "src": "每12小时可使用5分钟",
+   "text": "Mỗi 12 tiếng có thể sử dụng 5 phút"
+  },
+  {
+   "id": 382,
+   "src": "她成功追踵到的人除了圣基只有2个",
+   "text": "Người mà cô ấy theo dõi thành công ngoài Thánh Cơ ra chỉ có 2 người"
+  },
+  {
+   "id": 383,
+   "src": "1人在机场办理入境手续",
+   "text": "1 người đang làm thủ tục nhập cảnh ở sân bay"
+  },
+  {
+   "id": 384,
+   "src": "另1人 在勤胜公司会议室",
+   "text": "1 người khác ở phòng họp công ty Cần Thắng"
+  },
+  {
+   "id": 385,
+   "src": "所以它们分别是外国人和大企业高管",
+   "text": "Cho nên bọn họ lần lượt là người nước ngoài và quản lý cấp cao doanh nghiệp lớn"
+  },
+  {
+   "id": 386,
+   "src": "作为情报交换",
+   "text": "Để trao đổi tình báo"
+  },
+  {
+   "id": 387,
+   "src": "圣基也说出自己的能力是死亡感知",
+   "text": "Thánh Cơ cũng nói năng lực của mình là cảm nhận cái chết"
+  },
+  {
+   "id": 388,
+   "src": "距离死争游戏第一场团战仅剩3小时",
+   "text": "Chỉ còn cách trận chiến đồng đội đầu tiên của trò chơi tử thần 3 tiếng"
+  },
+  {
+   "id": 389,
+   "src": "圣希望盟友不会死",
+   "text": "Thánh Cơ hy vọng đồng minh sẽ không chết"
+  },
+  {
+   "id": 390,
+   "src": "他们都不想被关在地狱里的家伙轻松解脱",
+   "text": "Bọn họ đều không muốn để những kẻ bị giam trong địa ngục dễ dàng được giải thoát"
+  },
+  {
+   "id": 391,
+   "src": "徐明采的男友明明答应不让录像外传",
+   "text": "Bạn trai của Từ Minh Thái rõ ràng đã đồng ý không để lộ video ra ngoài"
+  },
+  {
+   "id": 392,
+   "src": "可转天就听到了其他同学的调笑声",
+   "text": "Nhưng sang ngày hôm sau lại nghe thấy tiếng cười cợt của các bạn học khác"
+  },
+  {
+   "id": 393,
+   "src": "因为这件事徐敏采失去了一切",
+   "text": "Vì chuyện này Từ Minh Thái đã mất đi tất cả"
+  },
+  {
+   "id": 394,
+   "src": "所以她绝不会让地域里的垃圾",
+   "text": "Cho nên cô ấy tuyệt đối sẽ không để rác rưởi trong địa ngục"
+  },
+  {
+   "id": 395,
+   "src": "轻鬆解脫",
+   "text": "Được giải thoát dễ dàng"
+  },
+  {
+   "id": 396,
+   "src": "而这个团阵中不止圣鸡参与同盟",
+   "text": "Mà trong trận chiến đồng đội này không chỉ có Thánh Cơ tham gia đồng minh"
+  },
+  {
+   "id": 397,
+   "src": "永能海也已收复两条不忠心的狗",
+   "text": "Liễu Năng Hàm cũng đã thu phục hai con chó không trung thành"
+  },
+  {
+   "id": 398,
+   "src": "因为他们的小命都被永能海拿捏",
+   "text": "Vì mạng nhỏ của chúng đều bị Liễu Năng Hàm nắm thóp"
+  },
+  {
+   "id": 399,
+   "src": "主播佳佳卡终于公布了地址",
+   "text": "Streamer Gaga Card cuối cùng đã công bố địa chỉ"
+  },
+  {
+   "id": 400,
+   "src": "永能寒命令贼猪去开车",
+   "text": "Liễu Năng Hàm ra lệnh cho heo mập đi lái xe"
+  },
+  {
+   "id": 401,
+   "src": "至于戏子则要充当诱饵 最先探路",
+   "text": "Còn về gã diễn viên thì phải đóng vai mồi nhử thám đường đầu tiên"
+  },
+  {
+   "id": 402,
+   "src": "现在有七名地狱拥有者聚一点",
+   "text": "Bây giờ có bảy người sở hữu địa ngục tụ tập một chỗ"
+  },
+  {
+   "id": 403,
+   "src": "佳家卡攻略战正式开始",
+   "text": "Trạm công lược Gaga Card chính thức bắt đầu"
+  },
+  {
+   "id": 404,
+   "src": "这里上时给的手册得出以下几点",
+   "text": "Sổ tay do Lý Thượng Thực đưa ở đây rút ra mấy điểm sau"
+  },
+  {
+   "id": 405,
+   "src": "一次最多能把五人拉进地域",
+   "text": "Một lần tối đa có thể kéo năm người vào địa ngục"
+  },
+  {
+   "id": 406,
+   "src": "打开地狐之门后会有一分钟冷却时间",
+   "text": "Sau khi mở cửa địa ngục sẽ có thời gian hồi chiêu một phút"
+  },
+  {
+   "id": 407,
+   "src": "地狑能吸走罪人的最远距离是10米",
+   "text": "Khoảng cách xa nhất địa ngục có thể hút tội nhân là 10 mét"
+  },
+  {
+   "id": 408,
+   "src": "并且即使犯下罪行也要要使使用者认可",
+   "text": "Hơn nữa cho dù phạm tội cũng phải được người sử dụng công nhận"
+  },
+  {
+   "id": 409,
+   "src": "否则不会被吸进去",
+   "text": "Nếu không thì sẽ không bị hút vào"
+  },
+  {
+   "id": 410,
+   "src": "以上时目标是",
+   "text": "Mục tiêu của Lý Thượng Thực là"
+  },
+  {
+   "id": 411,
+   "src": "用肉眼确认地狱使用者们的身份",
+   "text": "Dùng mắt thường xác nhận thân phận của những người sử dụng địa ngục"
+  },
+  {
+   "id": 412,
+   "src": "并寻找能够推理出",
+   "text": "Và tìm kiếm manh mối rõ ràng nhất"
+  },
+  {
+   "id": 413,
+   "src": "地狑使用的人最明的线索",
+   "text": "Có thể suy luận ra người sử dụng địa ngục"
+  },
+  {
+   "id": 414,
+   "src": "最重要的是保住小命",
+   "text": "Quan trọng nhất là bảo vệ tính mạng"
+  },
+  {
+   "id": 415,
+   "src": "不必执着于减少人数",
+   "text": "Không cần chấp nhất vào việc giảm bớt số người"
+  },
+  {
+   "id": 416,
+   "src": "若出现欲望相争余翁得利的情况",
+   "text": "Nếu xuất hiện tình huống tranh giành lợi ích ngư ông đắc lợi"
+  },
+  {
+   "id": 417,
+   "src": "当然再好 不过",
+   "text": "Đương nhiên là tốt hơn hết"
+  },
+  {
+   "id": 418,
+   "src": "行动开始前离上时交给盟友特制对讲机",
+   "text": "Trước khi hành động bắt đầu Lý Thượng Thực đưa bộ đàm đặc chế cho đồng minh"
+  },
+  {
+   "id": 419,
+   "src": "永能海已经抵达佳佳卡居住的公寓楼下",
+   "text": "Liễu Năng Hàm đã đến dưới tòa chung cư Gaga Card ở"
+  },
+  {
+   "id": 420,
+   "src": "目标是仅可能消灭地狐使用",
+   "text": "Mục tiêu là tiêu diệt người sử dụng địa ngục càng nhiều càng tốt"
+  },
+  {
+   "id": 421,
+   "src": "他已经把一个地狃使用员送进地狈",
+   "text": "Hắn ta đã đưa một người sử dụng địa ngục xuống địa ngục rồi"
+  },
+  {
+   "id": 422,
+   "src": "则已获得了额外的能力",
+   "text": "Và đã có được năng lực bổ sung"
+  },
+  {
+   "id": 423,
+   "src": "文言肥猪和戏子顿时一惊",
+   "text": "Nghe vậy heo béo và gã diễn viên lập tức giật mình"
+  },
+  {
+   "id": 424,
+   "src": "如果这是真的",
+   "text": "Nếu đây là sự thật"
+  },
+  {
+   "id": 425,
+   "src": "那在初期快速增加能力肯定是最好的",
+   "text": "Vậy thì nhanh chóng gia tăng năng lực ở giai đoạn đầu chắc chắn là tốt nhất"
+  },
+  {
+   "id": 426,
+   "src": "届时他们也许能摆脱永能海的控制",
+   "text": "Đến lúc đó bọn họ có lẽ có thể thoát khỏi sự kiểm soát của Liễu Năng Hàm"
+  },
+  {
+   "id": 427,
+   "src": "然而事实却与想象得完全不同",
+   "text": "Tuy nhiên sự thật lại hoàn toàn khác với tưởng tượng"
+  },
+  {
+   "id": 428,
+   "src": "这只是永能韩为了让狗更加轻化",
+   "text": "Đây chỉ là lời nói dối mà Liễu Năng Hàm bịa ra"
+  },
+  {
+   "id": 429,
+   "src": "编造了谎言",
+   "text": "Để khiến lũ chó ngoan ngoãn hơn"
+  },
+  {
+   "id": 430,
+   "src": "这样它们才能带着希望甘愿身先士足",
+   "text": "Như vậy bọn chúng mới mang theo hy vọng mà cam tâm tình nguyện xông pha trước"
+  },
+  {
+   "id": 431,
+   "src": "再把第一个地狐使用者送进地狈时",
+   "text": "Lúc đưa người sử dụng địa ngục đầu tiên xuống địa ngục"
+  },
+  {
+   "id": 432,
+   "src": "永能汉就得知解决到对手没有任何奖励",
+   "text": "Liễu Năng Hàm đã biết được việc giải quyết đối thủ không có bất kỳ phần thưởng nào"
+  },
+  {
+   "id": 433,
+   "src": "既然如此他就没必要亲自动手",
+   "text": "Đã như vậy hắn ta không cần thiết phải tự mình ra tay"
+  },
+  {
+   "id": 434,
+   "src": "利用狗获得其他人的地狃信息",
+   "text": "Lợi dụng lũ chó để lấy thông tin địa ngục của người khác"
+  },
+  {
+   "id": 435,
+   "src": "然后利用信息差收服新的猎犬",
+   "text": "Rồi lợi dụng chênh lệch thông tin để thu phục chó săn mới"
+  },
+  {
+   "id": 436,
+   "src": "只要反复进行这个过程",
+   "text": "Chỉ cần lặp đi lặp lại quá trình này"
+  },
+  {
+   "id": 437,
+   "src": "永能涵就成为最终胜者",
+   "text": "Liễu Năng Hàm sẽ trở thành người chiến thắng cuối cùng"
+  },
+  {
+   "id": 438,
+   "src": "在那之前他得忍住效益",
+   "text": "Trước đó hắn ta phải nhịn cười"
+  },
+  {
+   "id": 439,
+   "src": "做好表情管理",
+   "text": "Làm tốt việc quản lý biểu cảm"
+  },
+  {
+   "id": 440,
+   "src": "戏子探路前还须带上微型摄影机",
+   "text": "Gã diễn viên trước khi thám đường còn phải mang theo máy quay vi mô"
+  },
+  {
+   "id": 441,
+   "src": "伽加卡正悠闲盯着附近的监控",
+   "text": "Gaga Card đang thảnh thơi chằm chằm nhìn camera giám sát gần đó"
+  },
+  {
+   "id": 442,
+   "src": "戏仔却直接出现在房间内",
+   "text": "Gã diễn viên lại trực tiếp xuất hiện trong phòng"
+  },
+  {
+   "id": 443,
+   "src": "他是通过另一个房间诱缓将气进来的",
+   "text": "Hắn ta thông qua hệ thống thông gió của căn phòng khác để chui vào"
+  },
+  {
+   "id": 444,
+   "src": "死亡钥匙已经有了反应",
+   "text": "Chìa khóa tử thần đã có phản ứng"
+  },
+  {
+   "id": 445,
+   "src": "狗魔班杰尔迫不及待要解决掉对方",
+   "text": "Ác ma Baniel số sốt ruột muốn giải quyết đối phương"
+  },
+  {
+   "id": 446,
+   "src": "自满地狱开启",
+   "text": "Địa ngục kiêu ngạo mở ra"
+  },
+  {
+   "id": 447,
+   "src": "伽家卡又为自己的狂妄付出代价",
+   "text": "Gaga Card lại trả giá cho sự cuồng vọng của mình"
+  },
+  {
+   "id": 448,
+   "src": "无数骸骨抓向伽佳卡",
+   "text": "Vô số hài cốt chộp lấy Gaga Card"
+  },
+  {
+   "id": 449,
+   "src": "却再接触身体的瞬间松开",
+   "text": "Nhưng lại buông tay ngay khoảnh khắc tiếp xúc cơ thể"
+  },
+  {
+   "id": 450,
+   "src": "就在戏紫和班皮尔错愕之际",
+   "text": "Ngay lúc gã diễn viên và Baniel ngẩn người"
+  },
+  {
+   "id": 451,
+   "src": "恶魔真机将人向他们道别",
+   "text": "Ác ma Trân Cơ Kiếm Nhân chào tạm biệt bọn họ"
+  },
+  {
+   "id": 452,
+   "src": "躲在暗处的伽佳卡开启侵犯地狱",
+   "text": "Gaga Card trốn trong góc tối khởi động địa ngục xâm phạm"
+  },
+  {
+   "id": 453,
+   "src": "戏子曾经非常讨厌自满的家伙",
+   "text": "Gã diễn viên từng rất ghét những kẻ kiêu ngạo"
+  },
+  {
+   "id": 454,
+   "src": "身为练习生的他迟迟没有出头之日",
+   "text": "Là một thực tập sinh nhưng hắn ta mãi vẫn chưa có ngày ngóc đầu lên được"
+  },
+  {
+   "id": 455,
+   "src": "资历尚浅的后辈却能直接出道",
+   "text": "Hậu bối có tuổi nghề nông cạn lại có thể trực tiếp ra mắt"
+  },
+  {
+   "id": 456,
+   "src": "戏仔知道这都归功于她帮上总裁",
+   "text": "Gã diễn viên biết tất cả là nhờ cô ta giúp đỡ chủ tịch"
+  },
+  {
+   "id": 457,
+   "src": "可后背却以为这是自己的能力",
+   "text": "Nhưng hậu bối lại tưởng đó là năng lực của mình"
+  },
+  {
+   "id": 458,
+   "src": "对拼尽全力的戏紫嗤之以鼻",
+   "text": "Khinh thường gã diễn viên đã cố gắng hết sức"
+  },
+  {
+   "id": 459,
+   "src": "之后恶模班皮尔出现",
+   "text": "Sau đó ác ma Pamphile xuất hiện"
+  },
+  {
+   "id": 460,
+   "src": "戏词想把那些自滢的家火全部送进地狭",
+   "text": "Gã diễn viên muốn tống tất cả những kẻ tự mãn đó xuống địa ngục"
+  },
+  {
+   "id": 461,
+   "src": "可是这个罪名却对柳能涵没用",
+   "text": "Nhưng tội danh này lại không có tác dụng với Liễu Năng Hàm"
+  },
+  {
+   "id": 462,
+   "src": "因为只有不自量力的家祸才会自滩",
+   "text": "Vì chỉ có kẻ không lượng sức mới tự phụ"
+  },
+  {
+   "id": 463,
+   "src": "而柳能涵所表现的是基于实力带来的自信",
+   "text": "Còn những gì Liễu Năng Hàm thể hiện là sự tự tin dựa trên thực lực"
+  },
+  {
+   "id": 464,
+   "src": "自满地狱使用者就此淘汰",
+   "text": "Người dùng địa ngục tự mãn đã bị loại bỏ như vậy"
+  },
+  {
+   "id": 465,
+   "src": "恶魔班皮尔随之消亡",
+   "text": "Ác ma Pamphile theo đó cũng tiêu vong"
+  },
+  {
+   "id": 466,
+   "src": "真机将人的伪装能力比想象中要好用",
+   "text": "Năng lực ngụy trang của Trân Cơ Kiếm Nhân hữu dụng hơn tưởng tượng"
+  },
+  {
+   "id": 467,
+   "src": "再加上迦佳卡的侵犯地狭",
+   "text": "Cộng thêm việc xâm phạm địa ngục của Gaga Card"
+  },
+  {
+   "id": 468,
+   "src": "即将锁向披靡",
+   "text": "Sắp sửa càn quét khắp nơi"
+  },
+  {
+   "id": 469,
+   "src": "地独的闪光以及戏子的惨兆动静很大",
+   "text": "Ánh sáng của địa ngục và động tĩnh thảm hại của gã diễn viên khá lớn"
+  },
+  {
+   "id": 470,
+   "src": "圣机判断至少有一人被淘",
+   "text": "Thánh Cơ phán đoán ít nhất một người đã bị loại"
+  },
+  {
+   "id": 471,
+   "src": "也就是说胜利家火一分钟内无法启动地狑",
+   "text": "Nghĩa là kẻ thắng cuộc không thể khởi động địa ngục trong vòng 1 phút"
+  },
+  {
+   "id": 472,
+   "src": "圣鸡犹豫要利用这1分钟完成侦查吗",
+   "text": "Thánh Cơ do dự có nên tận dụng 1 phút này để hoàn thành trinh sát không"
+  },
+  {
+   "id": 473,
+   "src": "以上是警告这么短时间不可能拿到有价值的情报",
+   "text": "Cảnh cáo là với thời gian ngắn thế này không thể thu thập được thông tin có giá trị"
+  },
+  {
+   "id": 474,
+   "src": "圣鸡可以向身为刑警的他报案",
+   "text": "Thánh Cơ có thể báo án với người làm cảnh sát hình sự là anh"
+  },
+  {
+   "id": 475,
+   "src": "迦佳卡不可能轻易将接到报案前来调查的刑",
+   "text": "Gaga Card không thể dễ dàng đưa viên cảnh sát"
+  },
+  {
+   "id": 476,
+   "src": "警送进地狱",
+   "text": "Đến báo án và điều tra xuống địa ngục"
+  },
+  {
+   "id": 477,
+   "src": "否则还会有其它行警赶到",
+   "text": "Nếu không sẽ có các cảnh sát khác kéo đến"
+  },
+  {
+   "id": 478,
+   "src": "圣机和徐明才只需阻拦其他地狑使用者进入大厦",
+   "text": "Thánh Cơ và Từ Minh Thái chỉ cần chặn các người dùng địa ngục khác vào tòa nhà"
+  },
+  {
+   "id": 479,
+   "src": "李尚时比圣雞还善于分析形式",
+   "text": "Lý Thượng Thực giỏi phân tích tình hình hơn cả Thánh Cơ"
+  },
+  {
+   "id": 480,
+   "src": "也许得在被她干掉之前先下手",
+   "text": "Có lẽ phải ra tay trước khi bị cô ta tiêu diệt"
+  },
+  {
+   "id": 481,
+   "src": "柳能涵失去了一条口",
+   "text": "Liễu Năng Hàm đã mất đi một con chó"
+  },
+  {
+   "id": 482,
+   "src": "不过他也知道了迦加卡的地狭罪名",
+   "text": "Nhưng anh ta cũng biết được tội danh địa ngục của Gaga Card"
+  },
+  {
+   "id": 483,
+   "src": "接下来的是就简单多了",
+   "text": "Những việc tiếp theo sẽ đơn giản hơn nhiều"
+  },
+  {
+   "id": 484,
+   "src": "迦家卡通过监控发现了李上石",
+   "text": "Gaga Card phát hiện Lý Thượng Thực qua camera"
+  },
+  {
+   "id": 485,
+   "src": "暂时还无法判断他的身份",
+   "text": "Tạm thời vẫn chưa thể phán đoán thân phận của anh"
+  },
+  {
+   "id": 486,
+   "src": "迦伽打算故技重施",
+   "text": "Gaga Card định giở lại trò cũ"
+  },
+  {
+   "id": 487,
+   "src": "屋子的门根本没有锁",
+   "text": "Cửa phòng hoàn toàn không khóa"
+  },
+  {
+   "id": 488,
+   "src": "李尚时自称是接到邻居报案",
+   "text": "Lý Thượng Thực tự xưng nhận được tin báo của hàng xóm"
+  },
+  {
+   "id": 489,
+   "src": "前来询问情况的刑警",
+   "text": "Là cảnh sát hình sự đến hỏi thăm tình hình"
+  },
+  {
+   "id": 490,
+   "src": "迦加卡明白攻权力可怕",
+   "text": "Gaga Card hiểu rõ sức mạnh của quyền lực"
+  },
+  {
+   "id": 491,
+   "src": "只能亲手出面应付一下",
+   "text": "Đành phải tự mình ra mặt ứng phó"
+  },
+  {
+   "id": 492,
+   "src": "徐明才躲在高处观察形式",
+   "text": "Từ Minh Thái trốn ở nơi cao quan sát tình hình"
+  },
+  {
+   "id": 493,
+   "src": "圣机让他现在使用追踪能力",
+   "text": "Thánh Cơ bảo cô sử dụng năng lực truy vết ngay"
+  },
+  {
+   "id": 494,
+   "src": "这样就可以利用共享视野",
+   "text": "Như vậy có thể tận dụng tầm nhìn chia sẻ"
+  },
+  {
+   "id": 495,
+   "src": "辨别正在靠近地狱使用者",
+   "text": "Để nhận diện người dùng địa ngục đang đến gần"
+  },
+  {
+   "id": 496,
+   "src": "毕竟迦佳所在的这座大厦",
+   "text": "Dẫu sao tòa nhà Gaga đang ở"
+  },
+  {
+   "id": 497,
+   "src": "是公寓",
+   "text": "Là một khu chung cư"
+  },
+  {
+   "id": 498,
+   "src": "脚尾装成居民或外卖员",
+   "text": "Giả dạng làm cư dân hoặc nhân viên giao hàng"
+  },
+  {
+   "id": 499,
+   "src": "混进去并不难",
+   "text": "Trộn lẫn vào không hề khó"
+  },
+  {
+   "id": 500,
+   "src": "如果可以单方面识别敌人",
+   "text": "Nếu có thể đơn phương nhận diện kẻ địch"
+  },
+  {
+   "id": 501,
+   "src": "那么就会占据极大的优势",
+   "text": "Thì sẽ chiếm được ưu thế cực lớn"
+  },
+  {
+   "id": 502,
+   "src": "萨比乌斯开始发动能力",
+   "text": "Sabius bắt đầu phát huy năng lực"
+  },
+  {
+   "id": 503,
+   "src": "率先出现在徐明才眼前的是圣机视野",
+   "text": "Xuất hiện trước mắt Từ Minh Thái đầu tiên là tầm nhìn của Thánh Cơ"
+  },
+  {
+   "id": 504,
+   "src": "不过很快视角就发生变化",
+   "text": "Nhưng góc nhìn nhanh chóng thay đổi"
+  },
+  {
+   "id": 505,
+   "src": "徐敏采急忙提醒有地狱使用者",
+   "text": "Từ Minh Thái vội vàng nhắc nhở có người dùng địa ngục"
+  },
+  {
+   "id": 506,
+   "src": "在靠近大厦",
+   "text": "Đang đến gần tòa nhà"
+  },
+  {
+   "id": 507,
+   "src": "他眼中的视野位置一直在变",
+   "text": "Vị trí tầm nhìn trong mắt cô liên tục thay đổi"
+  },
+  {
+   "id": 508,
+   "src": "也就是说对方两人都是地狭使用",
+   "text": "Nói cách khác cả hai đối phương đều là người dùng địa ngục"
+  },
+  {
+   "id": 509,
+   "src": "如此一来",
+   "text": "Cứ như vậy"
+  },
+  {
+   "id": 510,
+   "src": "圣基处于完善的劣势",
+   "text": "Thánh Cơ rơi vào thế bất lợi toàn diện"
+  },
+  {
+   "id": 511,
+   "src": "唯一优势就是信息差",
+   "text": "Ưu thế duy nhất chính là khoảng cách thông tin"
+  },
+  {
+   "id": 512,
+   "src": "圣鸡主动现身",
+   "text": "Thánh Cơ chủ động lộ diện"
+  },
+  {
+   "id": 513,
+   "src": "永能涵无法判断",
+   "text": "Liễu Năng Hàm không thể phán đoán"
+  },
+  {
+   "id": 514,
+   "src": "他是不是地狃使用",
+   "text": "Cậu có phải là người dùng địa ngục không"
+  },
+  {
+   "id": 515,
+   "src": "伪装成公寓居民",
+   "text": "Ngụy trang thành cư dân chung cư"
+  },
+  {
+   "id": 516,
+   "src": "直接逃跑",
+   "text": "Trực tiếp bỏ chạy"
+  },
+  {
+   "id": 517,
+   "src": "就能活命",
+   "text": "Là có thể bảo toàn tính mạng"
+  },
+  {
+   "id": 518,
+   "src": "或许圣击总是在逃",
+   "text": "Có lẽ Thánh Cơ luôn luôn trốn chạy"
+  },
+  {
+   "id": 519,
+   "src": "她已经厌烦了这一切",
+   "text": "Cậu đã cảm thấy chán ngấy tất cả những điều này rồi"
+  },
+  {
+   "id": 520,
+   "src": "现在已经手握可以改变命运的钥匙",
+   "text": "Giờ đây đã nắm trong tay chìa khóa có thể thay đổi vận mệnh"
+  },
+  {
+   "id": 521,
+   "src": "圣鸡不想再逃",
+   "text": "Thánh Cơ không muốn trốn chạy nữa"
+  },
+  {
+   "id": 522,
+   "src": "永能涵和肥猪被直接拦下",
+   "text": "Liễu Năng Hàm và tên béo trực tiếp bị chặn lại"
+  },
+  {
+   "id": 523,
+   "src": "圣机告诉他们不能进去",
+   "text": "Thánh Cơ bảo bọn họ không được đi vào"
+  },
+  {
+   "id": 524,
+   "src": "永能汗疑惑",
+   "text": "Liễu Năng Hàm thắc mắc"
+  },
+  {
+   "id": 525,
+   "src": "难道这家伙是加加卡的同僚",
+   "text": "Chẳng lẽ tên này là đồng bọn của Gaga Card"
+  },
+  {
+   "id": 526,
+   "src": "可加加塔拥有侵犯地狱",
+   "text": "Nhưng Gaga Card sở hữu năng lực xâm phạm địa ngục"
+  },
+  {
+   "id": 527,
+   "src": "完全没理由派人在入口阻拦",
+   "text": "Hoàn toàn không có lý do gì phái người chặn ở lối vào"
+  },
+  {
+   "id": 528,
+   "src": "如果是第三方势力的话",
+   "text": "Nếu là thế lực bên thứ ba thì"
+  },
+  {
+   "id": 529,
+   "src": "也说不通",
+   "text": "Cũng không giải thích được"
+  },
+  {
+   "id": 530,
+   "src": "毕竟欲望相争",
+   "text": "Dẫu sao đạo lý tranh giành dục vọng"
+  },
+  {
+   "id": 531,
+   "src": "渔翁得利的道理",
+   "text": "Ngư ông đắc lợi"
+  },
+  {
+   "id": 532,
+   "src": "人尽皆知",
+   "text": "Ai ai cũng biết"
+  },
+  {
+   "id": 533,
+   "src": "这时圣基说明",
+   "text": "Lúc này Thánh Cơ giải thích"
+  },
+  {
+   "id": 534,
+   "src": "有人报案称在这座大厦的7楼",
+   "text": "Có người báo án nói ở tầng 7 của tòa nhà này"
+  },
+  {
+   "id": 535,
+   "src": "听到女生的尖叫",
+   "text": "Nghe thấy tiếng hét của con gái"
+  },
+  {
+   "id": 536,
+   "src": "你因据报案这个借口",
+   "text": "Lấy lý do là có người báo án"
+  },
+  {
+   "id": 537,
+   "src": "在目前来看最合理",
+   "text": "Xét theo hiện tại là hợp lý nhất"
+  },
+  {
+   "id": 538,
+   "src": "毕竟戏子锤子挣扎",
+   "text": "Dẫu sao tiếng gã diễn viên và búa nhỏ giãy giụa"
+  },
+  {
+   "id": 539,
+   "src": "闹出的动静可不小",
+   "text": "Động tĩnh gây ra không hề nhỏ"
+  },
+  {
+   "id": 540,
+   "src": "但合理和看到的事实却是两码事",
+   "text": "Nhưng sự hợp lý và sự thật nhìn thấy lại là hai chuyện khác nhau"
+  },
+  {
+   "id": 541,
+   "src": "执行受弱的圣鸡",
+   "text": "Một Thánh Cơ có thể chất yếu ớt"
+  },
+  {
+   "id": 542,
+   "src": "看起来可不像刑警",
+   "text": "Nhìn thế nào cũng không giống cảnh sát hình sự"
+  },
+  {
+   "id": 543,
+   "src": "永能涵请他出示警察证",
+   "text": "Liễu Năng Hàm yêu cầu cậu xuất trình thẻ cảnh sát"
+  },
+  {
+   "id": 544,
+   "src": "也不足为奇",
+   "text": "Cũng là chuyện bình thường"
+  },
+  {
+   "id": 545,
+   "src": "要在怀疑转变为确信前",
+   "text": "Phải phân định thắng thua"
+  },
+  {
+   "id": 546,
+   "src": "决出胜负",
+   "text": "Trước khi sự nghi ngờ chuyển thành chắc chắn"
+  },
+  {
+   "id": 547,
+   "src": "圣机无奈开口",
+   "text": "Thánh Cơ bất đắc dĩ lên tiếng"
+  },
+  {
+   "id": 548,
+   "src": "在入口管控果然很费劲",
+   "text": "Kiểm soát lối vào quả nhiên rất phiền phức"
+  },
+  {
+   "id": 549,
+   "src": "住在这座公寓的居民",
+   "text": "Cư dân sống trong tòa chung cư này"
+  },
+  {
+   "id": 550,
+   "src": "现在想要进入",
+   "text": "Bây giờ muốn đi vào"
+  },
+  {
+   "id": 551,
+   "src": "维延李尚时意识到",
+   "text": "Lý Thượng Thực nhận ra"
+  },
+  {
+   "id": 552,
+   "src": "现在的情况很危险",
+   "text": "Tình hình hiện tại rất nguy hiểm"
+  },
+  {
+   "id": 553,
+   "src": "加加卡以直播恐怖游戏",
+   "text": "Gaga Card dùng việc livestream game kinh dị"
+  },
+  {
+   "id": 554,
+   "src": "为有应付调查",
+   "text": "Để ứng phó với điều tra"
+  },
+  {
+   "id": 555,
+   "src": "李上石现在就可以下来",
+   "text": "Lý Thượng Thực bây giờ có thể đi xuống rồi"
+  },
+  {
+   "id": 556,
+   "src": "刚才圣机迅速转移刑警",
+   "text": "Vừa rồi Thánh Cơ nhanh chóng chuyển hướng cảnh sát"
+  },
+  {
+   "id": 557,
+   "src": "打断柳能涵的思考",
+   "text": "Cắt đứt dòng suy nghĩ của Liễu Năng Hàm"
+  },
+  {
+   "id": 558,
+   "src": "这下柳冷涵也该信了",
+   "text": "Lần này Liễu Năng Hàm cũng nên tin rồi"
+  },
+  {
+   "id": 559,
+   "src": "他要是有什么好奇的",
+   "text": "Anh ta có gì tò mò"
+  },
+  {
+   "id": 560,
+   "src": "就等圣鸡指数上次下来吧",
+   "text": "Thì đợi Thánh Cơ chỉ huy đi xuống rồi tính"
+  },
+  {
+   "id": 561,
+   "src": "调查完毕的李尚时",
+   "text": "Lý Thượng Thực điều tra xong"
+  },
+  {
+   "id": 562,
+   "src": "向被耽误时间的居民道歉",
+   "text": "Xin lỗi cư dân vì làm mất thời gian của họ"
+  },
+  {
+   "id": 563,
+   "src": "或经意间露出的证件说明了身份",
+   "text": "Tấm thẻ vô tình lộ ra đã giải thích thân phận"
+  },
+  {
+   "id": 564,
+   "src": "刑情的出现",
+   "text": "Sự xuất hiện của cảnh sát hình sự"
+  },
+  {
+   "id": 565,
+   "src": "不在柳嫩含的意料之中",
+   "text": "Không nằm trong dự liệu của Liễu Năng Hàm"
+  },
+  {
+   "id": 566,
+   "src": "但今天的结果不会改变",
+   "text": "Nhưng kết quả hôm nay sẽ không thay đổi"
+  },
+  {
+   "id": 567,
+   "src": "李上石还没来得及干掉加加卡",
+   "text": "Lý Thượng Thực vẫn chưa kịp tiêu diệt Gaga Card"
+  },
+  {
+   "id": 568,
+   "src": "不过这次收获还是很不错",
+   "text": "Tuy nhiên thu hoạch lần này vẫn rất khả quan"
+  },
+  {
+   "id": 569,
+   "src": "如今已经查出七名地狱使用者的身分",
+   "text": "Hiện giờ đã tra ra thân phận của bảy người dùng địa ngục"
+  },
+  {
+   "id": 570,
+   "src": "一场大规模对决中",
+   "text": "Trong một trận quyết đấu quy mô lớn"
+  },
+  {
+   "id": 571,
+   "src": "圣基的同盟选择了",
+   "text": "Đồng minh của Thánh Cơ đã chọn"
+  },
+  {
+   "id": 572,
+   "src": "柳能涵的同盟则完全相反",
+   "text": "Đồng minh của Liễu Năng Hàm thì hoàn toàn ngược lại"
+  },
+  {
+   "id": 573,
+   "src": "他要让加加卡当新的狗",
+   "text": "Anh ta muốn biến Gaga Card thành con chó mới"
+  },
+  {
+   "id": 574,
+   "src": "侵犯地狱一旦被发现就很容易针对",
+   "text": "Xâm phạm địa ngục một khi bị phát hiện sẽ rất dễ bị nhắm vào"
+  },
+  {
+   "id": 575,
+   "src": "就算加加喀死守领地不出门也没用",
+   "text": "Dù Gaga Card có cố thủ trong lãnh địa không ra ngoài cũng vô ích"
+  },
+  {
+   "id": 576,
+   "src": "柳冷涵会安排人手部分昼夜的监视",
+   "text": "Liễu Năng Hàm sẽ bố trí nhân thủ giám sát không kể ngày đêm"
+  },
+  {
+   "id": 577,
+   "src": "只要加加咖走出家门",
+   "text": "Chỉ cần Gaga Card bước chân ra khỏi nhà"
+  },
+  {
+   "id": 578,
+   "src": "柳嫩含便会立刻来干掉她",
+   "text": "Liễu Năng Hàm sẽ lập tức đến tiêu diệt cô ta"
+  },
+  {
+   "id": 579,
+   "src": "加加假不到30平米房间撑不了多久",
+   "text": "Căn phòng chưa tới 30 mét vuông của Gaga Card sẽ không trụ được lâu đâu"
+  },
+  {
+   "id": 580,
+   "src": "孤单狗就只能化帝为牢逐渐死去",
+   "text": "Con chó cô đơn chỉ có thể biến nhà thành ngục tù rồi dần dần chết đi"
+  },
+  {
+   "id": 581,
+   "src": "但加加决定绝不轻易屈服",
+   "text": "Nhưng Gaga quyết định tuyệt đối không khuất phục dễ dàng"
+  },
+  {
+   "id": 582,
+   "src": "庄战即将打小",
+   "text": "Trận chiến lâu dài sắp bắt đầu"
+  },
+  {
+   "id": 583,
+   "src": "加加可以点外卖拖延时间",
+   "text": "Gaga có thể gọi đồ ăn ngoài để kéo dài thời gian"
+  },
+  {
+   "id": 584,
+   "src": "等到柳南寒筋疲力尽",
+   "text": "Đợi đến khi Liễu Năng Hàm kiệt sức"
+  },
+  {
+   "id": 585,
+   "src": "或者被其他人送进地狱即可",
+   "text": "Hoặc bị người khác tống xuống địa ngục là được"
+  },
+  {
+   "id": 586,
+   "src": "来二毕生战没能撑过一周",
+   "text": "Trận chiến sinh tử không thể trụ quá một tuần"
+  },
+  {
+   "id": 587,
+   "src": "加加卡的妹妹总是被刀满垃圾",
+   "text": "Trước cửa nhà Gaga Card liên tục bị đổ rác"
+  },
+  {
+   "id": 588,
+   "src": "停水断电等等各种折磨接踵而至",
+   "text": "Cắt nước cắt điện và đủ loại tra tấn khác nối tiếp nhau kéo đến"
+  },
+  {
+   "id": 589,
+   "src": "连续扒案几次后也被当成是恶作剧",
+   "text": "Báo án liên tục mấy lần nhưng đều bị coi là trò đùa dai"
+  },
+  {
+   "id": 590,
+   "src": "极度不安逐渐演变成了失眠症",
+   "text": "Sự bất an cực độ dần chuyển thành bệnh mất ngủ"
+  },
+  {
+   "id": 591,
+   "src": "绝望之中有人塞进来一张名片",
+   "text": "Trong lúc tuyệt vọng có người nhét một tấm danh thiếp vào"
+  },
+  {
+   "id": 592,
+   "src": "最终加加还是认输了",
+   "text": "Cuối cùng Gaga vẫn chịu thua"
+  },
+  {
+   "id": 593,
+   "src": "这次的狗倒是比柳冷涵想象中要撑得久",
+   "text": "Con chó lần này trụ lại lâu hơn tưởng tượng của Liễu Năng Hàm"
+  },
+  {
+   "id": 594,
+   "src": "这段时间有个特殊的地域使用者",
+   "text": "Khoảng thời gian này có một người dùng địa ngục đặc biệt"
+  },
+  {
+   "id": 595,
+   "src": "一直在狩猎人类",
+   "text": "Luôn săn lùng con người"
+  },
+  {
+   "id": 596,
+   "src": "经过恶魔黑骑士提醒",
+   "text": "Được ác ma Hắc Kỵ Sĩ nhắc nhở"
+  },
+  {
+   "id": 597,
+   "src": "屠夫决定开始狩猎地域使用者",
+   "text": "Đồ tể quyết định bắt đầu săn lùng người dùng địa ngục"
+  },
+  {
+   "id": 598,
+   "src": "死亡游戏开启已经过去十天",
+   "text": "Trò chơi tử thần đã trôi qua mười ngày kể từ khi bắt đầu"
+  },
+  {
+   "id": 599,
+   "src": "盛鸡在这动荡不安的时期",
+   "text": "Thánh Cơ trong thời kỳ biến động bất an này"
+  },
+  {
+   "id": 600,
+   "src": "一点点为长期站做准备",
+   "text": "Từng chút một chuẩn bị cho trận chiến lâu dài"
+  },
+  {
+   "id": 601,
+   "src": "保持锻炼的同时",
+   "text": "Vừa duy trì rèn luyện"
+  },
+  {
+   "id": 602,
+   "src": "涉入大量营养均衡食物来提高状态",
+   "text": "Vừa nạp nhiều thực phẩm cân bằng dinh dưỡng để nâng cao trạng thái"
+  },
+  {
+   "id": 603,
+   "src": "其间李尚石调查了那天晚上",
+   "text": "Trong thời gian đó Lý Thượng Thực đã điều tra đêm hôm đó"
+  },
+  {
+   "id": 604,
+   "src": "看到的地埤实用者",
+   "text": "Người dùng địa ngục nhìn thấy"
+  },
+  {
+   "id": 605,
+   "src": "柳南寒是出身贫苦",
+   "text": "Liễu Năng Hàm có xuất thân nghèo khó"
+  },
+  {
+   "id": 606,
+   "src": "凭自身努力于31岁",
+   "text": "Dựa vào nỗ lực bản thân ở tuổi 31"
+  },
+  {
+   "id": 607,
+   "src": "坐上秦胜公司总裁之位的天才",
+   "text": "Đã ngồi lên vị trí chủ tịch công ty Tần Thắng là một thiên tài"
+  },
+  {
+   "id": 608,
+   "src": "如果不能在死产游记进入下场前干掉他",
+   "text": "Nếu không thể tiêu diệt hắn trước khi trò chơi tử thần bước vào giai đoạn cuối"
+  },
+  {
+   "id": 609,
+   "src": "所有人都会陷入危险之中",
+   "text": "Tất cả mọi người sẽ rơi vào nguy hiểm"
+  },
+  {
+   "id": 610,
+   "src": "夜外的肥猪正宗测试建筑设计师",
+   "text": "Tên béo đi cùng thực chất là nhà thiết kế kiến trúc"
+  },
+  {
+   "id": 611,
+   "src": "组织了一个小模型社团",
+   "text": "Tổ chức một câu lạc bộ mô hình nhỏ"
+  },
+  {
+   "id": 612,
+   "src": "而且是个老光棍",
+   "text": "Hơn nữa lại là một kẻ cô độc lâu năm"
+  },
+  {
+   "id": 613,
+   "src": "盛鸡判断他可能在被柳南寒威胁",
+   "text": "Thánh Cơ phán đoán hắn có thể đang bị Liễu Năng Hàm uy hiếp"
+  },
+  {
+   "id": 614,
+   "src": "因为那天晚上",
+   "text": "Bởi vì tối hôm đó"
+  },
+  {
+   "id": 615,
+   "src": "肥豬在说话前都要看柳能涵的眼色",
+   "text": "Tên béo trước khi nói chuyện đều phải nhìn sắc mặt Liễu Năng Hàm"
+  },
+  {
+   "id": 616,
+   "src": "这条信息对日后瓦解他们的同盟",
+   "text": "Thông tin này đối với việc phá vỡ đồng minh của bọn họ sau này"
+  },
+  {
+   "id": 617,
+   "src": "应该会有所帮助",
+   "text": "Chắc chắn sẽ có ích"
+  },
+  {
+   "id": 618,
+   "src": "李尚石明显看到盛机的改变",
+   "text": "Lý Thượng Thực rõ ràng nhìn thấy sự thay đổi của Thánh Cơ"
+  },
+  {
+   "id": 619,
+   "src": "一开始只是个会耍小聪明的小鬼",
+   "text": "Ban đầu chỉ là một nhóc con hay chơi khôn vặt"
+  },
+  {
+   "id": 620,
+   "src": "如今头脑正在逐渐变清晰",
+   "text": "Bây giờ đầu óc đang dần trở nên minh mẫn"
+  },
+  {
+   "id": 621,
+   "src": "之前盛级一直在烦恼报仇之后",
+   "text": "Trước đây Thánh Cơ luôn phiền muộn sau khi báo thù xong"
+  },
+  {
+   "id": 622,
+   "src": "要怎么活下去",
+   "text": "Phải sống tiếp như thế nào"
+  },
+  {
+   "id": 623,
+   "src": "但现在没必要再去烦惱那些了",
+   "text": "Nhưng bây giờ không cần phải phiền não chuyện đó nữa"
+  },
+  {
+   "id": 624,
+   "src": "这几天巴罕木克差点无聊死",
+   "text": "Mấy ngày nay Baha Muke suýt chán chết"
+  },
+  {
+   "id": 625,
+   "src": "不过盛鸡明白",
+   "text": "Nhưng Thánh Cơ hiểu rõ"
+  },
+  {
+   "id": 626,
+   "src": "所谓战斗其实在开始前就定好了胜负",
+   "text": "Cái gọi là chiến đấu thực chất đã định đoạt thắng bại trước khi bắt đầu"
+  },
+  {
+   "id": 627,
+   "src": "关键在于手握多少敌人的情报",
+   "text": "Mấu chốt nằm ở chỗ nắm giữ bao nhiêu thông tin của kẻ địch"
+  },
+  {
+   "id": 628,
+   "src": "收获更多信息的人才能拿到主导权",
+   "text": "Người thu thập được nhiều thông tin hơn mới có thể giành quyền chủ động"
+  },
+  {
+   "id": 629,
+   "src": "盛机可不想在别人地狱中腐烂",
+   "text": "Thánh Cơ không muốn thối rữa trong địa ngục của kẻ khác"
+  },
+  {
+   "id": 630,
+   "src": "他安慰巴罐木克",
+   "text": "Cậu an ủi Baha Muke"
+  },
+  {
+   "id": 631,
+   "src": "就把现在当做暴风雨的前夜吧",
+   "text": "Cứ coi hiện tại là đêm trước cơn bão đi"
+  },
+  {
+   "id": 632,
+   "src": "徐明采每天都会使用能力",
+   "text": "Từ Minh Thái mỗi ngày đều sử dụng năng lực"
+  },
+  {
+   "id": 633,
+   "src": "在外界进行追踪",
+   "text": "Tiến hành truy vết ở bên ngoài"
+  },
+  {
+   "id": 634,
+   "src": "果然很快就有了发现",
+   "text": "Quả nhiên rất nhanh đã có phát hiện"
+  },
+  {
+   "id": 635,
+   "src": "地区的繁华街出现地域实用者",
+   "text": "Khu phố sầm uất xuất hiện người dùng địa ngục"
+  },
+  {
+   "id": 636,
+   "src": "盛基让她记住对方特征",
+   "text": "Thánh Cơ bảo cô nhớ kỹ đặc điểm của đối phương"
+  },
+  {
+   "id": 637,
+   "src": "就先离开",
+   "text": "Rồi rời đi trước"
+  },
+  {
+   "id": 638,
+   "src": "可信息差使徐明采占据上风",
+   "text": "Nhưng khoảng cách thông tin khiến Từ Minh Thái chiếm thế thượng phong"
+  },
+  {
+   "id": 639,
+   "src": "她不想错过这个机会",
+   "text": "Cô không muốn bỏ lỡ cơ hội này"
+  },
+  {
+   "id": 640,
+   "src": "话虽如此",
+   "text": "Dù nói vậy nhưng"
+  },
+  {
+   "id": 641,
+   "src": "风险还是很大",
+   "text": "Rủi ro vẫn rất lớn"
+  },
+  {
+   "id": 642,
+   "src": "盛基暂时不能失去徐文采的跟踪能力",
+   "text": "Thánh Cơ tạm thời không thể mất đi năng lực theo dõi của Từ Minh Thái"
+  },
+  {
+   "id": 643,
+   "src": "可他刚开始劝说就被挂断电话",
+   "text": "Nhưng cậu vừa bắt đầu khuyên can thì đã bị cúp điện thoại"
+  },
+  {
+   "id": 644,
+   "src": "徐敏采看盛鸡虽然脑子不错",
+   "text": "Từ Minh Thái thấy Thánh Cơ tuy đầu óc được"
+  },
+  {
+   "id": 645,
+   "src": "但胆字太小",
+   "text": "Nhưng gan quá nhỏ"
+  },
+  {
+   "id": 646,
+   "src": "地域实用者走进了狭窄的胡同",
+   "text": "Người dùng địa ngục đi vào con hẻm chật hẹp"
+  },
+  {
+   "id": 647,
+   "src": "这是个好机会",
+   "text": "Đây là một cơ hội tốt"
+  },
+  {
+   "id": 648,
+   "src": "如果是男人",
+   "text": "Nếu là đàn ông"
+  },
+  {
+   "id": 649,
+   "src": "只要徐民采稍微暴露一点",
+   "text": "Chỉ cần Từ Minh Thái sơ hở một chút"
+  },
+  {
+   "id": 650,
+   "src": "这能成立偷窥之罪",
+   "text": "Là có thể cấu thành tội rình mò"
+  },
+  {
+   "id": 651,
+   "src": "可转过弯的徐名彩才发现",
+   "text": "Nhưng Từ Minh Thái rẽ qua góc khuất mới phát hiện"
+  },
+  {
+   "id": 652,
+   "src": "这是一个死胡同",
+   "text": "Đây là một con hẻm cụt"
+  },
+  {
+   "id": 653,
+   "src": "地埤实用着全人汉坏笑著打招呼",
+   "text": "Người dùng địa ngục Toàn Nhân Hán cười gian chào hỏi"
+  },
+  {
+   "id": 654,
+   "src": "他早就知道有人在身后跟踪",
+   "text": "Hắn sớm đã biết có người bám theo sau lưng"
+  },
+  {
+   "id": 655,
+   "src": "徐明采的死亡钥匙居然没有反应",
+   "text": "Chìa khóa tử thần của Từ Minh Thái vậy mà không có phản ứng"
+  },
+  {
+   "id": 656,
+   "src": "全人汉盯狂着邀请他来一起玩吧",
+   "text": "Toàn Nhân Hán nhìn chằm chằm rồi mời cô đến chơi cùng đi"
+  },
+  {
+   "id": 657,
+   "src": "再次睁眼",
+   "text": "Mở mắt ra lần nữa"
+  },
+  {
+   "id": 658,
+   "src": "徐名彩出现在一处废弃仓库",
+   "text": "Từ Minh Thái xuất hiện ở một nhà kho bỏ hoang"
+  },
+  {
+   "id": 659,
+   "src": "身上所有东西都被拿走",
+   "text": "Tất cả đồ đạc trên người đều bị lấy mất"
+  },
+  {
+   "id": 660,
+   "src": "唯一出口只能从外面打开",
+   "text": "Lối thoát duy nhất chỉ có thể mở từ bên ngoài"
+  },
+  {
+   "id": 661,
+   "src": "现在面临淘汰危机",
+   "text": "Bây giờ đang đối mặt với nguy cơ bị loại"
+  },
+  {
+   "id": 662,
+   "src": "萨迪乌斯情绪低落",
+   "text": "Sadieus tâm trạng sa sút"
+  },
+  {
+   "id": 663,
+   "src": "不过徐敏采相信盟友们会来救援的",
+   "text": "Nhưng Từ Minh Thái tin các đồng minh sẽ đến cứu"
+  },
+  {
+   "id": 664,
+   "src": "而且她不仅掌握同盟的重要情报",
+   "text": "Hơn nữa cô không chỉ nắm giữ thông tin quan trọng của đồng minh"
+  },
+  {
+   "id": 665,
+   "src": "追踪能力更是关键",
+   "text": "Năng lực truy vết càng là then chốt"
+  },
+  {
+   "id": 666,
+   "src": "徐民才只要撑到救揾到来就好",
+   "text": "Từ Minh Thái chỉ cần trụ đến khi có người đến cứu là được"
+  },
+  {
+   "id": 667,
+   "src": "这个猜测没问题",
+   "text": "Phỏng đoán này không có vấn đề gì"
+  },
+  {
+   "id": 668,
+   "src": "盛鸡联系不上他",
+   "text": "Thánh Cơ không liên lạc được với cô"
+  },
+  {
+   "id": 669,
+   "src": "立刻将情况告知刑警",
+   "text": "Lập tức thông báo tình hình cho cảnh sát hình sự"
+  },
+  {
+   "id": 670,
+   "src": "要是失去追踪能力对同盟打击很大",
+   "text": "Nếu mất đi năng lực truy vết sẽ là đả kích lớn cho đồng minh"
+  },
+  {
+   "id": 671,
+   "src": "盛鸡和李尚时都准备前往地区搜寻",
+   "text": "Thánh Cơ và Lý Thượng Thực đều chuẩn bị đến khu vực tìm kiếm"
+  },
+  {
+   "id": 672,
+   "src": "问题是不知道徐明采能撑多久",
+   "text": "Vấn đề là không biết Từ Minh Thái có thể chống đỡ được bao lâu"
+  },
+  {
+   "id": 673,
+   "src": "全人汉是不折不扣的杀人狂魔",
+   "text": "Toàn Nhân Hán là kẻ cuồng sát đích thực"
+  },
+  {
+   "id": 674,
+   "src": "由于徐民彩一条命",
+   "text": "Coi một mạng của Từ Minh Thái"
+  },
+  {
+   "id": 675,
+   "src": "只是为了拿他当诱饵",
+   "text": "Chỉ để dùng hắn làm mồi nhử"
+  },
+  {
+   "id": 676,
+   "src": "地匯繁华街的人数众多",
+   "text": "Số người ở khu phố sầm uất rất đông"
+  },
+  {
+   "id": 677,
+   "src": "盛基想找到徐敏采堪比大海捞针",
+   "text": "Thánh Cơ muốn tìm Từ Minh Thái khác nào mò kim đáy bể"
+  },
+  {
+   "id": 678,
+   "src": "巴罕木克把死亡视觉化的能力派生用场",
+   "text": "Năng lực trực quan hóa cái chết của Baha Muke phát huy tác dụng"
+  },
+  {
+   "id": 679,
+   "src": "就像第一次见到了徐名才那天一样",
+   "text": "Giống y như ngày đầu tiên gặp Từ Minh Thái"
+  },
+  {
+   "id": 680,
+   "src": "此刻能威胁到盛机的路线",
+   "text": "Lúc này con đường có thể đe dọa đến Thánh Cơ"
+  },
+  {
+   "id": 681,
+   "src": "就是绑架犯所在地",
+   "text": "Chính là nơi ở của kẻ bắt cóc"
+  },
+  {
+   "id": 682,
+   "src": "烟越浓郁",
+   "text": "Khói càng nồng đậm"
+  },
+  {
+   "id": 683,
+   "src": "就意味着距离越近",
+   "text": "Có nghĩa là khoảng cách càng gần"
+  },
+  {
+   "id": 684,
+   "src": "换句话说死亡感知也能用于追踪",
+   "text": "Nói cách khác cảm giác cái chết cũng có thể dùng để truy vết"
+  },
+  {
+   "id": 685,
+   "src": "盛鸡的成长让巴罕木克印象深刻",
+   "text": "Sự trưởng thành của Thánh Cơ khiến Baha Muke ấn tượng sâu sắc"
+  },
+  {
+   "id": 686,
+   "src": "烟一直蔓延到废弃仓库",
+   "text": "Khói cứ lan tràn đến tận nhà kho bỏ hoang"
+  },
+  {
+   "id": 687,
+   "src": "盛基立刻发短信告知李尚时",
+   "text": "Thánh Cơ lập tức nhắn tin thông báo cho Lý Thượng Thực"
+  },
+  {
+   "id": 688,
+   "src": "全人汉刚想开始折磨游戏",
+   "text": "Toàn Nhân Hán vừa định bắt đầu trò chơi tra tấn"
+  },
+  {
+   "id": 689,
+   "src": "警笛声就传了进来",
+   "text": "Tiếng còi cảnh sát đã truyền vào"
+  },
+  {
+   "id": 690,
+   "src": "他猜测是地狱使用者抱得紧",
+   "text": "Hắn đoán là người dùng địa ngục bám sát theo sau"
+  },
+  {
+   "id": 691,
+   "src": "或是地域实用者坐着警车过来",
+   "text": "Hoặc là người dùng địa ngục ngồi xe cảnh sát đến"
+  },
+  {
+   "id": 692,
+   "src": "不过有亲爱的黑骑士在",
+   "text": "Nhưng có Hắc Kỵ Sĩ thân yêu ở bên"
+  },
+  {
+   "id": 693,
+   "src": "全人涵反而感到兴奋",
+   "text": "Toàn Nhân Hán lại càng cảm thấy phấn khích"
+  },
+  {
+   "id": 694,
+   "src": "胆小又谨慎的盛机",
+   "text": "Thánh Cơ nhát gan lại cẩn trọng"
+  },
+  {
+   "id": 695,
+   "src": "能追踮成功已经算是莫大的成长",
+   "text": "Có thể truy đuổi thành công đã được coi là sự trưởng thành lớn lao"
+  },
+  {
+   "id": 696,
+   "src": "接下来的是该由大忍来处理",
+   "text": "Tiếp theo đây nên để Đại Nhân xử lý"
+  },
+  {
+   "id": 697,
+   "src": "这座建筑比想象中还要大",
+   "text": "Tòa nhà này lớn hơn so với tưởng tượng"
+  },
+  {
+   "id": 698,
+   "src": "分开搜查的警察被扭顿脖子",
+   "text": "Cảnh sát chia nhau tìm kiếm bị vặn gãy cổ"
+  },
+  {
+   "id": 699,
+   "src": "黑骑士那恐怖身体之中",
+   "text": "Bên trong cái cơ thể đáng sợ của Hắc Kỵ Sĩ đó"
+  },
+  {
+   "id": 700,
+   "src": "是全人汉兴奋得脸",
+   "text": "Là gương mặt đầy phấn khích của Toàn Nhân Hán"
+  },
+  {
+   "id": 701,
+   "src": "在给予超乎人类力量的同时",
+   "text": "Trong khi ban cho sức mạnh vượt trội con người"
+  },
+  {
+   "id": 702,
+   "src": "黑骞士会吸收宿主生命力",
+   "text": "Hắc Kỵ Sĩ sẽ hút lấy sinh lực của vật chủ"
+  },
+  {
+   "id": 703,
+   "src": "时间久了",
+   "text": "Lâu dần"
+  },
+  {
+   "id": 704,
+   "src": "全人涵也会虚脱",
+   "text": "Toàn Nhân Hán cũng sẽ bị kiệt sức"
+  },
+  {
+   "id": 705,
+   "src": "李尚时感觉到有东西在靠近",
+   "text": "Lý Thượng Thực cảm nhận có thứ gì đó đang đến gần"
+  },
+  {
+   "id": 706,
+   "src": "李尝时震惊于这是什么东西",
+   "text": "Lý Thượng Thực bàng hoàng không biết đây là thứ gì"
+  },
+  {
+   "id": 707,
+   "src": "加布蒙说明",
+   "text": "Gabu Mon giải thích"
+  },
+  {
+   "id": 708,
+   "src": "那是恶魔黑骐士能力",
+   "text": "Đó là năng lực của ác ma Hắc Kỵ Sĩ"
+  },
+  {
+   "id": 709,
+   "src": "规则比李尔想像中还随意",
+   "text": "Quy tắc tùy tiện hơn Lý Thượng Thực tưởng tượng"
+  },
+  {
+   "id": 710,
+   "src": "就连子弹都无效",
+   "text": "Ngay cả đạn cũng vô hiệu"
+  },
+  {
+   "id": 711,
+   "src": "不过李相信自己能打倒对方",
+   "text": "Nhưng Lý Thượng Thực tin mình có thể hạ gục đối phương"
+  },
+  {
+   "id": 712,
+   "src": "这个判断无疑是错误的",
+   "text": "Nhận định này chắc chắn là sai lầm"
+  },
+  {
+   "id": 713,
+   "src": "全人汉杀人魔的力量",
+   "text": "Sức mạnh của tên sát nhân Toàn Nhân Hán"
+  },
+  {
+   "id": 714,
+   "src": "加上能增幅其力量的装备性恶魔",
+   "text": "Cộng thêm trang bị ác ma gia tăng sức mạnh"
+  },
+  {
+   "id": 715,
+   "src": "爆发出的威力超乎想象",
+   "text": "Uy lực bùng nổ vượt ngoài tưởng tượng"
+  },
+  {
+   "id": 716,
+   "src": "全人涵轻松抓到了两名地狱使用者",
+   "text": "Toàn Nhân Hán dễ dàng tóm được hai người dùng địa ngục"
+  },
+  {
+   "id": 717,
+   "src": "终于藏游戏也该到此为止",
+   "text": "Trò chơi trốn tìm cuối cùng cũng nên kết thúc tại đây"
+  },
+  {
+   "id": 718,
+   "src": "甚至不知道该怎么办了",
+   "text": "Thậm chí không biết phải làm sao nữa"
+  },
+  {
+   "id": 719,
+   "src": "李尚时的爸爸也是明刑警",
+   "text": "Bố của Lý Thượng Thực cũng là một cảnh sát mẫn cán"
+  },
+  {
+   "id": 720,
+   "src": "虽然工资低又要经常加班",
+   "text": "Mặc dù lương thấp lại thường xuyên tăng ca"
+  },
+  {
+   "id": 721,
+   "src": "没有多少时间陪伴家人",
+   "text": "Không có nhiều thời gian đồng hành cùng gia đình"
+  },
+  {
+   "id": 722,
+   "src": "但李尝时还是很崇拜爸爸",
+   "text": "Nhưng Lý Thượng Thực vẫn vô cùng ngưỡng mộ bố"
+  },
+  {
+   "id": 723,
+   "src": "直到有一天",
+   "text": "Cho đến một hôm"
+  },
+  {
+   "id": 724,
+   "src": "爸爸在任务中殉职",
+   "text": "Bố hy sinh trong khi làm nhiệm vụ"
+  },
+  {
+   "id": 725,
+   "src": "被黑帮活生生殴打致死",
+   "text": "Bị bọn côn đồ sống sờ sờ đánh đến chết"
+  },
+  {
+   "id": 726,
+   "src": "由于参与的人数过多",
+   "text": "Do số lượng người tham gia quá đông"
+  },
+  {
+   "id": 727,
+   "src": "所以无法指定具体犯人",
+   "text": "Nên không thể chỉ định hung thủ cụ thể"
+  },
+  {
+   "id": 728,
+   "src": "加害者只受到了微不足道的惩罚",
+   "text": "Kẻ thủ ác chỉ nhận phải sự trừng phạt tầm thường"
+  },
+  {
+   "id": 729,
+   "src": "这是个不义的社会",
+   "text": "Đây là một xã hội bất công"
+  },
+  {
+   "id": 730,
+   "src": "可继承爸爸一直当上刑警的李尚时",
+   "text": "Mà Lý Thượng Thực kế thừa ý nguyện làm cảnh sát của bố"
+  },
+  {
+   "id": 731,
+   "src": "依旧没能审判那个不乙",
+   "text": "Vẫn không thể phán xét sự bất công đó"
+  },
+  {
+   "id": 732,
+   "src": "有时候是因为法律漏洞太大",
+   "text": "Có lúc là vì kẽ hở pháp luật quá lớn"
+  },
+  {
+   "id": 733,
+   "src": "有的时候是因为错综复杂的厉害关系",
+   "text": "Có lúc là vì quan hệ lợi ích đan xen phức tạp"
+  },
+  {
+   "id": 734,
+   "src": "当上行警后",
+   "text": "Sau khi làm cảnh sát"
+  },
+  {
+   "id": 735,
+   "src": "李尝时只看到了更多的不�'义",
+   "text": "Lý Thượng Thực chỉ nhìn thấy thêm nhiều sự bất công"
+  },
+  {
+   "id": 736,
+   "src": "这种垃圾般世界需要有人来拯救",
+   "text": "Thế giới rác rưởi này cần có người đến cứu rỗi"
+  },
+  {
+   "id": 737,
+   "src": "赐予弱者鲜活的正义",
+   "text": "Ban cho kẻ yếu thứ chính nghĩa sống động"
+  },
+  {
+   "id": 738,
+   "src": "赐与恶人永恒地狱",
+   "text": "Ban cho kẻ ác địa ngục vĩnh hằng"
+  },
+  {
+   "id": 739,
+   "src": "李尬时不愿就这样倒下",
+   "text": "Lý Thượng Thực không nỡ cứ thế gục ngã"
+  },
+  {
+   "id": 740,
+   "src": "还有很多不意没有被处理",
+   "text": "Vẫn còn rất nhiều bất công chưa được giải quyết"
+  },
+  {
+   "id": 741,
+   "src": "他刚想开启不乪地狀",
+   "text": "Cậu vừa định mở địa ngục phản bội"
+  },
+  {
+   "id": 742,
+   "src": "却被全人汉死死抓住",
+   "text": "Lại bị Toàn Nhân Hán tóm chặt lấy"
+  },
+  {
+   "id": 743,
+   "src": "死亡钥匙被一脚踢飞",
+   "text": "Chìa khóa tử thần bị đá văng đi"
+  },
+  {
+   "id": 744,
+   "src": "加渡门无法介入",
+   "text": "Gabu Mon không thể nhúng tay vào"
+  },
+  {
+   "id": 745,
+   "src": "在选拔最聪明的游戏中",
+   "text": "Trong trò chơi lựa chọn kẻ thông minh nhất"
+  },
+  {
+   "id": 746,
+   "src": "居然出现这种打破平衡的能力",
+   "text": "Lại xuất hiện loại năng lực phá vỡ sự cân bằng này"
+  },
+  {
+   "id": 747,
+   "src": "怎么看都不太公平",
+   "text": "Kiểu gì cũng thấy không công bằng cho lắm"
+  },
+  {
+   "id": 748,
+   "src": "全人汉刚想解决掉李尝时",
+   "text": "Toàn Nhân Hán vừa định giải quyết Lý Thượng Thực"
+  },
+  {
+   "id": 749,
+   "src": "盛鸡献身痛骂",
+   "text": "Thánh Cơ xả thân chửi mắng"
+  },
+  {
+   "id": 750,
+   "src": "你这垃圾神经病",
+   "text": "Đồ thần kinh rác rưởi này"
+  },
+  {
+   "id": 751,
+   "src": "虽然他装出了很从容的样子",
+   "text": "Mặc dù cậu ra vẻ rất điềm tĩnh"
+  },
+  {
+   "id": 752,
+   "src": "但双腿却再不停颤抖",
+   "text": "Nhưng đôi chân lại không ngừng run lẩy bẩy"
+  },
+  {
+   "id": 753,
+   "src": "李尬时想不通那小子",
+   "text": "Lý Thượng Thực không tài nào hiểu nổi tên nhóc đó"
+  },
+  {
+   "id": 754,
+   "src": "怎么敢献生",
+   "text": "Sao lại dám xả thân đến vậy"
+  },
+  {
+   "id": 755,
+   "src": "盛机正使用言语",
+   "text": "Thánh Cơ đang dùng lời lẽ"
+  },
+  {
+   "id": 756,
+   "src": "不断进行挑衅",
+   "text": "Không ngừng khiêu khích"
+  },
+  {
+   "id": 757,
+   "src": "就在全人喊恼怒出击时",
+   "text": "Ngay lúc Toàn Nhân Hán nổi giận lao tới"
+  },
+  {
+   "id": 758,
+   "src": "盛基让巴罕木克把死亡味道降到最低",
+   "text": "Thánh Cơ bảo Baha Muke hạ mùi tử vong xuống mức thấp nhất"
+  },
+  {
+   "id": 759,
+   "src": "全人涵的拳头居连被躲开",
+   "text": "Cú đấm của Toàn Nhân Hán vậy mà lại bị né tránh"
+  },
+  {
+   "id": 760,
+   "src": "这可是连刑警都无可奈何的攻击",
+   "text": "Đây chính là đòn tấn công khiến cả cảnh sát cũng đành chịu thua"
+  },
+  {
+   "id": 761,
+   "src": "实际上当盛基得知巴罕木克",
+   "text": "Thực ra khi Thánh Cơ biết Baha Muke"
+  },
+  {
+   "id": 762,
+   "src": "可以把死亡味道可视化时",
+   "text": "Có thể trực quan hóa mùi tử vong"
+  },
+  {
+   "id": 763,
+   "src": "就预感到他会成为一种超强能力",
+   "text": "Cậu đã linh cảm đây sẽ trở thành một năng lực siêu cường"
+  },
+  {
+   "id": 764,
+   "src": "比如像现在这样使用方法",
+   "text": "Chẳng hạn như cách sử dụng lúc này"
+  },
+  {
+   "id": 765,
+   "src": "可是死亥就是对方的攻擊线",
+   "text": "Vị trí mùi tử vong chính là đường tấn công của đối phương"
+  },
+  {
+   "id": 766,
+   "src": "也就是说盛机可以做到提前躲避",
+   "text": "Nói cách khác Thánh Cơ có thể né tránh trước"
+  },
+  {
+   "id": 767,
+   "src": "而全人汉活动越快",
+   "text": "Mà Toàn Nhân Hán hoạt động càng nhanh"
+  },
+  {
+   "id": 768,
+   "src": "被黑骑士吸走生命力就越多",
+   "text": "Bị Hắc Kỵ Sĩ hút sinh lực lại càng nhiều"
+  },
+  {
+   "id": 769,
+   "src": "这段时间盛鸡在锻炼体力",
+   "text": "Thời gian này Thánh Cơ vẫn luôn rèn luyện thể lực"
+  },
+  {
+   "id": 770,
+   "src": "还有赢的自信",
+   "text": "Cùng với sự tự tin sẽ giành chiến thắng"
+  },
+  {
+   "id": 771,
+   "src": "因为盟友存在",
+   "text": "Bởi vì có đồng minh tồn tại"
+  },
+  {
+   "id": 772,
+   "src": "李尝时正朝着死产钥匙爬去",
+   "text": "Lý Thượng Thực đang bò về phía chìa khóa tử thần"
+  },
+  {
+   "id": 773,
+   "src": "只要打开地狱之门就能终结战斗",
+   "text": "Chỉ cần mở cổng địa ngục là có thể kết thúc trận chiến"
+  },
+  {
+   "id": 774,
+   "src": "盛记一直在拖延时间",
+   "text": "Thánh Cơ vẫn luôn kéo dài thời gian"
+  },
+  {
+   "id": 775,
+   "src": "全人汉很快就意识到不对劲",
+   "text": "Toàn Nhân Hán nhanh chóng nhận ra có điều bất thường"
+  },
+  {
+   "id": 776,
+   "src": "转头就看到了李尝时的小动作",
+   "text": "Quay đầu lại liền nhìn thấy hành động nhỏ của Lý Thượng Thực"
+  },
+  {
+   "id": 777,
+   "src": "不过为时已晚",
+   "text": "Nhưng đã quá muộn"
+  },
+  {
+   "id": 778,
+   "src": "李上石成功拿到死亡钥匙",
+   "text": "Lý Thượng Thực đã thành công lấy được chìa khóa tử thần"
+  },
+  {
+   "id": 779,
+   "src": "博弈地狱开启",
+   "text": "Địa ngục đánh cược được mở ra"
+  },
+  {
+   "id": 780,
+   "src": "巫术锁链缠住全人涵",
+   "text": "Xích ma thuật trói chặt Toàn Nhân Hán"
+  },
+  {
+   "id": 781,
+   "src": "可他虽然把手插入地面硬撑",
+   "text": "Nhưng hắn ta lại chống tay xuống đất cố gượng lại"
+  },
+  {
+   "id": 782,
+   "src": "全日汉出生在烟花之底",
+   "text": "Toàn Nhân Hán sinh ra ở khu đèn đỏ"
+  },
+  {
+   "id": 783,
+   "src": "又有不负责的妈妈以及",
+   "text": "Lại có người mẹ vô trách nhiệm cùng"
+  },
+  {
+   "id": 784,
+   "src": "不知名老板爸爸",
+   "text": "Ông bố ông chủ không rõ danh tính"
+  },
+  {
+   "id": 785,
+   "src": "暴力基因加上畸形环境",
+   "text": "Gen bạo lực cộng thêm hoàn cảnh méo mó"
+  },
+  {
+   "id": 786,
+   "src": "导致全日漢成了伤害人类怪物",
+   "text": "Khiến Toàn Nhân Hán trở thành con quái vật tổn hại loài người"
+  },
+  {
+   "id": 787,
+   "src": "可是盛机才不想听杀人魔的成长经历",
+   "text": "Nhưng Thánh Cơ chẳng thèm nghe quá khứ trưởng thành của tên sát nhân"
+  },
+  {
+   "id": 788,
+   "src": "用利一脚将其踹进地狭",
+   "text": "Dứt khoát tung một cước đá thẳng hắn xuống vực thẳm địa ngục"
+  },
+  {
+   "id": 789,
+   "src": "这场战斗胜负已分",
+   "text": "Trận chiến này đã ngã ngũ"
+  },
+  {
+   "id": 790,
+   "src": "接下来只需救出徐明采",
+   "text": "Việc tiếp theo chỉ cần cứu Từ Minh Thái ra ngoài"
+  },
+  {
+   "id": 791,
+   "src": "总爱逞能的他忍不住哭了出来",
+   "text": "Kẻ hay tỏ ra ra vẻ mạnh mẽ ấy không kìm được mà bật khóc"
+  },
+  {
+   "id": 792,
+   "src": "盛记生硬着安慰了几句",
+   "text": "Thánh Cơ cứng nhắc an ủi vài câu"
+  },
+  {
+   "id": 793,
+   "src": "事后工作很简单",
+   "text": "Công việc sau đó rất đơn giản"
+  },
+  {
+   "id": 794,
+   "src": "警方开始通缉未罪潜逃的杀人魔",
+   "text": "Cảnh sát bắt đầu truy nã tên sát nhân lẩn trốn chưa chịu tội"
+  },
+  {
+   "id": 795,
+   "src": "整个事件看似告一段落",
+   "text": "Toàn bộ vụ án thoạt nhìn đã khép lại"
+  },
+  {
+   "id": 796,
+   "src": "可柳能涵却通过新闻发现端倪",
+   "text": "Nhưng Liễu Năng Hàm lại phát hiện manh mối qua bản tin"
+  },
+  {
+   "id": 797,
+   "src": "家家哈所在地",
+   "text": "Địa điểm của Tên Béo"
+  },
+  {
+   "id": 798,
+   "src": "跟这次事件发生瑕疽的景物",
+   "text": "Với phong cảnh xảy ra sự việc lần này"
+  },
+  {
+   "id": 799,
+   "src": "可不同",
+   "text": "Hoàn toàn khác nhau"
+  },
+  {
+   "id": 800,
+   "src": "李上石的刑技惹人怀疑",
+   "text": "Thân phận cảnh sát của Lý Thượng Thực rất đáng ngờ"
+  },
+  {
+   "id": 801,
+   "src": "柳冷寒果断下令调查那个刑警",
+   "text": "Liễu Năng Hàm dứt khoát ra lệnh điều tra viên cảnh sát đó"
+  },
+  {
+   "id": 802,
+   "src": "再以公司名义",
+   "text": "Đồng thời lấy danh nghĩa công ty"
+  },
+  {
+   "id": 803,
+   "src": "对这次解救女学生的英雄表达感谢",
+   "text": "Bày tỏ sự cảm ơn đến người anh hùng giải cứu nữ sinh lần này"
+  },
+  {
+   "id": 804,
+   "src": "医院内的徐明采逐渐苏醒",
+   "text": "Từ Minh Thái trong bệnh viện dần tỉnh lại"
+  },
+  {
+   "id": 805,
+   "src": "看到盛记第一眼",
+   "text": "Vừa nhìn thấy Thánh Cơ"
+  },
+  {
+   "id": 806,
+   "src": "他就直接抱了上去",
+   "text": "Cậu liền nhào tới ôm chầm lấy"
+  },
+  {
+   "id": 807,
+   "src": "那时徐敏彩真的以为自己要死了",
+   "text": "Lúc đó Từ Minh Thái thực sự nghĩ rằng mình chết chắc rồi"
+  },
+  {
+   "id": 808,
+   "src": "她先是道歉",
+   "text": "Cô ấy trước là xin lỗi"
+  },
+  {
+   "id": 809,
+   "src": "然后感谢",
+   "text": "Sau đó là cảm ơn"
+  },
+  {
+   "id": 810,
+   "src": "盛机让徐文采先冷静",
+   "text": "Thánh Cơ bảo Từ Minh Thái bình tĩnh lại trước"
+  },
+  {
+   "id": 811,
+   "src": "好好休息",
+   "text": "Nghỉ ngơi cho tốt"
+  },
+  {
+   "id": 812,
+   "src": "她得去看一下另一间病房的刑警",
+   "text": "Cậu phải sang phòng bệnh khác thăm viên cảnh sát"
+  },
+  {
+   "id": 813,
+   "src": "李尚石不免感到难过",
+   "text": "Lý Thượng Thực không khỏi cảm thấy buồn tủi"
+  },
+  {
+   "id": 814,
+   "src": "盛基居然先去看徐民采",
+   "text": "Thánh Cơ vậy mà lại đi thăm Từ Minh Thái trước"
+  },
+  {
+   "id": 815,
+   "src": "还递出自己家门的钥匙",
+   "text": "Cậu còn đưa cả chìa khóa nhà mình cho đối phương"
+  },
+  {
+   "id": 816,
+   "src": "死亡游戏进行到后期",
+   "text": "Trò chơi tử thần đã tiến đến giai đoạn cuối"
+  },
+  {
+   "id": 817,
+   "src": "无法保证安全问题",
+   "text": "Không thể đảm bảo vấn đề an toàn"
+  },
+  {
+   "id": 818,
+   "src": "可能还会遇到杀人魔这种",
+   "text": "Có lẽ sẽ còn gặp phải những kẻ bất chấp tất cả"
+  },
+  {
+   "id": 819,
+   "src": "不顾一切的家伙",
+   "text": "Như tên sát nhân kia"
+  },
+  {
+   "id": 820,
+   "src": "但他们应该不至于疯到攻击",
+   "text": "Nhưng bọn chúng chắc không đến mức phát điên mà tấn công"
+  },
+  {
+   "id": 821,
+   "src": "刑情的家",
+   "text": "Nhà của cảnh sát chứ"
+  },
+  {
+   "id": 822,
+   "src": "并且李尚石还在家里安装了防范装置",
+   "text": "Hơn nữa Lý Thượng Thực còn lắp đặt thiết bị phòng thủ ở nhà"
+  },
+  {
+   "id": 823,
+   "src": "这样盛基和徐敏采的安全性会提高很多",
+   "text": "Như vậy độ an toàn của Thánh Cơ và Từ Minh Thái sẽ tăng lên rất nhiều"
+  },
+  {
+   "id": 824,
+   "src": "另外李尝时还掏出一本笔记",
+   "text": "Ngoài ra Lý Thượng Thực còn lấy ra một cuốn sổ tay"
+  },
+  {
+   "id": 825,
+   "src": "他直言上次给的笔迹有致命漏洞",
+   "text": "Cậu thẳng thắn nói bản thảo đưa lần trước có sơ hở chí mạng"
+  },
+  {
+   "id": 826,
+   "src": "这是记载了正确情报的新笔",
+   "text": "Đây là cuốn sổ mới ghi chép thông tin chính xác"
+  },
+  {
+   "id": 827,
+   "src": "维延盛机的脑中浮现了不该有的想法",
+   "text": "Trong đầu Thánh Cơ thoáng hiện lên ý nghĩ không nên có"
+  },
+  {
+   "id": 828,
+   "src": "李尊时这样做已经构成背叛之罪",
+   "text": "Lý Thượng Thực làm vậy đã cấu thành tội phản bội"
+  },
+  {
+   "id": 829,
+   "src": "未来她极有可能变成盛鸡的强敌",
+   "text": "Tương lai rất có thể cậu ta sẽ trở thành kẻ địch mạnh của Thánh Cơ"
+  },
+  {
+   "id": 830,
+   "src": "也许现在先动手是正硬选择",
+   "text": "Có lẽ ra tay trước bây giờ mới là lựa chọn chính xác"
+  },
+  {
+   "id": 831,
+   "src": "李導时还以为盛级因为被骗感到生气",
+   "text": "Lý Thượng Thực còn tưởng Thánh Cơ tức giận vì bị lừa"
+  },
+  {
+   "id": 832,
+   "src": "盛吉否认并前往厕所",
+   "text": "Thánh Cơ phủ nhận rồi đi thẳng vào nhà vệ sinh"
+  },
+  {
+   "id": 833,
+   "src": "死亡钥匙果然已经有了反应",
+   "text": "Chìa khóa tử thần quả nhiên đã có phản ứng"
+  },
+  {
+   "id": 834,
+   "src": "李尚时知道盛基的很多情报",
+   "text": "Lý Thượng Thực biết rất nhiều thông tin về Thánh Cơ"
+  },
+  {
+   "id": 835,
+   "src": "而盛吉连他的恶魔",
+   "text": "Còn Thánh Cơ đến cả ác ma của cậu ta"
+  },
+  {
+   "id": 836,
+   "src": "有什么能力都不知道",
+   "text": "Có năng lực gì cũng chẳng hề hay biết"
+  },
+  {
+   "id": 837,
+   "src": "等李尝时再次背叛的那一刻",
+   "text": "Đợi đến khoảnh khắc Lý Thượng Thực phản bội một lần nữa"
+  },
+  {
+   "id": 838,
+   "src": "或许就是盛鸡下地狱",
+   "text": "Có lẽ chính là lúc Thánh Cơ xuống địa ngục"
+  },
+  {
+   "id": 839,
+   "src": "因为讨厌被判",
+   "text": "Bởi vì rất ghét bị phản bội"
+  },
+  {
+   "id": 840,
+   "src": "所以在巴罕默克赐予机会创造",
+   "text": "Cho nên khi Baha Muke ban cho cơ hội tạo ra"
+  },
+  {
+   "id": 841,
+   "src": "地狭时",
+   "text": "Vực thẳm"
+  },
+  {
+   "id": 842,
+   "src": "盛姬创作了背参地狑",
+   "text": "Thánh Cơ đã tạo ra địa ngục phản bội"
+  },
+  {
+   "id": 843,
+   "src": "如果今天她背參刑警",
+   "text": "Nếu hôm nay cậu phản bội cảnh sát"
+  },
+  {
+   "id": 844,
+   "src": "应该会后悔一辈子",
+   "text": "Chắc chắn sẽ hối hận cả đời"
+  },
+  {
+   "id": 845,
+   "src": "盛季可不想百年之后",
+   "text": "Thánh Cơ không hề muốn sau khi chết trăm năm"
+  },
+  {
+   "id": 846,
+   "src": "在背叢地域看到那些垃圾",
+   "text": "Lại nhìn thấy đám rác rưởi đó ở địa ngục phản bội"
+  },
+  {
+   "id": 847,
+   "src": "阿海木客是因为看中他卓越",
+   "text": "Baha Muke là vì để mắt tới sự xuất chúng"
+  },
+  {
+   "id": 848,
+   "src": "自卑感和负面情绪",
+   "text": "Cảm giác tự ti cảm xúc tiêu cực của cậu"
+  },
+  {
+   "id": 849,
+   "src": "以及不凡手艺",
+   "text": "Cùng với tay nghề phi thường"
+  },
+  {
+   "id": 850,
+   "src": "才委托帮忙创造地狱",
+   "text": "Mới nhờ vả giúp đỡ tạo ra địa ngục"
+  },
+  {
+   "id": 851,
+   "src": "但他愈发觉盛基在变成另一个人",
+   "text": "Nhưng hắn ngày càng thấy Thánh Cơ đang biến thành một con người khác"
+  },
+  {
+   "id": 852,
+   "src": "人类的情感还有成长",
+   "text": "Cảm xúc con người cùng sự trưởng thành"
+  },
+  {
+   "id": 853,
+   "src": "这些东西都与巴罕默克无关",
+   "text": "Những thứ này đều không liên quan gì đến Baha Muke"
+  },
+  {
+   "id": 854,
+   "src": "但要是盛吉威胁到其生命",
+   "text": "Nhưng nếu Thánh Cơ đe dọa đến tính mạng hắn"
+  },
+  {
+   "id": 855,
+   "src": "届时巴海木客会责备她今天的选择",
+   "text": "Đến lúc đó Baha Muke sẽ trách móc lựa chọn ngày hôm nay của cậu"
+  },
+  {
+   "id": 856,
+   "src": "盛姬必须干掉更多的地狑使用者",
+   "text": "Thánh Cơ bắt buộc phải tiêu diệt thêm nhiều người dùng địa ngục hơn nữa"
+  },
+  {
+   "id": 857,
+   "src": "不久后徐明采也来到了刑警房间闲聊",
+   "text": "Chẳng bao lâu sau Từ Minh Thái cũng đến phòng cảnh sát để trò chuyện"
+  },
+  {
+   "id": 858,
+   "src": "一此同时",
+   "text": "Cùng lúc đó"
+  },
+  {
+   "id": 859,
+   "src": "柳能涵通知完警察厅听着",
+   "text": "Liễu Năng Hàm thông báo xong cho sở cảnh sát liền"
+  },
+  {
+   "id": 860,
+   "src": "来到医院向英雄转达慰问金和鼓励",
+   "text": "Đến bệnh viện chuyển lời thăm hỏi và tiền khích lệ cho người anh hùng"
+  },
+  {
+   "id": 861,
+   "src": "还以返回房间休息的徐敏彩擦肩而过",
+   "text": "Lướt qua Từ Minh Thái đang quay về phòng nghỉ ngơi"
+  },
+  {
+   "id": 862,
+   "src": "两位地狱使用者在密谋什么呢",
+   "text": "Hai người dùng địa ngục đang mưu tính chuyện gì vậy nhỉ"
+  },
+  {
+   "id": 863,
+   "src": "柳能涵十分好奇",
+   "text": "Liễu Năng Hàm vô cùng tò mò"
+  },
+  {
+   "id": 864,
+   "src": "突然的袭击令盛基意惊",
+   "text": "Cuộc tập kích đột ngột khiến Thánh Cơ kinh ngạc"
+  },
+  {
+   "id": 865,
+   "src": "李尚时立刻按住他的手",
+   "text": "Lý Thượng Thực lập tức đè tay cậu lại"
+  },
+  {
+   "id": 866,
+   "src": "然后假装疑惑",
+   "text": "Sau đó giả vờ khó hiểu"
+  },
+  {
+   "id": 867,
+   "src": "听不懂所谓的地狑是什么意思",
+   "text": "Ra điều không nghe hiểu cái gọi là địa ngục có ý nghĩa gì"
+  },
+  {
+   "id": 868,
+   "src": "有了韩看她的演技倒是不错",
+   "text": "Xem ra kỹ năng diễn xuất của cậu ta không tệ"
+  },
+  {
+   "id": 869,
+   "src": "不过刚才盛吉的小动作已经暴露",
+   "text": "Nhưng hành động nhỏ lúc nãy của Thánh Cơ đã bại lộ rồi"
+  },
+  {
+   "id": 870,
+   "src": "表面柳等寒是来对英雄转达公司的慰问金",
+   "text": "Ngoài mặt Liễu Năng Hàm là đến chuyển tiền thăm hỏi của công ty cho người anh hùng"
+  },
+  {
+   "id": 871,
+   "src": "实际上却是来提出同盟",
+   "text": "Thực chất lại là đến để đề nghị liên minh"
+  },
+  {
+   "id": 872,
+   "src": "他派秘书彻查了盛姬和李尝时的一切",
+   "text": "Hắn đã phái thư ký tra sạch sành sanh mọi thứ về Thánh Cơ và Lý Thượng Thực"
+  },
+  {
+   "id": 873,
+   "src": "多处疑点足以推断出",
+   "text": "Nhiều điểm nghi vấn đủ để suy luận ra"
+  },
+  {
+   "id": 874,
+   "src": "两人是地狐使用着同�盟",
+   "text": "Hai người là đồng minh người dùng địa ngục"
+  },
+  {
+   "id": 875,
+   "src": "这时李尝时却轻笑一声",
+   "text": "Lúc này Lý Thượng Thực lại khẽ cười một tiếng"
+  },
+  {
+   "id": 876,
+   "src": "随即戏削到被发现了好可怕啊少爷",
+   "text": "Ngay sau đó mỉa mai nói bị phát hiện đáng sợ thật đấy thiếu gia"
+  },
+  {
+   "id": 877,
+   "src": "你是想让我们像肥猪一样当狗吗",
+   "text": "Anh tính biến chúng tôi thành con chó như Tên Béo chắc"
+  },
+  {
+   "id": 878,
+   "src": "唯也柳能涵意识到自己同样被调查过",
+   "text": "Liễu Năng Hàm ý thức được bản thân mình cũng từng bị điều tra"
+  },
+  {
+   "id": 879,
+   "src": "李尚时的这句话是暗示他们与柳等寒处于同等位置",
+   "text": "Câu nói này của Lý Thượng Thực là ám chỉ họ ở vị trí ngang hàng với Liễu Năng Hàm"
+  },
+  {
+   "id": 880,
+   "src": "刚好柳想要的是有能力的同盟",
+   "text": "Vừa khéo thứ Liễu Năng Hàm muốn lại là đồng minh có năng lực"
+  },
+  {
+   "id": 881,
+   "src": "因为不久前肥豬悄无声息地失踪可能已经遇害",
+   "text": "Bởi vì cách đây không lâu Tên Béo biến mất không tiếng động có lẽ đã gặp nạn"
+  },
+  {
+   "id": 882,
+   "src": "能在柳毫无察觉的情况下做到这种事",
+   "text": "Có thể làm được chuyện này khi Liễu Năng Hàm hoàn toàn không hay biết"
+  },
+  {
+   "id": 883,
+   "src": "对方肯定是个危险的家伙",
+   "text": "Đối phương chắc chắn là một kẻ nguy hiểm"
+  },
+  {
+   "id": 884,
+   "src": "至少在抓到那个危际者之前",
+   "text": "Ít nhất là trước khi tóm được kẻ nguy hiểm đó"
+  },
+  {
+   "id": 885,
+   "src": "柳不会背叛同监",
+   "text": "Liễu Năng Hàm sẽ không phản bội đồng minh"
+  },
+  {
+   "id": 886,
+   "src": "盛基在瞬间完成分析",
+   "text": "Thánh Cơ hoàn thành phân tích trong chớp mắt"
+  },
+  {
+   "id": 887,
+   "src": "柳能涵同样是危险的家伙",
+   "text": "Liễu Năng Hàm cũng là một tên nguy hiểm"
+  },
+  {
+   "id": 888,
+   "src": "能将他送进背叛地狱的机会不会轻易来临",
+   "text": "Cơ hội đưa hắn xuống địa ngục phản bội sẽ không dễ dàng mà đến"
+  },
+  {
+   "id": 889,
+   "src": "因为被判是泛用性极低的罪名",
+   "text": "Bởi vì phản bội là tội danh có tính ứng dụng cực kỳ thấp"
+  },
+  {
+   "id": 890,
+   "src": "现在就是最好的机会",
+   "text": "Bây giờ chính là cơ hội tốt nhất"
+  },
+  {
+   "id": 891,
+   "src": "日后只要柳内涵背变盛基就能送她下地狀",
+   "text": "Ngày sau chỉ cần Liễu Năng Hàm phản bội là Thánh Cơ có thể đưa hắn xuống địa ngục"
+  },
+  {
+   "id": 892,
+   "src": "结盟成立圣基让柳先说所需要除掉家处情报吧",
+   "text": "Liên minh thành công Thánh Cơ bảo Liễu Năng Hàm nói trước tình báo về kẻ cần loại bỏ đi"
+  },
+  {
+   "id": 893,
+   "src": "此时肥猪正被五花大绑",
+   "text": "Lúc này Tên Béo đang bị trói giò trói cẳng"
+  },
+  {
+   "id": 894,
+   "src": "对面的是地域使用者蔡武珍",
+   "text": "Đối diện chính là người dùng địa ngục Thái Võ Trân"
+  },
+  {
+   "id": 895,
+   "src": "劫瘫的他质问肥豬罪命是什么",
+   "text": "Ả ta cáu kỉnh chất vấn tội danh của Tên Béo là gì"
+  },
+  {
+   "id": 896,
+   "src": "眼看肥朱还在废话",
+   "text": "Thấy Tên Béo vẫn còn dài dòng"
+  },
+  {
+   "id": 897,
+   "src": "六魔直接掰断他的一根手指",
+   "text": "Ác ma trực tiếp bẻ gãy một ngón tay của hắn ta"
+  },
+  {
+   "id": 898,
+   "src": "蔡无真再问一遍罪明是什么",
+   "text": "Thái Võ Trân hỏi lại tội danh là gì"
+  },
+  {
+   "id": 899,
+   "src": "还不等肥猪反应过来",
+   "text": "Còn chưa để Tên Béo kịp phản ứng"
+  },
+  {
+   "id": 900,
+   "src": "又一根手指被掰断",
+   "text": "Lại thêm một ngón tay nữa bị bẻ gãy"
+  },
+  {
+   "id": 901,
+   "src": "他咄哒嗦嗦说出懒惰罪名",
+   "text": "Hắn ta run lẩy bẩy thốt ra tội danh lười biếng"
+  },
+  {
+   "id": 902,
+   "src": "蔡武珍紧接着问还有哪些地域使用者",
+   "text": "Thái Võ Trân ngay lập tức hỏi tiếp còn những người dùng địa ngục nào khác"
+  },
+  {
+   "id": 903,
+   "src": "若是一根首纸被掰段",
+   "text": "Cứ thế từng ngón tay bị bẻ gãy"
+  },
+  {
+   "id": 904,
+   "src": "直到肥豬的手变成麻花",
+   "text": "Cho đến khi bàn tay của Tên Béo biến dạng như chiếc bánh quẩy"
+  },
+  {
+   "id": 905,
+   "src": "蔡无真拿到了柳能涵和佳佳卡的部分资料",
+   "text": "Thái Võ Trân đã lấy được một phần tài liệu của Liễu Năng Hàm và Tên Béo"
+  },
+  {
+   "id": 906,
+   "src": "公众人物日程很容易查找",
+   "text": "Lịch trình của người nổi tiếng rất dễ tra cứu"
+  },
+  {
+   "id": 907,
+   "src": "蔡五针要突袭柳内涵",
+   "text": "Thái Võ Trân muốn tập kích Liễu Năng Hàm"
+  },
+  {
+   "id": 908,
+   "src": "而柳內涵并不知道对方情报",
+   "text": "Mà Liễu Năng Hàm lại không hề hay biết tình báo của đối phương"
+  },
+  {
+   "id": 909,
+   "src": "不过有件事她敢肯定",
+   "text": "Tuy nhiên có một chuyện cô ta dám chắc"
+  },
+  {
+   "id": 910,
+   "src": "如果对方从肥朱那得了情报",
+   "text": "Nếu đối phương lấy được tình báo từ Tên Béo"
+  },
+  {
+   "id": 911,
+   "src": "一定会找机会突袑",
+   "text": "Nhất định sẽ tìm cơ hội tập kích"
+  },
+  {
+   "id": 912,
+   "src": "同盟只需帮忙抓住那个家伙即可",
+   "text": "Đồng minh chỉ cần giúp bắt lấy kẻ đó là được"
+  },
+  {
+   "id": 913,
+   "src": "蔡五针的父亲是黑帮老大",
+   "text": "Bố của Thái Võ Trân là đại ca xã hội đen"
+  },
+  {
+   "id": 914,
+   "src": "在某次帮派冲突中打残了敌对帮配老大的儿子",
+   "text": "Trong một lần xung đột băng đảng đã đánh phế con trai đại ca băng đảng đối địch"
+  },
+  {
+   "id": 915,
+   "src": "如果他不付出代价",
+   "text": "Nếu ông ta không trả giá"
+  },
+  {
+   "id": 916,
+   "src": "就会被冠以挑起战争的罪名遭到群攻",
+   "text": "Sẽ bị gán tội danh châm ngòi chiến tranh và hứng chịu đòn hội đồng"
+  },
+  {
+   "id": 917,
+   "src": "一队帮排本只想要地盘",
+   "text": "Băng đảng đối địch vốn chỉ muốn địa bàn"
+  },
+  {
+   "id": 918,
+   "src": "可蔡武珍却被父亲手下带过来",
+   "text": "Nhưng Thái Võ Trân lại bị thủ hạ của bố đưa đến"
+  },
+  {
+   "id": 919,
+   "src": "被父親轻守毁了自己的人生",
+   "text": "Bị chính người bố thân sinh hủy hoại cuộc đời mình"
+  },
+  {
+   "id": 920,
+   "src": "所以当她获得了恶魔盖鲁宾的力量",
+   "text": "Cho nên khi cô ta có được sức mạnh của ác ma Galubin"
+  },
+  {
+   "id": 921,
+   "src": "所有相关人员都要被清算",
+   "text": "Tất cả những kẻ liên quan đều phải bị thanh toán"
+  },
+  {
+   "id": 922,
+   "src": "当然包括最可以祸首的父母",
+   "text": "Đương nhiên bao gồm cả bố mẹ - những kẻ đáng trách nhất"
+  },
+  {
+   "id": 923,
+   "src": "如果说柳能涵是明面上的权利者",
+   "text": "Nếu như Liễu Năng Hàm là kẻ nắm quyền ngoài sáng"
+  },
+  {
+   "id": 924,
+   "src": "那蔡无真就是黑暗里的權利者",
+   "text": "Thì Thái Võ Trân chính là kẻ nắm quyền trong bóng tối"
+  },
+  {
+   "id": 925,
+   "src": "与爱于自身立场",
+   "text": "So với một Liễu Năng Hàm bị ràng buộc bởi lập trường của mình"
+  },
+  {
+   "id": 926,
+   "src": "不能轻易做非法之事的柳能涵相比",
+   "text": "Không thể tùy tiện làm chuyện phi pháp"
+  },
+  {
+   "id": 927,
+   "src": "蔡五针麾下的黑道组织是为了活命不顾一切地打手",
+   "text": "Tổ chức xã hội đen dưới quyền Thái Võ Trân lại là những kẻ sẵn sàng liều mạng bất chấp tất cả"
+  },
+  {
+   "id": 928,
+   "src": "柳人涵的日程很快便被送到手中",
+   "text": "Lịch trình của Liễu Năng Hàm nhanh chóng được đưa đến tay cô ta"
+  },
+  {
+   "id": 929,
+   "src": "失去价值的肥猪即将备处理",
+   "text": "Con lợn béo đã mất giá trị chuẩn bị bị xử lý"
+  },
+  {
+   "id": 930,
+   "src": "她急忙求饶并表示自己也是被柳 能 涵利用",
+   "text": "Cô ta vội vàng cầu xin tha mạng và bày tỏ bản thân cũng bị Liễu Năng Hàm lợi dụng"
+  },
+  {
+   "id": 931,
+   "src": "如果蔡武珍放过他",
+   "text": "Nếu Thái Võ Trân tha cho cô ta"
+  },
+  {
+   "id": 932,
+   "src": "那么它就欠了债",
+   "text": "Thì cô ta sẽ nợ một ân huệ"
+  },
+  {
+   "id": 933,
+   "src": "日后定要偿还",
+   "text": "Ngày sau nhất định sẽ báo đáp"
+  },
+  {
+   "id": 934,
+   "src": "两天后刘能涅会举办慈善晚会",
+   "text": "Hai ngày sau Liễu Năng Hàm sẽ tổ chức một buổi tiệc từ thiện"
+  },
+  {
+   "id": 935,
+   "src": "蔡无真当即下令召集所有人马",
+   "text": "Thái Võ Trân lập tức hạ lệnh triệu tập toàn bộ nhân mã"
+  },
+  {
+   "id": 936,
+   "src": "晚会当天盛鸡和李尚实准时出席",
+   "text": "Vào ngày diễn ra buổi tiệc Thánh Cơ và Lý Thượng Thực đúng hẹn có mặt"
+  },
+  {
+   "id": 937,
+   "src": "不过李上石只是来吃饭的",
+   "text": "Chỉ là Lý Thượng Thực đến để ăn uống thôi"
+  },
+  {
+   "id": 938,
+   "src": "随便答应结盟的人是盛鸡",
+   "text": "Người dễ dãi đồng ý kết minh chính là Thánh Cơ"
+  },
+  {
+   "id": 939,
+   "src": "柳能涵确定对自己虎视眈眈的家伙今晚会来",
+   "text": "Liễu Năng Hàm chắc chắn rằng kẻ đang hổ báo rình mò mình sẽ đến vào tối nay"
+  },
+  {
+   "id": 940,
+   "src": "因为慈善晚会是在普通人也能轻易接近的住宅区举办",
+   "text": "Vì buổi tiệc từ thiện được tổ chức ở khu dân cư mà người bình thường cũng dễ dàng tiếp cận"
+  },
+  {
+   "id": 941,
+   "src": "这是突袭最佳机会",
+   "text": "Đây là cơ hội tập kích tốt nhất"
+  },
+  {
+   "id": 942,
+   "src": "晚会的警卫比蔡五针想象中还要松散",
+   "text": "Lực lượng bảo vệ của buổi tiệc lỏng lẻo hơn Thái Võ Trân tưởng tượng"
+  },
+  {
+   "id": 943,
+   "src": "目标是干掉柳 能 涵",
+   "text": "Mục tiêu là tiêu diệt Liễu Năng Hàm"
+  },
+  {
+   "id": 944,
+   "src": "阻拦的家夥统统干掉",
+   "text": "Kẻ nào cản đường đều sẽ bị sử lí hết"
+  },
+  {
+   "id": 945,
+   "src": "手下光明正大走向晚会入口",
+   "text": "Thủ hạ đường hoàng bước về phía lối vào buổi tiệc"
+  },
+  {
+   "id": 946,
+   "src": "梁庄在怀里翻找邀请函",
+   "text": "Tên đàn em lục tìm thiệp mời trong ngực áo"
+  },
+  {
+   "id": 947,
+   "src": "出不及防抛刀猛刺",
+   "text": "Bất ngờ rút dao đâm mạnh tới"
+  },
+  {
+   "id": 948,
+   "src": "仅瞬息间两名门卫就失去生命",
+   "text": "Chỉ trong chớp mắt hai tên bảo vệ đã mất mạng"
+  },
+  {
+   "id": 949,
+   "src": "蔡无真安排前2组进入",
+   "text": "Thái Võ Trân sắp xếp cho hai nhóm đầu tiên tiến vào"
+  },
+  {
+   "id": 950,
+   "src": "一众打手指导晚会中心",
+   "text": "Đám tay sai tiến thẳng vào trung tâm buổi tiệc"
+  },
+  {
+   "id": 951,
+   "src": "蔡五针警告与柳能涵无关的人最好贴着墙趴好",
+   "text": "Thái Võ Trân cảnh báo những người không liên quan đến Liễu Năng Hàm tốt nhất nên áp sát tường nằm im"
+  },
+  {
+   "id": 952,
+   "src": "这是预料之中的袭击",
+   "text": "Đây là một cuộc tập kích đã được dự đoán trước"
+  },
+  {
+   "id": 953,
+   "src": "直到打手敲烂一个贵宾的脑袋示威",
+   "text": "Cho đến khi tên tay sai đập nát đầu một vị khách VIP để dằn mặt"
+  },
+  {
+   "id": 954,
+   "src": "贵兵们立刻吓得四三保命",
+   "text": "Các vị khách quý lập tức sợ hãi bỏ chạy giữ mạng"
+  },
+  {
+   "id": 955,
+   "src": "柳人涵却是不慌不忙的样子",
+   "text": "Còn Liễu Năng Hàm lại tỏ ra vô cùng bình tĩnh"
+  },
+  {
+   "id": 956,
+   "src": "李尚实贴著墙暗助盛鸡",
+   "text": "Lý Thượng Thực áp sát tường âm thầm hỗ trợ Thánh Cơ"
+  },
+  {
+   "id": 957,
+   "src": "毕竟对方的人数太多",
+   "text": "Dẫu sao phe đối phương có quá nhiều người"
+  },
+  {
+   "id": 958,
+   "src": "或可能一口气把他们送进地狱",
+   "text": "Rất có thể sẽ một hơi tống bọn họ xuống địa ngục"
+  },
+  {
+   "id": 959,
+   "src": "况且柳 能 涵在这里丧命也没什么不好",
+   "text": "Hơn nữa Liễu Năng Hàm có mất mạng ở đây cũng chẳng có gì là không tốt"
+  },
+  {
+   "id": 960,
+   "src": "盛机只需静观其变就好了",
+   "text": "Thánh Cơ chỉ cần đứng ngoài quan sát là được"
+  },
+  {
+   "id": 961,
+   "src": "被发现的柳",
+   "text": "Liễu Năng Hàm bị phát hiện"
+  },
+  {
+   "id": 962,
+   "src": "能 汗轻松举起双手",
+   "text": "Thản nhiên giơ cao hai tay"
+  },
+  {
+   "id": 963,
+   "src": "蔡五针果断下令直接干掉",
+   "text": "Thái Võ Trân dứt khoát ra lệnh xử lý ngay tại chỗ"
+  },
+  {
+   "id": 964,
+   "src": "如果她出面送柳能涵下地狱会增加风险",
+   "text": "Nếu cô ta ra mặt tiễn Liễu Năng Hàm xuống địa ngục sẽ làm tăng rủi ro"
+  },
+  {
+   "id": 965,
+   "src": "可以避免风际当然再好不过",
+   "text": "Có thể tránh được thị phi thì tất nhiên là tốt nhất"
+  },
+  {
+   "id": 966,
+   "src": "戴鲁宾却表明自己是恶魔",
+   "text": "Galubin lại bày tỏ bản thân là ác ma"
+  },
+  {
+   "id": 967,
+   "src": "想看到人类被送进地狀的样子",
+   "text": "Muốn nhìn thấy cảnh con người bị tống xuống địa ngục"
+  },
+  {
+   "id": 968,
+   "src": "这一点蔡 五 针让他不用担心",
+   "text": "Về điểm này thì Thái Võ Trân bảo hắn không cần phải lo"
+  },
+  {
+   "id": 969,
+   "src": "因为能送入地狑的人还有一大堆",
+   "text": "Vì những kẻ có thể tống xuống địa ngục vẫn còn một đống lớn"
+  },
+  {
+   "id": 970,
+   "src": "既然演员们都差不多进场",
+   "text": "Đã đến lúc các diễn viên hầu như đều vào sân"
+  },
+  {
+   "id": 971,
+   "src": "那么柳 能 涵也该开始表演",
+   "text": "Vậy thì Liễu Năng Hàm cũng nên bắt đầu biểu diễn rồi"
+  },
+  {
+   "id": 972,
+   "src": "贴墙的贵宾突然掏出武器",
+   "text": "Những vị khách đang áp sát tường đột nhiên rút vũ khí ra"
+  },
+  {
+   "id": 973,
+   "src": "双方的战斗一触即发",
+   "text": "Trận chiến giữa hai bên nổ ra ngay lập tức"
+  },
+  {
+   "id": 974,
+   "src": "柳呢含早有准备",
+   "text": "Liễu Năng Hàm đã sớm có sự chuẩn bị"
+  },
+  {
+   "id": 975,
+   "src": "在晚会开始前就安插大量保镖",
+   "text": "Bố trí một lượng lớn vệ sĩ trước khi buổi tiệc bắt đầu"
+  },
+  {
+   "id": 976,
+   "src": "伪装成貴宾",
+   "text": "Cải trang thành các vị khách quý"
+  },
+  {
+   "id": 977,
+   "src": "不只是蔡五针拥有武力超强的马",
+   "text": "Không chỉ Thái Võ Trân sở hữu những tên đàn em có võ công siêu cường"
+  },
+  {
+   "id": 978,
+   "src": "现在可是柳能涵占据上风",
+   "text": "Bây giờ Liễu Năng Hàm mới là kẻ chiếm ưu thế"
+  },
+  {
+   "id": 979,
+   "src": "对此蔡 五 针轻灭一笑",
+   "text": "Về điều này Thái Võ Trân cười khẩy một tiếng"
+  },
+  {
+   "id": 980,
+   "src": "第三四组立刻闯入晚会增援",
+   "text": "Nhóm ba và nhóm bốn lập tức xông vào buổi tiệc chi viện"
+  },
+  {
+   "id": 981,
+   "src": "如此一来柳 能 涵的保镖被打得节节败退",
+   "text": "Cứ như vậy đội vệ sĩ của Liễu Năng Hàm bị đánh cho liên tục bại lùi"
+  },
+  {
+   "id": 982,
+   "src": "不过他依旧悠闲地走进豪宅",
+   "text": "Tuy nhiên hắn vẫn thong thả bước vào biệt thự"
+  },
+  {
+   "id": 983,
+   "src": "蔡5针让盖鲁宾亲自去一趟",
+   "text": "Thái Võ Trân bảo Galubin tự mình đi một chuyến"
+  },
+  {
+   "id": 984,
+   "src": "只要把柳呢含头颅带回来",
+   "text": "Chỉ cần mang được thủ cấp của Liễu Năng Hàm về đây"
+  },
+  {
+   "id": 985,
+   "src": "蔡 5针会让盼鲍宾成为地狱真正主人",
+   "text": "Thái Võ Trân sẽ khiến Galubin trở thành chủ nhân thực sự của địa ngục"
+  },
+  {
+   "id": 986,
+   "src": "恶魔盖努宾没有实体",
+   "text": "Ác ma Galubin không có thực thể"
+  },
+  {
+   "id": 987,
+   "src": "但可以附身在人类的身体上",
+   "text": "Nhưng có thể nhập vào cơ thể con người"
+  },
+  {
+   "id": 988,
+   "src": "其他打手则趁机进攻豪宅",
+   "text": "Những tên tay sai khác nhân cơ hội tấn công vào biệt thự"
+  },
+  {
+   "id": 989,
+   "src": "到三人一组四处搜查柳能涵",
+   "text": "Chia thành các nhóm ba người đi lùng sục khắp nơi tìm Liễu Năng Hàm"
+  },
+  {
+   "id": 990,
+   "src": "衣柜里传出轻微异响",
+   "text": "Từ trong tủ quần áo phát ra tiếng động nhỏ"
+  },
+  {
+   "id": 991,
+   "src": "打手狐疑着推开贵门",
+   "text": "Tên tay sai đầy nghi ngờ đẩy cửa ra"
+  },
+  {
+   "id": 992,
+   "src": "扎扎卡微笑着向她打招呼",
+   "text": "Baha Muke mỉm cười chào hắn"
+  },
+  {
+   "id": 993,
+   "src": "现在地狱开启",
+   "text": "Bây giờ địa ngục đã mở"
+  },
+  {
+   "id": 994,
+   "src": "豪 宅各处不断传触哀嚎",
+   "text": "Khắp nơi trong biệt thự liên tục vang lên tiếng kêu thảm thiết"
+  },
+  {
+   "id": 995,
+   "src": "几天前柳 能 涵就在这处房产",
+   "text": "Vài ngày trước Liễu Năng Hàm đã ở căn bất động sản này"
+  },
+  {
+   "id": 996,
+   "src": "写上了佳佳卡的名字",
+   "text": "Điền tên của Baha Muke vào"
+  },
+  {
+   "id": 997,
+   "src": "并且重新装修豪寨",
+   "text": "Hơn nữa còn tiến hành cải tạo lại biệt thự"
+  },
+  {
+   "id": 998,
+   "src": "建造了许多秘密通道和陷阱",
+   "text": "Xây dựng rất nhiều lối đi bí mật và cạm bẫy"
+  },
+  {
+   "id": 999,
+   "src": "所以现在这里是",
+   "text": "Cho nên bây giờ nơi này chính là"
+  },
+  {
+   "id": 1000,
+   "src": "能最大限度激发佳家卡能力的投入工厂",
+   "text": "Nhà máy sản xuất có thể tối đa hóa năng lực của Baha Muke"
+  },
+  {
+   "id": 1001,
+   "src": "监控前的柳能涵",
+   "text": "Liễu Năng Hàm trước màn hình giám sát"
+  },
+  {
+   "id": 1002,
+   "src": "感觉送进地狱的人比想象中要多",
+   "text": "Cảm thấy số người bị tống xuống địa ngục nhiều hơn tưởng tượng"
+  },
+  {
+   "id": 1003,
+   "src": "不过迟时没有看见",
+   "text": "Nhưng mãi vẫn không nhìn thấy"
+  },
+  {
+   "id": 1004,
+   "src": "地狭使用者的身影",
+   "text": "Bóng dáng của kẻ sử dụng địa ngục"
+  },
+  {
+   "id": 1005,
+   "src": "情况陷入了僵持状态",
+   "text": "Tình hình rơi vào trạng thái giằng co"
+  },
+  {
+   "id": 1006,
+   "src": "蔡伍珍并不知道",
+   "text": "Thái Võ Trân không hề hay biết"
+  },
+  {
+   "id": 1007,
+   "src": "佳家卡的地狃罪名是侵犯",
+   "text": "Tội danh địa ngục của Baha Muke là xâm phạm"
+  },
+  {
+   "id": 1008,
+   "src": "不过快速瑞剑组织成员",
+   "text": "Nhưng việc các thành viên trong tổ chức lần lượt ngã xuống"
+  },
+  {
+   "id": 1009,
+   "src": "已经说明一切",
+   "text": "Đã nói lên tất cả"
+  },
+  {
+   "id": 1010,
+   "src": "她当即秘密所有人都撤到庭院",
+   "text": "Cô ta lập tức bí mật ra lệnh cho tất cả rút lui về sân vườn"
+  },
+  {
+   "id": 1011,
+   "src": "双方都没有可以再亮出的牌",
+   "text": "Cả hai bên đều không còn quân bài nào để lật lên nữa"
+  },
+  {
+   "id": 1012,
+   "src": "静坐战可不是长久之计",
+   "text": "Ngồi im chờ đợi hoàn toàn không phải là kế sách lâu dài"
+  },
+  {
+   "id": 1013,
+   "src": "现在能打破这岌岌可危的均衡之人",
+   "text": "Bây giờ người có thể phá vỡ thế cân bằng ngàn cân treo sợi tóc này"
+  },
+  {
+   "id": 1014,
+   "src": "只有一支以第三者身份观望的圣机同盟",
+   "text": "Chỉ có thể là liên minh Thánh Cơ đang đứng ngoài quan sát với tư cách là bên thứ ba"
+  }
+ ]
+}

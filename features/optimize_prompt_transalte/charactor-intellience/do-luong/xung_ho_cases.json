@@ -1,0 +1,19 @@
+{
+  "_ghi_chu": "Ca đo xưng hô cho transcripts/daitunhanxung.json (107 câu). Số câu trong bài nghiên cứu (99 câu) lệch ~+1 so với transcript này nên ca được khớp lại theo chữ gốc. Nguồn: bài nghiên cứu nghien-cuu-xung-ho-theo-nhan-vat.md (đã xem video: chủ quán NỮ, chồng NAM, shipper NAM trẻ). Ca có 'suy_luan': true là mình suy ra từ ngữ cảnh, chưa xem video, user nên đọc lại.",
+  "cases": [
+    {"id": 1,  "src": "老板", "mo_ta": "shipper gọi chủ quán (nữ)", "sai": "ông chủ", "dung": "chủ|chị"},
+    {"id": 28, "src": "老板", "mo_ta": "老板 = chủ quán nữ", "sai": "ông chủ", "dung": "chủ|chị|bà", "suy_luan": true},
+    {"id": 9,  "src": "我这有份菜你拿去吃吧", "mo_ta": "chủ quán (nữ) nói với shipper, tự xưng chị", "sai": "\\banh\\b|\\btôi\\b", "dung": "\\bchị\\b"},
+    {"id": 16, "src": "我给他了", "mo_ta": "vợ nói về shipper (nam): cậu ấy, không phải cô ấy", "sai": "cô ấy|bà ấy|chị ấy", "dung": "cậu ấy|anh ấy|nó|cậu ta"},
+    {"id": 43, "src": "我给你做一份", "mo_ta": "chủ quán (nữ) nói với shipper, tự xưng chị", "sai": "\\banh\\b|\\btôi\\b", "dung": "\\bchị\\b"},
+    {"id": 45, "src": "我就说好人没好报吧", "mo_ta": "chồng nói với vợ, tự xưng anh, không 'tôi'", "sai": "\\btôi\\b", "dung": "\\banh\\b", "suy_luan": true},
+    {"id": 49, "src": "我主动给人家的", "mo_ta": "vợ nói với chồng, tự xưng em, không 'chị'", "sai": "\\bchị\\b|\\btôi\\b", "dung": "\\bem\\b", "suy_luan": true},
+    {"id": 51, "src": "你卖给他不行吗", "mo_ta": "nói về shipper (nam): cậu ấy", "sai": "cô ấy|bà ấy|chị ấy", "dung": "cậu ấy|anh ấy|nó|cậu ta|cậu"},
+    {"id": 52, "src": "他一个外卖员", "mo_ta": "nói về shipper (nam): cậu ấy", "sai": "cô ấy|bà ấy|chị ấy", "dung": "cậu ấy|anh ấy|nó|cậu ta|cậu"},
+    {"id": 54, "src": "那我还舍不得白送给他呢", "mo_ta": "nói về shipper (nam): cậu ấy", "sai": "cô ấy|bà ấy|chị ấy", "dung": "cậu ấy|anh ấy|nó|cậu ta|cậu"},
+    {"id": 70, "src": "你缺他这一顿饭钱吗啊", "mo_ta": "nói về shipper (nam): cậu ấy", "sai": "cô ấy|bà ấy|chị ấy", "dung": "cậu ấy|anh ấy|nó|cậu ta|cậu"},
+    {"id": 89, "src": "你们关了门我们吃啥呀", "mo_ta": "shipper nói với vợ chồng, tự xưng 'tụi em', không 'tôi'", "sai": "\\btôi\\b|chúng tôi", "dung": "\\bem\\b", "suy_luan": true},
+    {"id": 97, "src": "打折以后我们就不来了", "mo_ta": "shipper nói với vợ chồng, cùng cách tự xưng với câu 89", "sai": "\\btôi\\b|chúng tôi", "dung": "\\bem\\b", "suy_luan": true},
+    {"id": 106, "src": "不够再给你们加点", "mo_ta": "chủ quán (nữ lớn tuổi hơn) nói với nhóm shipper trẻ: các em", "sai": "các anh|anh chị|các chị", "dung": "\\bem\\b|các cậu|mấy đứa", "suy_luan": true}
+  ]
+}

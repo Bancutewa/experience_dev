@@ -1,0 +1,187 @@
+{
+ "meta": {
+  "transcript": "p46_tutien",
+  "tag": "s2",
+  "mode": "full",
+  "segments": 512,
+  "seconds": 4.3,
+  "finish_reason": "stop",
+  "prompt_tokens": 9348,
+  "completion_tokens": 1138,
+  "json_valid": true,
+  "parse_error": null,
+  "characters": 3,
+  "relationships": 2,
+  "address_rules": 2,
+  "fixed_terms": 5,
+  "contextual_terms": 3,
+  "semantic_entries": 1
+ },
+ "raw": null,
+ "kb": {
+  "summary": "Cô bé Vân Nặc Nặc sáu tuổi mang theo trọng kiếm và bảo vật xuống núi theo lời sư phụ Cố Thanh Phong để tìm kiếm năm vị đại sư huynh, bắt đầu từ việc gia nhập Thiên Kiếm Tông và gặp gỡ tông chủ.",
+  "characters": [
+   {
+    "id": "char_1",
+    "canonical_name": "Vân Nặc Nặc",
+    "source_names": [
+     "诺诺",
+     "云诺诺",
+     "弄弄"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.9,
+    "roles": [
+     "tiểu sư muội",
+     "đệ tử"
+    ]
+   },
+   {
+    "id": "char_2",
+    "canonical_name": "Cố Thanh Phong",
+    "source_names": [
+     "顾清风",
+     "顾青峰",
+     "师父"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.8,
+    "roles": [
+     "sư phụ",
+     "tông chủ Thanh Vân Kiếm Tông"
+    ]
+   },
+   {
+    "id": "char_3",
+    "canonical_name": "Vân Huyền Thần",
+    "source_names": [
+     "云玄辰",
+     "云玄臣",
+     "云璇沉",
+     "云悬辰",
+     "云旋辰",
+     "云玄城"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.8,
+    "roles": [
+     "đại sư huynh",
+     "cửu thiên tiên tôn"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from_character_id": "char_1",
+    "to_character_id": "char_2",
+    "type": "student_to_teacher",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_1",
+    "to_character_id": "char_3",
+    "type": "younger_sibling_to_older_sibling",
+    "confidence": 0.9
+   }
+  ],
+  "address_rules": [
+   {
+    "speaker_id": "char_1",
+    "addressee_id": "char_2",
+    "self_form": "con",
+    "address_form": "sư phụ",
+    "source_forms": [
+     "师父"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "speaker_id": "char_1",
+    "addressee_id": "char_3",
+    "self_form": "muội",
+    "address_form": "đại sư huynh",
+    "source_forms": [
+     "大师兄"
+    ],
+    "confidence": 0.8
+   }
+  ],
+  "fixed_terms": [
+   {
+    "source_forms": [
+     "云玄辰",
+     "云玄臣",
+     "云璇沉",
+     "云悬辰",
+     "云旋辰",
+     "云玄城"
+    ],
+    "target": "Vân Huyền Thần",
+    "kind": "person_name",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "顾清风",
+     "顾青峰"
+    ],
+    "target": "Cố Thanh Phong",
+    "kind": "person_name",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "云诺诺",
+     "弄弄"
+    ],
+    "target": "Vân Nặc Nặc",
+    "kind": "person_name",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "天剑宗"
+    ],
+    "target": "Thiên Kiếm Tông",
+    "kind": "organization",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "青云剑宗",
+     "青云建宗",
+     "青亘建宋"
+    ],
+    "target": "Thanh Vân Kiếm Tông",
+    "kind": "organization",
+    "confidence": 0.9
+   }
+  ],
+  "contextual_terms": [
+   {
+    "source": "师父",
+    "type": "gender_sensitive_role",
+    "meaning": "master_or_teacher"
+   },
+   {
+    "source": "长老",
+    "type": "gender_sensitive_role",
+    "meaning": "elder"
+   },
+   {
+    "source": "宗主",
+    "type": "gender_sensitive_role",
+    "meaning": "sect_leader"
+   }
+  ],
+  "segment_semantics": {
+   "1": {
+    "speaker_id": null,
+    "speaker_confidence": 0.0,
+    "addressee_ids": [],
+    "addressee_confidence": 0.0,
+    "mentions": []
+   }
+  }
+ }
+}

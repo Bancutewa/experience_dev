@@ -1,0 +1,564 @@
+{
+ "meta": {
+  "transcript": "daitunhanxung",
+  "tag": "base2",
+  "style": "default",
+  "segments": 107,
+  "total_seconds": 8.9,
+  "llm_calls": 1,
+  "extract_calls": 0,
+  "extract_seconds": 0,
+  "extract_tokens_est": 0,
+  "translate_prompt_tokens_avg": 2952,
+  "has_global_context": false,
+  "glossary_entries": 0,
+  "failed": 0
+ },
+ "calls": [
+  {
+   "kind": "translate",
+   "seconds": 8.89,
+   "prompt_tokens_est": 2952,
+   "output_tokens_est": 1962
+  }
+ ],
+ "global_context": {},
+ "failed": [],
+ "rows": [
+  {
+   "id": 1,
+   "src": "老板",
+   "text": "Chủ quán ơi"
+  },
+  {
+   "id": 2,
+   "src": "19号外卖",
+   "text": "đơn 19 đây"
+  },
+  {
+   "id": 3,
+   "src": "这就是",
+   "text": "Đây ạ"
+  },
+  {
+   "id": 4,
+   "src": "能给我接杯水吗卜",
+   "text": "Làm ơn cho tôi xin cốc nước nhé?"
+  },
+  {
+   "id": 5,
+   "src": "能给我接杯水吗 HOP",
+   "text": "Làm ơn cho tôi xin cốc nước nhé?"
+  },
+  {
+   "id": 6,
+   "src": "行",
+   "text": "Được"
+  },
+  {
+   "id": 7,
+   "src": "你晚饭就吃这个",
+   "text": "Tối nay anh ăn mỗi món này thôi à?"
+  },
+  {
+   "id": 8,
+   "src": "哎顶饱就行",
+   "text": "Ầy no là được rồi"
+  },
+  {
+   "id": 9,
+   "src": "我这有份菜你拿去吃吧",
+   "text": "Tôi có phần thức ăn thừa này anh cầm lấy mà ăn đi"
+  },
+  {
+   "id": 10,
+   "src": "谢谢啊",
+   "text": "Cảm ơn nhé"
+  },
+  {
+   "id": 11,
+   "src": "外卖",
+   "text": "Đồ ăn đây"
+  },
+  {
+   "id": 12,
+   "src": "走了",
+   "text": "Tôi đi đây"
+  },
+  {
+   "id": 13,
+   "src": "哎媳妇",
+   "text": "Này vợ ơi"
+  },
+  {
+   "id": 14,
+   "src": "咱剩那菜呢",
+   "text": "mấy món thừa của mình đâu rồi?"
+  },
+  {
+   "id": 15,
+   "src": "有个外卖员没吃饭",
+   "text": "Có anh shipper chưa ăn cơm"
+  },
+  {
+   "id": 16,
+   "src": "我给他了",
+   "text": "em đưa cho anh ấy rồi"
+  },
+  {
+   "id": 17,
+   "src": "你是不是多管闲事啊",
+   "text": "Em lại đi lo chuyện bao đồng đấy à?"
+  },
+  {
+   "id": 18,
+   "src": "咱下个月房租还没着落呢",
+   "text": "Tiền nhà tháng sau của mình còn chưa biết tính sao kìa"
+  },
+  {
+   "id": 19,
+   "src": "咱都快吃不起饭了",
+   "text": "Chúng ta sắp chẳng đủ tiền ăn rồi"
+  },
+  {
+   "id": 20,
+   "src": "你管别人吃没吃饭呢",
+   "text": "mà em còn quan tâm người ta ăn hay chưa làm gì"
+  },
+  {
+   "id": 21,
+   "src": "生气了",
+   "text": "Giận rồi à?"
+  },
+  {
+   "id": 22,
+   "src": "我不是生你气",
+   "text": "Em không phải giận anh"
+  },
+  {
+   "id": 23,
+   "src": "我觉得咱日子现在过得太难了",
+   "text": "em thấy cuộc sống dạo này khó khăn quá"
+  },
+  {
+   "id": 24,
+   "src": "咱起早贪黑赚点钱",
+   "text": "Hai vợ chồng đầu tắt mặt tối kiếm chút tiền"
+  },
+  {
+   "id": 25,
+   "src": "都给房东交房租了",
+   "text": "lại đem nộp hết tiền nhà cho chủ trọ"
+  },
+  {
+   "id": 26,
+   "src": "我也没见人可怜咱们呀",
+   "text": "Mà em có thấy ai thương xót nhà mình đâu"
+  },
+  {
+   "id": 27,
+   "src": "回去我给你煮碗面吃",
+   "text": "Lát anh nấu cho em tô mì nhé"
+  },
+  {
+   "id": 28,
+   "src": "老板",
+   "text": "Chủ quán"
+  },
+  {
+   "id": 29,
+   "src": "我这会没单子啊",
+   "text": "tôi lúc này không có đơn đâu nhé"
+  },
+  {
+   "id": 30,
+   "src": "我是来吃饭的",
+   "text": "Tôi đến để ăn cơm đấy"
+  },
+  {
+   "id": 31,
+   "src": "哎你找地坐吃点啥",
+   "text": "Ờ anh tìm chỗ ngồi đi ăn gì nào?"
+  },
+  {
+   "id": 32,
+   "src": "今天还有那剩的吗",
+   "text": "Hôm nay còn món thừa nào không?"
+  },
+  {
+   "id": 33,
+   "src": "剩的",
+   "text": "Thừa á?"
+  },
+  {
+   "id": 34,
+   "src": "那昨天老板娘给了我份剩的菜",
+   "text": "Hôm qua chị chủ cho tôi một phần thức ăn thừa"
+  },
+  {
+   "id": 35,
+   "src": "那没要钱",
+   "text": "hôm đó không lấy tiền"
+  },
+  {
+   "id": 36,
+   "src": "今天还有吗",
+   "text": "Hôm nay còn không?"
+  },
+  {
+   "id": 37,
+   "src": "免费的没有",
+   "text": "Đồ miễn phí thì không có đâu"
+  },
+  {
+   "id": 38,
+   "src": "花钱的要不",
+   "text": "Cậu có muốn mua đồ tính tiền không?"
+  },
+  {
+   "id": 39,
+   "src": "那不吃了",
+   "text": "Thế thì không ăn nữa"
+  },
+  {
+   "id": 40,
+   "src": "哎你等会",
+   "text": "Ơ cậu đợi chút"
+  },
+  {
+   "id": 41,
+   "src": "你找地坐吧",
+   "text": "Cậu tìm chỗ ngồi đi"
+  },
+  {
+   "id": 42,
+   "src": "厨房里还有些食材",
+   "text": "Trong bếp vẫn còn ít nguyên liệu"
+  },
+  {
+   "id": 43,
+   "src": "我给你做一份",
+   "text": "tôi làm cho cậu một phần"
+  },
+  {
+   "id": 44,
+   "src": "行",
+   "text": "Được"
+  },
+  {
+   "id": 45,
+   "src": "我就说好人没好报吧",
+   "text": "Anh đã bảo ở đời ở hiền chưa chắc gặp lành mà"
+  },
+  {
+   "id": 46,
+   "src": "你看",
+   "text": "Em xem đi"
+  },
+  {
+   "id": 47,
+   "src": "今天又来占便宜了",
+   "text": "hôm nay lại đến chiếm hời rồi kìa"
+  },
+  {
+   "id": 48,
+   "src": "啥叫占便宜啊",
+   "text": "Sao lại gọi là chiếm hời chứ?"
+  },
+  {
+   "id": 49,
+   "src": "我主动给人家的",
+   "text": "Là anh tự nguyện đưa cho người ta cơ mà"
+  },
+  {
+   "id": 50,
+   "src": "那你为什么要主动给他呀",
+   "text": "Thế sao anh phải tự nguyện đưa cho cậu ta chứ?"
+  },
+  {
+   "id": 51,
+   "src": "你卖给他不行吗",
+   "text": "Anh bán cho cậu ta không được à?"
+  },
+  {
+   "id": 52,
+   "src": "他一个外卖员",
+   "text": "Cậu ta là một shipper"
+  },
+  {
+   "id": 53,
+   "src": "哪舍得来我们这吃饭呢",
+   "text": "làm sao nỡ vào quán chúng ta ăn cơm chứ?"
+  },
+  {
+   "id": 54,
+   "src": "那我还舍不得白送给他呢",
+   "text": "Thế thì anh cũng không nỡ đem cho không cậu ta"
+  },
+  {
+   "id": 55,
+   "src": "反正我们都要关门了",
+   "text": "Đằng nào chúng ta cũng sắp đóng cửa rồi"
+  },
+  {
+   "id": 56,
+   "src": "你缺他一顿饭钱吗啊",
+   "text": "anh tiếc gì một bữa cơm của cậu ta chứ hả?"
+  },
+  {
+   "id": 57,
+   "src": "算下来这一年白忙活",
+   "text": "Tính ra năm nay coi như bận rộn vô ích"
+  },
+  {
+   "id": 58,
+   "src": "就赚点桌椅板凳钱",
+   "text": "chỉ kiếm được mấy đồng tiền bán bàn ghế thôi"
+  },
+  {
+   "id": 59,
+   "src": "这桌椅板凳买的时候挺值钱的",
+   "text": "Mấy cái bàn cái ghế này lúc mua đắt lắm đấy"
+  },
+  {
+   "id": 60,
+   "src": "卖的时候一分钱都不值",
+   "text": "nhưng lúc bán đi thì chẳng đáng một xu"
+  },
+  {
+   "id": 61,
+   "src": "我跟你们说啊",
+   "text": "Tôi nói cho mọi người nghe nhé"
+  },
+  {
+   "id": 62,
+   "src": "这家是我吃过最干净最地道的",
+   "text": "quán này là nơi tôi từng ăn sạch sẽ và chuẩn vị nhất đấy"
+  },
+  {
+   "id": 63,
+   "src": "今天我请客",
+   "text": "Hôm nay tôi mời"
+  },
+  {
+   "id": 64,
+   "src": "大家好好尝一尝",
+   "text": "mọi người cứ thong thả thưởng thức đi"
+  },
+  {
+   "id": 65,
+   "src": "愣着干嘛呀",
+   "text": "Còn ngẩn ra đấy làm gì nữa?"
+  },
+  {
+   "id": 66,
+   "src": "我是来消费的",
+   "text": "Tôi đến để tiêu tiền cơ mà"
+  },
+  {
+   "id": 67,
+   "src": "倒水",
+   "text": "Rót nước đi"
+  },
+  {
+   "id": 68,
+   "src": "哎给您倒水",
+   "text": "Vâng rót nước cho anh đây ạ"
+  },
+  {
+   "id": 69,
+   "src": "反正我们都要关门了",
+   "text": "Đằng nào chúng ta cũng sắp đóng cửa rồi"
+  },
+  {
+   "id": 70,
+   "src": "你缺他这一顿饭钱吗啊",
+   "text": "anh tiếc gì một bữa cơm của cậu ta chứ hả?"
+  },
+  {
+   "id": 71,
+   "src": "给您推荐个餐馆",
+   "text": "Giới thiệu với mọi người một quán ăn"
+  },
+  {
+   "id": 72,
+   "src": "就在附近",
+   "text": "ngay gần đây thôi"
+  },
+  {
+   "id": 73,
+   "src": "老好吃了",
+   "text": "Ngon lắm đấy"
+  },
+  {
+   "id": 74,
+   "src": "我送外卖我能不知道谁家最干净啊",
+   "text": "Tôi chạy shipper thì sao lại không biết quán nào sạch nhất cơ chứ?"
+  },
+  {
+   "id": 75,
+   "src": "你就来就完了",
+   "text": "Cứ đến đó là xong"
+  },
+  {
+   "id": 76,
+   "src": "我忙着呢",
+   "text": "Tôi đang bận đây"
+  },
+  {
+   "id": 77,
+   "src": "没空跟你说",
+   "text": "không rảnh nói chuyện với cậu đâu"
+  },
+  {
+   "id": 78,
+   "src": "等会儿给你发定位啊",
+   "text": "Lát nữa gửi định vị cho nhé"
+  },
+  {
+   "id": 79,
+   "src": "饮料送你们的啊Ap",
+   "text": "Đồ uống tụi tôi tặng các anh nhé"
+  },
+  {
+   "id": 80,
+   "src": "哎不用这么客气啊P",
+   "text": "Thôi không cần khách khí thế đâu"
+  },
+  {
+   "id": 81,
+   "src": "哎不用这么客气啊 不止外卖",
+   "text": "Thôi không cần khách khí thế đâu"
+  },
+  {
+   "id": 82,
+   "src": "不止外卖",
+   "text": "Không chỉ đồ ăn đâu"
+  },
+  {
+   "id": 83,
+   "src": "哎不用这么客气啊",
+   "text": "Thôi không cần khách khí thế đâu"
+  },
+  {
+   "id": 84,
+   "src": "不是说你们月底关门吗",
+   "text": "Không phải bảo cuối tháng các anh đóng cửa à?"
+  },
+  {
+   "id": 85,
+   "src": "啊",
+   "text": "Hả?"
+  },
+  {
+   "id": 86,
+   "src": "哎呦",
+   "text": "Ái chà"
+  },
+  {
+   "id": 87,
+   "src": "不关门啊",
+   "text": "Không đóng cửa nữa à?"
+  },
+  {
+   "id": 88,
+   "src": "这就是我们外卖员的定点食堂",
+   "text": "Đây chính là căng tin ruột của tụi shipper bọn tôi đấy"
+  },
+  {
+   "id": 89,
+   "src": "你们关了门我们吃啥呀",
+   "text": "Các anh đóng cửa rồi thì tụi tôi ăn gì hả?"
+  },
+  {
+   "id": 90,
+   "src": "那以后你们来吃",
+   "text": "Thế sau này các cậu đến ăn"
+  },
+  {
+   "id": 91,
+   "src": "我都给你们半价",
+   "text": "tôi đều tính nửa giá nhé"
+  },
+  {
+   "id": 92,
+   "src": "那也不行",
+   "text": "Thế cũng không được"
+  },
+  {
+   "id": 93,
+   "src": "传出去不成阴阳菜单了吗 不止夕",
+   "text": "Lan truyền ra ngoài thì chẳng phải thành thực đơn âm dương rồi sao?"
+  },
+  {
+   "id": 94,
+   "src": "对你们不好",
+   "text": "Không tốt cho hai bác đâu"
+  },
+  {
+   "id": 95,
+   "src": "对",
+   "text": "Đúng thế"
+  },
+  {
+   "id": 96,
+   "src": "别打折",
+   "text": "Đừng giảm giá"
+  },
+  {
+   "id": 97,
+   "src": "打折以后我们就不来了",
+   "text": "Giảm giá là tụi cháu không đến nữa đâu"
+  },
+  {
+   "id": 98,
+   "src": "这样",
+   "text": "Thế này đi"
+  },
+  {
+   "id": 99,
+   "src": "只要我们来你们这吃饭",
+   "text": "chỉ cần bọn cháu đến quán hai bác ăn cơm"
+  },
+  {
+   "id": 100,
+   "src": "让我们充会电喝点水",
+   "text": "cho bọn cháu sạc pin nhờ uống miếng nước"
+  },
+  {
+   "id": 101,
+   "src": "吹会空调就行",
+   "text": "ngồi điều hòa một lúc là được"
+  },
+  {
+   "id": 102,
+   "src": "没问题不关门",
+   "text": "Không thành vấn đề không đóng cửa nữa"
+  },
+  {
+   "id": 103,
+   "src": "那我们吃了啊",
+   "text": "Thế bọn cháu ăn nhé"
+  },
+  {
+   "id": 104,
+   "src": "吃吃吃",
+   "text": "Ăn đi ăn đi"
+  },
+  {
+   "id": 105,
+   "src": "够吗",
+   "text": "Đủ không?"
+  },
+  {
+   "id": 106,
+   "src": "不够再给你们加点",
+   "text": "Không đủ thì bảo bác thêm cho nhé"
+  },
+  {
+   "id": 107,
+   "src": "够了够了够了",
+   "text": "Đủ rồi đủ rồi đủ rồi"
+  }
+ ]
+}

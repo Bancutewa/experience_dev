@@ -1,0 +1,189 @@
+{
+ "meta": {
+  "transcript": "p52_hellkey",
+  "tag": "s1",
+  "mode": "full",
+  "segments": 1014,
+  "seconds": 3.9,
+  "finish_reason": "stop",
+  "prompt_tokens": 22176,
+  "completion_tokens": 914,
+  "json_valid": true,
+  "parse_error": null,
+  "characters": 7,
+  "relationships": 3,
+  "address_rules": 0,
+  "fixed_terms": 2,
+  "contextual_terms": 1,
+  "semantic_entries": 0
+ },
+ "raw": null,
+ "kb": {
+  "summary": "Thánh Cơ tham gia vào trò chơi sinh tử của các địa ngục để trả thù cho mẹ và tiêu diệt những kẻ phản bội, đồng thời hợp tác với cảnh sát Lý Thượng Thực và Minh Thái để chống lại các thế lực khác.",
+  "characters": [
+   {
+    "id": "char_thanh_co",
+    "canonical_name": "Thánh Cơ",
+    "source_names": [
+     "圣姬",
+     "圣机",
+     "圣积",
+     "盛鸡",
+     "盛级"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "nhân vật chính",
+     "người xây dựng địa ngục"
+    ]
+   },
+   {
+    "id": "char_ba_han_moc",
+    "canonical_name": "Bạt Hãn Mộc Khắc",
+    "source_names": [
+     "巴罕木客",
+     "巴海木客",
+     "巴网木客",
+     "阿海木客"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.8,
+    "roles": [
+     "ác ma"
+    ]
+   },
+   {
+    "id": "char_tu_min_thai",
+    "canonical_name": "Từ Minh Thái",
+    "source_names": [
+     "徐明采",
+     "徐敏采",
+     "徐林彩",
+     "徐文采",
+     "徐名彩"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.9,
+    "roles": [
+     "người dùng địa ngục",
+     "đồng minh của Thánh Cơ"
+    ]
+   },
+   {
+    "id": "char_ly_thuong_thuc",
+    "canonical_name": "Lý Thượng Thực",
+    "source_names": [
+     "李尚实",
+     "李尝时",
+     "李上石",
+     "李上时",
+     "李上十",
+     "李导时"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "cảnh sát",
+     "người dùng địa ngục",
+     "đồng minh của Thánh Cơ"
+    ]
+   },
+   {
+    "id": "char_lieu_nang_han",
+    "canonical_name": "Liễu Năng Hàn",
+    "source_names": [
+     "柳能涵",
+     "柳能寒",
+     "柳冷涵",
+     "柳嫩含",
+     "柳内涵"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.8,
+    "roles": [
+     "chủ tịch",
+     "người dùng địa ngục"
+    ]
+   },
+   {
+    "id": "char_giai_giai_tap",
+    "canonical_name": "Giai Giai Các",
+    "source_names": [
+     "加加卡",
+     "加加",
+     "迦佳卡",
+     "迦伽",
+     "家家卡"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.8,
+    "roles": [
+     "streamer",
+     "người dùng địa ngục"
+    ]
+   },
+   {
+    "id": "char_thai_vo_tran",
+    "canonical_name": "Thái Vô Trân",
+    "source_names": [
+     "蔡武珍",
+     "蔡五针",
+     "蔡伍珍"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.8,
+    "roles": [
+     "người dùng địa ngục"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from_character_id": "char_tu_min_thai",
+    "to_character_id": "char_thanh_co",
+    "type": "ally_to_ally",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_ly_thuong_thuc",
+    "to_character_id": "char_thanh_co",
+    "type": "ally_to_ally",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_lieu_nang_han",
+    "to_character_id": "char_thanh_co",
+    "type": "enemy_to_enemy",
+    "confidence": 0.8
+   }
+  ],
+  "address_rules": [],
+  "fixed_terms": [
+   {
+    "source_forms": [
+     "路西法"
+    ],
+    "target": "Lucifer",
+    "kind": "person_name",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "首尔"
+    ],
+    "target": "Seoul",
+    "kind": "place",
+    "confidence": 0.9
+   }
+  ],
+  "contextual_terms": [
+   {
+    "source": "老板",
+    "type": "gender_sensitive_role",
+    "meaning": "owner_or_boss"
+   }
+  ],
+  "segment_semantics": {}
+ }
+}

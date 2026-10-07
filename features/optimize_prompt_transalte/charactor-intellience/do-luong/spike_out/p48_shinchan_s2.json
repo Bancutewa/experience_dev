@@ -1,0 +1,150 @@
+{
+ "meta": {
+  "transcript": "p48_shinchan",
+  "tag": "s2",
+  "mode": "full",
+  "segments": 88,
+  "seconds": 3.7,
+  "finish_reason": "stop",
+  "prompt_tokens": 2580,
+  "completion_tokens": 834,
+  "json_valid": true,
+  "parse_error": null,
+  "characters": 4,
+  "relationships": 3,
+  "address_rules": 1,
+  "fixed_terms": 3,
+  "contextual_terms": 0,
+  "semantic_entries": 0
+ },
+ "raw": null,
+ "kb": {
+  "summary": "Hiroshi dọn dẹp ô dù trong nhà, nhớ lại chuyện mua ô của Shinnosuke và tìm thấy chiếc ô đắt tiền mượn từ sếp.",
+  "characters": [
+   {
+    "id": "char_hiroshi",
+    "canonical_name": "Hiroshi",
+    "source_names": [
+     "广志",
+     "广智"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "cha",
+     "chồng"
+    ]
+   },
+   {
+    "id": "char_misae",
+    "canonical_name": "Misae",
+    "source_names": [
+     "美娅",
+     "美牙",
+     "美牚",
+     "美牡",
+     "美牢"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.9,
+    "roles": [
+     "mẹ",
+     "vợ"
+    ]
+   },
+   {
+    "id": "char_shinnosuke",
+    "canonical_name": "Shinnosuke",
+    "source_names": [
+     "小心",
+     "小新"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "con trai"
+    ]
+   },
+   {
+    "id": "char_boss",
+    "canonical_name": "Trưởng phòng",
+    "source_names": [
+     "部长",
+     "叶人君",
+     "集团部长"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.8,
+    "roles": [
+     "sếp"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from_character_id": "char_hiroshi",
+    "to_character_id": "char_misae",
+    "type": "husband_to_wife",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_misae",
+    "to_character_id": "char_hiroshi",
+    "type": "wife_to_husband",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_shinnosuke",
+    "to_character_id": "char_hiroshi",
+    "type": "son_to_father",
+    "confidence": 0.9
+   }
+  ],
+  "address_rules": [
+   {
+    "speaker_id": "char_shinnosuke",
+    "addressee_id": "char_hiroshi",
+    "self_form": "con",
+    "address_form": "bố",
+    "source_forms": [
+     "爸爸"
+    ],
+    "confidence": 0.8
+   }
+  ],
+  "fixed_terms": [
+   {
+    "source_forms": [
+     "广志",
+     "广智"
+    ],
+    "target": "Hiroshi",
+    "kind": "person_name",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "美娅",
+     "美牙",
+     "美牚",
+     "美牡",
+     "美牢"
+    ],
+    "target": "Misae",
+    "kind": "person_name",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "小心",
+     "小新"
+    ],
+    "target": "Shinnosuke",
+    "kind": "person_name",
+    "confidence": 0.9
+   }
+  ],
+  "contextual_terms": [],
+  "segment_semantics": {}
+ }
+}

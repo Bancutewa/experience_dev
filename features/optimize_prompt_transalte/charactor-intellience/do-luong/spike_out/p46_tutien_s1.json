@@ -1,0 +1,213 @@
+{
+ "meta": {
+  "transcript": "p46_tutien",
+  "tag": "s1",
+  "mode": "full",
+  "segments": 512,
+  "seconds": 4.8,
+  "finish_reason": "stop",
+  "prompt_tokens": 9348,
+  "completion_tokens": 1480,
+  "json_valid": true,
+  "parse_error": null,
+  "characters": 4,
+  "relationships": 2,
+  "address_rules": 2,
+  "fixed_terms": 4,
+  "contextual_terms": 2,
+  "semantic_entries": 3
+ },
+ "raw": null,
+ "kb": {
+  "summary": "Cô bé sáu tuổi Vân Nặc Nặc mang theo thanh đại kiếm rời sơn môn tìm kiếm các sư huynh theo lời sư phụ Cố Thanh Phong, vô tình bái nhập Thiên Kiếm Tông và gây chấn động lớn vì thân phận bí ẩn cùng các sư huynh đại năng của mình.",
+  "characters": [
+   {
+    "id": "char_nuonuo",
+    "canonical_name": "Vân Nặc Nặc",
+    "source_names": [
+     "诺诺",
+     "云诺诺",
+     "弄弄"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.9,
+    "roles": [
+     "đệ tử",
+     "tiểu sư muội"
+    ]
+   },
+   {
+    "id": "char_master",
+    "canonical_name": "Cố Thanh Phong",
+    "source_names": [
+     "顾清风",
+     "顾青峰",
+     "师父",
+     "为师"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.8,
+    "roles": [
+     "sư phụ",
+     "tông chủ Thanh Vân Kiếm Tông"
+    ]
+   },
+   {
+    "id": "char_sect_master",
+    "canonical_name": "Tông chủ Thiên Kiếm Tông",
+    "source_names": [
+     "宗主",
+     "叔叔"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.7,
+    "roles": [
+     "tông chủ"
+    ]
+   },
+   {
+    "id": "char_yunxuanzhen",
+    "canonical_name": "Vân Huyền Thần",
+    "source_names": [
+     "云玄辰",
+     "云轩辰",
+     "云璇沉",
+     "云悬辰",
+     "云旋辰",
+     "大师兄"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.8,
+    "roles": [
+     "đại sư huynh",
+     "Cửu Thiên Tiên Tôn"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from_character_id": "char_nuonuo",
+    "to_character_id": "char_master",
+    "type": "student_to_teacher",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_nuonuo",
+    "to_character_id": "char_yunxuanzhen",
+    "type": "junior_to_senior_brother",
+    "confidence": 0.9
+   }
+  ],
+  "address_rules": [
+   {
+    "speaker_id": "char_nuonuo",
+    "addressee_id": "char_master",
+    "self_form": "con",
+    "address_form": "sư phụ",
+    "source_forms": [
+     "师父",
+     "我"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "speaker_id": "char_nuonuo",
+    "addressee_id": "char_sect_master",
+    "self_form": "em",
+    "address_form": "chú",
+    "source_forms": [
+     "叔叔",
+     "诺诺"
+    ],
+    "confidence": 0.8
+   }
+  ],
+  "fixed_terms": [
+   {
+    "source_forms": [
+     "玄天宗",
+     "天剑宗",
+     "天剐宗"
+    ],
+    "target": "Thiên Kiếm Tông",
+    "kind": "organization",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "青云剑宗",
+     "青云建宗",
+     "青亘建宋"
+    ],
+    "target": "Thanh Vân Kiếm Tông",
+    "kind": "organization",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "顾清风",
+     "顾青峰"
+    ],
+    "target": "Cố Thanh Phong",
+    "kind": "person_name",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "云玄辰",
+     "云轩辰",
+     "云璇沉",
+     "云悬辰",
+     "云旋辰"
+    ],
+    "target": "Vân Huyền Thần",
+    "kind": "person_name",
+    "confidence": 0.9
+   }
+  ],
+  "contextual_terms": [
+   {
+    "source": "师父",
+    "type": "gender_sensitive_role",
+    "meaning": "master"
+   },
+   {
+    "source": "宗主",
+    "type": "gender_sensitive_role",
+    "meaning": "sect_master"
+   }
+  ],
+  "segment_semantics": {
+   "4": {
+    "speaker_id": "char_nuonuo",
+    "speaker_confidence": 0.8,
+    "addressee_ids": [],
+    "mentions": [
+     {
+      "source_term": "师父",
+      "entity_id": "char_master",
+      "confidence": 0.9
+     }
+    ]
+   },
+   "17": {
+    "speaker_id": "char_nuonuo",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "mentions": []
+   },
+   "19": {
+    "speaker_id": "char_nuonuo",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "mentions": [
+     {
+      "source_term": "云玄辰",
+      "entity_id": "char_yunxuanzhen",
+      "confidence": 0.9
+     }
+    ]
+   }
+  }
+ }
+}

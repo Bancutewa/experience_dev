@@ -1,0 +1,1008 @@
+{
+ "meta": {
+  "transcript": "daitunhanxung",
+  "tag": "s1",
+  "mode": "full",
+  "segments": 107,
+  "seconds": 18.4,
+  "finish_reason": "stop",
+  "prompt_tokens": 2830,
+  "completion_tokens": 7730,
+  "json_valid": true,
+  "parse_error": null,
+  "characters": 3,
+  "relationships": 2,
+  "address_rules": 3,
+  "fixed_terms": 0,
+  "contextual_terms": 2,
+  "semantic_entries": 101
+ },
+ "raw": null,
+ "kb": {
+  "summary": "Một nhân viên giao hàng đến một quán ăn nhỏ xin nước uống và được ông chủ tốt bụng tặng cho phần thức ăn thừa. Vợ ông chủ cằn nhằn vì quán đang khó khăn, sắp phải đóng cửa. Hôm sau, nhân viên giao hàng quay lại để trả tiền ăn nhưng ông chủ không lấy và chuẩn bị món mới cho anh. Vợ chồng tiếp tục tranh cãi về việc từ thiện. Sau đó, nhân viên giao hàng dẫn thêm nhiều đồng nghiệp đến ủng hộ quán, giúp quán có đông khách và quyết định tiếp tục kinh doanh.",
+  "characters": [
+   {
+    "id": "char_boss",
+    "canonical_name": "Ông chủ",
+    "source_names": [
+     "老板",
+     "你"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "chủ quán"
+    ]
+   },
+   {
+    "id": "char_wife",
+    "canonical_name": "Vợ ông chủ",
+    "source_names": [
+     "媳妇",
+     "老板娘"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.9,
+    "roles": [
+     "vợ chủ quán"
+    ]
+   },
+   {
+    "id": "char_delivery",
+    "canonical_name": "Nhân viên giao hàng",
+    "source_names": [
+     "19号外卖",
+     "外卖员",
+     "我"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "nhân viên giao hàng"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from_character_id": "char_boss",
+    "to_character_id": "char_wife",
+    "type": "husband_to_wife",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_wife",
+    "to_character_id": "char_boss",
+    "type": "wife_to_husband",
+    "confidence": 0.9
+   }
+  ],
+  "address_rules": [
+   {
+    "speaker_id": "char_delivery",
+    "addressee_id": "char_boss",
+    "self_form": "em",
+    "address_form": "chủ quán",
+    "source_forms": [
+     "老板"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "speaker_id": "char_boss",
+    "addressee_id": "char_wife",
+    "self_form": "anh",
+    "address_form": "em",
+    "source_forms": [
+     "媳妇"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "speaker_id": "char_wife",
+    "addressee_id": "char_boss",
+    "self_form": "em",
+    "address_form": "anh",
+    "source_forms": [],
+    "confidence": 0.7
+   }
+  ],
+  "fixed_terms": [],
+  "contextual_terms": [
+   {
+    "source": "老板",
+    "type": "gender_sensitive_role",
+    "meaning": "chủ quán"
+   },
+   {
+    "source": "媳妇",
+    "type": "gender_sensitive_role",
+    "meaning": "vợ"
+   }
+  ],
+  "segment_semantics": {
+   "1": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "4": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "6": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "7": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "8": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "9": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "10": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "13": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "14": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "15": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "16": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "17": {
+    "speaker_id": "char_wife",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "18": {
+    "speaker_id": "char_wife",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "19": {
+    "speaker_id": "char_wife",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "20": {
+    "speaker_id": "char_wife",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "21": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "22": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "23": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "24": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "25": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "26": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "27": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "28": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "29": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "30": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "31": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "32": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "34": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "35": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "36": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "37": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "38": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "39": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "40": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "41": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "42": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "43": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "44": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "45": {
+    "speaker_id": "char_wife",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "46": {
+    "speaker_id": "char_wife",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "47": {
+    "speaker_id": "char_wife",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "48": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "49": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "50": {
+    "speaker_id": "char_wife",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "51": {
+    "speaker_id": "char_wife",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "52": {
+    "speaker_id": "char_wife",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "53": {
+    "speaker_id": "char_wife",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "54": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "55": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "56": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "57": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "58": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "59": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "60": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_wife"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "61": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "addressee_confidence": 0.5,
+    "mentions": []
+   },
+   "62": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "addressee_confidence": 0.5,
+    "mentions": []
+   },
+   "63": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "addressee_confidence": 0.5,
+    "mentions": []
+   },
+   "64": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "addressee_confidence": 0.5,
+    "mentions": []
+   },
+   "65": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "addressee_confidence": 0.5,
+    "mentions": []
+   },
+   "66": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "67": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "68": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "69": {
+    "speaker_id": "char_wife",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "70": {
+    "speaker_id": "char_wife",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "71": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "addressee_confidence": 0.5,
+    "mentions": []
+   },
+   "72": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "addressee_confidence": 0.5,
+    "mentions": []
+   },
+   "73": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "addressee_confidence": 0.5,
+    "mentions": []
+   },
+   "74": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "addressee_confidence": 0.5,
+    "mentions": []
+   },
+   "75": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "addressee_confidence": 0.5,
+    "mentions": []
+   },
+   "76": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "addressee_confidence": 0.5,
+    "mentions": []
+   },
+   "77": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "addressee_confidence": 0.5,
+    "mentions": []
+   },
+   "78": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [],
+    "addressee_confidence": 0.5,
+    "mentions": []
+   },
+   "79": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "80": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "81": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "82": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "83": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "84": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "85": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "86": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "87": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "88": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "89": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "90": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "91": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "92": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "93": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "94": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "95": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "96": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "97": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "98": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "99": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "100": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "101": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "102": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "103": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "104": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "105": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "106": {
+    "speaker_id": "char_boss",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_delivery"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   },
+   "107": {
+    "speaker_id": "char_delivery",
+    "speaker_confidence": 0.9,
+    "addressee_ids": [
+     "char_boss"
+    ],
+    "addressee_confidence": 0.9,
+    "mentions": []
+   }
+  }
+ }
+}

@@ -1,0 +1,4 @@
+{
+  "_ghi_chu": "Đáp án người nói cho daitunhanxung.json theo bài nghiên cứu (đã xem video): W = chủ quán/vợ (NỮ), H = chồng (NAM), S = shipper (NAM trẻ). Chỉ lấy câu chắc chắn. couple = cả W và H.",
+  "key": {"1": ["S","W"], "9": ["W","S"], "13": ["H","W"], "14": ["H","W"], "16": ["W","H"], "28": ["S","W"], "43": ["W","S"], "49": ["W","H"], "50": ["H","W"], "89": ["S","couple"], "97": ["S","couple"]}
+}

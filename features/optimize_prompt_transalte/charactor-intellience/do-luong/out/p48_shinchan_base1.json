@@ -1,0 +1,469 @@
+{
+ "meta": {
+  "transcript": "p48_shinchan",
+  "tag": "base1",
+  "style": "default",
+  "segments": 88,
+  "total_seconds": 9.3,
+  "llm_calls": 1,
+  "extract_calls": 0,
+  "extract_seconds": 0,
+  "extract_tokens_est": 0,
+  "translate_prompt_tokens_avg": 2830,
+  "has_global_context": false,
+  "glossary_entries": 0,
+  "failed": 0
+ },
+ "calls": [
+  {
+   "kind": "translate",
+   "seconds": 9.29,
+   "prompt_tokens_est": 2830,
+   "output_tokens_est": 2361
+  }
+ ],
+ "global_context": {},
+ "failed": [],
+ "rows": [
+  {
+   "id": 1,
+   "src": "广志正在整理家里的雨伞",
+   "text": "Hiroshi đang dọn dẹp mấy cây ô trong nhà"
+  },
+  {
+   "id": 2,
+   "src": "原来这是美娅的脚踏车钥匙",
+   "text": "Hóa ra đây là chìa khóa xe đạp của Misae"
+  },
+  {
+   "id": 3,
+   "src": "上次翻箱倒柜没找到",
+   "text": "Lần trước lục tung cả nhà lên mà không tìm thấy"
+  },
+  {
+   "id": 4,
+   "src": "最后把整个锁都换了",
+   "text": "Cuối cùng phải thay luôn cả cái ổ khóa"
+  },
+  {
+   "id": 5,
+   "src": "没想到会在这把雨伞里面广志继续整理其他雨传",
+   "text": "Không ngờ nó lại nằm trong cây ô này Hiroshi tiếp tục dọn mấy cây ô khác"
+  },
+  {
+   "id": 6,
+   "src": "这把动感超人的伞是小心的",
+   "text": "Cây ô Người Siêu Đẳng này là của Shin"
+  },
+  {
+   "id": 7,
+   "src": "她最喜欢就是动感抄人",
+   "text": "Con bé thích nhất là Người Siêu Đẳng"
+  },
+  {
+   "id": 8,
+   "src": "仔细一看这把伞竟然有个洞",
+   "text": "Nhìn kỹ lại thì cây ô này lại bị rách một lỗ"
+  },
+  {
+   "id": 9,
+   "src": "只是还要从前阵子说起",
+   "text": "Chỉ là việc này phải kể từ dạo trước"
+  },
+  {
+   "id": 10,
+   "src": "前阶子",
+   "text": "Dạo trước"
+  },
+  {
+   "id": 11,
+   "src": "我要买这个",
+   "text": "Con muốn mua cái này"
+  },
+  {
+   "id": 12,
+   "src": "还有其它颜色",
+   "text": "Còn màu khác nữa không ạ"
+  },
+  {
+   "id": 13,
+   "src": "我全部都要买",
+   "text": "Con muốn mua hết luôn"
+  },
+  {
+   "id": 14,
+   "src": "买一把就够了",
+   "text": "Mua một cây là đủ rồi"
+  },
+  {
+   "id": 15,
+   "src": "大姐姐",
+   "text": "Chị đẹp ơi"
+  },
+  {
+   "id": 16,
+   "src": "你觉得哪一把最适合我",
+   "text": "Chị thấy cây nào hợp với em nhất"
+  },
+  {
+   "id": 17,
+   "src": "这个吗",
+   "text": "Cái này sao ạ"
+  },
+  {
+   "id": 18,
+   "src": "还是这把呢",
+   "text": "Hay là cây này"
+  },
+  {
+   "id": 19,
+   "src": "这个嘛",
+   "text": "Cái này á hả"
+  },
+  {
+   "id": 20,
+   "src": "哪一把都一样",
+   "text": "Cây nào cũng như nhau cả"
+  },
+  {
+   "id": 21,
+   "src": "黄色的很好",
+   "text": "Màu vàng đẹp lắm đấy"
+  },
+  {
+   "id": 22,
+   "src": "谢谢你",
+   "text": "Cảm ơn chị nhé"
+  },
+  {
+   "id": 23,
+   "src": "其实我自己也这么喜欢",
+   "text": "Thực ra chính em cũng rất thích"
+  },
+  {
+   "id": 24,
+   "src": "结果在回家路上",
+   "text": "Kết quả là trên đường về nhà"
+  },
+  {
+   "id": 25,
+   "src": "小心",
+   "text": "Shin ơi"
+  },
+  {
+   "id": 26,
+   "src": "不要一边走路一边把伞挥来挥去",
+   "text": "Đừng có vừa đi đường vừa vung vẩy ô thế chứ"
+  },
+  {
+   "id": 27,
+   "src": "广志顺口嘀咕了一句",
+   "text": "Hiroshi tiện miệng cằn nhằn một câu"
+  },
+  {
+   "id": 28,
+   "src": "说家里之所以撒那么多",
+   "text": "Bảo rằng nhà có nhiều ô thế này"
+  },
+  {
+   "id": 29,
+   "src": "主要是因为美牙太浪费了",
+   "text": "Chủ yếu là vì Misae quá phung phí"
+  },
+  {
+   "id": 30,
+   "src": "美牚听见后立刻反击",
+   "text": "Misae nghe thấy liền lập tức phản công"
+  },
+  {
+   "id": 31,
+   "src": "把问题全部推回给广志",
+   "text": "Đẩy hết vấn đề ngược lại cho Hiroshi"
+  },
+  {
+   "id": 32,
+   "src": "直接指出这些雨伞大多都是她买的",
+   "text": "Chỉ thẳng ra rằng phần lớn số ô này là do anh mua"
+  },
+  {
+   "id": 33,
+   "src": "而且还专挑最便宜的",
+   "text": "Hơn nữa lại còn toàn chọn loại rẻ nhất"
+  },
+  {
+   "id": 34,
+   "src": "面对这种突如其来的反攻",
+   "text": "Đối mặt với pha phản công bất ngờ này"
+  },
+  {
+   "id": 35,
+   "src": "广智只能沉默应对",
+   "text": "Hiroshi đành im lặng đối phó"
+  },
+  {
+   "id": 36,
+   "src": "就在整理救伞的时候",
+   "text": "Đúng lúc đang dọn đống ô"
+  },
+  {
+   "id": 37,
+   "src": "他忽然翻出一把看起来格外体面的雨传",
+   "text": "Anh chợt lục ra được một cây ô trông vô cùng lịch sự"
+  },
+  {
+   "id": 38,
+   "src": "这明显不是平时那种廉价款",
+   "text": "Đây rõ ràng không phải loại rẻ tiền thường ngày"
+  },
+  {
+   "id": 39,
+   "src": "而是美牡特意挑选的礼物",
+   "text": "Mà là món quà Misae đặc biệt chọn lựa"
+  },
+  {
+   "id": 40,
+   "src": "看到这把伞被翻出来",
+   "text": "Thấy cây ô này bị lục ra"
+  },
+  {
+   "id": 41,
+   "src": "美牢反而有点不好意思",
+   "text": "Misae ngược lại đâm ra ngại ngùng"
+  },
+  {
+   "id": 42,
+   "src": "悄悄离开了现场",
+   "text": "Lặng lẽ rời khỏi hiện trường"
+  },
+  {
+   "id": 43,
+   "src": "毕竟在这个家里",
+   "text": "Dẫu sao trong cái nhà này"
+  },
+  {
+   "id": 44,
+   "src": "他的气势一向比广志更强",
+   "text": "Oai phong của cô ấy lúc nào cũng lấn át Hiroshi"
+  },
+  {
+   "id": 45,
+   "src": "等到一堆雨伞终于整理完",
+   "text": "Đến khi đống ô cuối cùng cũng được dọn xong"
+  },
+  {
+   "id": 46,
+   "src": "广智却突然发现了一件更糟糕的事",
+   "text": "Hiroshi bỗng phát hiện ra một chuyện còn tồi tệ hơn"
+  },
+  {
+   "id": 47,
+   "src": "在那堆伞里竟然出现了",
+   "text": "Trong đống ô đó lại xuất hiện"
+  },
+  {
+   "id": 48,
+   "src": "让他脸色瞬间发白的雨传",
+   "text": "Cây ô khiến sắc mặt anh tái mét đi ngay lập tức"
+  },
+  {
+   "id": 49,
+   "src": "我借来的一直往前还",
+   "text": "Cây ô mượn mà mãi vẫn chưa đem trả"
+  },
+  {
+   "id": 50,
+   "src": "跟谁借的",
+   "text": "Mượn của ai cơ"
+  },
+  {
+   "id": 51,
+   "src": "那个对细节很严格的部长吗",
+   "text": "Là cái ông trưởng phòng khó tính vụ tiểu tiết đó hả"
+  },
+  {
+   "id": 52,
+   "src": "你为什么要跟他借伞",
+   "text": "Sao anh lại đi mượn ô của chú ấy chứ"
+  },
+  {
+   "id": 53,
+   "src": "我想想看啊",
+   "text": "Để anh nhớ xem nào"
+  },
+  {
+   "id": 54,
+   "src": "那应该是",
+   "text": "Đó là hồi"
+  },
+  {
+   "id": 55,
+   "src": "糟了 下雪了",
+   "text": "Chết thật trời đổ tuyết rồi"
+  },
+  {
+   "id": 56,
+   "src": "脏脑筋",
+   "text": "Trưởng phòng Kawaguchi"
+  },
+  {
+   "id": 57,
+   "src": "叶人君",
+   "text": "Trưởng phòng à"
+  },
+  {
+   "id": 58,
+   "src": "集团部长",
+   "text": "Trưởng phòng tập đoàn"
+  },
+  {
+   "id": 59,
+   "src": "没带伞嘛",
+   "text": "Cậu không mang ô à"
+  },
+  {
+   "id": 60,
+   "src": "那就拿这把去吧",
+   "text": "Vậy cầm cây này về đi"
+  },
+  {
+   "id": 61,
+   "src": "可是这样部长呢",
+   "text": "Nhưng còn trưởng phòng thì sao ạ"
+  },
+  {
+   "id": 62,
+   "src": "我会开车回家 所以没关系",
+   "text": "Tôi lái xe về nhà nên không sao đâu"
+  },
+  {
+   "id": 63,
+   "src": "这是上次高尔夫球比赛的奖品",
+   "text": "Đây là phần thưởng giải gôn đợt trước"
+  },
+  {
+   "id": 64,
+   "src": "刚拿出来用的",
+   "text": "Mới vừa mang ra dùng thôi"
+  },
+  {
+   "id": 65,
+   "src": "啊 您的优胜奖品啊",
+   "text": "À giải nhất của ngài cơ ạ"
+  },
+  {
+   "id": 66,
+   "src": "那就跟您借用了",
+   "text": "Vậy em xin phép mượn dùng nhé"
+  },
+  {
+   "id": 67,
+   "src": "美牙感叹这把伞一定很贵",
+   "text": "Misae cảm thán cây ô này chắc chắn rất đắt tiền"
+  },
+  {
+   "id": 68,
+   "src": "但广志赶紧还了吧",
+   "text": "Nhưng Hiroshi bảo mau đi trả đi thôi"
+  },
+  {
+   "id": 69,
+   "src": "不想一打开伞鼓居然是弯的",
+   "text": "Nào ngờ vừa mở ô ra thì gọng ô đã bị cong"
+  },
+  {
+   "id": 70,
+   "src": "广智只能开始修伞",
+   "text": "Hiroshi đành phải bắt đầu sửa ô"
+  },
+  {
+   "id": 71,
+   "src": "美牚在旁边念叨要小心点",
+   "text": "Misae đứng cạnh cằn nhằn bảo phải cẩn thận vào đấy"
+  },
+  {
+   "id": 72,
+   "src": "小新也再说轻轻地轻輕的",
+   "text": "Shin cũng hùa theo bảo nhẹ nhàng thôi nhẹ nhàng thôi"
+  },
+  {
+   "id": 73,
+   "src": "弄得广知好紧张",
+   "text": "Làm Hiroshi căng thẳng hết cả người"
+  },
+  {
+   "id": 74,
+   "src": "一家人脸都下白了",
+   "text": "Cả nhà ai nấy mặt cắt không còn giọt máu"
+  },
+  {
+   "id": 75,
+   "src": "钱就从自己的零花钱里扣",
+   "text": "Tiền thì phải trừ vào tiền tiêu vặt của mình thôi"
+  },
+  {
+   "id": 76,
+   "src": "这是美牡又看到一把伥",
+   "text": "Lúc này Misae lại nhìn thấy một cây ô khác"
+  },
+  {
+   "id": 77,
+   "src": "天上下着雨自己又没有带伞",
+   "text": "Trời đang mưa mà bản thân lại không mang ô"
+  },
+  {
+   "id": 78,
+   "src": "我刚好经过这里",
+   "text": "Tôi tình cờ đi ngang qua đây thôi"
+  },
+  {
+   "id": 79,
+   "src": "好像越下越大了耶",
+   "text": "Hình như trời càng lúc càng mưa to hơn rồi nhỉ"
+  },
+  {
+   "id": 80,
+   "src": "我可以送你去车站",
+   "text": "Tôi có thể đưa cô ra ga"
+  },
+  {
+   "id": 81,
+   "src": "好的",
+   "text": "Vâng ạ"
+  },
+  {
+   "id": 82,
+   "src": "谢谢你送我到这里",
+   "text": "Cảm ơn anh đã đưa tôi đến đây"
+  },
+  {
+   "id": 83,
+   "src": "请用这把伞",
+   "text": "Xin hãy dùng cây ô này đi"
+  },
+  {
+   "id": 84,
+   "src": "不用 到这里就没关系了",
+   "text": "Thôi khỏi đến đây là không sao rồi"
+  },
+  {
+   "id": 85,
+   "src": "请用吧",
+   "text": "Xin cứ nhận lấy đi ạ"
+  },
+  {
+   "id": 86,
+   "src": "多年过去了",
+   "text": "Nhiều năm trôi qua"
+  },
+  {
+   "id": 87,
+   "src": "生活早已抹平广志年轻时的锋芒",
+   "text": "Cuộc sống sớm đã mài mòn sự sắc sảo thời trẻ của Hiroshi"
+  },
+  {
+   "id": 88,
+   "src": "但那份愿意为家人付出心却始终没有改变",
+   "text": "Nhưng tấm lòng sẵn sàng hy sinh vì gia đình ấy vẫn chưa từng thay đổi"
+  }
+ ]
+}

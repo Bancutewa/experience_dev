@@ -1,0 +1,110 @@
+{
+ "meta": {
+  "transcript": "p44_quanan",
+  "tag": "s1",
+  "mode": "full",
+  "segments": 105,
+  "seconds": 2.8,
+  "finish_reason": "stop",
+  "prompt_tokens": 2742,
+  "completion_tokens": 684,
+  "json_valid": true,
+  "parse_error": null,
+  "characters": 3,
+  "relationships": 2,
+  "address_rules": 2,
+  "fixed_terms": 0,
+  "contextual_terms": 1,
+  "semantic_entries": 0
+ },
+ "raw": null,
+ "kb": {
+  "summary": "Một người giao đồ ăn đến một quán ăn nhỏ và được chủ quán tặng cho một phần thức ăn thừa vì hoàn cảnh khó khăn. Vợ của chủ quán trách chồng vì quán đang thua lỗ, sắp phải đóng cửa và không đủ tiền trả tiền nhà. Tuy nhiên, người giao đồ ăn sau đó đã dẫn bạn bè đến quán để ủng hộ, giúp quán có thêm khách và quyết định không đóng cửa nữa.",
+  "characters": [
+   {
+    "id": "char_boss_husband",
+    "canonical_name": "Nam chủ quán",
+    "source_names": [
+     "老板"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "chủ quán"
+    ]
+   },
+   {
+    "id": "char_boss_wife",
+    "canonical_name": "Nữ chủ quán",
+    "source_names": [
+     "媳妇",
+     "老板娘"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.9,
+    "roles": [
+     "vợ chủ quán",
+     "chủ quán"
+    ]
+   },
+   {
+    "id": "char_delivery",
+    "canonical_name": "Nhân viên giao hàng",
+    "source_names": [
+     "外博员",
+     "外卖员"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "nhân viên giao hàng"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from_character_id": "char_boss_husband",
+    "to_character_id": "char_boss_wife",
+    "type": "husband_to_wife",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_boss_wife",
+    "to_character_id": "char_boss_husband",
+    "type": "wife_to_husband",
+    "confidence": 0.9
+   }
+  ],
+  "address_rules": [
+   {
+    "speaker_id": "char_delivery",
+    "addressee_id": "char_boss_husband",
+    "self_form": "em",
+    "address_form": "anh",
+    "source_forms": [
+     "老板"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "speaker_id": "char_boss_husband",
+    "addressee_id": "char_boss_wife",
+    "self_form": "anh",
+    "address_form": "em",
+    "source_forms": [
+     "媳妇"
+    ],
+    "confidence": 0.9
+   }
+  ],
+  "fixed_terms": [],
+  "contextual_terms": [
+   {
+    "source": "老板",
+    "type": "gender_sensitive_role",
+    "meaning": "chủ quán"
+   }
+  ],
+  "segment_semantics": {}
+ }
+}

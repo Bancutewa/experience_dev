@@ -1,0 +1,110 @@
+{
+ "meta": {
+  "transcript": "p48_shinchan",
+  "tag": "s1",
+  "mode": "full",
+  "segments": 88,
+  "seconds": 2.5,
+  "finish_reason": "stop",
+  "prompt_tokens": 2580,
+  "completion_tokens": 605,
+  "json_valid": true,
+  "parse_error": null,
+  "characters": 3,
+  "relationships": 3,
+  "address_rules": 0,
+  "fixed_terms": 1,
+  "contextual_terms": 0,
+  "semantic_entries": 1
+ },
+ "raw": null,
+ "kb": {
+  "summary": "Hiroshi dọn dẹp ô ở nhà và nhớ lại những câu chuyện liên quan đến từng chiếc ô của gia đình.",
+  "characters": [
+   {
+    "id": "char_hiroshi",
+    "canonical_name": "Hiroshi",
+    "source_names": [
+     "广志",
+     "广智"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "cha",
+     "chồng"
+    ]
+   },
+   {
+    "id": "char_misae",
+    "canonical_name": "Misae",
+    "source_names": [
+     "美娅",
+     "美牙",
+     "美牡",
+     "美牚"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.9,
+    "roles": [
+     "mẹ",
+     "vợ"
+    ]
+   },
+   {
+    "id": "char_shinchan",
+    "canonical_name": "Shin-chan",
+    "source_names": [
+     "小心",
+     "小新"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "con"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from_character_id": "char_hiroshi",
+    "to_character_id": "char_misae",
+    "type": "husband_to_wife",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_misae",
+    "to_character_id": "char_hiroshi",
+    "type": "wife_to_husband",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_hiroshi",
+    "to_character_id": "char_shinchan",
+    "type": "father_to_child",
+    "confidence": 0.9
+   }
+  ],
+  "address_rules": [],
+  "fixed_terms": [
+   {
+    "source_forms": [
+     "动感超人",
+     "动感抄人"
+    ],
+    "target": "Siêu nhân Action",
+    "kind": "domain_term",
+    "confidence": 0.9
+   }
+  ],
+  "contextual_terms": [],
+  "segment_semantics": {
+   "11": {
+    "speaker_id": "char_shinchan",
+    "speaker_confidence": 0.8,
+    "addressee_ids": [],
+    "mentions": []
+   }
+  }
+ }
+}

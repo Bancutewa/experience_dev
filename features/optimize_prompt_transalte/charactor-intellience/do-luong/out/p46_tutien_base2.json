@@ -1,0 +1,2637 @@
+{
+ "meta": {
+  "transcript": "p46_tutien",
+  "tag": "base2",
+  "style": "default",
+  "segments": 512,
+  "total_seconds": 30.6,
+  "llm_calls": 4,
+  "extract_calls": 1,
+  "extract_seconds": 2.9,
+  "extract_tokens_est": 3998,
+  "translate_prompt_tokens_avg": 4032,
+  "has_global_context": true,
+  "glossary_entries": 5,
+  "failed": 0
+ },
+ "calls": [
+  {
+   "kind": "extract",
+   "seconds": 2.86,
+   "prompt_tokens_est": 3609,
+   "output_tokens_est": 389
+  },
+  {
+   "kind": "translate",
+   "seconds": 17.5,
+   "prompt_tokens_est": 6423,
+   "output_tokens_est": 5637
+  },
+  {
+   "kind": "translate",
+   "seconds": 1.28,
+   "prompt_tokens_est": 1746,
+   "output_tokens_est": 37
+  },
+  {
+   "kind": "translate",
+   "seconds": 8.93,
+   "prompt_tokens_est": 3926,
+   "output_tokens_est": 2492
+  }
+ ],
+ "global_context": {
+  "summary": "Cô bé sáu tuổi Vân Nặc Nặc mang theo thanh đại kiếm rời khỏi Thanh Vân Kiếm Tông để xuống núi tìm năm vị đại sư huynh theo lời dặn của sư phụ Cố Thanh Phong. Con bé đến Thiên Kiếm Tông và gây chấn động lớn khi tiết lộ thân phận, khiến tông chủ và các bậc trưởng lão chấn động khi nhận ra những người sư huynh của cô bé đều là những nhân vật tối cao trong tu tiên giới.",
+  "glossary": [
+   {
+    "src": "云玄辰",
+    "am": "vân huyền thần",
+    "target": "Vân Huyền Thần"
+   },
+   {
+    "src": "顾清风",
+    "am": "cố thanh phong",
+    "target": "Cố Thanh Phong"
+   },
+   {
+    "src": "云诺诺",
+    "am": "vân nặc nặc",
+    "target": "Vân Nặc Nặc"
+   },
+   {
+    "src": "天剑宗",
+    "am": "thiên kiếm tông",
+    "target": "Thiên Kiếm Tông"
+   },
+   {
+    "src": "青云剑宗",
+    "am": "thanh vân kiếm tông",
+    "target": "Thanh Vân Kiếm Tông"
+   }
+  ],
+  "tone_and_pronouns": "Characters: Vân Nặc Nặc (nữ, 6 tuổi, đệ tử Thanh Vân Kiếm Tông), Trưởng lão Lưu (nam, lớn tuổi, trưởng lão Thiên Kiếm Tông), Tông chủ Thiên Kiếm Tông (nam, trung niên, tông chủ Thiên Kiếm Tông). Address: Vân Nặc Nặc: calls themself Nặc Nặc, calls Trưởng lão Lưu \"chú\"; Vân Nặc Nặc: calls themself Nặc Nặc, calls Tông chủ Thiên Kiếm Tông \"chú."
+ },
+ "failed": [],
+ "rows": [
+  {
+   "id": 1,
+   "src": "年龄",
+   "text": "Tuổi"
+  },
+  {
+   "id": 2,
+   "src": "六岁",
+   "text": "Sáu tuổi"
+  },
+  {
+   "id": 3,
+   "src": "修为",
+   "text": "Tu vi"
+  },
+  {
+   "id": 4,
+   "src": "师父说",
+   "text": "Sư phụ nói"
+  },
+  {
+   "id": 5,
+   "src": "炼气吧",
+   "text": "Luyện khí nhé"
+  },
+  {
+   "id": 6,
+   "src": "上去测试",
+   "text": "Lên kiểm tra đi"
+  },
+  {
+   "id": 7,
+   "src": "没有灵根",
+   "text": "Không có linh căn"
+  },
+  {
+   "id": 8,
+   "src": "原来是个凡古",
+   "text": "Hóa ra là phàm thể"
+  },
+  {
+   "id": 9,
+   "src": "这么小还背一把大剑",
+   "text": "Nhỏ thế mà còn mang thanh đại kiếm"
+  },
+  {
+   "id": 10,
+   "src": "装得倒挺像",
+   "text": "Ra vẻ ra phết"
+  },
+  {
+   "id": 11,
+   "src": "可惜连修仙门槛都进不了",
+   "text": "Tiếc là cửa ngõ tu tiên còn chẳng bước vào nổi"
+  },
+  {
+   "id": 12,
+   "src": "诺诺真的这么笨吗",
+   "text": "Nặc Nặc ngốc thế cơ à"
+  },
+  {
+   "id": 13,
+   "src": "下去吧",
+   "text": "Xuống đi"
+  },
+  {
+   "id": 14,
+   "src": "不行啊",
+   "text": "Không được đâu ạ"
+  },
+  {
+   "id": 15,
+   "src": "我得进去找人",
+   "text": "Em phải vào trong tìm người"
+  },
+  {
+   "id": 16,
+   "src": "找谁",
+   "text": "Tìm ai"
+  },
+  {
+   "id": 17,
+   "src": "我大师兄",
+   "text": "Đại sư huynh của em"
+  },
+  {
+   "id": 18,
+   "src": "你大师凶是谁",
+   "text": "Đại sư huynh của nhóc là ai"
+  },
+  {
+   "id": 19,
+   "src": "云玄辰",
+   "text": "Vân Huyền Thần"
+  },
+  {
+   "id": 20,
+   "src": "他说什么",
+   "text": "Nó nói gì cơ"
+  },
+  {
+   "id": 21,
+   "src": "九天仙尊是她的大师哥",
+   "text": "Cửu Thiên Tiên Tôn là đại sư huynh của nó á"
+  },
+  {
+   "id": 22,
+   "src": "这小丫头是不是山里出来的",
+   "text": "Con nhóc này ở trong núi chui ra à"
+  },
+  {
+   "id": 23,
+   "src": "仙遵名讳",
+   "text": "Huy hiệu của Tiên Tôn"
+  },
+  {
+   "id": 24,
+   "src": "岂容胡言",
+   "text": "Sao dám nói bừa"
+  },
+  {
+   "id": 25,
+   "src": "可师父就是这么说的呀",
+   "text": "Nhưng sư phụ nói thế mà ạ"
+  },
+  {
+   "id": 26,
+   "src": "先找你大師兄",
+   "text": "Đầu tiên tìm đại sư huynh"
+  },
+  {
+   "id": 27,
+   "src": "大师匈叫什么",
+   "text": "Đại sư huynh tên gì"
+  },
+  {
+   "id": 28,
+   "src": "云轩辰",
+   "text": "Vân Huyền Thần"
+  },
+  {
+   "id": 29,
+   "src": "它在哪里",
+   "text": "Huynh ấy ở đâu"
+  },
+  {
+   "id": 30,
+   "src": "东州",
+   "text": "Đông Châu"
+  },
+  {
+   "id": 31,
+   "src": "东州哪里",
+   "text": "Đông Châu chỗ nào"
+  },
+  {
+   "id": 32,
+   "src": "不知道",
+   "text": "Không biết ạ"
+  },
+  {
+   "id": 33,
+   "src": "师父",
+   "text": "Sư phụ"
+  },
+  {
+   "id": 34,
+   "src": "你是不是不想让我找到",
+   "text": "Người có phải không muốn em tìm thấy không"
+  },
+  {
+   "id": 35,
+   "src": "几百年前它就是往东州去的",
+   "text": "Mấy trăm năm trước y đi về hướng Đông Châu"
+  },
+  {
+   "id": 36,
+   "src": "后来应该也没跑太远",
+   "text": "Chắc sau đó cũng không chạy quá xa đâu"
+  },
+  {
+   "id": 37,
+   "src": "这是他们以前留下的身份牌",
+   "text": "Đây là thẻ thân phận họ để lại lúc trước"
+  },
+  {
+   "id": 38,
+   "src": "找到人就给她们看",
+   "text": "Tìm được người thì đưa cho họ xem"
+  },
+  {
+   "id": 39,
+   "src": "然后呢",
+   "text": "Rồi sao nữa ạ"
+  },
+  {
+   "id": 40,
+   "src": "告诉她们",
+   "text": "Bảo họ rằng"
+  },
+  {
+   "id": 41,
+   "src": "为师快飞升了",
+   "text": "Vi sư sắp phi thăng rồi"
+  },
+  {
+   "id": 42,
+   "src": "有空就回来一趟",
+   "text": "Rảnh thì về thăm một chuyến"
+  },
+  {
+   "id": 43,
+   "src": "飞生",
+   "text": "Phi thăng"
+  },
+  {
+   "id": 44,
+   "src": "师傅要走了吗",
+   "text": "Sư phụ muốn đi ạ"
+  },
+  {
+   "id": 45,
+   "src": "只是飞生",
+   "text": "Chỉ là phi thăng thôi"
+  },
+  {
+   "id": 46,
+   "src": "又不是死了",
+   "text": "Có phải chết đâu"
+  },
+  {
+   "id": 47,
+   "src": "以后还能见",
+   "text": "Sau này vẫn gặp lại được"
+  },
+  {
+   "id": 48,
+   "src": "真的",
+   "text": "Thật ạ"
+  },
+  {
+   "id": 49,
+   "src": "真的",
+   "text": "Thật"
+  },
+  {
+   "id": 50,
+   "src": "那你不许骗诺诺",
+   "text": "Thế người không được gạt Nặc Nặc đâu đấy"
+  },
+  {
+   "id": 51,
+   "src": "不骗",
+   "text": "Không gạt"
+  },
+  {
+   "id": 52,
+   "src": "这里面有十颗壁骨丹",
+   "text": "Trong này có mười viên tích cốc đan"
+  },
+  {
+   "id": 53,
+   "src": "饿了吃一口",
+   "text": "Đói thì ăn một miếng"
+  },
+  {
+   "id": 54,
+   "src": "有个水葫芦",
+   "text": "Có một bình hồ lô nước"
+  },
+  {
+   "id": 55,
+   "src": "渴了自己喝",
+   "text": "Khát thì tự uống"
+  },
+  {
+   "id": 56,
+   "src": "还有几张黄纸",
+   "text": "Còn có mấy tờ giấy vàng"
+  },
+  {
+   "id": 57,
+   "src": "遇到危险就扔出去",
+   "text": "Gặp nguy hiểm thì ném ra ngoài"
+  },
+  {
+   "id": 58,
+   "src": "记住",
+   "text": "Nhớ lấy"
+  },
+  {
+   "id": 59,
+   "src": "我们家穷",
+   "text": "Nhà chúng ta nghèo"
+  },
+  {
+   "id": 60,
+   "src": "下山别乱花钱",
+   "text": "Xuống núi đừng tiêu tiền bừa bãi"
+  },
+  {
+   "id": 61,
+   "src": "诺知道",
+   "text": "Nặc Nặc biết rồi ạ"
+  },
+  {
+   "id": 62,
+   "src": "还有",
+   "text": "Còn nữa"
+  },
+  {
+   "id": 63,
+   "src": "跟人动手的时候",
+   "text": "Lúc ra tay với người khác"
+  },
+  {
+   "id": 64,
+   "src": "轻一点",
+   "text": "Nhẹ tay một chút"
+  },
+  {
+   "id": 65,
+   "src": "师傅放心",
+   "text": "Sư phụ cứ yên tâm"
+  },
+  {
+   "id": 66,
+   "src": "诺诺最有分寸了",
+   "text": "Nặc Nặc rất biết chừng mực mà"
+  },
+  {
+   "id": 67,
+   "src": "师父",
+   "text": "Sư phụ ơi"
+  },
+  {
+   "id": 68,
+   "src": "干什么",
+   "text": "Sao thế"
+  },
+  {
+   "id": 69,
+   "src": "诺諾会把师兄们都带回来的",
+   "text": "Nặc Nặc sẽ đưa các sư huynh về hết ạ"
+  },
+  {
+   "id": 70,
+   "src": "去吧",
+   "text": "Đi đi"
+  },
+  {
+   "id": 71,
+   "src": "看路",
+   "text": "Nhìn đường đấy"
+  },
+  {
+   "id": 72,
+   "src": "知道啦",
+   "text": "Biết rồi ạ"
+  },
+  {
+   "id": 73,
+   "src": "锅也能飞",
+   "text": "Cái nồi cũng bay được á"
+  },
+  {
+   "id": 74,
+   "src": "诺",
+   "text": "Nặc"
+  },
+  {
+   "id": 75,
+   "src": "叔叔",
+   "text": "Chú ơi"
+  },
+  {
+   "id": 76,
+   "src": "你认识云玄臣吗",
+   "text": "Chú có quen Vân Huyền Thần không ạ"
+  },
+  {
+   "id": 77,
+   "src": "小丫头",
+   "text": "Nhóc con"
+  },
+  {
+   "id": 78,
+   "src": "怎么了",
+   "text": "Sao thế"
+  },
+  {
+   "id": 79,
+   "src": "谁",
+   "text": "Ai cơ"
+  },
+  {
+   "id": 80,
+   "src": "云璇沉呀",
+   "text": "Vân Huyền Thần ạ"
+  },
+  {
+   "id": 81,
+   "src": "小丸子",
+   "text": "Nhỏ bé này"
+  },
+  {
+   "id": 82,
+   "src": "仙尊名汇不可乱叫",
+   "text": "Huy hiệu của Tiên Tôn không được gọi bừa"
+  },
+  {
+   "id": 83,
+   "src": "仙遵",
+   "text": "Tiên Tôn"
+  },
+  {
+   "id": 84,
+   "src": "你不知道",
+   "text": "Cháu không biết à"
+  },
+  {
+   "id": 85,
+   "src": "九天仙隼云悬辰",
+   "text": "Cửu Thiên Tiên Tôn Vân Huyền Thần"
+  },
+  {
+   "id": 86,
+   "src": "当是正道第一人",
+   "text": "Đường đường là đệ nhất nhân chính đạo"
+  },
+  {
+   "id": 87,
+   "src": "谁人不知",
+   "text": "Có ai mà không biết"
+  },
+  {
+   "id": 88,
+   "src": "九天先尊",
+   "text": "Cửu Thiên Tiên Tôn"
+  },
+  {
+   "id": 89,
+   "src": "云旋辰",
+   "text": "Vân Huyền Thần"
+  },
+  {
+   "id": 90,
+   "src": "同名",
+   "text": "Trùng tên sao"
+  },
+  {
+   "id": 91,
+   "src": "叔叔",
+   "text": "Chú ơi"
+  },
+  {
+   "id": 92,
+   "src": "那你知道去哪里能见到九天仙尊吗",
+   "text": "Thế chú có biết đi đâu mới gặp được Cửu Thiên Tiên Tôn không ạ"
+  },
+  {
+   "id": 93,
+   "src": "见仙遵",
+   "text": "Gặp Tiên Tôn á"
+  },
+  {
+   "id": 94,
+   "src": "别说你",
+   "text": "Đừng nói là cháu"
+  },
+  {
+   "id": 95,
+   "src": "就是东州那些一流宗门的长老",
+   "text": "Ngay cả trưởng lão của các tông môn nhất lưu ở Đông Châu"
+  },
+  {
+   "id": 96,
+   "src": "一辈子都未必能见仲尊一面",
+   "text": "Cả đời cũng chưa chắc đã được gặp Tôn Tôn một lần"
+  },
+  {
+   "id": 97,
+   "src": "这么难呀",
+   "text": "Khó thế cơ ạ"
+  },
+  {
+   "id": 98,
+   "src": "不过嘛",
+   "text": "Nhưng mà"
+  },
+  {
+   "id": 99,
+   "src": "你若真想见",
+   "text": "Nếu cháu thật sự muốn gặp"
+  },
+  {
+   "id": 100,
+   "src": "倒也不是完全没机会",
+   "text": "Thì cũng không phải là hoàn toàn không có cơ hội"
+  },
+  {
+   "id": 101,
+   "src": "什么机会",
+   "text": "Cơ hội gì thế ạ"
+  },
+  {
+   "id": 102,
+   "src": "今日",
+   "text": "Hôm nay"
+  },
+  {
+   "id": 103,
+   "src": "天剑宗在青阳城招收新弟子",
+   "text": "Thiên Kiếm Tông đang chiêu mộ đệ tử mới ở Thanh Dương Thành"
+  },
+  {
+   "id": 104,
+   "src": "天剑宗",
+   "text": "Thiên Kiếm Tông"
+  },
+  {
+   "id": 105,
+   "src": "乃九天仙尊亲手所立",
+   "text": "Chính là do Cửu Thiên Tiên Tôn tự tay lập nên"
+  },
+  {
+   "id": 106,
+   "src": "只要败入其中",
+   "text": "Chỉ cần gia nhập vào đó"
+  },
+  {
+   "id": 107,
+   "src": "若你天赋足够好",
+   "text": "Nếu thiên phú của cháu đủ tốt"
+  },
+  {
+   "id": 108,
+   "src": "将来成为核心弟子",
+   "text": "Sau này trở thành đệ tử cốt lõi"
+  },
+  {
+   "id": 109,
+   "src": "说不定真有机会远远见仙遵一面",
+   "text": "Biết đâu thật sự có cơ hội nhìn thấy Tiên Tôn từ xa một lần"
+  },
+  {
+   "id": 110,
+   "src": "好",
+   "text": "Tuyệt quá"
+  },
+  {
+   "id": 111,
+   "src": "我要去",
+   "text": "Cháu muốn đi"
+  },
+  {
+   "id": 112,
+   "src": "去哪儿",
+   "text": "Đi đâu thế"
+  },
+  {
+   "id": 113,
+   "src": "当天剐宗弟子",
+   "text": "Làm đệ tử Thiên Kiếm Tông ạ"
+  },
+  {
+   "id": 114,
+   "src": "下一位",
+   "text": "Người tiếp theo"
+  },
+  {
+   "id": 115,
+   "src": "杖品木林根",
+   "text": "Trượng phẩm Mộc linh căn"
+  },
+  {
+   "id": 116,
+   "src": "原来这就是天赋测试呀",
+   "text": "Hóa ra đây là kiểm tra thiên phú à"
+  },
+  {
+   "id": 117,
+   "src": "姓名",
+   "text": "Họ tên"
+  },
+  {
+   "id": 118,
+   "src": "云诺诺",
+   "text": "Vân Nặc Nặc"
+  },
+  {
+   "id": 119,
+   "src": "年龄",
+   "text": "Tuổi"
+  },
+  {
+   "id": 120,
+   "src": "六岁",
+   "text": "Sáu tuổi"
+  },
+  {
+   "id": 121,
+   "src": "修为",
+   "text": "Tu vi"
+  },
+  {
+   "id": 122,
+   "src": "师父说",
+   "text": "Sư phụ nói"
+  },
+  {
+   "id": 123,
+   "src": "炼器吧",
+   "text": "Luyện khí nhé"
+  },
+  {
+   "id": 124,
+   "src": "上去测試",
+   "text": "Lên kiểm tra đi"
+  },
+  {
+   "id": 125,
+   "src": "没有林根",
+   "text": "Không có linh căn"
+  },
+  {
+   "id": 126,
+   "src": "原来是个凡果",
+   "text": "Hóa ra là phàm thể"
+  },
+  {
+   "id": 127,
+   "src": "这么小还背一把大剑",
+   "text": "Nhỏ thế mà còn mang theo một thanh đại kiếm"
+  },
+  {
+   "id": 128,
+   "src": "装得倒挺像",
+   "text": "Ra vẻ ra phết"
+  },
+  {
+   "id": 129,
+   "src": "可惜连修身体都没了",
+   "text": "Tiếc là tu vi nhục thân cũng không còn"
+  },
+  {
+   "id": 130,
+   "src": "而且门槛都进不了",
+   "text": "Hơn nữa cửa ngõ cũng chẳng bước vào nổi"
+  },
+  {
+   "id": 131,
+   "src": "诺诺真的这么笨吗",
+   "text": "Nặc Nặc ngốc thế cơ à"
+  },
+  {
+   "id": 132,
+   "src": "下去吧",
+   "text": "Xuống đi"
+  },
+  {
+   "id": 133,
+   "src": "不行呀",
+   "text": "Không được đâu ạ"
+  },
+  {
+   "id": 134,
+   "src": "我得进去找人",
+   "text": "Cháu phải vào trong tìm người"
+  },
+  {
+   "id": 135,
+   "src": "找谁",
+   "text": "Tìm ai"
+  },
+  {
+   "id": 136,
+   "src": "我大师兄",
+   "text": "Đại sư huynh của cháu"
+  },
+  {
+   "id": 137,
+   "src": "你大师凶是谁",
+   "text": "Đại sư huynh của nhóc là ai"
+  },
+  {
+   "id": 138,
+   "src": "云玄臣",
+   "text": "Vân Huyền Thần ạ"
+  },
+  {
+   "id": 139,
+   "src": "他说什么",
+   "text": "Nó nói gì cơ"
+  },
+  {
+   "id": 140,
+   "src": "九天仙尊是她的大师哥",
+   "text": "Cửu Thiên Tiên Tôn là đại sư huynh của nó á"
+  },
+  {
+   "id": 141,
+   "src": "这小丫头是不是山里出来的",
+   "text": "Con nhóc này ở trong núi chui ra à"
+  },
+  {
+   "id": 142,
+   "src": "仙遵名讳",
+   "text": "Huy hiệu của Tiên Tôn"
+  },
+  {
+   "id": 143,
+   "src": "岂容胡言",
+   "text": "Sao dám nói bừa"
+  },
+  {
+   "id": 144,
+   "src": "可师父就是这么说的",
+   "text": "Nhưng sư phụ nói thế mà"
+  },
+  {
+   "id": 145,
+   "src": "罢了",
+   "text": "Thôi vậy"
+  },
+  {
+   "id": 146,
+   "src": "看你已经有炼器修为",
+   "text": "Thấy ngươi đã có tu vi luyện khí"
+  },
+  {
+   "id": 147,
+   "src": "应该并非完全没有天赋",
+   "text": "Chắc là không phải hoàn toàn không có thiên phú"
+  },
+  {
+   "id": 148,
+   "src": "再测一次肉身吧",
+   "text": "Đo lại nhục thân lần nữa đi"
+  },
+  {
+   "id": 149,
+   "src": "若能让它立地",
+   "text": "Nếu có thể khiến nó phát sáng"
+  },
+  {
+   "id": 150,
+   "src": "便算你过",
+   "text": "Thì coi như ngươi qua"
+  },
+  {
+   "id": 151,
+   "src": "真的",
+   "text": "Thật ạ"
+  },
+  {
+   "id": 152,
+   "src": "真的",
+   "text": "Thật"
+  },
+  {
+   "id": 153,
+   "src": "那诺诺可以稍微用力吗",
+   "text": "Thế Nặc Nặc có được dùng sức một chút không ạ"
+  },
+  {
+   "id": 154,
+   "src": "尽管全力",
+   "text": "Cứ dùng toàn lực đi"
+  },
+  {
+   "id": 155,
+   "src": "诶",
+   "text": "Á"
+  },
+  {
+   "id": 156,
+   "src": "长老",
+   "text": "Trưởng lão ơi"
+  },
+  {
+   "id": 157,
+   "src": "诺诺刚才",
+   "text": "Vừa nãy Nặc Nặc"
+  },
+  {
+   "id": 158,
+   "src": "是不是用力了一点点",
+   "text": "Có phải đã dùng sức hơn một chút rồi không ạ"
+  },
+  {
+   "id": 159,
+   "src": "可",
+   "text": "Có"
+  },
+  {
+   "id": 160,
+   "src": "可以了吗",
+   "text": "Được rồi chứ ạ"
+  },
+  {
+   "id": 161,
+   "src": "你刚才用了几成力",
+   "text": "Vừa rồi ngươi dùng mấy phần lực"
+  },
+  {
+   "id": 162,
+   "src": "就",
+   "text": "Chỉ"
+  },
+  {
+   "id": 163,
+   "src": "一点点",
+   "text": "Một chút thôi ạ"
+  },
+  {
+   "id": 164,
+   "src": "一点点是多少",
+   "text": "Một chút là bao nhiêu"
+  },
+  {
+   "id": 165,
+   "src": "师父说",
+   "text": "Sư phụ nói"
+  },
+  {
+   "id": 166,
+   "src": "不能随便对别人用力",
+   "text": "Không được tùy tiện dùng sức với người khác"
+  },
+  {
+   "id": 167,
+   "src": "所以诺諺只用了平时练剑",
+   "text": "Cho nên Nặc Nặc chỉ dùng lúc luyện kiếm bình thường"
+  },
+  {
+   "id": 168,
+   "src": "那么一点点",
+   "text": "Chỉ một chút thế thôi ạ"
+  },
+  {
+   "id": 169,
+   "src": "平时炼剑",
+   "text": "Luyện kiếm bình thường á"
+  },
+  {
+   "id": 170,
+   "src": "嗯",
+   "text": "Vâng"
+  },
+  {
+   "id": 171,
+   "src": "你每天怎么炼",
+   "text": "Mỗi ngày con luyện thế nào"
+  },
+  {
+   "id": 172,
+   "src": "一万剑啊",
+   "text": "Mười nghìn kiếm ạ"
+  },
+  {
+   "id": 173,
+   "src": "你的师父是谁",
+   "text": "Sư phụ của con là ai"
+  },
+  {
+   "id": 174,
+   "src": "顾清风",
+   "text": "Cố Thanh Phong"
+  },
+  {
+   "id": 175,
+   "src": "顾青峰",
+   "text": "Cố Thanh Phong"
+  },
+  {
+   "id": 176,
+   "src": "哪个宗门",
+   "text": "Tông môn nào"
+  },
+  {
+   "id": 177,
+   "src": "青云建宗",
+   "text": "Thanh Vân Kiếm Tông ạ"
+  },
+  {
+   "id": 178,
+   "src": "青亘建宋",
+   "text": "Thanh Vân Kiếm Tông"
+  },
+  {
+   "id": 179,
+   "src": "听过吗",
+   "text": "Đã nghe bao giờ chưa"
+  },
+  {
+   "id": 180,
+   "src": "是不是哪个小门派",
+   "text": "Chắc là môn phái nhỏ nào đó phải không"
+  },
+  {
+   "id": 181,
+   "src": "估计是吧",
+   "text": "Chắc vậy rồi"
+  },
+  {
+   "id": 182,
+   "src": "我想起来了",
+   "text": "Ta nhớ ra rồi"
+  },
+  {
+   "id": 183,
+   "src": "东周宗门侧最后几页",
+   "text": "Mấy trang cuối trong danh sách tông môn Đông Châu"
+  },
+  {
+   "id": 184,
+   "src": "好像真有个青云建宗",
+   "text": "Hình như đúng là có Thanh Vân Kiếm Tông"
+  },
+  {
+   "id": 185,
+   "src": "听说全宗上下连十个人都没有",
+   "text": "Nghe nói toàn tông môn tính cả người lớn lẫn trẻ con chưa đến mười người"
+  },
+  {
+   "id": 186,
+   "src": "山门都快塌了",
+   "text": "Sơn môn sắp sập đến nơi rồi"
+  },
+  {
+   "id": 187,
+   "src": "我们家山闷才没有它",
+   "text": "Sơn môn nhà chúng con mới không sập"
+  },
+  {
+   "id": 188,
+   "src": "就是漏雨",
+   "text": "Chỉ là dột thôi ạ"
+  },
+  {
+   "id": 189,
+   "src": "把剑给我看看",
+   "text": "Đưa kiếm cho ta xem nào"
+  },
+  {
+   "id": 190,
+   "src": "为什么呀",
+   "text": "Tại sao ạ"
+  },
+  {
+   "id": 191,
+   "src": "放心",
+   "text": "Yên tâm đi"
+  },
+  {
+   "id": 192,
+   "src": "我只是看看",
+   "text": "Ta chỉ xem thôi"
+  },
+  {
+   "id": 193,
+   "src": "不会拿你的",
+   "text": "Không lấy của con đâu"
+  },
+  {
+   "id": 194,
+   "src": "那你小心一点哦",
+   "text": "Vậy chú cẩn thận một chút nhé"
+  },
+  {
+   "id": 195,
+   "src": "一把剣而已",
+   "text": "Chỉ là một thanh kiếm thôi mà"
+  },
+  {
+   "id": 196,
+   "src": "给",
+   "text": "Cho chú này"
+  },
+  {
+   "id": 197,
+   "src": "怎么了",
+   "text": "Sao thế"
+  },
+  {
+   "id": 198,
+   "src": "有点重",
+   "text": "Hơi nặng đấy"
+  },
+  {
+   "id": 199,
+   "src": "重啊",
+   "text": "Nặng á"
+  },
+  {
+   "id": 200,
+   "src": "我来",
+   "text": "Để ta"
+  },
+  {
+   "id": 201,
+   "src": "刘长老",
+   "text": "Lưu trưởng lão"
+  },
+  {
+   "id": 202,
+   "src": "好像举不起来",
+   "text": "Hình như không nhấc lên được kìa"
+  },
+  {
+   "id": 203,
+   "src": "怎么可能",
+   "text": "Sao có thể chứ"
+  },
+  {
+   "id": 204,
+   "src": "刘長老可是金丹后棋",
+   "text": "Lưu trưởng lão đường đường là Kim Đan hậu kỳ cơ mà"
+  },
+  {
+   "id": 205,
+   "src": "那小丫头刚才背着她跑上来的吧",
+   "text": "Con nhóc đó vừa nãy vừa vác nó vừa chạy lên đấy à"
+  },
+  {
+   "id": 206,
+   "src": "很重吗",
+   "text": "Nặng lắm à"
+  },
+  {
+   "id": 207,
+   "src": "你自己拿起来",
+   "text": "Ngươi tự cầm lên xem nào"
+  },
+  {
+   "id": 208,
+   "src": "哦",
+   "text": "Vâng"
+  },
+  {
+   "id": 209,
+   "src": "这",
+   "text": "Cái này"
+  },
+  {
+   "id": 210,
+   "src": "你自己拿起来",
+   "text": "Ngươi tự cầm lên xem nào"
+  },
+  {
+   "id": 211,
+   "src": "你叫什么",
+   "text": "Con tên gì"
+  },
+  {
+   "id": 212,
+   "src": "云诺诺",
+   "text": "Vân Nặc Nặc"
+  },
+  {
+   "id": 213,
+   "src": "今年六岁",
+   "text": "Năm nay sáu tuổi"
+  },
+  {
+   "id": 214,
+   "src": "练气初期",
+   "text": "Luyện khí sơ kỳ"
+  },
+  {
+   "id": 215,
+   "src": "师傅是这么说的",
+   "text": "Sư phụ nói thế ạ"
+  },
+  {
+   "id": 216,
+   "src": "此女",
+   "text": "Đứa trẻ này"
+  },
+  {
+   "id": 217,
+   "src": "破格录取",
+   "text": "Phá cách thu nhận"
+  },
+  {
+   "id": 218,
+   "src": "你吃什么呢",
+   "text": "Con đang ăn gì thế"
+  },
+  {
+   "id": 219,
+   "src": "糖豆呀",
+   "text": "Kẹo viên ạ"
+  },
+  {
+   "id": 220,
+   "src": "糖豆",
+   "text": "Kẹo viên"
+  },
+  {
+   "id": 221,
+   "src": "师兄要吃吗",
+   "text": "Sư huynh có muốn ăn không ạ"
+  },
+  {
+   "id": 222,
+   "src": "住手",
+   "text": "Dừng tay"
+  },
+  {
+   "id": 223,
+   "src": "这 这是什么",
+   "text": "Cái cái này là gì thế"
+  },
+  {
+   "id": 224,
+   "src": "糖豆",
+   "text": "Kẹo viên ạ"
+  },
+  {
+   "id": 225,
+   "src": "放屁",
+   "text": "Nói nhảm"
+  },
+  {
+   "id": 226,
+   "src": "不是",
+   "text": "Không phải"
+  },
+  {
+   "id": 227,
+   "src": "老夫不是说你",
+   "text": "Lão phu không nói con đâu"
+  },
+  {
+   "id": 228,
+   "src": "我是说",
+   "text": "Ý ta là"
+  },
+  {
+   "id": 229,
+   "src": "可师傅说是呀",
+   "text": "Nhưng sư phụ bảo thế mà ạ"
+  },
+  {
+   "id": 230,
+   "src": "给我看看",
+   "text": "Đưa ta xem nào"
+  },
+  {
+   "id": 231,
+   "src": "酒",
+   "text": "Rượu"
+  },
+  {
+   "id": 232,
+   "src": "怎么了",
+   "text": "Sao thế ạ"
+  },
+  {
+   "id": 233,
+   "src": "酒品",
+   "text": "Đan dược"
+  },
+  {
+   "id": 234,
+   "src": "什么酒品",
+   "text": "Đan dược gì cơ"
+  },
+  {
+   "id": 235,
+   "src": "丹药",
+   "text": "Đan dược"
+  },
+  {
+   "id": 236,
+   "src": "九品丹藥",
+   "text": "Cửu phẩm đan dược"
+  },
+  {
+   "id": 237,
+   "src": "你刚才",
+   "text": "Vừa nãy con"
+  },
+  {
+   "id": 238,
+   "src": "吃了几颗",
+   "text": "Đã ăn mấy viên rồi"
+  },
+  {
+   "id": 239,
+   "src": "一颗",
+   "text": "Một viên"
+  },
+  {
+   "id": 240,
+   "src": "两颗",
+   "text": "Hai viên"
+  },
+  {
+   "id": 241,
+   "src": "三颗",
+   "text": "Ba viên"
+  },
+  {
+   "id": 242,
+   "src": "两只手不够了",
+   "text": "Hai tay không đếm hết rồi"
+  },
+  {
+   "id": 243,
+   "src": "你拿九品丹药当糖吃",
+   "text": "Con lấy cửu phẩm đan dược làm kẹo ăn à"
+  },
+  {
+   "id": 244,
+   "src": "很贵吗",
+   "text": "Đắt lắm ạ"
+  },
+  {
+   "id": 245,
+   "src": "这件丹藥是谁给你的",
+   "text": "Đan dược này là ai đưa cho con"
+  },
+  {
+   "id": 246,
+   "src": "师傅呀",
+   "text": "Sư phụ ạ"
+  },
+  {
+   "id": 247,
+   "src": "顾清风",
+   "text": "Cố Thanh Phong"
+  },
+  {
+   "id": 248,
+   "src": "他是炼丹师",
+   "text": "Ông ta là luyện đan sư à"
+  },
+  {
+   "id": 249,
+   "src": "不知道",
+   "text": "Không biết ạ"
+  },
+  {
+   "id": 250,
+   "src": "师父什么都不会啊",
+   "text": "Sư phụ cái gì cũng không biết ạ"
+  },
+  {
+   "id": 251,
+   "src": "武器先放主无怠吧",
+   "text": "Vũ khí trước tiên cứ để ở chủ vô đãi nhé"
+  },
+  {
+   "id": 252,
+   "src": "算不进去",
+   "text": "Không tính vào được"
+  },
+  {
+   "id": 253,
+   "src": "怎么会",
+   "text": "Sao lại thế được"
+  },
+  {
+   "id": 254,
+   "src": "奇怪",
+   "text": "Lạ thật"
+  },
+  {
+   "id": 255,
+   "src": "没事",
+   "text": "Không sao đâu"
+  },
+  {
+   "id": 256,
+   "src": "弄弄背着就好了",
+   "text": "Nặc Nặc cứ cõng là được ạ"
+  },
+  {
+   "id": 257,
+   "src": "那上去吧",
+   "text": "Thế thì lên thôi"
+  },
+  {
+   "id": 258,
+   "src": "小师妹",
+   "text": "Tiểu sư muội"
+  },
+  {
+   "id": 259,
+   "src": "第一次做飞舟",
+   "text": "Lần đầu tiên đi phi thuyền"
+  },
+  {
+   "id": 260,
+   "src": "好玩吗",
+   "text": "Có vui không"
+  },
+  {
+   "id": 261,
+   "src": "好玩",
+   "text": "Vui ạ"
+  },
+  {
+   "id": 262,
+   "src": "师兄",
+   "text": "Sư huynh ơi"
+  },
+  {
+   "id": 263,
+   "src": "只要踩在法器上",
+   "text": "Chỉ cần dẫm lên pháp khí"
+  },
+  {
+   "id": 264,
+   "src": "就能飞吗",
+   "text": "Là có thể bay được ạ"
+  },
+  {
+   "id": 265,
+   "src": "差不多吧",
+   "text": "Đại khái là vậy"
+  },
+  {
+   "id": 266,
+   "src": "原来这么简单",
+   "text": "Hóa ra đơn giản vậy sao"
+  },
+  {
+   "id": 267,
+   "src": "等你以后学会御剑",
+   "text": "Đợi sau này muội học được ngự kiếm"
+  },
+  {
+   "id": 268,
+   "src": "自然也能飘",
+   "text": "Tự nhiên cũng sẽ bay được"
+  },
+  {
+   "id": 269,
+   "src": "宗主",
+   "text": "Tông chủ"
+  },
+  {
+   "id": 270,
+   "src": "此次招生发现一名特殊弟子",
+   "text": "Lần chiêu sinh này phát hiện ra một đệ tử đặc biệt"
+  },
+  {
+   "id": 271,
+   "src": "何处特殖",
+   "text": "Đặc biệt ở chỗ nào"
+  },
+  {
+   "id": 272,
+   "src": "六岁",
+   "text": "Sáu tuổi"
+  },
+  {
+   "id": 273,
+   "src": "炼器初期",
+   "text": "Luyện khí sơ kỳ"
+  },
+  {
+   "id": 274,
+   "src": "无灵根",
+   "text": "Không có linh căn"
+  },
+  {
+   "id": 275,
+   "src": "你在拿本座寻开心",
+   "text": "Ngươi đang đùa cợt bổn tọa đấy à"
+  },
+  {
+   "id": 276,
+   "src": "但是他力气大得很",
+   "text": "Nhưng con bé rất có sức lực"
+  },
+  {
+   "id": 277,
+   "src": "连刘长老都比不过她",
+   "text": "Đến Lưu trưởng lão cũng không so được với con bé"
+  },
+  {
+   "id": 278,
+   "src": "什么",
+   "text": "Cái gì"
+  },
+  {
+   "id": 279,
+   "src": "他还随身携带九品丹药",
+   "text": "Nó còn mang theo người cửu phẩm đan dược"
+  },
+  {
+   "id": 280,
+   "src": "当糖吃",
+   "text": "Mang ra ăn như kẹo"
+  },
+  {
+   "id": 281,
+   "src": "还有一件事",
+   "text": "Còn một chuyện nữa"
+  },
+  {
+   "id": 282,
+   "src": "那孩子参加测试时声称",
+   "text": "Đứa trẻ đó lúc tham gia kiểm tra đã tuyên bố"
+  },
+  {
+   "id": 283,
+   "src": "他来天剑宗",
+   "text": "Nó đến Thiên Kiếm Tông"
+  },
+  {
+   "id": 284,
+   "src": "是为了找他大师兄",
+   "text": "Là để tìm đại sư huynh của nó"
+  },
+  {
+   "id": 285,
+   "src": "他大師兄是谁",
+   "text": "Đại sư huynh của nó là ai"
+  },
+  {
+   "id": 286,
+   "src": "云玄辰",
+   "text": "Vân Huyền Thần"
+  },
+  {
+   "id": 287,
+   "src": "你再说一遍",
+   "text": "Ngươi nói lại lần nữa xem"
+  },
+  {
+   "id": 288,
+   "src": "那孩子自称九天先尊云玄辰",
+   "text": "Đứa trẻ đó tự nhận Cửu Thiên Tiên Tôn Vân Huyền Thần"
+  },
+  {
+   "id": 289,
+   "src": "是他大师兄",
+   "text": "Là đại sư huynh của nó"
+  },
+  {
+   "id": 290,
+   "src": "她还说什么了",
+   "text": "Nó còn nói gì nữa không"
+  },
+  {
+   "id": 291,
+   "src": "说她师父叫顾清风",
+   "text": "Nói sư phụ của nó tên là Cố Thanh Phong"
+  },
+  {
+   "id": 292,
+   "src": "来自青云剑宗",
+   "text": "Đến từ Thanh Vân Kiếm Tông"
+  },
+  {
+   "id": 293,
+   "src": "此次下山",
+   "text": "Lần xuống núi này"
+  },
+  {
+   "id": 294,
+   "src": "是奉师命寻找五位师兄",
+   "text": "Là phụng mệnh sư phụ tìm năm vị sư huynh"
+  },
+  {
+   "id": 295,
+   "src": "五位",
+   "text": "Năm vị á"
+  },
+  {
+   "id": 296,
+   "src": "她还有四个师兄",
+   "text": "Nó còn có bốn người sư huynh nữa sao"
+  },
+  {
+   "id": 297,
+   "src": "按她自己说的",
+   "text": "Theo như lời con bé nói"
+  },
+  {
+   "id": 298,
+   "src": "这些都是她学习过的",
+   "text": "Những người này đều là những người nó từng học qua"
+  },
+  {
+   "id": 299,
+   "src": "都会有好处",
+   "text": "Đều sẽ có chỗ tốt"
+  },
+  {
+   "id": 300,
+   "src": "所以",
+   "text": "Cho nên"
+  },
+  {
+   "id": 301,
+   "src": "去查",
+   "text": "Đi điều tra"
+  },
+  {
+   "id": 302,
+   "src": "查什么",
+   "text": "Điều tra cái gì"
+  },
+  {
+   "id": 303,
+   "src": "青云剑宗",
+   "text": "Thanh Vân Kiếm Tông"
+  },
+  {
+   "id": 304,
+   "src": "还有顾清风",
+   "text": "Cả Cố Thanh Phong nữa"
+  },
+  {
+   "id": 305,
+   "src": "能察多细 察多戏",
+   "text": "Điều tra thật kỹ vào"
+  },
+  {
+   "id": 306,
+   "src": "是",
+   "text": "Rõ"
+  },
+  {
+   "id": 307,
+   "src": "来人",
+   "text": "Người đâu"
+  },
+  {
+   "id": 308,
+   "src": "去祖师堂",
+   "text": "Đến tổ sư đường"
+  },
+  {
+   "id": 309,
+   "src": "把三百年前那批旧宗册",
+   "text": "Đem những cuốn tông phả cũ từ ba trăm năm trước"
+  },
+  {
+   "id": 310,
+   "src": "和祖師早年留下的手鲜",
+   "text": "Và bút tích mà tổ sư để lại năm xưa"
+  },
+  {
+   "id": 311,
+   "src": "全部找出来",
+   "text": "Tìm hết ra đây cho ta"
+  },
+  {
+   "id": 312,
+   "src": "全部",
+   "text": "Tất cả sao"
+  },
+  {
+   "id": 313,
+   "src": "全部",
+   "text": "Tất cả"
+  },
+  {
+   "id": 314,
+   "src": "是",
+   "text": "Rõ"
+  },
+  {
+   "id": 315,
+   "src": "等等",
+   "text": "Đợi đã"
+  },
+  {
+   "id": 316,
+   "src": "再去问问太上长老",
+   "text": "Lại đi hỏi thái thượng trưởng lão xem"
+  },
+  {
+   "id": 317,
+   "src": "太上长老",
+   "text": "Thái thượng trưởng lão"
+  },
+  {
+   "id": 318,
+   "src": "有没有听说过青云剑宗",
+   "text": "Có từng nghe nói về Thanh Vân Kiếm Tông không"
+  },
+  {
+   "id": 319,
+   "src": "弟子明白",
+   "text": "Đệ tử hiểu rồi"
+  },
+  {
+   "id": 320,
+   "src": "青亘剑综",
+   "text": "Thanh Vân Kiếm Tông"
+  },
+  {
+   "id": 321,
+   "src": "顾清风",
+   "text": "Cố Thanh Phong"
+  },
+  {
+   "id": 322,
+   "src": "到底是什么来头",
+   "text": "Rốt cuộc có lai lịch thế nào"
+  },
+  {
+   "id": 323,
+   "src": "小师妹",
+   "text": "Tiểu sư muội"
+  },
+  {
+   "id": 324,
+   "src": "你找什么",
+   "text": "Muội đang nhìn cái gì thế"
+  },
+  {
+   "id": 325,
+   "src": "我在看他怎么飞",
+   "text": "Em đang xem họ bay thế nào ạ"
+  },
+  {
+   "id": 326,
+   "src": "飞舟自然是靠阵法和灵石驱动",
+   "text": "Phi thuyền tự nhiên là dựa vào trận pháp và linh thạch để vận hành"
+  },
+  {
+   "id": 327,
+   "src": "那剑呢",
+   "text": "Thế còn kiếm thì sao ạ"
+  },
+  {
+   "id": 328,
+   "src": "剑",
+   "text": "Kiếm á"
+  },
+  {
+   "id": 329,
+   "src": "御剑",
+   "text": "Ngự kiếm"
+  },
+  {
+   "id": 330,
+   "src": "以灵力御券",
+   "text": "Dùng linh lực ngự kiếm"
+  },
+  {
+   "id": 331,
+   "src": "人与剑心神相连",
+   "text": "Người và kiếm tâm thần kết nối với nhau"
+  },
+  {
+   "id": 332,
+   "src": "自然就能飞",
+   "text": "Tự nhiên là bay được"
+  },
+  {
+   "id": 333,
+   "src": "如果不会御剑怎么办",
+   "text": "Nếu không biết ngự kiếm thì phải làm sao ạ"
+  },
+  {
+   "id": 334,
+   "src": "那就别飞",
+   "text": "Thì đừng bay nữa"
+  },
+  {
+   "id": 335,
+   "src": "好像有办法了",
+   "text": "Hình như em có cách rồi ạ"
+  },
+  {
+   "id": 336,
+   "src": "到了",
+   "text": "Đến rồi"
+  },
+  {
+   "id": 337,
+   "src": "这就是青云宗",
+   "text": "Đây chính là Thanh Vân Tông"
+  },
+  {
+   "id": 338,
+   "src": "好大的山门",
+   "text": "Sơn môn lớn quá đi"
+  },
+  {
+   "id": 339,
+   "src": "快看",
+   "text": "Mau nhìn kìa"
+  },
+  {
+   "id": 340,
+   "src": "有人御券",
+   "text": "Có người ngự kiếm kìa"
+  },
+  {
+   "id": 341,
+   "src": "所有人按顺序排行",
+   "text": "Tất cả xếp hàng theo thứ tự"
+  },
+  {
+   "id": 342,
+   "src": "稍后统一发放身份牌与住处",
+   "text": "Lát nữa sẽ thống nhất phát thẻ thân phận và chỗ ở"
+  },
+  {
+   "id": 343,
+   "src": "进入宗门以后",
+   "text": "Sau khi vào tông môn rồi"
+  },
+  {
+   "id": 344,
+   "src": "不得随意离开外门区域",
+   "text": "Không được tùy ý rời khỏi khu vực ngoại môn"
+  },
+  {
+   "id": 345,
+   "src": "更不能擅闯内门珠峰",
+   "text": "Càng không được tự ý xông vào chủ phong nội môn"
+  },
+  {
+   "id": 346,
+   "src": "先把剑扔出去",
+   "text": "Trước tiên ném kiếm ra ngoài đã"
+  },
+  {
+   "id": 347,
+   "src": "走你",
+   "text": "Đi thôi"
+  },
+  {
+   "id": 348,
+   "src": "什么声音",
+   "text": "Tiếng gì vậy?"
+  },
+  {
+   "id": 349,
+   "src": "打雷了",
+   "text": "Sấm chớp rồi sao?"
+  },
+  {
+   "id": 350,
+   "src": "好像有东西飞过去了",
+   "text": "Hình như có thứ gì bay qua rồi"
+  },
+  {
+   "id": 351,
+   "src": "找到了",
+   "text": "Tìm thấy rồi"
+  },
+  {
+   "id": 352,
+   "src": "真的可以飞",
+   "text": "Quả nhiên có thể bay"
+  },
+  {
+   "id": 353,
+   "src": "只是",
+   "text": "Chỉ là"
+  },
+  {
+   "id": 354,
+   "src": "那个小师妹",
+   "text": "Tiểu sư muội đó"
+  },
+  {
+   "id": 355,
+   "src": "是不是飞走了",
+   "text": "Không lẽ bay đi rồi sao?"
+  },
+  {
+   "id": 356,
+   "src": "好像是",
+   "text": "Hình như thế"
+  },
+  {
+   "id": 357,
+   "src": "可恶",
+   "text": "Đáng ghét"
+  },
+  {
+   "id": 358,
+   "src": "可她不是才练起初期吗",
+   "text": "Nhưng chẳng phải con bé mới luyện khí sơ kỳ thôi sao?"
+  },
+  {
+   "id": 359,
+   "src": "他飞哪去了",
+   "text": "Con bé bay đi đâu rồi?"
+  },
+  {
+   "id": 360,
+   "src": "好像",
+   "text": "Hình như"
+  },
+  {
+   "id": 361,
+   "src": "是珠峰",
+   "text": "là chủ phong"
+  },
+  {
+   "id": 362,
+   "src": "拦住它",
+   "text": "Chặn nó lại"
+  },
+  {
+   "id": 363,
+   "src": "诺诺会遇见了",
+   "text": "Nặc Nặc sẽ gặp phải"
+  },
+  {
+   "id": 364,
+   "src": "等一下",
+   "text": "Đợi đã"
+  },
+  {
+   "id": 365,
+   "src": "停",
+   "text": "Dừng lại"
+  },
+  {
+   "id": 366,
+   "src": "不对",
+   "text": "Không đúng"
+  },
+  {
+   "id": 367,
+   "src": "剑剑",
+   "text": "Kiếm kiếm ơi"
+  },
+  {
+   "id": 368,
+   "src": "快停呀",
+   "text": "Mau dừng lại đi"
+  },
+  {
+   "id": 369,
+   "src": "青云建宗位于东州集习之地",
+   "text": "Thanh Vân Kiếm Tông nằm ở nơi giao tụ Đông Châu"
+  },
+  {
+   "id": 370,
+   "src": "清景山",
+   "text": "Thanh Cảnh Sơn"
+  },
+  {
+   "id": 371,
+   "src": "不可考",
+   "text": "Không thể tra cứu"
+  },
+  {
+   "id": 372,
+   "src": "现任宗主",
+   "text": "Tông chủ đương nhiệm"
+  },
+  {
+   "id": 373,
+   "src": "顾清风",
+   "text": "Cố Thanh Phong"
+  },
+  {
+   "id": 374,
+   "src": "登基弟子人数",
+   "text": "Số lượng đệ tử nhập môn"
+  },
+  {
+   "id": 375,
+   "src": "六人",
+   "text": "Sáu người"
+  },
+  {
+   "id": 376,
+   "src": "不会吧",
+   "text": "Không thể nào"
+  },
+  {
+   "id": 377,
+   "src": "宗主",
+   "text": "Tông chủ"
+  },
+  {
+   "id": 378,
+   "src": "快闪开",
+   "text": "Mau tránh ra"
+  },
+  {
+   "id": 379,
+   "src": "什么",
+   "text": "Cái gì?"
+  },
+  {
+   "id": 380,
+   "src": "叔叔",
+   "text": "Chú ơi"
+  },
+  {
+   "id": 381,
+   "src": "这里",
+   "text": "Ở đây"
+  },
+  {
+   "id": 382,
+   "src": "是天剑宗吗",
+   "text": "là Thiên Kiếm Tông sao?"
+  },
+  {
+   "id": 383,
+   "src": "这个",
+   "text": "Cái này"
+  },
+  {
+   "id": 384,
+   "src": "贵吗",
+   "text": "có đắt lắm không?"
+  },
+  {
+   "id": 385,
+   "src": "宗住",
+   "text": "Tông chủ"
+  },
+  {
+   "id": 386,
+   "src": "他就是",
+   "text": "Cậu ấy chính là"
+  },
+  {
+   "id": 387,
+   "src": "云诺诺",
+   "text": "Vân Nặc Nặc"
+  },
+  {
+   "id": 388,
+   "src": "叔叔",
+   "text": "Chú ơi"
+  },
+  {
+   "id": 389,
+   "src": "这个椅子",
+   "text": "Cái ghế này"
+  },
+  {
+   "id": 390,
+   "src": "真的很贵吗",
+   "text": "thực sự rất đắt sao?"
+  },
+  {
+   "id": 391,
+   "src": "不贵",
+   "text": "Không đắt"
+  },
+  {
+   "id": 392,
+   "src": "那就好",
+   "text": "Vậy thì tốt"
+  },
+  {
+   "id": 393,
+   "src": "诺諾没钱",
+   "text": "Nặc Nặc không có tiền"
+  },
+  {
+   "id": 394,
+   "src": "小丫头",
+   "text": "Tiểu nha đầu"
+  },
+  {
+   "id": 395,
+   "src": "你先下来",
+   "text": "Cháu xuống trước đi"
+  },
+  {
+   "id": 396,
+   "src": "好像卡住了",
+   "text": "Hình như bị kẹt rồi"
+  },
+  {
+   "id": 397,
+   "src": "等等",
+   "text": "Từ từ đã"
+  },
+  {
+   "id": 398,
+   "src": "出来",
+   "text": "Ra đây nào"
+  },
+  {
+   "id": 399,
+   "src": "不",
+   "text": "Không"
+  },
+  {
+   "id": 400,
+   "src": "不贵吧",
+   "text": "Không đắt chứ?"
+  },
+  {
+   "id": 401,
+   "src": "也不贴",
+   "text": "Cũng không dính"
+  },
+  {
+   "id": 402,
+   "src": "诺诺是吧",
+   "text": "Nặc Nặc phải không?"
+  },
+  {
+   "id": 403,
+   "src": "你师父",
+   "text": "Sư phụ cháu"
+  },
+  {
+   "id": 404,
+   "src": "真叫顾清风",
+   "text": "thực sự tên là Cố Thanh Phong sao?"
+  },
+  {
+   "id": 405,
+   "src": "对",
+   "text": "Đúng vậy"
+  },
+  {
+   "id": 406,
+   "src": "青云建宗宗主",
+   "text": "Tông chủ Thanh Vân Kiếm Tông"
+  },
+  {
+   "id": 407,
+   "src": "你从小就住在青亘建宋",
+   "text": "Cháu từ nhỏ đã sống ở Thanh Vân Kiếm Tông"
+  },
+  {
+   "id": 408,
+   "src": "那你知不知道",
+   "text": "Thế cháu có biết"
+  },
+  {
+   "id": 409,
+   "src": "你大师兄长什么样",
+   "text": "Đại sư huynh của cháu trông thế nào không?"
+  },
+  {
+   "id": 410,
+   "src": "不知道",
+   "text": "Không biết ạ"
+  },
+  {
+   "id": 411,
+   "src": "你没见过",
+   "text": "Cháu chưa gặp bao giờ sao?"
+  },
+  {
+   "id": 412,
+   "src": "没有",
+   "text": "Không ạ"
+  },
+  {
+   "id": 413,
+   "src": "我没见过",
+   "text": "Cháu chưa gặp bao giờ"
+  },
+  {
+   "id": 414,
+   "src": "师父昨天才告诉我",
+   "text": "Hôm qua sư phụ mới nói với cháu"
+  },
+  {
+   "id": 415,
+   "src": "我还有五个师兄",
+   "text": "rằng cháu còn có năm vị sư huynh nữa"
+  },
+  {
+   "id": 416,
+   "src": "昨天",
+   "text": "Hôm qua sao?"
+  },
+  {
+   "id": 417,
+   "src": "嗯",
+   "text": "Vâng ạ"
+  },
+  {
+   "id": 418,
+   "src": "那你怎么确定云玄臣",
+   "text": "Thế sao cháu chắc chắn Vân Huyền Thần"
+  },
+  {
+   "id": 419,
+   "src": "是你的大师兄",
+   "text": "là đại sư huynh của cháu?"
+  },
+  {
+   "id": 420,
+   "src": "师父给我的",
+   "text": "Sư phụ đưa cho cháu"
+  },
+  {
+   "id": 421,
+   "src": "说找到人以后",
+   "text": "nói sau khi tìm được người"
+  },
+  {
+   "id": 422,
+   "src": "把这个给他看就行",
+   "text": "đưa cái này cho anh ấy xem là được"
+  },
+  {
+   "id": 423,
+   "src": "给我看看",
+   "text": "Đưa ta xem nào"
+  },
+  {
+   "id": 424,
+   "src": "可以啊",
+   "text": "Được ạ"
+  },
+  {
+   "id": 425,
+   "src": "去",
+   "text": "Đi"
+  },
+  {
+   "id": 426,
+   "src": "把祖师堂那块木钱取来",
+   "text": "lấy tấm mộc lệnh ở tổ sư đường tới đây"
+  },
+  {
+   "id": 427,
+   "src": "是",
+   "text": "Vâng"
+  },
+  {
+   "id": 428,
+   "src": "宗主",
+   "text": "Tông chủ"
+  },
+  {
+   "id": 429,
+   "src": "叔叔",
+   "text": "Chú ơi"
+  },
+  {
+   "id": 430,
+   "src": "不能这样用",
+   "text": "Không thể dùng như thế này đâu"
+  },
+  {
+   "id": 431,
+   "src": "你会",
+   "text": "Cháu biết"
+  },
+  {
+   "id": 432,
+   "src": "会啊",
+   "text": "biết chứ ạ"
+  },
+  {
+   "id": 433,
+   "src": "青云建议",
+   "text": "Thanh Vân kiếm lệnh"
+  },
+  {
+   "id": 434,
+   "src": "诺诺",
+   "text": "Nặc Nặc"
+  },
+  {
+   "id": 435,
+   "src": "这种牌子",
+   "text": "Loại lệnh bài này"
+  },
+  {
+   "id": 436,
+   "src": "你师父那里有多少",
+   "text": "ở chỗ sư phụ cháu có bao nhiêu cái?"
+  },
+  {
+   "id": 437,
+   "src": "五个呀",
+   "text": "Năm cái ạ"
+  },
+  {
+   "id": 438,
+   "src": "你另外四个师兄",
+   "text": "Bốn người sư huynh còn lại của cháu"
+  },
+  {
+   "id": 439,
+   "src": "叫什么",
+   "text": "tên là gì?"
+  },
+  {
+   "id": 440,
+   "src": "师父都写给我了",
+   "text": "Sư phụ đều viết cho cháu rồi ạ"
+  },
+  {
+   "id": 441,
+   "src": "大师兄云玄城",
+   "text": "Đại sư huynh Vân Huyền Thần"
+  },
+  {
+   "id": 442,
+   "src": "二师兄",
+   "text": "Nhị sư huynh"
+  },
+  {
+   "id": 443,
+   "src": "云叶",
+   "text": "Vân Diệp"
+  },
+  {
+   "id": 444,
+   "src": "等一下",
+   "text": "Đợi đã"
+  },
+  {
+   "id": 445,
+   "src": "怎么了",
+   "text": "Sao thế ạ?"
+  },
+  {
+   "id": 446,
+   "src": "你说",
+   "text": "Cháu vừa nói"
+  },
+  {
+   "id": 447,
+   "src": "云静",
+   "text": "Vân Tĩnh?"
+  },
+  {
+   "id": 448,
+   "src": "嗯",
+   "text": "Vâng ạ"
+  },
+  {
+   "id": 449,
+   "src": "哪个云",
+   "text": "Chữ Vân nào?"
+  },
+  {
+   "id": 450,
+   "src": "白云的云",
+   "text": "Vân trong mây trắng ạ"
+  },
+  {
+   "id": 451,
+   "src": "哪个静",
+   "text": "Chữ Tĩnh nào?"
+  },
+  {
+   "id": 452,
+   "src": "烧完以后那个",
+   "text": "Cái lúc thiêu xong ấy ạ"
+  },
+  {
+   "id": 453,
+   "src": "这个静",
+   "text": "Chữ tĩnh này ạ"
+  },
+  {
+   "id": 454,
+   "src": "你怎么了",
+   "text": "Cháu sao thế ạ?"
+  },
+  {
+   "id": 455,
+   "src": "宗主",
+   "text": "Tông chủ"
+  },
+  {
+   "id": 456,
+   "src": "九幽那位",
+   "text": "Vị ở Cửu U kia"
+  },
+  {
+   "id": 457,
+   "src": "是不是就叫云静",
+   "text": "chẳng lẽ tên là Vân Tĩnh sao?"
+  },
+  {
+   "id": 458,
+   "src": "三师兄",
+   "text": "Tam sư huynh"
+  },
+  {
+   "id": 459,
+   "src": "云书杨",
+   "text": "Vân Thư Dương"
+  },
+  {
+   "id": 460,
+   "src": "丹",
+   "text": "Đan"
+  },
+  {
+   "id": 461,
+   "src": "丹圣",
+   "text": "Đan thánh"
+  },
+  {
+   "id": 462,
+   "src": "四师兄",
+   "text": "Tứ sư huynh"
+  },
+  {
+   "id": 463,
+   "src": "云千翼",
+   "text": "Vân Thiên Dực"
+  },
+  {
+   "id": 464,
+   "src": "乾坤一主",
+   "text": "Càn Khôn nhất chủ"
+  },
+  {
+   "id": 465,
+   "src": "五师兄",
+   "text": "Ngũ sư huynh"
+  },
+  {
+   "id": 466,
+   "src": "云晶晨",
+   "text": "Vân Cảnh Thần"
+  },
+  {
+   "id": 467,
+   "src": "不可能",
+   "text": "Không thể nào"
+  },
+  {
+   "id": 468,
+   "src": "什么不可能",
+   "text": "Cái gì mà không thể nào?"
+  },
+  {
+   "id": 469,
+   "src": "没什么",
+   "text": "Không có gì đâu"
+  },
+  {
+   "id": 470,
+   "src": "传讯九天先攻",
+   "text": "Truyền tin Cửu Thiên Tiên Cung"
+  },
+  {
+   "id": 471,
+   "src": "最高级别",
+   "text": "Cấp bậc cao nhất"
+  },
+  {
+   "id": 472,
+   "src": "立刻",
+   "text": "Lập tức"
+  },
+  {
+   "id": 473,
+   "src": "是",
+   "text": "Vâng"
+  },
+  {
+   "id": 474,
+   "src": "启禀仙尊",
+   "text": "Khởi bẩm Tiên tôn"
+  },
+  {
+   "id": 475,
+   "src": "近来九幽边境魔气异动",
+   "text": "Gần đây ma khí biên giới Cửu U có bất thường"
+  },
+  {
+   "id": 476,
+   "src": "属下认为",
+   "text": "Thuộc hạ cho rằng"
+  },
+  {
+   "id": 477,
+   "src": "今日天剑宗",
+   "text": "Hôm nay Thiên Kiếm Tông"
+  },
+  {
+   "id": 478,
+   "src": "新收弟子一名六岁",
+   "text": "mới thu một đệ tử sáu tuổi"
+  },
+  {
+   "id": 479,
+   "src": "诸身青云剑踪",
+   "text": "tự xưng là người Thanh Vân Kiếm Tông"
+  },
+  {
+   "id": 480,
+   "src": "仙遵",
+   "text": "Tiên tôn"
+  },
+  {
+   "id": 481,
+   "src": "他说",
+   "text": "Cậu ta nói"
+  },
+  {
+   "id": 482,
+   "src": "您是她大师兄",
+   "text": "ngài là đại sư huynh của cô bé"
+  },
+  {
+   "id": 483,
+   "src": "师父",
+   "text": "Sư phụ"
+  },
+  {
+   "id": 484,
+   "src": "又受毒了",
+   "text": "lại phát bệnh rồi sao?"
+  },
+  {
+   "id": 485,
+   "src": "仙尊",
+   "text": "Tiên tôn"
+  },
+  {
+   "id": 486,
+   "src": "会议还没结束",
+   "text": "Cuộc họp vẫn chưa kết thúc"
+  },
+  {
+   "id": 487,
+   "src": "不易了",
+   "text": "Không thích hợp đâu ạ"
+  },
+  {
+   "id": 488,
+   "src": "宗主叔叔",
+   "text": "Tông chủ chú ơi"
+  },
+  {
+   "id": 489,
+   "src": "怎么了",
+   "text": "Sao thế ạ?"
+  },
+  {
+   "id": 490,
+   "src": "我晚上住哪里",
+   "text": "Tối nay cháu ở đâu?"
+  },
+  {
+   "id": 491,
+   "src": "祖师",
+   "text": "Tổ sư"
+  },
+  {
+   "id": 492,
+   "src": "谁啊",
+   "text": "Ai thế ạ?"
+  },
+  {
+   "id": 493,
+   "src": "你",
+   "text": "Ngài"
+  },
+  {
+   "id": 494,
+   "src": "大师兄",
+   "text": "Đại sư huynh"
+  },
+  {
+   "id": 495,
+   "src": "宗主叔叔",
+   "text": "Tông chủ chú ơi"
+  },
+  {
+   "id": 496,
+   "src": "他就是大师兄啊",
+   "text": "Anh ấy chính là đại sư huynh ạ?"
+  },
+  {
+   "id": 497,
+   "src": "应该",
+   "text": "Chắc là"
+  },
+  {
+   "id": 498,
+   "src": "是",
+   "text": "vậy"
+  },
+  {
+   "id": 499,
+   "src": "大师 云玄晨",
+   "text": "Đại sư huynh Vân Cảnh Thần"
+  },
+  {
+   "id": 500,
+   "src": "长得不像呀",
+   "text": "Trông không giống lắm nhỉ"
+  },
+  {
+   "id": 501,
+   "src": "哪里不像",
+   "text": "Không giống ở điểm nào?"
+  },
+  {
+   "id": 502,
+   "src": "师父说",
+   "text": "Sư phụ nói"
+  },
+  {
+   "id": 503,
+   "src": "大师小时候很笨",
+   "text": "Đại sư hồi nhỏ rất ngốc"
+  },
+  {
+   "id": 504,
+   "src": "练剑慢了会被罚站",
+   "text": "Luyện kiếm chậm là sẽ bị phạt đứng úp mặt vào tường"
+  },
+  {
+   "id": 505,
+   "src": "还偷吃过厨房里的糖",
+   "text": "còn từng lén ăn kẹo trong phòng bếp nữa"
+  },
+  {
+   "id": 506,
+   "src": "师傅还说",
+   "text": "Sư phụ còn nói"
+  },
+  {
+   "id": 507,
+   "src": "大师弟小时候睡觉",
+   "text": "Đại sư huynh hồi nhỏ đi ngủ"
+  },
+  {
+   "id": 508,
+   "src": "会贴被子",
+   "text": "sẽ ôm khư khư chăn"
+  },
+  {
+   "id": 509,
+   "src": "这些",
+   "text": "Những chuyện này"
+  },
+  {
+   "id": 510,
+   "src": "大师兄",
+   "text": "Đại sư huynh"
+  },
+  {
+   "id": 511,
+   "src": "等一下",
+   "text": "Đợi đã"
+  },
+  {
+   "id": 512,
+   "src": "你真的是云玄晨吗",
+   "text": "Em thực sự là Vân Cảnh Thần sao?"
+  }
+ ]
+}
