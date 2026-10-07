@@ -1,0 +1,120 @@
+{
+ "meta": {
+  "transcript": "daitunhanxung",
+  "tag": "a1",
+  "segments": 107,
+  "seconds": 4.2,
+  "ok": true,
+  "characters": 3,
+  "relationships": 2,
+  "address_rules": 3,
+  "fixed_terms": 2
+ },
+ "kb": {
+  "summary": "Một người giao hàng đến một quán ăn sắp đóng cửa và nhận được món ăn thừa miễn phí từ người vợ. Người chồng cằn nhằn về việc này vì hoàn cảnh khó khăn của quán. Hôm sau, người giao hàng quay lại để ăn và trả tiền nhưng người chồng từ chối và làm cho anh một phần ăn mới. Sau đó, người giao hàng dẫn bạn bè đến ủng hộ quán đông đúc, giúp quán thay đổi ý định đóng cửa và trở thành điểm ăn uống quen thuộc của các nhân viên giao hàng.",
+  "characters": [
+   {
+    "id": "char_husband",
+    "canonical_name": "chồng",
+    "source_names": [
+     "老板"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "chủ quán"
+    ]
+   },
+   {
+    "id": "char_wife",
+    "canonical_name": "vợ",
+    "source_names": [
+     "媳妇"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.9,
+    "roles": [
+     "vợ chủ quán"
+    ]
+   },
+   {
+    "id": "char_delivery",
+    "canonical_name": "nhân viên giao hàng",
+    "source_names": [
+     "外卖",
+     "外卖员"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "nhân viên giao hàng"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from_character_id": "char_wife",
+    "to_character_id": "char_husband",
+    "type": "wife_to_husband",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_husband",
+    "to_character_id": "char_wife",
+    "type": "husband_to_wife",
+    "confidence": 0.9
+   }
+  ],
+  "address_rules": [
+   {
+    "speaker_id": "char_husband",
+    "addressee_id": "char_wife",
+    "self_form": "anh",
+    "address_form": "em",
+    "source_forms": [
+     "媳妇"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "speaker_id": "char_wife",
+    "addressee_id": "char_husband",
+    "self_form": "em",
+    "address_form": "anh",
+    "source_forms": [
+     "老板"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "speaker_id": "char_delivery",
+    "addressee_id": "char_husband",
+    "self_form": "em",
+    "address_form": "chủ quán",
+    "source_forms": [
+     "老板"
+    ],
+    "confidence": 0.9
+   }
+  ],
+  "fixed_terms": [
+   {
+    "source_forms": [
+     "老板"
+    ],
+    "target": "chủ quán",
+    "kind": "title",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "外卖",
+     "外卖员"
+    ],
+    "target": "nhân viên giao hàng",
+    "kind": "domain_term",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

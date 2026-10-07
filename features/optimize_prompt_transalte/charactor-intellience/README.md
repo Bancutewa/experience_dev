@@ -35,7 +35,7 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ user · �
 | [CI00](CI00-chuan-bi.md) | A. Chuẩn bị | — | Nhánh, baseline test, gom bộ đo, số đo trước khi sửa | — | S | `do-luong/baseline.md` có số | ✅ |
 | [CI01](CI01-spike-analyzer.md) | A. Chuẩn bị | §8, §9, §17 | Script nháp chạy analyzer đủ trường trên 5 transcript | CI00 | M | `do-luong/spike.md` + D4 chốt (c) | ✅ |
 | [CI02](CI02-be-kb-schema-validator.md) | B. Nền KB | §6.1–6.5, §30.1 | Module KB: hằng version/ngưỡng + validator dữ liệu | CI01 | M | pytest validator | ✅ |
-| [CI03](CI03-be-analyzer.md) | B. Nền KB | §8, §9, §27 | `analyze_transcript()` ra KB (nhân vật, quan hệ, cặp xưng hô, thuật ngữ cố định) | CI02 | M | pytest + đo daitunhanxung | ⬜ |
+| [CI03](CI03-be-analyzer.md) | B. Nền KB | §8, §9, §27 | `analyze_transcript()` ra KB (nhân vật, quan hệ, cặp xưng hô, thuật ngữ cố định) | CI02 | M | pytest + đo daitunhanxung | 🔄 chưa đo thật |
 | [CI04](CI04-be-kb-storage.md) | B. Nền KB | §7, §14.2 | Bảng `translation_knowledge_bases` + migration + load/save | CI00 | M | pytest + migration | ⬜ |
 | [CI05](CI05-be-translator-nhan-kb.md) | B. Nền KB | §11, §12.1–12.2, §20, §29 | `translate_segments(knowledge=...)`: lọc theo batch, render vào prompt | CI02, D2 | M | pytest prompt | ⬜ |
 | [CI06](CI06-be-studio-noi-kb.md) | B. Nền KB | §16, §21, §22, §26, §27 | Studio: load/phân tích/lưu KB, dùng lại khi dịch lại/retry/resume | CI03, CI04, CI05 | L | pytest + bấm Dịch thật 2 lần | ⬜ |

@@ -1,0 +1,124 @@
+{
+ "meta": {
+  "transcript": "p54",
+  "tag": "a1",
+  "segments": 263,
+  "seconds": 3.8,
+  "ok": true,
+  "characters": 3,
+  "relationships": 2,
+  "address_rules": 2,
+  "fixed_terms": 3
+ },
+ "kb": {
+  "summary": "Vlogger đến đường Mã Đạo, Tây Xương để thưởng thức các món ăn vặt và đồ nướng địa phương như thịt lợn sữa nướng Cam Lạc, thạch lạnh, mì lạnh, và giao lưu thân thiết với những người chủ quán nhiệt tình, dễ mến.",
+  "characters": [
+   {
+    "id": "char_vlogger",
+    "canonical_name": "Vlogger",
+    "source_names": [
+     "我"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "vlogger",
+     "người dẫn chương trình"
+    ]
+   },
+   {
+    "id": "char_owner_1",
+    "canonical_name": "Chủ quán nướng",
+    "source_names": [
+     "老板",
+     "大娘"
+    ],
+    "gender": "unknown",
+    "gender_confidence": 0.5,
+    "roles": [
+     "chủ quán nướng"
+    ]
+   },
+   {
+    "id": "char_owner_2",
+    "canonical_name": "Bà chủ quán thạch",
+    "source_names": [
+     "大姐",
+     "娘娘"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.9,
+    "roles": [
+     "chủ quán thạch",
+     "chủ quán mì"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from_character_id": "char_vlogger",
+    "to_character_id": "char_owner_1",
+    "type": "customer_to_service_provider",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_vlogger",
+    "to_character_id": "char_owner_2",
+    "type": "customer_to_service_provider",
+    "confidence": 0.9
+   }
+  ],
+  "address_rules": [
+   {
+    "speaker_id": "char_vlogger",
+    "addressee_id": "char_owner_1",
+    "self_form": "em",
+    "address_form": "chủ quán",
+    "source_forms": [
+     "老板",
+     "大娘"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "speaker_id": "char_vlogger",
+    "addressee_id": "char_owner_2",
+    "self_form": "em",
+    "address_form": "chị",
+    "source_forms": [
+     "大姐",
+     "娘娘"
+    ],
+    "confidence": 0.9
+   }
+  ],
+  "fixed_terms": [
+   {
+    "source_forms": [
+     "西昌",
+     "西昌的"
+    ],
+    "target": "Tây Xương",
+    "kind": "place",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "甘洛",
+     "甘洛烤小猪肉"
+    ],
+    "target": "Cam Lạc",
+    "kind": "place",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "玛道街道"
+    ],
+    "target": "đường Mã Đạo",
+    "kind": "place",
+    "confidence": 0.9
+   }
+  ]
+ }
+}

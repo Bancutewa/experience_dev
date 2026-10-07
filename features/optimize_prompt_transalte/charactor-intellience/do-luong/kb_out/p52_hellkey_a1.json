@@ -1,0 +1,170 @@
+{
+ "meta": {
+  "transcript": "p52_hellkey",
+  "tag": "a1",
+  "segments": 1014,
+  "seconds": 6.5,
+  "ok": true,
+  "characters": 6,
+  "relationships": 3,
+  "address_rules": 1,
+  "fixed_terms": 0
+ },
+ "kb": {
+  "summary": "Thánh Cơ, một nam sinh trung học bị bắt nạt và có người mẹ bị bỏ rơi, được một ác ma chọn tham gia trò chơi sinh tử giữa 12 người tạo dựng địa ngục để làm hài lòng chúa tể Lucifer. Cậu tạo ra \"Địa ngục phản bội\" và hợp tác với viên cảnh sát Lý Thượng Thực cùng nữ sinh Tr徐 Minh Thái nhằm tìm kiếm, trừng phạt những kẻ phản bội và tiêu diệt các đối thủ khác để sinh tồn.",
+  "characters": [
+   {
+    "id": "char_1",
+    "canonical_name": "Thánh Cơ",
+    "source_names": [
+     "圣姬",
+     "圣基",
+     "圣记",
+     "圣机",
+     "圣积",
+     "圣吉",
+     "圣季",
+     "盛鸡",
+     "盛机",
+     "盛级",
+     "盛记",
+     "盛姬"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "nam sinh",
+     "chủ nhân địa ngục",
+     "người chơi trò chơi sinh tử"
+    ]
+   },
+   {
+    "id": "char_2",
+    "canonical_name": "Lý Thượng Thực",
+    "source_names": [
+     "李尚实",
+     "李尝时",
+     "李上时",
+     "李上实",
+     "李尝时",
+     "李上石",
+     "李尬时",
+     "李尊时",
+     "李导时"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.8,
+    "roles": [
+     "cảnh sát",
+     "chủ nhân địa ngục",
+     "đồng minh của Thánh Cơ"
+    ]
+   },
+   {
+    "id": "char_3",
+    "canonical_name": "Trường Minh Thái",
+    "source_names": [
+     "徐明采",
+     "战尔玉龙",
+     "徐聆采",
+     "萨比乌斯",
+     "徐文采",
+     "徐民彩",
+     "徐名彩"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.8,
+    "roles": [
+     "chủ nhân địa ngục",
+     "đồng minh của Thánh Cơ"
+    ]
+   },
+   {
+    "id": "char_4",
+    "canonical_name": "Liễu Năng Hàn",
+    "source_names": [
+     "永能海",
+     "永能寒",
+     "柳能涵",
+     "柳冷寒",
+     "柳嫩含",
+     "柳内涵",
+     "柳能汗",
+     "柳能涵"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.8,
+    "roles": [
+     "chủ tịch công ty",
+     "chủ nhân địa ngục"
+    ]
+   },
+   {
+    "id": "char_5",
+    "canonical_name": "Giai Giai Khắc",
+    "source_names": [
+     "加加卡",
+     "加加",
+     "迦佳卡",
+     "伽佳卡",
+     "扎扎卡",
+     "佳家卡"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.8,
+    "roles": [
+     "streamer",
+     "chủ nhân địa ngục"
+    ]
+   },
+   {
+    "id": "char_6",
+    "canonical_name": "Thái Vũ Trân",
+    "source_names": [
+     "蔡武珍",
+     "蔡五针",
+     "蔡伍珍"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.7,
+    "roles": [
+     "chủ nhân địa ngục",
+     "thủ lĩnh hắc đạo"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from_character_id": "char_2",
+    "to_character_id": "char_1",
+    "type": "ally",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_3",
+    "to_character_id": "char_1",
+    "type": "ally",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_4",
+    "to_character_id": "char_1",
+    "type": "enemy",
+    "confidence": 0.7
+   }
+  ],
+  "address_rules": [
+   {
+    "speaker_id": "char_1",
+    "addressee_id": "char_2",
+    "self_form": "em",
+    "address_form": "anh",
+    "source_forms": [
+     "你"
+    ],
+    "confidence": 0.8
+   }
+  ],
+  "fixed_terms": []
+ }
+}
