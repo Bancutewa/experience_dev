@@ -1,51 +1,41 @@
-# CI11: Backend: mỗi batch nhận người nói / người nghe của từng câu
+# CI11: Backend: người nói của từng câu, lấy ngay trong bước dịch (gộp CI10)
 
-> **LÀM LẠI (user đổi ý 2026-10-07):** số đo CI01 cảnh báo dữ liệu từng câu không ổn định (101 vs 10 entry, confidence luôn 0.9, sai khoảng một nửa người nói). User muốn có bản chạy được để test thật rồi phản hồi.
+> ✅ Xong 2026-10-08, user đã thấy `speaker` trong `translate.json` của project 55 (186/233 câu). Thay CI10 + CI11 cũ. User chốt cuối: dùng trường `speaker` có sẵn (không thêm trường mới), bỏ call phân tích riêng.
+> Spec: §11.2, §24 (TTS về sau). Phụ thuộc: CI05, CI06. Mục đích: lồng tiếng nhiều giọng sau này (mỗi nhân vật một giọng).
 
-> Spec: §11.2 (`segment_semantics`), §12.2–§12.3, §24, §29.2, §30.5. Phụ thuộc: CI10. Size: M. **Cổng dừng ⏸.**
+**Làm gì:** mỗi batch dịch trả thêm `speaker` cho từng câu (id nhân vật trong hồ sơ), translator ghi vào trường `speaker` có sẵn của câu dịch.
 
-**Làm gì:** mỗi batch nhận speaker / addressee / mentions của đúng các id trong batch (≥ 0.85 là bắt buộc, 0.60–0.84 là gợi ý, dưới thì bỏ). Nhân vật và cặp xưng hô lọc theo người có mặt trong batch.
+**Đạt được gì:** mỗi câu của bản dịch biết nó thuộc nhân vật nào trong hồ sơ, không tốn thêm call phân tích, và AI thấy câu trước/sau cùng người nói trước đó khi đoán.
 
-**Đạt được gì:** model biết câu này ai nói với ai, thay vì tự đoán; prompt chỉ còn nhân vật liên quan.
+## Đã làm
 
-## Checklist
-
-### Hỏi / đo trước khi chốt cách gửi
-- [ ] Gắn vào từng item (`{"id", "text", "speaker", "to"}`, như hướng 3.1 của bài nghiên cứu) hay để một mục riêng theo id? Đo lệch id project 52 với cả hai, chọn cách **không** làm lệch id nặng hơn. Contract response `{id, text}` không đổi.
-
-### Lọc
-- [ ] Nhân vật / cặp xưng hô: chỉ người xuất hiện trong `segment_semantics` của batch + câu trước/sau, hoặc có tên trong chữ (thay cho "gửi đủ" ở CI05).
-- [ ] Câu không có entry → không gửi gì, dịch như cũ.
-
-### Segment cho TTS sau này (§24)
-- [ ] Hỏi user: ghi `speaker_character_id`, `speaker_confidence` vào segment output không? `StudioTranslateSegment` (`schemas.py:486`) có `extra: "forbid"` và đã có field `speaker` (chuỗi). Thêm field nghĩa là sửa schema và kiểm FE gửi draft lại có giữ field không. Để sau Phase 5 cũng được.
+- **Prompt dịch** (chỉ khi hồ sơ có nhân vật): danh sách nhân vật in kèm id (`char_1: Lâm (female, ...)`), luật 8 "speaker là id nhân vật, hoặc null khi không chắc, không đoán, không đổi cách dịch", mẫu trả về thêm `"speaker"`. Không có hồ sơ thì prompt giữ nguyên.
+- **Câu trước** (previous context) mang theo `speaker` của các câu đã dịch, để AI thấy lượt nói qua lại.
+- **Kiểm tra:** id không thuộc hồ sơ, null, hay sai kiểu chỉ là không ghi, **không bao giờ làm câu bị tính lỗi dịch hay gây vòng thử lại**. Không có hồ sơ thì bỏ qua `speaker` của model.
+- **Bản dịch:** ghi id nhân vật vào trường `speaker` có sẵn của câu dịch (ví dụ `"speaker": "char_wife"`). Không thêm trường mới, không sửa schema, **không sửa giao diện**. Chỉ ghi khi AI trả id có trong hồ sơ; nhãn cũ (vd `SPEAKER_00` từ transcript) không bị đè nếu AI không xác định được người nói.
+- **Dịch lại riêng một số câu (P08):** `_translate_retry_seed` lấy `speaker` của các câu **không** dịch lại từ bản nháp, đưa vào translator (chỉ ở bộ nhớ), để câu trước của câu dịch lại vẫn có người nói.
+- **Không lưu người nói trong checkpoint** (user chốt đơn giản, bỏ cột `speakers` và migration 0007). Hậu quả: dịch bị đứt giữa chừng rồi chạy tiếp thì các câu đã dịch trước chỗ đứt có `speaker` trống; muốn đủ người nói thì dịch lại cả video.
 
 ## Không làm
-- Chưa validator (CI12).
+
+- Không có call phân tích riêng theo đoạn (CI10 bỏ).
+- Chưa tạo giọng cho từng nhân vật, chưa chọn giọng theo nhân vật: việc của tính năng lồng tiếng nhiều giọng (Phase 5 của spec).
+- Chưa cho người dùng sửa nhân vật của từng câu trên giao diện.
+- Giao diện chưa hiển thị mã nhân vật trong `speaker` (nó là chuỗi như `char_wife`, có thể hiện lạ ở nơi đang hiện `speaker`; chưa thấy chỗ nào của Studio dịch hiển thị nó).
 
 ## Test
-- [ ] §30.5: speaker ≥ 0.85 → có trong prompt dạng bắt buộc; 0.7 → gợi ý; 0.5 → không có; câu unknown vẫn dịch được.
-- [ ] Chỉ id trong batch được gửi semantics.
-- [ ] Nhân vật không liên quan tới batch không có trong prompt.
-- [ ] Contract response không đổi (test validator cũ pass).
 
-## Đo
-| Chỉ số | CI08 | CI11 |
-|---|---|---|
-| Xưng hô đúng / tổng (`daitunhanxung`, nhất là #8, #15, #44, #47, #77, #82/#89) | | |
-| Lệch id NONE / LOCAL / CHAIN (52) | | |
-| Prompt token trung bình / batch | | |
+- Backend: 10 test mới `tests/test_translation_speaker.py` (prompt chỉ có `speaker` khi hồ sơ có nhân vật; câu có `speaker`; id lạ/null/sai kiểu không ghi và không gây thử lại; lượt trước mang người nói; người nói của câu không dịch lại), 1 test mới trong `test_studio_operations.py` (seed dịch lại). Test nhóm nhóm translate/studio/shorten/migration pass.
+- Giao diện không đổi nên không có test mới.
 
-## Nghiệm thu
-- [ ] pytest pass.
-- [ ] Xưng hô `daitunhanxung` tốt hơn CI08.
-- [ ] Lệch id project 52 không tệ hơn CI08.
-- [ ] ⏸ User chốt có làm validator (CI12) không, dựa trên số câu còn sai xưng hô.
+## Rủi ro cần xem khi bạn test trên web
 
-## Verify
-```bash
-cd backend && POSTGRES_TEST_URL=... .venv/Scripts/python -m pytest -q tests/test_translation_knowledge.py tests/test_llm_2pass_translate.py tests/test_translation_validator.py
-```
+- **Lệch id:** mỗi câu trả về dài hơn, mà lệch id là lỗi đã biết. Chưa đo lại trên project 52.
+- **Người nói sai nếu hồ sơ sai:** ví dụ hồ sơ ghi 老板 là người chồng (nam) thì các câu 老板 vẫn gán cho người chồng.
+- **Mỗi batch tự đoán:** cùng một nhân vật có thể bị gán khác nhau giữa các batch; đã giảm bằng cách đưa người nói của câu trước vào context.
+- Hồ sơ cũ trong DB (trước khi sửa prompt) vẫn dùng được, chỉ không có thay đổi gì ở nhân vật.
 
-## Kết quả
-_(chưa làm)_
+## Việc cho user thử trên web
+
+1. Dịch một project có hồ sơ, xem output dịch: mỗi câu có `speaker` là id nhân vật (vd `char_wife`) hay trống.
+2. Dịch lại riêng câu lỗi: câu giữ nguyên người nói.

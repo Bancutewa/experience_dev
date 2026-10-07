@@ -1,0 +1,2261 @@
+{
+ "meta": {
+  "transcript": "p57",
+  "tag": "ci08_1",
+  "style": "default",
+  "segments": 411,
+  "total_seconds": 32.1,
+  "llm_calls": 5,
+  "extract_calls": 1,
+  "extract_seconds": 5.5,
+  "extract_tokens_est": 8215,
+  "translate_prompt_tokens_avg": 3434,
+  "with_knowledge": true,
+  "kb_characters": 4,
+  "kb_address_rules": 4,
+  "kb_fixed_terms": 3,
+  "failed": 0
+ },
+ "calls": [
+  {
+   "kind": "extract",
+   "seconds": 5.48,
+   "prompt_tokens_est": 7026,
+   "output_tokens_est": 1189
+  },
+  {
+   "kind": "translate",
+   "seconds": 17.98,
+   "prompt_tokens_est": 6367,
+   "output_tokens_est": 5353
+  },
+  {
+   "kind": "translate",
+   "seconds": 1.86,
+   "prompt_tokens_est": 2097,
+   "output_tokens_est": 185
+  },
+  {
+   "kind": "translate",
+   "seconds": 1.01,
+   "prompt_tokens_est": 2014,
+   "output_tokens_est": 29
+  },
+  {
+   "kind": "translate",
+   "seconds": 5.75,
+   "prompt_tokens_est": 3259,
+   "output_tokens_est": 1522
+  }
+ ],
+ "knowledge": {
+  "summary": "Truyện kể về Tô Nguyên, trưởng lão các tàng kinh của Hạo Nhiên Tông, sở hữu năng lực đặc biệt cho phép 'thả' vạn vật hoặc chính mình về quá khứ để đầu tư và thay đổi tương lai. Anh mua một con rùa đất có tiềm năng lớn, đưa nó về quá khứ để nuôi dưỡng, đồng thời tìm hiểu về việc tự投放 (thả bản thân) để tu luyện và tích lũy thực lực trong các kỷ nguyên cổ đại.",
+  "characters": [
+   {
+    "id": "char_su_yuan",
+    "canonical_name": "Tô Nguyên",
+    "source_names": [
+     "苏长老",
+     "苏長老",
+     "苏张老",
+     "苏阁主",
+     "苏格主",
+     "苏哥主",
+     "苏元"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "trưởng lão",
+     "các chủ"
+    ]
+   },
+   {
+    "id": "char_liu_elder",
+    "canonical_name": "Lưu trưởng lão",
+    "source_names": [
+     "刘张老",
+     "刘长老"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.7,
+    "roles": [
+     "trưởng lão"
+    ]
+   },
+   {
+    "id": "char_luo_elder",
+    "canonical_name": "La trưởng lão",
+    "source_names": [
+     "罗长老",
+     "罗長老",
+     "罗展老"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.7,
+    "roles": [
+     "trưởng lão"
+    ]
+   },
+   {
+    "id": "char_disciple",
+    "canonical_name": "Đệ tử nữ",
+    "source_names": [
+     "弟子"
+    ],
+    "gender": "female",
+    "gender_confidence": 0.6,
+    "roles": [
+     "đệ tử"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from_character_id": "char_liu_elder",
+    "to_character_id": "char_su_yuan",
+    "type": "acquaintance",
+    "confidence": 0.8
+   },
+   {
+    "from_character_id": "char_luo_elder",
+    "to_character_id": "char_su_yuan",
+    "type": "acquaintance",
+    "confidence": 0.8
+   },
+   {
+    "from_character_id": "char_disciple",
+    "to_character_id": "char_su_yuan",
+    "type": "student_to_elder",
+    "confidence": 0.8
+   }
+  ],
+  "address_rules": [
+   {
+    "speaker_id": "char_liu_elder",
+    "addressee_id": "char_su_yuan",
+    "self_form": "tôi",
+    "address_form": "Sô các chủ",
+    "source_forms": [
+     "苏阁主"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "speaker_id": "char_su_yuan",
+    "addressee_id": "char_liu_elder",
+    "self_form": "ta",
+    "address_form": "Lưu trưởng lão",
+    "source_forms": [
+     "刘张老"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "speaker_id": "char_luo_elder",
+    "addressee_id": "char_su_yuan",
+    "self_form": "tôi",
+    "address_form": "Tô trưởng lão",
+    "source_forms": [
+     "苏长老"
+    ],
+    "confidence": 0.8
+   },
+   {
+    "speaker_id": "char_disciple",
+    "addressee_id": "char_su_yuan",
+    "self_form": "con",
+    "address_form": "Tô trưởng lão",
+    "source_forms": [
+     "苏长老"
+    ],
+    "confidence": 0.8
+   }
+  ],
+  "fixed_terms": [
+   {
+    "source_forms": [
+     "浩然宗"
+    ],
+    "target": "Hạo Nhiên Tông",
+    "kind": "organization",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "万寿场"
+    ],
+    "target": "Vạn Thọ Trường",
+    "kind": "place",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "月影豹",
+     "月银豹"
+    ],
+    "target": "Nguyệt Ảnh Báo",
+    "kind": "domain_term",
+    "confidence": 0.9
+   }
+  ]
+ },
+ "failed": [],
+ "rows": [
+  {
+   "id": 1,
+   "src": "苏长老,这本功法需要多少贡献点?",
+   "text": "Tô trưởng lão cuốn công pháp này cần bao nhiêu điểm cống hiến?"
+  },
+  {
+   "id": 2,
+   "src": "五百贡犬点",
+   "text": "500 điểm cống hiến"
+  },
+  {
+   "id": 3,
+   "src": "鬼使神采",
+   "text": "Quỷ thần ơi"
+  },
+  {
+   "id": 4,
+   "src": "查一下它",
+   "text": "Kiểm tra nó xem"
+  },
+  {
+   "id": 5,
+   "src": "等等",
+   "text": "Khoan đã"
+  },
+  {
+   "id": 6,
+   "src": "苏長老",
+   "text": "Tô trưởng lão"
+  },
+  {
+   "id": 7,
+   "src": "怎么了",
+   "text": "Sao thế?"
+  },
+  {
+   "id": 8,
+   "src": "我记错了",
+   "text": "Ta nhớ nhầm rồi"
+  },
+  {
+   "id": 9,
+   "src": "这本贫妻绝只需要一百贡献点",
+   "text": "Cuốn công pháp này chỉ cần 100 điểm cống hiến thôi"
+  },
+  {
+   "id": 10,
+   "src": "真的吗",
+   "text": "Thật ạ?"
+  },
+  {
+   "id": 11,
+   "src": "苏长老",
+   "text": "Tô trưởng lão"
+  },
+  {
+   "id": 12,
+   "src": "这本功法",
+   "text": "Cuốn công pháp này"
+  },
+  {
+   "id": 13,
+   "src": "我打听了",
+   "text": "ta có hỏi thăm rồi"
+  },
+  {
+   "id": 14,
+   "src": "价格一直是五百",
+   "text": "giá vẫn luôn là 500"
+  },
+  {
+   "id": 15,
+   "src": "您是不是记错啦",
+   "text": "Ngài có nhớ nhầm không thế?"
+  },
+  {
+   "id": 16,
+   "src": "我没记错",
+   "text": "Ta không nhớ nhầm"
+  },
+  {
+   "id": 17,
+   "src": "我说这个价就是个价",
+   "text": "Ta nói giá này thì chính là giá này"
+  },
+  {
+   "id": 18,
+   "src": "你拿着就好",
+   "text": "Cầm lấy là được"
+  },
+  {
+   "id": 19,
+   "src": "谢谢苏张老",
+   "text": "Cảm ơn Tô trưởng lão"
+  },
+  {
+   "id": 20,
+   "src": "苏長老",
+   "text": "Tô trưởng lão"
+  },
+  {
+   "id": 21,
+   "src": "请进",
+   "text": "mời vào"
+  },
+  {
+   "id": 22,
+   "src": "请进",
+   "text": "Mời vào"
+  },
+  {
+   "id": 23,
+   "src": "苏长老",
+   "text": "Tô trưởng lão"
+  },
+  {
+   "id": 24,
+   "src": "前面就是万寿场了",
+   "text": "phía trước chính là Vạn Thọ Trường rồi"
+  },
+  {
+   "id": 25,
+   "src": "我就不陪您进去了",
+   "text": "Ta không vào cùng ngài nữa nhé"
+  },
+  {
+   "id": 26,
+   "src": "这不是我苏阁主吗",
+   "text": "Đây chẳng phải Tô các chủ đó sao?"
+  },
+  {
+   "id": 27,
+   "src": "几十年没见",
+   "text": "Mấy chục năm không gặp"
+  },
+  {
+   "id": 28,
+   "src": "苏格主精气神可真好啊",
+   "text": "tinh thần của Tô các chủ tốt thật đấy"
+  },
+  {
+   "id": 29,
+   "src": "当年你玉兽关那一手",
+   "text": "Cú ra tay năm đó ở Ngọc Thúy Quan"
+  },
+  {
+   "id": 30,
+   "src": "可把我惊着啦",
+   "text": "làm tôi giật mình đấy"
+  },
+  {
+   "id": 31,
+   "src": "刘张老",
+   "text": "Lưu trưởng lão"
+  },
+  {
+   "id": 32,
+   "src": "首歌日子无趣",
+   "text": "Hôm nay dạo này tẻ nhạt quá"
+  },
+  {
+   "id": 33,
+   "src": "想来买支灵虫打发时间",
+   "text": "muốn đến mua một con linh trùng để giết thời gian"
+  },
+  {
+   "id": 34,
+   "src": "请跟我来吧",
+   "text": "Xin mời theo tôi"
+  },
+  {
+   "id": 35,
+   "src": "咱们万寿场",
+   "text": "Vạn Thọ Trường chúng ta"
+  },
+  {
+   "id": 36,
+   "src": "有未入街的凶兽三千多只",
+   "text": "có hơn 3000 con hung thú chưa nhập giai"
+  },
+  {
+   "id": 37,
+   "src": "一阶灵兽八百多只",
+   "text": "hơn 800 con linh thú bậc 1"
+  },
+  {
+   "id": 38,
+   "src": "二阶零兑五十只",
+   "text": "và 50 con linh thú bậc 2"
+  },
+  {
+   "id": 39,
+   "src": "请问苏格主",
+   "text": "Xin hỏi Tô các chủ"
+  },
+  {
+   "id": 40,
+   "src": "打算买一支什么样的灵虫",
+   "text": "định mua một con linh trùng thế nào?"
+  },
+  {
+   "id": 41,
+   "src": "我先看看",
+   "text": "Để tôi xem đã"
+  },
+  {
+   "id": 42,
+   "src": "我们万寭场",
+   "text": "Vạn Thọ Trường chúng tôi"
+  },
+  {
+   "id": 43,
+   "src": "那三天多只未入接的灴虫",
+   "text": "hơn 3000 con linh trùng chưa nhập giai đó"
+  },
+  {
+   "id": 44,
+   "src": "潜力都不错",
+   "text": "tiềm năng đều rất khá"
+  },
+  {
+   "id": 45,
+   "src": "这要培育好了",
+   "text": "Nếu bồi dưỡng tốt"
+  },
+  {
+   "id": 46,
+   "src": "大部分能晋升到2阶",
+   "text": "phần lớn có thể thăng cấp lên bậc 2"
+  },
+  {
+   "id": 47,
+   "src": "不过",
+   "text": "Nhưng mà"
+  },
+  {
+   "id": 48,
+   "src": "我相信",
+   "text": "tôi tin là"
+  },
+  {
+   "id": 49,
+   "src": "苏阁主应该也看不上",
+   "text": "Tô các chủ chắc cũng chẳng coi trọng"
+  },
+  {
+   "id": 50,
+   "src": "这些未入阶的",
+   "text": "mấy loại chưa nhập giai này"
+  },
+  {
+   "id": 51,
+   "src": "我们有五十多只助基灵狩",
+   "text": "Chúng tôi có hơn 50 con linh thú Trúc Cơ"
+  },
+  {
+   "id": 52,
+   "src": "价格的话",
+   "text": "nói về giá cả"
+  },
+  {
+   "id": 53,
+   "src": "虽然高了一点",
+   "text": "tuy có cao hơn một chút"
+  },
+  {
+   "id": 54,
+   "src": "但性价比很好",
+   "text": "nhưng giá trị rất tốt"
+  },
+  {
+   "id": 55,
+   "src": "战斗力",
+   "text": "Sức chiến đấu"
+  },
+  {
+   "id": 56,
+   "src": "生命力啥的",
+   "text": "sức sống các thứ"
+  },
+  {
+   "id": 57,
+   "src": "都很强",
+   "text": "đều rất mạnh"
+  },
+  {
+   "id": 58,
+   "src": "苏格这么多年",
+   "text": "Tô các chủ bao năm nay"
+  },
+  {
+   "id": 59,
+   "src": "肯定是个肥羊",
+   "text": "chắc chắn là con cừu béo rồi"
+  },
+  {
+   "id": 60,
+   "src": "往贵了卖",
+   "text": "phải bán giá đắt vào"
+  },
+  {
+   "id": 61,
+   "src": "这支什么价格",
+   "text": "Con này giá thế nào?"
+  },
+  {
+   "id": 62,
+   "src": "苏阁主好眼光",
+   "text": "Tô các chủ tinh mắt thật"
+  },
+  {
+   "id": 63,
+   "src": "这只妖兽",
+   "text": "Yêu thú này"
+  },
+  {
+   "id": 64,
+   "src": "名为月影豹",
+   "text": "tên là Nguyệt Ảnh Báo"
+  },
+  {
+   "id": 65,
+   "src": "战斗力极强",
+   "text": "sức chiến đấu cực kỳ mạnh"
+  },
+  {
+   "id": 66,
+   "src": "并且掌握",
+   "text": "hơn nữa còn nắm giữ"
+  },
+  {
+   "id": 67,
+   "src": "越杀",
+   "text": "hai kỹ năng chủng tộc là"
+  },
+  {
+   "id": 68,
+   "src": "隐袭",
+   "text": "Ẩn Sát"
+  },
+  {
+   "id": 69,
+   "src": "两种族技能",
+   "text": "và Đột Kích"
+  },
+  {
+   "id": 70,
+   "src": "而且",
+   "text": "Hơn nữa"
+  },
+  {
+   "id": 71,
+   "src": "这是一头成年的",
+   "text": "đây lại là một con Nguyệt Ảnh Báo"
+  },
+  {
+   "id": 72,
+   "src": "月银豹",
+   "text": "đã trưởng thành"
+  },
+  {
+   "id": 73,
+   "src": "战鬥力",
+   "text": "sức chiến đấu"
+  },
+  {
+   "id": 74,
+   "src": "堪比助基七重镜",
+   "text": "sánh ngang Trúc Cơ tầng 7"
+  },
+  {
+   "id": 75,
+   "src": "價格的话",
+   "text": "Về giá cả"
+  },
+  {
+   "id": 76,
+   "src": "三百五十万下品零食",
+   "text": "3 500 000 linh thạch hạ phẩm"
+  },
+  {
+   "id": 77,
+   "src": "这么贵",
+   "text": "Đắt thế sao?"
+  },
+  {
+   "id": 78,
+   "src": "苏哥主啊",
+   "text": "Tô các chủ à"
+  },
+  {
+   "id": 79,
+   "src": "可能是你不了解",
+   "text": "có thể ngài chưa hiểu rõ"
+  },
+  {
+   "id": 80,
+   "src": "咱们灵兽这一行",
+   "text": "ngành linh thú này của chúng tôi"
+  },
+  {
+   "id": 81,
+   "src": "哼",
+   "text": "Hừ"
+  },
+  {
+   "id": 82,
+   "src": "你要知道",
+   "text": "Ngài phải biết rằng"
+  },
+  {
+   "id": 83,
+   "src": "这可是一头战斗力",
+   "text": "đây chính là một con Nguyệt Ảnh Báo"
+  },
+  {
+   "id": 84,
+   "src": "堪比助基七重镜",
+   "text": "có sức chiến đấu sánh ngang Trúc Cơ tầng 7 đấy"
+  },
+  {
+   "id": 85,
+   "src": "的月影豹",
+   "text": "Ngài mua về"
+  },
+  {
+   "id": 86,
+   "src": "你买去了",
+   "text": "chỉ cần thu phục được"
+  },
+  {
+   "id": 87,
+   "src": "只要驯服了",
+   "text": "thì tương đương với việc sở hữu"
+  },
+  {
+   "id": 88,
+   "src": "相当于拥有了",
+   "text": "một tay sai"
+  },
+  {
+   "id": 89,
+   "src": "一头助基7重镀",
+   "text": "Trúc Cơ tầng 7"
+  },
+  {
+   "id": 90,
+   "src": "打手",
+   "text": "Đây vẫn là giá nội bộ"
+  },
+  {
+   "id": 91,
+   "src": "这还是我们宗门",
+   "text": "của tông môn chúng ta đấy"
+  },
+  {
+   "id": 92,
+   "src": "内部价格",
+   "text": "Nếu đặt ở bên ngoài"
+  },
+  {
+   "id": 93,
+   "src": "这要是放在外面",
+   "text": "không có 4 000 000"
+  },
+  {
+   "id": 94,
+   "src": "没有四百万",
+   "text": "thì đừng có mơ"
+  },
+  {
+   "id": 95,
+   "src": "想都别想",
+   "text": "Nguyệt Ảnh Báo"
+  },
+  {
+   "id": 96,
+   "src": "月银豹",
+   "text": "đỉnh cao chủng tộc bẩm sinh"
+  },
+  {
+   "id": 97,
+   "src": "先天种族顶",
+   "text": "Trúc Cơ tầng 7"
+  },
+  {
+   "id": 98,
+   "src": "注击七重",
+   "text": "không có huyết mạch đặc biệt"
+  },
+  {
+   "id": 99,
+   "src": "无特殊血脉",
+   "text": "kỹ năng chủng tộc là Ẩn Sát và Đột Kích"
+  },
+  {
+   "id": 100,
+   "src": "種族技能越杀",
+   "text": "tuổi 125"
+  },
+  {
+   "id": 101,
+   "src": "隐袭",
+   "text": "Nhờ có hệ thống nên không bị lừa"
+  },
+  {
+   "id": 102,
+   "src": "年龄125岁",
+   "text": "Con sói già gần đất xa trời này"
+  },
+  {
+   "id": 103,
+   "src": "游系统才没被骗",
+   "text": "cho 500 000 cũng chẳng thèm ăn"
+  },
+  {
+   "id": 104,
+   "src": "暮年老狼",
+   "text": "Tuy bây giờ ngài"
+  },
+  {
+   "id": 105,
+   "src": "五十万都不吃",
+   "text": "đang dưỡng lão ở Tàng Kinh Các"
+  },
+  {
+   "id": 106,
+   "src": "虽然你现在",
+   "text": "không có nguy hiểm gì"
+  },
+  {
+   "id": 107,
+   "src": "在藏经阁养老",
+   "text": "nhưng ngài cũng biết đấy"
+  },
+  {
+   "id": 108,
+   "src": "没什么危险",
+   "text": "Hạo Nhiên Tông chúng ta"
+  },
+  {
+   "id": 109,
+   "src": "你也是知道的",
+   "text": "nước rất sâu"
+  },
+  {
+   "id": 110,
+   "src": "咱们浩然宗",
+   "text": "Mua một con linh trùng về"
+  },
+  {
+   "id": 111,
+   "src": "水很深",
+   "text": "giúp ngài giữ cửa"
+  },
+  {
+   "id": 112,
+   "src": "买一头灵虫回去",
+   "text": "vừa an toàn"
+  },
+  {
+   "id": 113,
+   "src": "帮你看门",
+   "text": "lại vừa thảnh thơi"
+  },
+  {
+   "id": 114,
+   "src": "既安全",
+   "text": "Thế này đi"
+  },
+  {
+   "id": 115,
+   "src": "又省心",
+   "text": "tôi dùng quyền hạn của mình"
+  },
+  {
+   "id": 116,
+   "src": "这样吧",
+   "text": "giảm giá cho ngài"
+  },
+  {
+   "id": 117,
+   "src": "我动用我的权力",
+   "text": "bán cho ngài"
+  },
+  {
+   "id": 118,
+   "src": "给你打个折",
+   "text": "3 300 000 linh thạch"
+  },
+  {
+   "id": 119,
+   "src": "三百三十万零食",
+   "text": "thế nào?"
+  },
+  {
+   "id": 120,
+   "src": "卖给你",
+   "text": "Cái giá này"
+  },
+  {
+   "id": 121,
+   "src": "如何",
+   "text": "ngài có mang ra ngoài hỏi đi chăng nữa"
+  },
+  {
+   "id": 122,
+   "src": "这个价格",
+   "text": "thì đây tuyệt đối là giá hạt dẻ"
+  },
+  {
+   "id": 123,
+   "src": "你可以拿出去问",
+   "text": "Thôi vậy"
+  },
+  {
+   "id": 124,
+   "src": "绝对的白菜价",
+   "text": "con Nguyệt Ảnh Báo này không hợp đâu"
+  },
+  {
+   "id": 125,
+   "src": "算了",
+   "text": "Tô các chủ người minh bạch không nói chuyện mờ ám"
+  },
+  {
+   "id": 126,
+   "src": "这月影豹不适合",
+   "text": "3 000 000"
+  },
+  {
+   "id": 127,
+   "src": "苏格主",
+   "text": "giá chót"
+  },
+  {
+   "id": 128,
+   "src": "咱明人不说暗话",
+   "text": "không thể thấp hơn được nữa"
+  },
+  {
+   "id": 129,
+   "src": "300万",
+   "text": "Tôi không thích"
+  },
+  {
+   "id": 130,
+   "src": "一口价",
+   "text": "Được rồi"
+  },
+  {
+   "id": 131,
+   "src": "不能再低了",
+   "text": "vậy ngài cứ tự xem đi"
+  },
+  {
+   "id": 132,
+   "src": "我不喜欢",
+   "text": "tôi không tiếp chuyện nữa"
+  },
+  {
+   "id": 133,
+   "src": "行吧",
+   "text": "Ẩn giấu một tia huyết mạch yêu thú"
+  },
+  {
+   "id": 134,
+   "src": "那你自己看看",
+   "text": "thượng cổ"
+  },
+  {
+   "id": 135,
+   "src": "我就不作陪了",
+   "text": "Vẫn chưa nhập giai"
+  },
+  {
+   "id": 136,
+   "src": "竟藏着一丝上古",
+   "text": "mà đã có thọ nguyên hơn 500 năm"
+  },
+  {
+   "id": 137,
+   "src": "生兽血脉",
+   "text": "huyết mạch yêu thú"
+  },
+  {
+   "id": 138,
+   "src": "还未入街",
+   "text": "Con Địa Huyền Quy này"
+  },
+  {
+   "id": 139,
+   "src": "就有五百多年寿缘",
+   "text": "nhất định phải mang đi"
+  },
+  {
+   "id": 140,
+   "src": "快赶上清单修饰了",
+   "text": "La trưởng lão"
+  },
+  {
+   "id": 141,
+   "src": "这头地权龟",
+   "text": "con Thông Bích Thạch Hạt bậc 2"
+  },
+  {
+   "id": 142,
+   "src": "必须带走",
+   "text": "mà ông đặt trước"
+  },
+  {
+   "id": 143,
+   "src": "罗长老",
+   "text": "tôi vẫn luôn giữ cho ông đấy nhé"
+  },
+  {
+   "id": 144,
+   "src": "你预定的那头",
+   "text": "Ông đếm lại đi"
+  },
+  {
+   "id": 145,
+   "src": "二阶通壁石垣",
+   "text": "Nói gì vậy"
+  },
+  {
+   "id": 146,
+   "src": "我一直都给你留着呢",
+   "text": "linh thạch thì cần gì phải đếm chứ"
+  },
+  {
+   "id": 147,
+   "src": "你点点",
+   "text": "La trưởng lão"
+  },
+  {
+   "id": 148,
+   "src": "哪儿的话",
+   "text": "chẳng lẽ còn thiếu linh thạch của tôi hay sao?"
+  },
+  {
+   "id": 149,
+   "src": "零食就不用点啦",
+   "text": "Tô Nguyên"
+  },
+  {
+   "id": 150,
+   "src": "罗長老",
+   "text": "cậu vẫn ở Hạo Nhiên Tông à?"
+  },
+  {
+   "id": 151,
+   "src": "还能少我零实不成",
+   "text": "La trưởng lão có vẻ rất ngạc nhiên"
+  },
+  {
+   "id": 152,
+   "src": "苏元",
+   "text": "La trưởng lão"
+  },
+  {
+   "id": 153,
+   "src": "你还在浩然宗",
+   "text": "những năm này"
+  },
+  {
+   "id": 154,
+   "src": "罗掌老好像很意外",
+   "text": "La trưởng lão có vẻ rất ngạc nhiên"
+  },
+  {
+   "id": 155,
+   "src": "罗展老",
+   "text": "có lẽ không rõ lắm về chuyện bên ngoài"
+  },
+  {
+   "id": 156,
+   "src": "这些年",
+   "text": "Cũng được"
+  },
+  {
+   "id": 157,
+   "src": "一直都在闭关",
+   "text": "vẫn ổn định hơn là bôn ba bên ngoài"
+  },
+  {
+   "id": 158,
+   "src": "可能对外不太了解",
+   "text": "Lưu trưởng lão"
+  },
+  {
+   "id": 159,
+   "src": "也好",
+   "text": "linh trùng tôi chọn xong rồi"
+  },
+  {
+   "id": 160,
+   "src": "总比在外散生安稳得多",
+   "text": "Đã suy nghĩ kỹ rồi chứ?"
+  },
+  {
+   "id": 161,
+   "src": "刘长老",
+   "text": "Tô các chủ"
+  },
+  {
+   "id": 162,
+   "src": "临床我选好了",
+   "text": "ngài tin tôi đi"
+  },
+  {
+   "id": 163,
+   "src": "考虑好了",
+   "text": "Không phải đâu"
+  },
+  {
+   "id": 164,
+   "src": "苏格主",
+   "text": "tôi muốn con Địa Huyền Quy đó"
+  },
+  {
+   "id": 165,
+   "src": "您相信我",
+   "text": "Con Địa Sam Quy đó"
+  },
+  {
+   "id": 166,
+   "src": "不是",
+   "text": "có chút sức chiến đấu nào đâu"
+  },
+  {
+   "id": 167,
+   "src": "我要那头地权龟",
+   "text": "ngoài việc sống lâu ra một chút"
+  },
+  {
+   "id": 168,
+   "src": "那地杉龟",
+   "text": "thì thường chỉ được coi như vật cát tường"
+  },
+  {
+   "id": 169,
+   "src": "可没有什么战斗力",
+   "text": "chẳng có tích sự gì cả"
+  },
+  {
+   "id": 170,
+   "src": "除了活的久一点",
+   "text": "Giá bao nhiêu?"
+  },
+  {
+   "id": 171,
+   "src": "一般都是当吉祥物",
+   "text": "Cái này thì không đáng bao nhiêu tiền"
+  },
+  {
+   "id": 172,
+   "src": "没啥用",
+   "text": "Tô trưởng lão"
+  },
+  {
+   "id": 173,
+   "src": "多少钱",
+   "text": "ngài tùy ý đưa là được"
+  },
+  {
+   "id": 174,
+   "src": "这个的话不值钱",
+   "text": "Tôi mua một con Thạch Hạt"
+  },
+  {
+   "id": 175,
+   "src": "苏长老",
+   "text": "coi như con tiểu gia hỏa này"
+  },
+  {
+   "id": 176,
+   "src": "你随便给就行了",
+   "text": "là quà tặng kèm"
+  },
+  {
+   "id": 177,
+   "src": "我买了一头石垣",
+   "text": "tặng cho Tô trưởng lão nhé"
+  },
+  {
+   "id": 178,
+   "src": "拿这个小家伙",
+   "text": "Ấy chà"
+  },
+  {
+   "id": 179,
+   "src": "我就当赠品",
+   "text": "vậy thì hoàn toàn không thành vấn đề"
+  },
+  {
+   "id": 180,
+   "src": "送给苏展老了",
+   "text": "La trưởng lão thật hào phóng"
+  },
+  {
+   "id": 181,
+   "src": "哎呀",
+   "text": "Chuyện nhỏ thôi"
+  },
+  {
+   "id": 182,
+   "src": "这个完全没问题",
+   "text": "Tô Nguyên à"
+  },
+  {
+   "id": 183,
+   "src": "罗长老才大气粗",
+   "text": "đừng thấy con Địa Huyền Quy này"
+  },
+  {
+   "id": 184,
+   "src": "小意思",
+   "text": "vô tích sự"
+  },
+  {
+   "id": 185,
+   "src": "苏元啊",
+   "text": "nhưng thọ nguyên lại không ít đâu"
+  },
+  {
+   "id": 186,
+   "src": "别看这头地悬龟",
+   "text": "ngài đừng nuôi nó kỹ quá đấy"
+  },
+  {
+   "id": 187,
+   "src": "没啬用",
+   "text": "kẻo mà"
+  },
+  {
+   "id": 188,
+   "src": "但是寿缘可不少",
+   "text": "Việc đó không phiền La trưởng lão bận tâm đâu"
+  },
+  {
+   "id": 189,
+   "src": "您可别养太好了",
+   "text": "Con Thạch Hạt của ông đó"
+  },
+  {
+   "id": 190,
+   "src": "免得",
+   "text": "cũng phải nuôi cho cẩn thận đấy"
+  },
+  {
+   "id": 191,
+   "src": "那就不劳罗长老费心了",
+   "text": "kẻo hôm nào lại yểu mệnh"
+  },
+  {
+   "id": 192,
+   "src": "你这头石垣",
+   "text": "Ha ha ha"
+  },
+  {
+   "id": 193,
+   "src": "也得好好养了",
+   "text": "cậu thật là hài hước"
+  },
+  {
+   "id": 194,
+   "src": "免的哪天夭折了",
+   "text": "Được rồi"
+  },
+  {
+   "id": 195,
+   "src": "哈哈哈",
+   "text": "trời không còn sớm nữa"
+  },
+  {
+   "id": 196,
+   "src": "你可真幽默",
+   "text": "tôi đi trước đây"
+  },
+  {
+   "id": 197,
+   "src": "好啦",
+   "text": "La trưởng lão thong thả"
+  },
+  {
+   "id": 198,
+   "src": "时候不早了",
+   "text": "Sáng mai sớm"
+  },
+  {
+   "id": 199,
+   "src": "我先走了",
+   "text": "tôi sẽ phái người mang Thạch Hạt"
+  },
+  {
+   "id": 200,
+   "src": "罗展老慢走",
+   "text": "đến phủ của ngài"
+  },
+  {
+   "id": 201,
+   "src": "明儿一早",
+   "text": "Tô trưởng lão"
+  },
+  {
+   "id": 202,
+   "src": "我就派人将石垯",
+   "text": "con Địa Sam Quy đó"
+  },
+  {
+   "id": 203,
+   "src": "送你府上去",
+   "text": "tự mình mang đi đi nhé"
+  },
+  {
+   "id": 204,
+   "src": "苏长老",
+   "text": "Tôi đi trước đây"
+  },
+  {
+   "id": 205,
+   "src": "那地杉龟",
+   "text": "Ta muốn đưa ngươi"
+  },
+  {
+   "id": 206,
+   "src": "你自己带走吧",
+   "text": "đến thời kỳ đỉnh cao"
+  },
+  {
+   "id": 207,
+   "src": "我先走啦",
+   "text": "độc bá một phương"
+  },
+  {
+   "id": 208,
+   "src": "我要把它",
+   "text": "của Thiên Huyền Thánh Quy"
+  },
+  {
+   "id": 209,
+   "src": "投放到",
+   "text": "Tiểu gia hỏa"
+  },
+  {
+   "id": 210,
+   "src": "天玄圣龟",
+   "text": "từ hôm nay trở đi"
+  },
+  {
+   "id": 211,
+   "src": "独霸一方的",
+   "text": "ta chính là chủ nhân của ngươi"
+  },
+  {
+   "id": 212,
+   "src": "鼎盛时代",
+   "text": "Ta đưa ngươi về"
+  },
+  {
+   "id": 213,
+   "src": "小家伙",
+   "text": "không phải để nuôi ngươi làm vật cát tường"
+  },
+  {
+   "id": 214,
+   "src": "从今天起",
+   "text": "Ngược lại"
+  },
+  {
+   "id": 215,
+   "src": "我就是你的主人了",
+   "text": "ta sẽ bồi dưỡng ngươi thật trọng điểm"
+  },
+  {
+   "id": 216,
+   "src": "我带你回来",
+   "text": "Những lời tiếp theo đây"
+  },
+  {
+   "id": 217,
+   "src": "不是把你当迹象物养着",
+   "text": "từng chữ ngươi đều phải ghi nhớ"
+  },
+  {
+   "id": 218,
+   "src": "相反",
+   "text": "Ta sẽ đưa ngươi đến một thời đại"
+  },
+  {
+   "id": 219,
+   "src": "我会重点陪与你",
+   "text": "thuộc về ngươi"
+  },
+  {
+   "id": 220,
+   "src": "接下来的话",
+   "text": "thời đại thuộc về chủng tộc các ngươi"
+  },
+  {
+   "id": 221,
+   "src": "每个字都要记住",
+   "text": "Ngươi đừng hoảng sợ"
+  },
+  {
+   "id": 222,
+   "src": "我会送你去一个",
+   "text": "cũng đừng hoang mang"
+  },
+  {
+   "id": 223,
+   "src": "属于你的时代",
+   "text": "cứ cẩn trọng phát triển"
+  },
+  {
+   "id": 224,
+   "src": "属於你们种族的时代",
+   "text": "nâng cao thực lực"
+  },
+  {
+   "id": 225,
+   "src": "你别慌",
+   "text": "Cẩu là trên hết trong mọi chuyện"
+  },
+  {
+   "id": 226,
+   "src": "别迷茫",
+   "text": "bất kể xảy ra chuyện gì"
+  },
+  {
+   "id": 227,
+   "src": "只管低调发育",
+   "text": "mục tiêu hàng đầu là phải sống sót"
+  },
+  {
+   "id": 228,
+   "src": "提升实力",
+   "text": "Thọ nguyên của nó là 560 năm"
+  },
+  {
+   "id": 229,
+   "src": "万事苟为先",
+   "text": "500 năm đầu"
+  },
+  {
+   "id": 230,
+   "src": "不管发生什么",
+   "text": "chừa lại vài chục năm để dung sai"
+  },
+  {
+   "id": 231,
+   "src": "首要目标是活下来",
+   "text": "Đã chuẩn bị xong chưa?"
+  },
+  {
+   "id": 232,
+   "src": "他寿缘五百六十年",
+   "text": "Ừ"
+  },
+  {
+   "id": 233,
+   "src": "头五百年",
+   "text": "Bắt đầu thả"
+  },
+  {
+   "id": 234,
+   "src": "留几十年容错",
+   "text": "Thả thành công"
+  },
+  {
+   "id": 235,
+   "src": "准备好了吗",
+   "text": "Vì để cho hậu duệ thắng ngay từ vạch xuất phát"
+  },
+  {
+   "id": 236,
+   "src": "嗯",
+   "text": "vị thiếu tộc trưởng này"
+  },
+  {
+   "id": 237,
+   "src": "投放开始",
+   "text": "thực sự đã chơi lớn rồi"
+  },
+  {
+   "id": 238,
+   "src": "投放成功",
+   "text": "Nhất thiết phải triệu hồi ngay bây giờ sao?"
+  },
+  {
+   "id": 239,
+   "src": "为了让子嗣赢在起跑线",
+   "text": "Có thể chọn không triệu hồi về"
+  },
+  {
+   "id": 240,
+   "src": "这位少族长",
+   "text": "ở lại trong quá khứ"
+  },
+  {
+   "id": 241,
+   "src": "真是下了血本",
+   "text": "Nhưng một khi đã ở lại"
+  },
+  {
+   "id": 242,
+   "src": "必须现在召回吗",
+   "text": "sẽ không còn cơ hội triệu hồi nữa"
+  },
+  {
+   "id": 243,
+   "src": "可选择不召回去",
+   "text": "Đây là cơ hội"
+  },
+  {
+   "id": 244,
+   "src": "留在过去",
+   "text": "được tái sinh"
+  },
+  {
+   "id": 245,
+   "src": "但一旦留下",
+   "text": "Triệu hồi bây giờ"
+  },
+  {
+   "id": 246,
+   "src": "再无召还机会",
+   "text": "lần sau"
+  },
+  {
+   "id": 247,
+   "src": "这是一次重生",
+   "text": "chưa chắc đã có vận may như vậy"
+  },
+  {
+   "id": 248,
+   "src": "的机会",
+   "text": "Hắn sống ở triệu năm trước"
+  },
+  {
+   "id": 249,
+   "src": "现在召回",
+   "text": "còn ta sống ở hiện tại"
+  },
+  {
+   "id": 250,
+   "src": "下一次",
+   "text": "cách biệt cả triệu năm"
+  },
+  {
+   "id": 251,
+   "src": "未必有这样的运气",
+   "text": "trừ khi ngày sau hắn"
+  },
+  {
+   "id": 252,
+   "src": "他在百万年前",
+   "text": "trỗi dậy trong bổn tộc"
+  },
+  {
+   "id": 253,
+   "src": "活在当下",
+   "text": "tu luyện đến cảnh giới cực cao"
+  },
+  {
+   "id": 254,
+   "src": "相隔百万年",
+   "text": "sống qua cả triệu năm"
+  },
+  {
+   "id": 255,
+   "src": "除非他日后",
+   "text": "mới có thể vượt qua năm tháng để gặp lại"
+  },
+  {
+   "id": 256,
+   "src": "再足中崛起",
+   "text": "Điều này có lẽ"
+  },
+  {
+   "id": 257,
+   "src": "修到极高境界",
+   "text": "quá mịt mờ rồi"
+  },
+  {
+   "id": 258,
+   "src": "活上百万年的",
+   "text": "Cố lên nhé"
+  },
+  {
+   "id": 259,
+   "src": "才能跨过岁月再见",
+   "text": "tiểu gia hỏa"
+  },
+  {
+   "id": 260,
+   "src": "这可能",
+   "text": "Tiếp theo"
+  },
+  {
+   "id": 261,
+   "src": "太渺茫了",
+   "text": "chính là vận mệnh"
+  },
+  {
+   "id": 262,
+   "src": "加油吧",
+   "text": "của chính ngươi rồi"
+  },
+  {
+   "id": 263,
+   "src": "小家伙",
+   "text": "Không đúng"
+  },
+  {
+   "id": 264,
+   "src": "接下来",
+   "text": "hệ thống không phải nói"
+  },
+  {
+   "id": 265,
+   "src": "就是你自己",
+   "text": "có thể thả vạn vật sao?"
+  },
+  {
+   "id": 266,
+   "src": "命运了",
+   "text": "Chính mình cũng tính là sinh linh"
+  },
+  {
+   "id": 267,
+   "src": "不对",
+   "text": "cũng là một phần của vạn vật"
+  },
+  {
+   "id": 268,
+   "src": "系统不是说",
+   "text": "vậy chẳng lẽ bản thân"
+  },
+  {
+   "id": 269,
+   "src": "可以投放万物吗",
+   "text": "cũng có thể thả hay sao?"
+  },
+  {
+   "id": 270,
+   "src": "自己也算是生灵",
+   "text": "Tại sao không sớm"
+  },
+  {
+   "id": 271,
+   "src": "也是万物之一",
+   "text": "nói cho ta biết?"
+  },
+  {
+   "id": 272,
+   "src": "是不是自己",
+   "text": "Lỡ trong quá trình thả mà ta"
+  },
+  {
+   "id": 273,
+   "src": "也可以投放",
+   "text": "chết ở quá khứ thì sao?"
+  },
+  {
+   "id": 274,
+   "src": "为什么不早点",
+   "text": "Có phải sẽ chết hẳn luôn không?"
+  },
+  {
+   "id": 275,
+   "src": "告诉我",
+   "text": "Nếu ký chủ chết ở"
+  },
+  {
+   "id": 276,
+   "src": "我要是在投放过程中",
+   "text": "quá khứ"
+  },
+  {
+   "id": 277,
+   "src": "死在过去呢",
+   "text": "vào khoảnh khắc sắp chết đó"
+  },
+  {
+   "id": 278,
+   "src": "会不会就彻底死亡了",
+   "text": "sẽ được triệu hồi tức khắc"
+  },
+  {
+   "id": 279,
+   "src": "宿主若是死在",
+   "text": "để né tránh cái chết"
+  },
+  {
+   "id": 280,
+   "src": "过去",
+   "text": "rồi quay về dòng thời gian hiện tại"
+  },
+  {
+   "id": 281,
+   "src": "再即将死亣的那一刹那",
+   "text": "Về lý thuyết là vậy"
+  },
+  {
+   "id": 282,
+   "src": "瞬间召回",
+   "text": "Nói cách khác"
+  },
+  {
+   "id": 283,
+   "src": "就可以规避死云",
+   "text": "cũng có khả năng về mặt lý thuyết là không"
+  },
+  {
+   "id": 284,
+   "src": "回到现在的时间线",
+   "text": "Số lần thả hôm nay"
+  },
+  {
+   "id": 285,
+   "src": "理论上回",
+   "text": "đã dùng hết rồi"
+  },
+  {
+   "id": 286,
+   "src": "也就是说",
+   "text": "Để mai thử xem"
+  },
+  {
+   "id": 287,
+   "src": "也有不理讯上可能性",
+   "text": "Được"
+  },
+  {
+   "id": 288,
+   "src": "今天的投放次数",
+   "text": "Gặp phải khó khăn gì sao?"
+  },
+  {
+   "id": 289,
+   "src": "已经耗尽了",
+   "text": "Bẩm Tô trưởng lão"
+  },
+  {
+   "id": 290,
+   "src": "等明天试试",
+   "text": "con gặp phải một vấn đề"
+  },
+  {
+   "id": 291,
+   "src": "好",
+   "text": "có chút nghĩ mãi không thông"
+  },
+  {
+   "id": 292,
+   "src": "遇到什么困难了",
+   "text": "Nói nghe thử xem"
+  },
+  {
+   "id": 293,
+   "src": "回苏长老",
+   "text": "Hóa ra là vậy"
+  },
+  {
+   "id": 294,
+   "src": "我遇到了一个问题",
+   "text": "Đa tạ Tô trưởng lão"
+  },
+  {
+   "id": 295,
+   "src": "有些想不明白",
+   "text": "Ngài quả thực"
+  },
+  {
+   "id": 296,
+   "src": "说来听听",
+   "text": "quá lợi hại"
+  },
+  {
+   "id": 297,
+   "src": "原来是这样",
+   "text": "không giống với các trưởng lão khác"
+  },
+  {
+   "id": 298,
+   "src": "多谢苏長老",
+   "text": "chút nào cả"
+  },
+  {
+   "id": 299,
+   "src": "您简直",
+   "text": "Sau này nếu gặp phải vấn đề gì"
+  },
+  {
+   "id": 300,
+   "src": "太厉害了",
+   "text": "có thể đến Tàng Kinh Các tìm tôi"
+  },
+  {
+   "id": 301,
+   "src": "和其他长老",
+   "text": "Nếu tôi không bận"
+  },
+  {
+   "id": 302,
+   "src": "都不一样",
+   "text": "không có chuyện gì quan trọng"
+  },
+  {
+   "id": 303,
+   "src": "以后遇上什么问题",
+   "text": "thì có thể điểm hóa cho cô vài câu"
+  },
+  {
+   "id": 304,
+   "src": "可以来藏金阁找我",
+   "text": "Con bé trỗi dậy"
+  },
+  {
+   "id": 305,
+   "src": "我要是不忙",
+   "text": "chỉ là chuyện sớm muộn"
+  },
+  {
+   "id": 306,
+   "src": "没啥事的话",
+   "text": "Lúc nó còn nhỏ yếu"
+  },
+  {
+   "id": 307,
+   "src": "可以提点你几句",
+   "text": "điểm hóa nó vài lần"
+  },
+  {
+   "id": 308,
+   "src": "她崛起",
+   "text": "cũng coi như khá nhanh"
+  },
+  {
+   "id": 309,
+   "src": "是早晚的事",
+   "text": "Đó xem như một khoản đầu tư vô hình rồi"
+  },
+  {
+   "id": 310,
+   "src": "在她弱小的时候",
+   "text": "Bên ngoài đều đồn rằng"
+  },
+  {
+   "id": 311,
+   "src": "提点她几次",
+   "text": "nó lì lợm bám rễ ở Tàng Kinh Các không chịu đi"
+  },
+  {
+   "id": 312,
+   "src": "也算很快",
+   "text": "đúng là đồ phế thải đã suy sụp"
+  },
+  {
+   "id": 313,
+   "src": "那是一种隐形投资了",
+   "text": "nhưng trực giác của ta lại bảo rằng"
+  },
+  {
+   "id": 314,
+   "src": "外面都传",
+   "text": "Bên ngoài đều đồn"
+  },
+  {
+   "id": 315,
+   "src": "她是赖在藏金阁不走的",
+   "text": "Nó cứ bám rễ ở Tàng Kinh Các không chịu đi"
+  },
+  {
+   "id": 316,
+   "src": "狗皮拉痒",
+   "text": "đeo bám như đỉa đót"
+  },
+  {
+   "id": 317,
+   "src": "陨落的废材",
+   "text": "phế vật đã vẫn lạc"
+  },
+  {
+   "id": 318,
+   "src": "可我的第六感告诉我",
+   "text": "nhưng trực giác của tôi bảo rằng"
+  },
+  {
+   "id": 319,
+   "src": "它绝不简单",
+   "text": "Nó tuyệt đối không đơn giản"
+  },
+  {
+   "id": 320,
+   "src": "弟子拜见师尊",
+   "text": "Đệ tử bái kiến sư tôn"
+  },
+  {
+   "id": 321,
+   "src": "别别别",
+   "text": "Đừng đừng đừng"
+  },
+  {
+   "id": 322,
+   "src": "我现在还不考虑",
+   "text": "Ta hiện tại vẫn chưa tính đến"
+  },
+  {
+   "id": 323,
+   "src": "收什么徒弟",
+   "text": "việc thu nhận đệ tử gì cả"
+  },
+  {
+   "id": 324,
+   "src": "我也教不好徒低",
+   "text": "Ta cũng dạy không tốt đệ tử đâu"
+  },
+  {
+   "id": 325,
+   "src": "打个比方",
+   "text": "Lấy ví dụ nhé"
+  },
+  {
+   "id": 326,
+   "src": "我若是将自己",
+   "text": "Nếu ta đem bản thân"
+  },
+  {
+   "id": 327,
+   "src": "投放到过去",
+   "text": "thả về quá khứ"
+  },
+  {
+   "id": 328,
+   "src": "100年的时间",
+   "text": "100 năm thời gian"
+  },
+  {
+   "id": 329,
+   "src": "100年过去了",
+   "text": "100 năm trôi qua rồi"
+  },
+  {
+   "id": 330,
+   "src": "我回到了正常时间线之后",
+   "text": "khi ta quay lại dòng thời gian bình thường"
+  },
+  {
+   "id": 331,
+   "src": "本身的兽缘",
+   "text": "thọ nguyên vốn có"
+  },
+  {
+   "id": 332,
+   "src": "会不会减少100年",
+   "text": "liệu có giảm đi 100 năm không?"
+  },
+  {
+   "id": 333,
+   "src": "当然会",
+   "text": "Đương nhiên là có"
+  },
+  {
+   "id": 334,
+   "src": "普通姿妇遗宠",
+   "text": "Thọ nguyên thông thường"
+  },
+  {
+   "id": 335,
+   "src": "兽缘约1300年",
+   "text": "khoảng 1300 năm"
+  },
+  {
+   "id": 336,
+   "src": "我多出来的500多年",
+   "text": "Hơn 500 năm dư ra của ta"
+  },
+  {
+   "id": 337,
+   "src": "都是投放得来的",
+   "text": "đều là có được nhờ thả về quá khứ"
+  },
+  {
+   "id": 338,
+   "src": "刀耀天的兽园",
+   "text": "Thọ nguyên của Đạo Diệu Thiên"
+  },
+  {
+   "id": 339,
+   "src": "这1820年",
+   "text": "1820 năm này"
+  },
+  {
+   "id": 340,
+   "src": "就是我的初始筹码",
+   "text": "chính là vốn ban đầu của ta"
+  },
+  {
+   "id": 341,
+   "src": "可不能随意投放",
+   "text": "không thể tùy tiện thả đi được"
+  },
+  {
+   "id": 342,
+   "src": "先拿十年时间试试水吧",
+   "text": "Trước tiên lấy 10 năm ra thăm dò đã"
+  },
+  {
+   "id": 343,
+   "src": "我最大的乐趣",
+   "text": "Niềm vui lớn nhất của ta"
+  },
+  {
+   "id": 344,
+   "src": "是钻研古史",
+   "text": "là nghiên cứu cổ sử"
+  },
+  {
+   "id": 345,
+   "src": "在古史里",
+   "text": "Trong cổ sử"
+  },
+  {
+   "id": 346,
+   "src": "我找到",
+   "text": "ta tìm thấy"
+  },
+  {
+   "id": 347,
+   "src": "最适合修炼的时代",
+   "text": "thời đại thích hợp nhất để tu luyện"
+  },
+  {
+   "id": 348,
+   "src": "黑暗季元前的",
+   "text": "Thời kỳ Tiên Võ"
+  },
+  {
+   "id": 349,
+   "src": "仙武祭园",
+   "text": "trước Kỷ Nguyên Hắc Ám"
+  },
+  {
+   "id": 350,
+   "src": "那是仙道",
+   "text": "Đó là thời đại"
+  },
+  {
+   "id": 351,
+   "src": "无比昌楼的时带",
+   "text": "mà tiên đạo vô cùng hưng thịnh"
+  },
+  {
+   "id": 352,
+   "src": "真五大地",
+   "text": "Chân Vũ Đại Đế"
+  },
+  {
+   "id": 353,
+   "src": "清帝",
+   "text": "Thanh Đế"
+  },
+  {
+   "id": 354,
+   "src": "万罗魔帝",
+   "text": "Vạn La Ma Đế"
+  },
+  {
+   "id": 355,
+   "src": "悲命佛载",
+   "text": "Bi Mệnh Phật Tôn"
+  },
+  {
+   "id": 356,
+   "src": "都诞生在那个时代",
+   "text": "đều sinh ra trong thời đại đó"
+  },
+  {
+   "id": 357,
+   "src": "仙舞祭圆结束后",
+   "text": "Sau khi kỷ nguyên Tiên Võ kết thúc"
+  },
+  {
+   "id": 358,
+   "src": "是黑暧季源",
+   "text": "là Kỷ Nguyên Hắc Ám"
+  },
+  {
+   "id": 359,
+   "src": "无数仙道崩碎",
+   "text": "Vô số tiên đạo sụp đổ"
+  },
+  {
+   "id": 360,
+   "src": "成因无人知晓",
+   "text": "nguyên nhân là gì không ai biết rõ"
+  },
+  {
+   "id": 361,
+   "src": "历史记载",
+   "text": "Ghi chép lịch sử"
+  },
+  {
+   "id": 362,
+   "src": "几乎空白",
+   "text": "gần như trống rỗng"
+  },
+  {
+   "id": 363,
+   "src": "如此神秘危险的",
+   "text": "Một Kỷ Nguyên Hắc Ám"
+  },
+  {
+   "id": 364,
+   "src": "黑暗季源",
+   "text": "bí ẩn và nguy hiểm như thế"
+  },
+  {
+   "id": 365,
+   "src": "我肯定不选",
+   "text": "ta chắc chắn không chọn"
+  },
+  {
+   "id": 366,
+   "src": "在他现世",
+   "text": "Khi hắn hiện thế"
+  },
+  {
+   "id": 367,
+   "src": "所有的人",
+   "text": "tất cả mọi người"
+  },
+  {
+   "id": 368,
+   "src": "都还没反应过来得差呢",
+   "text": "còn chưa phản ứng lại kịp ấy chứ"
+  },
+  {
+   "id": 369,
+   "src": "抢先把季元偷走",
+   "text": "Tranh thủ đánh cắp kỷ nguyên đi trước"
+  },
+  {
+   "id": 370,
+   "src": "特定投放",
+   "text": "Định hướng thả bản thân"
+  },
+  {
+   "id": 371,
+   "src": "加入一个不错的仙门",
+   "text": "Gia nhập một môn phái tiên gia khá tốt"
+  },
+  {
+   "id": 372,
+   "src": "尽可能地学习功法",
+   "text": "Học tập công pháp hết mức có thể"
+  },
+  {
+   "id": 373,
+   "src": "获取资源",
+   "text": "Thu thập tài nguyên"
+  },
+  {
+   "id": 374,
+   "src": "屈服避祸",
+   "text": "Cẩn trọng tránh họa"
+  },
+  {
+   "id": 375,
+   "src": "万事谋而后行",
+   "text": "Mọi việc đều phải tính toán kỹ lưỡng"
+  },
+  {
+   "id": 376,
+   "src": "狗助发育为主",
+   "text": "Lấy việc ẩn mình phát triển làm trọng"
+  },
+  {
+   "id": 377,
+   "src": "是",
+   "text": "Là"
+  },
+  {
+   "id": 378,
+   "src": "此附近的修为",
+   "text": "Tu vi ở khu vực này"
+  },
+  {
+   "id": 379,
+   "src": "在皓然宗室中留抵触",
+   "text": "Ở Hạo Nhiên Tông thì quá thấp"
+  },
+  {
+   "id": 380,
+   "src": "在这里",
+   "text": "Ở đây"
+  },
+  {
+   "id": 381,
+   "src": "只能当一个",
+   "text": "chỉ có thể làm một"
+  },
+  {
+   "id": 382,
+   "src": "普通外门弟子",
+   "text": "đệ tử ngoại môn bình thường"
+  },
+  {
+   "id": 383,
+   "src": "道运光纹",
+   "text": "Đạo vận quang văn"
+  },
+  {
+   "id": 384,
+   "src": "蕴含大道之礼",
+   "text": "ẩn chứa đại đạo chi lý"
+  },
+  {
+   "id": 385,
+   "src": "住手",
+   "text": "Dừng tay"
+  },
+  {
+   "id": 386,
+   "src": "你们想干什么",
+   "text": "Các ngươi muốn làm gì"
+  },
+  {
+   "id": 387,
+   "src": "滚",
+   "text": "Cút"
+  },
+  {
+   "id": 388,
+   "src": "走",
+   "text": "Đi"
+  },
+  {
+   "id": 389,
+   "src": "一起去探原地遗迹",
+   "text": "Cùng nhau đi thám hiểm di tích thượng cổ"
+  },
+  {
+   "id": 390,
+   "src": "万事狗为先",
+   "text": "Cẩn trọng là trên hết"
+  },
+  {
+   "id": 391,
+   "src": "我不去",
+   "text": "Ta không đi"
+  },
+  {
+   "id": 392,
+   "src": "造化仙门",
+   "text": "Tạo Hóa Tiên Môn"
+  },
+  {
+   "id": 393,
+   "src": "那是狗為先",
+   "text": "Đó chính là cẩn trọng là trên hết"
+  },
+  {
+   "id": 394,
+   "src": "你走了",
+   "text": "Ngươi đi rồi"
+  },
+  {
+   "id": 395,
+   "src": "可惜了",
+   "text": "thật đáng tiếc"
+  },
+  {
+   "id": 396,
+   "src": "不该拒绝密件",
+   "text": "Không nên từ chối mật kiện"
+  },
+  {
+   "id": 397,
+   "src": "长青十年崛起",
+   "text": "Quật khởi sau 10 năm Trường Thanh"
+  },
+  {
+   "id": 398,
+   "src": "成掌门弟子",
+   "text": "Trở thành đệ tử chưởng môn"
+  },
+  {
+   "id": 399,
+   "src": "是大气云之子",
+   "text": "Đúng là con cưng của vận mệnh"
+  },
+  {
+   "id": 400,
+   "src": "这趟收获",
+   "text": "Thu hoạch chuyến này"
+  },
+  {
+   "id": 401,
+   "src": "子府三重",
+   "text": "Tử phủ tam trọng"
+  },
+  {
+   "id": 402,
+   "src": "一随道真诀",
+   "text": "Nhất Hối Đạo Chân Quyết"
+  },
+  {
+   "id": 403,
+   "src": "你还有一个月满十八岁吧",
+   "text": "Ngươi sắp tròn 18 tuổi phải không?"
+  },
+  {
+   "id": 404,
+   "src": "到那天",
+   "text": "Đến ngày đó"
+  },
+  {
+   "id": 405,
+   "src": "把锦盒里的东西浮下",
+   "text": "hãy nuốt thứ trong hộp gấm vào"
+  },
+  {
+   "id": 406,
+   "src": "苏长老怎么知道",
+   "text": "Tô trưởng lão sao lại biết?"
+  },
+  {
+   "id": 407,
+   "src": "我不能收",
+   "text": "Con không thể nhận"
+  },
+  {
+   "id": 408,
+   "src": "让你是收下就收下",
+   "text": "Bảo em nhận thì cứ nhận đi"
+  },
+  {
+   "id": 409,
+   "src": "哪有这么多废话",
+   "text": "Sao mà lắm lời thế"
+  },
+  {
+   "id": 410,
+   "src": "这一次投放",
+   "text": "Lần thả này"
+  },
+  {
+   "id": 411,
+   "src": "胆子必须得大一点",
+   "text": "gan nhất định phải lớn một chút"
+  }
+ ]
+}

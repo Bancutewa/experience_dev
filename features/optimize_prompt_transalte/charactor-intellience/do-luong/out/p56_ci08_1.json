@@ -1,0 +1,2518 @@
+{
+ "meta": {
+  "transcript": "p56",
+  "tag": "ci08_1",
+  "style": "default",
+  "segments": 469,
+  "total_seconds": 34.7,
+  "llm_calls": 5,
+  "extract_calls": 1,
+  "extract_seconds": 4.6,
+  "extract_tokens_est": 8749,
+  "translate_prompt_tokens_avg": 3557,
+  "with_knowledge": true,
+  "kb_characters": 3,
+  "kb_address_rules": 2,
+  "kb_fixed_terms": 4,
+  "failed": 0
+ },
+ "calls": [
+  {
+   "kind": "extract",
+   "seconds": 4.63,
+   "prompt_tokens_est": 7856,
+   "output_tokens_est": 893
+  },
+  {
+   "kind": "translate",
+   "seconds": 17.76,
+   "prompt_tokens_est": 6369,
+   "output_tokens_est": 5584
+  },
+  {
+   "kind": "translate",
+   "seconds": 1.78,
+   "prompt_tokens_est": 1989,
+   "output_tokens_est": 183
+  },
+  {
+   "kind": "translate",
+   "seconds": 9.22,
+   "prompt_tokens_est": 3950,
+   "output_tokens_est": 2535
+  },
+  {
+   "kind": "translate",
+   "seconds": 1.3,
+   "prompt_tokens_est": 1919,
+   "output_tokens_est": 20
+  }
+ ],
+ "knowledge": {
+  "summary": "Nhân vật chính Tô Uyên xuyên không đến thế giới tu tiên, trở thành một thủ thư tại Tàng Thư Các của Hạo Nhiên Tông và bị kẹt ở cảnh giới Trúc Cơ. Sau khi hệ thống phóng trỏ được kích hoạt, anh có thể ném các vật phẩm về quá khứ qua các mốc thời gian, sau đó triệu hồi lại để thu về những vật phẩm trân quý hoặc công pháp nghịch thiên, từ đó từng bước bứt phá cảnh giới và thay đổi vận mệnh.",
+  "characters": [
+   {
+    "id": "char_su_yuan",
+    "canonical_name": "Tô Uyên",
+    "source_names": [
+     "苏渊",
+     "苏长老",
+     "苏师兄"
+    ],
+    "gender": "male",
+    "gender_confidence": 1.0,
+    "roles": [
+     "nhân vật chính",
+     "trưởng lão Hạo Nhiên Tông",
+     "người gác Tàng Thư Các"
+    ]
+   },
+   {
+    "id": "char_elder_jiang",
+    "canonical_name": "Trưởng lão Khương",
+    "source_names": [
+     "姜老",
+     "姜大",
+     "姜葬"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.8,
+    "roles": [
+     "trưởng lão Hạo Nhiên Tông"
+    ]
+   },
+   {
+    "id": "char_junior_brother",
+    "canonical_name": "Sư đệ vô danh",
+    "source_names": [
+     "师弟"
+    ],
+    "gender": "male",
+    "gender_confidence": 0.9,
+    "roles": [
+     "đệ tử Hạo Nhiên Tông"
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "from_character_id": "char_junior_brother",
+    "to_character_id": "char_su_yuan",
+    "type": "junior_to_senior_brother",
+    "confidence": 0.9
+   },
+   {
+    "from_character_id": "char_elder_jiang",
+    "to_character_id": "char_su_yuan",
+    "type": "elder_to_junior",
+    "confidence": 0.8
+   }
+  ],
+  "address_rules": [
+   {
+    "speaker_id": "char_junior_brother",
+    "addressee_id": "char_su_yuan",
+    "self_form": "đệ",
+    "address_form": "sư huynh",
+    "source_forms": [
+     "师兄"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "speaker_id": "char_su_yuan",
+    "addressee_id": "char_junior_brother",
+    "self_form": "ta",
+    "address_form": "sư đệ",
+    "source_forms": [
+     "师弟"
+    ],
+    "confidence": 0.9
+   }
+  ],
+  "fixed_terms": [
+   {
+    "source_forms": [
+     "昊然宗",
+     "浩然宗"
+    ],
+    "target": "Hạo Nhiên Tông",
+    "kind": "organization",
+    "confidence": 1.0
+   },
+   {
+    "source_forms": [
+     "藏金阁",
+     "藏经阁"
+    ],
+    "target": "Tàng Thư Các",
+    "kind": "place",
+    "confidence": 0.9
+   },
+   {
+    "source_forms": [
+     "苏渊"
+    ],
+    "target": "Tô Uyên",
+    "kind": "person_name",
+    "confidence": 1.0
+   },
+   {
+    "source_forms": [
+     "昊天圣宗"
+    ],
+    "target": "Hạo Thiên Thánh Tông",
+    "kind": "organization",
+    "confidence": 1.0
+   }
+  ]
+ },
+ "failed": [],
+ "rows": [
+  {
+   "id": 1,
+   "src": "苏长老",
+   "text": "Trưởng lão Tô"
+  },
+  {
+   "id": 2,
+   "src": "我要借阅这本书",
+   "text": "Ta muốn mượn đọc cuốn sách này"
+  },
+  {
+   "id": 3,
+   "src": "左转",
+   "text": "Rẽ trái"
+  },
+  {
+   "id": 4,
+   "src": "灵石台",
+   "text": "Đài linh thạch"
+  },
+  {
+   "id": 5,
+   "src": "用身份令牌",
+   "text": "Dùng thẻ thân phận"
+  },
+  {
+   "id": 6,
+   "src": "自己戒",
+   "text": "Tự mượn đi"
+  },
+  {
+   "id": 7,
+   "src": "别问我",
+   "text": "Đừng hỏi ta"
+  },
+  {
+   "id": 8,
+   "src": "好 好的",
+   "text": "Vâng vâng"
+  },
+  {
+   "id": 9,
+   "src": "穿越五十年",
+   "text": "Xuyên không năm mươi năm"
+  },
+  {
+   "id": 10,
+   "src": "曾经的入门魁首",
+   "text": "Từng là người đứng đầu khi mới nhập môn"
+  },
+  {
+   "id": 11,
+   "src": "如今卡在助机圆满",
+   "text": "Nay lại kẹt ở Trúc Cơ viên mãn"
+  },
+  {
+   "id": 12,
+   "src": "当个守格人",
+   "text": "Làm một kẻ gác đền"
+  },
+  {
+   "id": 13,
+   "src": "躺平了",
+   "text": "Nằm ngửa mặc kệ đời"
+  },
+  {
+   "id": 14,
+   "src": "投放系统绑定",
+   "text": "Hệ thống phóng trỏ đã liên kết"
+  },
+  {
+   "id": 15,
+   "src": "可识别万物",
+   "text": "Có thể nhận diện vạn vật"
+  },
+  {
+   "id": 16,
+   "src": "可将万物投放过去",
+   "text": "Có thể ném vạn vật về quá khứ"
+  },
+  {
+   "id": 17,
+   "src": "到时召回",
+   "text": "Đến lúc đó sẽ triệu hồi lại"
+  },
+  {
+   "id": 18,
+   "src": "名称普通石头",
+   "text": "Tên gọi: Đá thông thường"
+  },
+  {
+   "id": 19,
+   "src": "毫无灵力",
+   "text": "Hoàn toàn không có linh lực"
+  },
+  {
+   "id": 20,
+   "src": "光是能看穿底细",
+   "text": "Chỉ riêng việc nhìn thấu nội tình"
+  },
+  {
+   "id": 21,
+   "src": "就够你天啊",
+   "text": "Cũng đủ khiến ngươi kinh ngạc rồi"
+  },
+  {
+   "id": 22,
+   "src": "选择投放物品",
+   "text": "Chọn vật phẩm phóng"
+  },
+  {
+   "id": 23,
+   "src": "地点",
+   "text": "Địa điểm"
+  },
+  {
+   "id": 24,
+   "src": "时间",
+   "text": "Thời gian"
+  },
+  {
+   "id": 25,
+   "src": "条件",
+   "text": "Điều kiện"
+  },
+  {
+   "id": 26,
+   "src": "是",
+   "text": "Là"
+  },
+  {
+   "id": 27,
+   "src": "十万年前",
+   "text": "Mười vạn năm trước"
+  },
+  {
+   "id": 28,
+   "src": "碧血龙坑",
+   "text": "Bích Huyết Long Khanh"
+  },
+  {
+   "id": 29,
+   "src": "一百年",
+   "text": "Một trăm năm"
+  },
+  {
+   "id": 30,
+   "src": "龙纹出生",
+   "text": "Long văn xuất thế"
+  },
+  {
+   "id": 31,
+   "src": "五百年",
+   "text": "Năm trăm năm"
+  },
+  {
+   "id": 32,
+   "src": "化为血虹",
+   "text": "Hóa thành huyết hồng"
+  },
+  {
+   "id": 33,
+   "src": "一千年",
+   "text": "Một nghìn năm"
+  },
+  {
+   "id": 34,
+   "src": "龙雪惊食",
+   "text": "Long huyết kinh thực"
+  },
+  {
+   "id": 35,
+   "src": "五千年",
+   "text": "Năm nghìn năm"
+  },
+  {
+   "id": 36,
+   "src": "受伤青龙再次疗伤",
+   "text": "Thanh Long bị thương lại trị thương"
+  },
+  {
+   "id": 37,
+   "src": "惊蚀沾染真龙之气",
+   "text": "Kinh Thực nhiễm chân long khí"
+  },
+  {
+   "id": 38,
+   "src": "八千年",
+   "text": "Tám nghìn năm"
+  },
+  {
+   "id": 39,
+   "src": "退病为",
+   "text": "Thoái bệnh thành"
+  },
+  {
+   "id": 40,
+   "src": "龙缘血圣经",
+   "text": "Long Duyên Huyết Thánh Kinh"
+  },
+  {
+   "id": 41,
+   "src": "青龠骤然抬头",
+   "text": "Thanh Long chợt ngẩng đầu"
+  },
+  {
+   "id": 42,
+   "src": "寄予者质",
+   "text": "Ký gửi chất lượng"
+  },
+  {
+   "id": 43,
+   "src": "葬身龙赋",
+   "text": "Táng thân long vực"
+  },
+  {
+   "id": 44,
+   "src": "胜金未失",
+   "text": "Chất kim chưa mất"
+  },
+  {
+   "id": 45,
+   "src": "成功了",
+   "text": "Thành công rồi"
+  },
+  {
+   "id": 46,
+   "src": "她真的穿越了",
+   "text": "Nó thực sự đã xuyên không"
+  },
+  {
+   "id": 47,
+   "src": "十万年",
+   "text": "Mười vạn năm"
+  },
+  {
+   "id": 48,
+   "src": "在龙磕里孕育出了",
+   "text": "Được ấp ủ trong lòng rồng ra"
+  },
+  {
+   "id": 49,
+   "src": "龙原血�盛经",
+   "text": "Long Nguyên Huyết Thánh Kinh"
+  },
+  {
+   "id": 50,
+   "src": "匹夫无罪",
+   "text": "Pha trò vô tội"
+  },
+  {
+   "id": 51,
+   "src": "怀璧其罪",
+   "text": "Mang ngọc có tội"
+  },
+  {
+   "id": 52,
+   "src": "这昊然宗",
+   "text": "Cái Hạo Nhiên Tông này"
+  },
+  {
+   "id": 53,
+   "src": "水深得很",
+   "text": "Nước sâu lắm đấy"
+  },
+  {
+   "id": 54,
+   "src": "投放失败",
+   "text": "Phóng thất bại"
+  },
+  {
+   "id": 55,
+   "src": "冷却中",
+   "text": "Đang hồi cọc"
+  },
+  {
+   "id": 56,
+   "src": "一天一次",
+   "text": "Một ngày một lần"
+  },
+  {
+   "id": 57,
+   "src": "倒也合理",
+   "text": "Cũng coi như hợp lý"
+  },
+  {
+   "id": 58,
+   "src": "不然今晚我能",
+   "text": "Bằng không tối nay ta có thể"
+  },
+  {
+   "id": 59,
+   "src": "批量造圣经",
+   "text": "Sản xuất hàng loạt thánh kinh"
+  },
+  {
+   "id": 60,
+   "src": "镇守苍金阁",
+   "text": "Trấn giữ Tàng Thư Các"
+  },
+  {
+   "id": 61,
+   "src": "这些年",
+   "text": "Những năm này"
+  },
+  {
+   "id": 62,
+   "src": "我翻遍了每一层",
+   "text": "Ta đã lật xem từng tầng"
+  },
+  {
+   "id": 63,
+   "src": "有价值的功法",
+   "text": "Công pháp có giá trị"
+  },
+  {
+   "id": 64,
+   "src": "早被搬去了内关",
+   "text": "Sớm đã bị chuyển vào nội các"
+  },
+  {
+   "id": 65,
+   "src": "从我们那代起",
+   "text": "Từ thế hệ của chúng ta đi"
+  },
+  {
+   "id": 66,
+   "src": "资源只给天才",
+   "text": "Tài nguyên chỉ dành cho thiên tài"
+  },
+  {
+   "id": 67,
+   "src": "底层弟子",
+   "text": "Đệ tử tầng đáy"
+  },
+  {
+   "id": 68,
+   "src": "只能拿命去捲",
+   "text": "Chỉ có thể liều mạng cày cuốc"
+  },
+  {
+   "id": 69,
+   "src": "但系统来了",
+   "text": "Nhưng hệ thống đã đến"
+  },
+  {
+   "id": 70,
+   "src": "眼下第一件事",
+   "text": "Việc đầu tiên trước mắt"
+  },
+  {
+   "id": 71,
+   "src": "破瓶颈",
+   "text": "Phá vỡ bình phong"
+  },
+  {
+   "id": 72,
+   "src": "一百年",
+   "text": "Một trăm năm"
+  },
+  {
+   "id": 73,
+   "src": "一千年",
+   "text": "Một nghìn năm"
+  },
+  {
+   "id": 74,
+   "src": "八千年",
+   "text": "Tám nghìn năm"
+  },
+  {
+   "id": 75,
+   "src": "龙原血盛经",
+   "text": "Long Nguyên Huyết Thánh Kinh"
+  },
+  {
+   "id": 76,
+   "src": "十万年",
+   "text": "Mười vạn năm"
+  },
+  {
+   "id": 77,
+   "src": "圣经已被炼化",
+   "text": "Thánh kinh đã được luyện hóa"
+  },
+  {
+   "id": 78,
+   "src": "投放失败",
+   "text": "Phóng thất bại"
+  },
+  {
+   "id": 79,
+   "src": "你群上古强者",
+   "text": "Các ngươi là cường giả thượng cổ"
+  },
+  {
+   "id": 80,
+   "src": "当小偷",
+   "text": "Mà đi làm đạo tẻ"
+  },
+  {
+   "id": 81,
+   "src": "该死的青龙",
+   "text": "Con Thanh Long đáng chết"
+  },
+  {
+   "id": 82,
+   "src": "你们老老实实疗伤",
+   "text": "Các ngươi ngoan ngoãn trị thương đi"
+  },
+  {
+   "id": 83,
+   "src": "吓跑什么",
+   "text": "Hù dọa cái gì chứ"
+  },
+  {
+   "id": 84,
+   "src": "是",
+   "text": "Là"
+  },
+  {
+   "id": 85,
+   "src": "青龙间歇性发疯",
+   "text": "Thanh Long phát điên ngắt quãng"
+  },
+  {
+   "id": 86,
+   "src": "变数太大",
+   "text": "Biến số quá lớn"
+  },
+  {
+   "id": 87,
+   "src": "血盛经",
+   "text": "Huyết Thánh Kinh"
+  },
+  {
+   "id": 88,
+   "src": "两枚暂时够了",
+   "text": "Hai bản tạm thời là đủ rồi"
+  },
+  {
+   "id": 89,
+   "src": "难怪那些上古强者",
+   "text": "Hèn chi những cường giả thượng cổ kia"
+  },
+  {
+   "id": 90,
+   "src": "连命都不要",
+   "text": "Đến cả mạng cũng không cần"
+  },
+  {
+   "id": 91,
+   "src": "一边用血盾冲瓶口",
+   "text": "Vừa dùng huyết độn xung phá miệng bình"
+  },
+  {
+   "id": 92,
+   "src": "一边",
+   "text": "Vừa"
+  },
+  {
+   "id": 93,
+   "src": "再试试投放",
+   "text": "Thử phóng lại xem"
+  },
+  {
+   "id": 94,
+   "src": "系统只说",
+   "text": "Hệ thống chỉ nói"
+  },
+  {
+   "id": 95,
+   "src": "一天一次",
+   "text": "Một ngày một lần"
+  },
+  {
+   "id": 96,
+   "src": "没说",
+   "text": "Chứ không nói"
+  },
+  {
+   "id": 97,
+   "src": "一次能投多少",
+   "text": "Một lần có thể phóng bao nhiêu"
+  },
+  {
+   "id": 98,
+   "src": "随便投进龙脉",
+   "text": "Tiện tay ném vào long mạch"
+  },
+  {
+   "id": 99,
+   "src": "沉淀几百年",
+   "text": "Lắng đọng vài trăm năm"
+  },
+  {
+   "id": 100,
+   "src": "就是极品零食",
+   "text": "Chính là linh thạch cực phẩm"
+  },
+  {
+   "id": 101,
+   "src": "成功率",
+   "text": "Tỷ lệ thành công"
+  },
+  {
+   "id": 102,
+   "src": "比血�晶高太低",
+   "text": "Cao hơn huyết tinh nhiều"
+  },
+  {
+   "id": 103,
+   "src": "才几日",
+   "text": "Mới mấy ngày"
+  },
+  {
+   "id": 104,
+   "src": "一千枚极品零食",
+   "text": "Một nghìn viên linh thạch cực phẩm"
+  },
+  {
+   "id": 105,
+   "src": "一百万下品",
+   "text": "Một triệu viên hạ phẩm"
+  },
+  {
+   "id": 106,
+   "src": "我一年风路才五万",
+   "text": "Bổng lộc một năm của ta chỉ có năm vạn"
+  },
+  {
+   "id": 107,
+   "src": "这几天",
+   "text": "Mấy ngày nay"
+  },
+  {
+   "id": 108,
+   "src": "赚了二十年的工资",
+   "text": "Kiếm được tiền lương của hai mươi năm"
+  },
+  {
+   "id": 109,
+   "src": "投起一精神力会崩溃",
+   "text": "Phóng nhiều tinh thần lực sẽ sụp đổ"
+  },
+  {
+   "id": 110,
+   "src": "火采助机",
+   "text": "Hoạt động Trúc Cơ"
+  },
+  {
+   "id": 111,
+   "src": "一次无白",
+   "text": "Một lần không trắng tay"
+  },
+  {
+   "id": 112,
+   "src": "被挖",
+   "text": "Bị đào"
+  },
+  {
+   "id": 113,
+   "src": "被吞经已啃",
+   "text": "Bị thôn phệ đã gặm"
+  },
+  {
+   "id": 114,
+   "src": "总有耗损",
+   "text": "Luôn có hao tổn"
+  },
+  {
+   "id": 115,
+   "src": "但不血本无归",
+   "text": "Nhưng không đến nỗi mất trắng"
+  },
+  {
+   "id": 116,
+   "src": "一个星期",
+   "text": "Một tuần lễ"
+  },
+  {
+   "id": 117,
+   "src": "平静",
+   "text": "Bình yên"
+  },
+  {
+   "id": 118,
+   "src": "松了",
+   "text": "Lỏng rồi"
+  },
+  {
+   "id": 119,
+   "src": "传说圣药",
+   "text": "Thánh dược trong truyền thuyết"
+  },
+  {
+   "id": 120,
+   "src": "初时即兴风血雨",
+   "text": "Mỗi khi xuất hiện đều dấy lên mưa máu gió tanh"
+  },
+  {
+   "id": 121,
+   "src": "服下脱胎换骨",
+   "text": "Uống vào sẽ lột xác hoàn toàn"
+  },
+  {
+   "id": 122,
+   "src": "今天",
+   "text": "Hôm nay"
+  },
+  {
+   "id": 123,
+   "src": "我就用系统",
+   "text": "Ta sẽ dùng hệ thống"
+  },
+  {
+   "id": 124,
+   "src": "手戳一株出来",
+   "text": "Tự tay chế ra một cây"
+  },
+  {
+   "id": 125,
+   "src": "几十年前",
+   "text": "Mấy chục năm trước"
+  },
+  {
+   "id": 126,
+   "src": "昊然宗至上的昊天圣宗",
+   "text": "Hạo Thiên Thánh Tông bề trên của Hạo Nhiên Tông"
+  },
+  {
+   "id": 127,
+   "src": "因我当年的天赋",
+   "text": "Vì thiên phú của ta năm đó"
+  },
+  {
+   "id": 128,
+   "src": "圣尊承诺",
+   "text": "Thánh tôn đã hứa hẹn"
+  },
+  {
+   "id": 129,
+   "src": "只要进入圣综",
+   "text": "Chỉ cần gia nhập Thánh Tông"
+  },
+  {
+   "id": 130,
+   "src": "就能得到一次",
+   "text": "Sẽ nhận được một cơ hội"
+  },
+  {
+   "id": 131,
+   "src": "进入神隐息骨池",
+   "text": "Vào Thần Hi ẩn cốt trì"
+  },
+  {
+   "id": 132,
+   "src": "洗髓筋骨的机会",
+   "text": "Cơ hội tẩy tủy phạt cốt"
+  },
+  {
+   "id": 133,
+   "src": "那时候",
+   "text": "Lúc đó"
+  },
+  {
+   "id": 134,
+   "src": "我卡在朱姬境多年",
+   "text": "Ta kẹt ở Trúc Cơ cảnh nhiều năm"
+  },
+  {
+   "id": 135,
+   "src": "昊燃宗一直观望",
+   "text": "Hạo Nhiên Tông vẫn luôn quan sát"
+  },
+  {
+   "id": 136,
+   "src": "那个名额",
+   "text": "Cái suất đó"
+  },
+  {
+   "id": 137,
+   "src": "就这么搁置着",
+   "text": "Cứ thế mà gác lại"
+  },
+  {
+   "id": 138,
+   "src": "可现实残酷",
+   "text": "Nhưng hiện thực tàn khốc"
+  },
+  {
+   "id": 139,
+   "src": "观望几年",
+   "text": "Quan sát vài năm"
+  },
+  {
+   "id": 140,
+   "src": "他们觉得我潜力耗尽",
+   "text": "Họ cảm thấy tiềm năng của ta đã cạn kiệt"
+  },
+  {
+   "id": 141,
+   "src": "为了不浪费名颏",
+   "text": "Để không lãng phí suất đó"
+  },
+  {
+   "id": 142,
+   "src": "加入圣纵的红幻天",
+   "text": "Gia nhập Hồng Huyễn Thiên của Thánh Tông"
+  },
+  {
+   "id": 143,
+   "src": "被掌门师为徒弟",
+   "text": "Được chưởng môn nhận làm đồ đệ"
+  },
+  {
+   "id": 144,
+   "src": "风光无限",
+   "text": "Vẻ vang vô hạn"
+  },
+  {
+   "id": 145,
+   "src": "早已和昊人宗",
+   "text": "Sớm đã cùng Hạo Nhiên Tông"
+  },
+  {
+   "id": 146,
+   "src": "不再一个高度",
+   "text": "Không còn chung một đẳng cấp"
+  },
+  {
+   "id": 147,
+   "src": "北荒域在十九大陆",
+   "text": "Bắc Hoang Vực ở mười chín đại lục"
+  },
+  {
+   "id": 148,
+   "src": "把它让门十八御面前",
+   "text": "Đặt trước mười tám ngự môn của họ"
+  },
+  {
+   "id": 149,
+   "src": "只是蛮荒",
+   "text": "Chỉ là chốn hoang vu"
+  },
+  {
+   "id": 150,
+   "src": "昊然宗",
+   "text": "Hạo Nhiên Tông"
+  },
+  {
+   "id": 151,
+   "src": "不过是依佛",
+   "text": "Chẳng qua chỉ là tiểu đệ"
+  },
+  {
+   "id": 152,
+   "src": "昊天圣宗的小弟",
+   "text": "Bám víu vào Hạo Thiên Thánh Tông"
+  },
+  {
+   "id": 153,
+   "src": "曾经的机会我错过了",
+   "text": "Cơ hội từng có ta đã bỏ lỡ"
+  },
+  {
+   "id": 154,
+   "src": "但今天",
+   "text": "Nhưng hôm nay"
+  },
+  {
+   "id": 155,
+   "src": "我要亲手搓一株",
+   "text": "Ta muốn tự tay chế ra một cây"
+  },
+  {
+   "id": 156,
+   "src": "完整地出来",
+   "text": "Một cách hoàn chỉnh"
+  },
+  {
+   "id": 157,
+   "src": "一品灵药 血气草",
+   "text": "Linh dược nhất phẩm: Huyết Khí Thảo"
+  },
+  {
+   "id": 158,
+   "src": "最基础的气穴草药",
+   "text": "Dược thảo khí huyệt cơ bản nhất"
+  },
+  {
+   "id": 159,
+   "src": "100株",
+   "text": "100 cây"
+  },
+  {
+   "id": 160,
+   "src": "只花了五十块下至零食",
+   "text": "Chỉ tốn năm mươi viên linh thạch hạ phẩm"
+  },
+  {
+   "id": 161,
+   "src": "几次实验下来",
+   "text": "Qua vài lần thí nghiệm"
+  },
+  {
+   "id": 162,
+   "src": "投放的物品品质越好",
+   "text": "Phẩm chất vật phẩm phóng càng cao"
+  },
+  {
+   "id": 163,
+   "src": "成功率越高",
+   "text": "Tỷ lệ thành công càng lớn"
+  },
+  {
+   "id": 164,
+   "src": "要手損剩药",
+   "text": "Muốn chế thánh dược"
+  },
+  {
+   "id": 165,
+   "src": "起点不能太低",
+   "text": "Điểm xuất phát không thể quá thấp"
+  },
+  {
+   "id": 166,
+   "src": "只剩一朵了",
+   "text": "Chỉ còn lại một đóa"
+  },
+  {
+   "id": 167,
+   "src": "召回",
+   "text": "Triệu hồi"
+  },
+  {
+   "id": 168,
+   "src": "这就是",
+   "text": "Đây chính là"
+  },
+  {
+   "id": 169,
+   "src": "传说中的神隐圣骨朵吗",
+   "text": "Đóa Thần Hi Thánh Cốt trong truyền thuyết sao"
+  },
+  {
+   "id": 170,
+   "src": "琉璃滴血般的花瓣",
+   "text": "Cánh hoa như lưu ly nhỏ máu"
+  },
+  {
+   "id": 171,
+   "src": "天生浮纹",
+   "text": "Phù văn sinh ra tự nhiên"
+  },
+  {
+   "id": 172,
+   "src": "神隞之力",
+   "text": "Thần uy cuồn cuộn"
+  },
+  {
+   "id": 173,
+   "src": "闻一口",
+   "text": "Ngửi một hơi"
+  },
+  {
+   "id": 174,
+   "src": "血也都要沸腾",
+   "text": "Máu trong người cũng phải sôi trào"
+  },
+  {
+   "id": 175,
+   "src": "昊天圣宗七朵",
+   "text": "Bảy đóa của Hạo Thiên Thánh Tông"
+  },
+  {
+   "id": 176,
+   "src": "就吃了几千年牢笛",
+   "text": "Chỉ ăn vài ngàn năm lao tù"
+  },
+  {
+   "id": 177,
+   "src": "而我",
+   "text": "Còn ta"
+  },
+  {
+   "id": 178,
+   "src": "一个人就有一整株",
+   "text": "Một mình có cả nguyên một cây"
+  },
+  {
+   "id": 179,
+   "src": "现在",
+   "text": "Bây giờ"
+  },
+  {
+   "id": 180,
+   "src": "我缺一门适合自己的功法",
+   "text": "Ta đang thiếu một bộ công pháp thích hợp với mình"
+  },
+  {
+   "id": 181,
+   "src": "还在练的",
+   "text": "Thứ đang tu luyện"
+  },
+  {
+   "id": 182,
+   "src": "只有黄阶上品三阳诀",
+   "text": "Chỉ có Tam Dương Quyết thượng phẩm hoàng giai"
+  },
+  {
+   "id": 183,
+   "src": "当年义气丰发",
+   "text": "Năm đó khí phách hiên ngang"
+  },
+  {
+   "id": 184,
+   "src": "宗门奖励的工法",
+   "text": "Công pháp tông môn ban thưởng"
+  },
+  {
+   "id": 185,
+   "src": "练其助机够用",
+   "text": "Tu luyện đến Trúc Cơ là đủ dùng"
+  },
+  {
+   "id": 186,
+   "src": "如今金丹",
+   "text": "Nay đã đến Kim Đan"
+  },
+  {
+   "id": 187,
+   "src": "后计无力了",
+   "text": "Hậu kế vô lực rồi"
+  },
+  {
+   "id": 188,
+   "src": "昊然宗长老",
+   "text": "Trưởng lão Hạo Nhiên Tông"
+  },
+  {
+   "id": 189,
+   "src": "多修玄街尚品",
+   "text": "Phần lớn tu luyện Huyền giai thượng phẩm"
+  },
+  {
+   "id": 190,
+   "src": "地界功法是核心传承",
+   "text": "Công pháp địa giai là truyền thừa cốt lõi"
+  },
+  {
+   "id": 191,
+   "src": "藏在内阁有钱也买不到",
+   "text": "Giấu trong nội các có tiền cũng không mua được"
+  },
+  {
+   "id": 192,
+   "src": "金丹圆满",
+   "text": "Kim Đan viên mãn"
+  },
+  {
+   "id": 193,
+   "src": "我已超过宗内八成长老",
+   "text": "Ta đã vượt qua tám phần mười trưởng lão trong tông"
+  },
+  {
+   "id": 194,
+   "src": "再往上",
+   "text": "Cao hơn nữa"
+  },
+  {
+   "id": 195,
+   "src": "子府是阁主 副封主",
+   "text": "Tử phủ là các chủ phó các chủ"
+  },
+  {
+   "id": 196,
+   "src": "化神是九大封祝",
+   "text": "Hóa thần là chín vị phong chủ"
+  },
+  {
+   "id": 197,
+   "src": "子府一重",
+   "text": "Tử phủ nhất trọng"
+  },
+  {
+   "id": 198,
+   "src": "看死一步",
+   "text": "Cách một bước sinh tử"
+  },
+  {
+   "id": 199,
+   "src": "时振天切",
+   "text": "Thời gian trôi qua"
+  },
+  {
+   "id": 200,
+   "src": "生灵感悟法则",
+   "text": "Sinh linh lĩnh hội quy luật"
+  },
+  {
+   "id": 201,
+   "src": "推演修炼法门便是工法",
+   "text": "Suy diễn pháp môn tu luyện chính là công pháp"
+  },
+  {
+   "id": 202,
+   "src": "工法能随时间",
+   "text": "Công pháp có thể theo thời gian"
+  },
+  {
+   "id": 203,
+   "src": "思维改良演化",
+   "text": "Tư duy cải thiện và diễn hóa"
+  },
+  {
+   "id": 204,
+   "src": "那能不能用系统",
+   "text": "Vậy có thể dùng hệ thống"
+  },
+  {
+   "id": 205,
+   "src": "投放改良",
+   "text": "Phóng để cải thiện không"
+  },
+  {
+   "id": 206,
+   "src": "怎么改良",
+   "text": "Cải thiện thế nào"
+  },
+  {
+   "id": 207,
+   "src": "怎么编辑投放条件",
+   "text": "Chỉnh sửa điều kiện phóng thế nào"
+  },
+  {
+   "id": 208,
+   "src": "是个难题",
+   "text": "Quả là một nan đề"
+  },
+  {
+   "id": 209,
+   "src": "苏师兄",
+   "text": "Sư huynh"
+  },
+  {
+   "id": 210,
+   "src": "今日讨杯酒喝",
+   "text": "Hôm nay đến xin chén rượu uống"
+  },
+  {
+   "id": 211,
+   "src": "我的顽图",
+   "text": "Đồ nhi của ta"
+  },
+  {
+   "id": 212,
+   "src": "好高勿远",
+   "text": "Lại cao ngạo ham lớn"
+  },
+  {
+   "id": 213,
+   "src": "总想练高阶剑法",
+   "text": "Cứ muốn luyện kiếm pháp cao giai"
+  },
+  {
+   "id": 214,
+   "src": "基础剑士全忽略了",
+   "text": "Kiếm pháp cơ bản đều bỏ qua hết"
+  },
+  {
+   "id": 215,
+   "src": "出身卑微",
+   "text": "Xuất thân thấp kém"
+  },
+  {
+   "id": 216,
+   "src": "一生只练十八道基硕剑式",
+   "text": "Cả đời chỉ luyện mười tám thức kiếm cơ bản"
+  },
+  {
+   "id": 217,
+   "src": "练到登峰造极",
+   "text": "Luyện đến mức đạt tới đỉnh cao"
+  },
+  {
+   "id": 218,
+   "src": "苏师兄",
+   "text": "Sư huynh"
+  },
+  {
+   "id": 219,
+   "src": "怎么了",
+   "text": "Sao thế"
+  },
+  {
+   "id": 220,
+   "src": "没事",
+   "text": "Không sao"
+  },
+  {
+   "id": 221,
+   "src": "只是想到些有趣的事",
+   "text": "Chỉ là nghĩ đến vài chuyện thú vị thôi"
+  },
+  {
+   "id": 222,
+   "src": "来 喝酒",
+   "text": "Nào uống rượu"
+  },
+  {
+   "id": 223,
+   "src": "苏師兄",
+   "text": "Sư huynh"
+  },
+  {
+   "id": 224,
+   "src": "今日来",
+   "text": "Hôm nay đệ đến"
+  },
+  {
+   "id": 225,
+   "src": "其实是和你道别的",
+   "text": "Thực ra là để từ biệt huynh"
+  },
+  {
+   "id": 226,
+   "src": "唐建峰",
+   "text": "Đường Kiếm Phong"
+  },
+  {
+   "id": 227,
+   "src": "念我兢兢业业",
+   "text": "Thấy ta chăm chỉ tận tụy"
+  },
+  {
+   "id": 228,
+   "src": "教弟子多地机会",
+   "text": "Dạy dỗ đệ tử có cơ hội"
+  },
+  {
+   "id": 229,
+   "src": "明天就出发",
+   "text": "Ngày mai sẽ xuất phát"
+  },
+  {
+   "id": 230,
+   "src": "北芒剑派",
+   "text": "Bắc Mang Kiếm Phái"
+  },
+  {
+   "id": 231,
+   "src": "北黄北林",
+   "text": "Bắc Hoang Bắc Lâm"
+  },
+  {
+   "id": 232,
+   "src": "北芠三域顶尖剑修",
+   "text": "Kiếm tu đỉnh cao tam vực Bắc Văn"
+  },
+  {
+   "id": 233,
+   "src": "是北部剑道联盟",
+   "text": "Là liên minh kiếm đạo phương Bắc"
+  },
+  {
+   "id": 234,
+   "src": "他天赋不算好",
+   "text": "Thiên phú của hắn không tính là tốt"
+  },
+  {
+   "id": 235,
+   "src": "全靠偶星力学二十几年",
+   "text": "Hoàn toàn dựa vào sự chăm chỉ học hỏi hơn hai mươi năm"
+  },
+  {
+   "id": 236,
+   "src": "才换来这个机会",
+   "text": "Mới đổi lấy được cơ hội này"
+  },
+  {
+   "id": 237,
+   "src": "恭喜",
+   "text": "Chúc mừng"
+  },
+  {
+   "id": 238,
+   "src": "师弟路上小心",
+   "text": "Sư đệ dọc đường cẩn thận"
+  },
+  {
+   "id": 239,
+   "src": "祝仙徒昌隆",
+   "text": "Chúc con đường tiên đồ hưng long"
+  },
+  {
+   "id": 240,
+   "src": "苏师兄",
+   "text": "Sư huynh"
+  },
+  {
+   "id": 241,
+   "src": "你也要珍重",
+   "text": "Huynh cũng phải bảo trọng"
+  },
+  {
+   "id": 242,
+   "src": "同批师兄弟都走了",
+   "text": "Sư huynh đệ cùng khóa đều đi hết rồi"
+  },
+  {
+   "id": 243,
+   "src": "如今",
+   "text": "Bây giờ"
+  },
+  {
+   "id": 244,
+   "src": "只剩我一个",
+   "text": "Chỉ còn lại một mình ta"
+  },
+  {
+   "id": 245,
+   "src": "剑法",
+   "text": "Kiếm pháp"
+  },
+  {
+   "id": 246,
+   "src": "不分强弱",
+   "text": "Không phân biệt mạnh yếu"
+  },
+  {
+   "id": 247,
+   "src": "基础练到极致",
+   "text": "Cơ bản luyện đến cực hạn"
+  },
+  {
+   "id": 248,
+   "src": "便能独创更强",
+   "text": "Liền có thể tự sáng tạo ra chiêu thức mạnh hơn"
+  },
+  {
+   "id": 249,
+   "src": "功法",
+   "text": "Công pháp"
+  },
+  {
+   "id": 250,
+   "src": "剑发",
+   "text": "Kiếm quyết"
+  },
+  {
+   "id": 251,
+   "src": "都是修识智慧的结晶",
+   "text": "Đều là kết tinh trí tuệ của người tu đạo"
+  },
+  {
+   "id": 252,
+   "src": "那我能不能",
+   "text": "Vậy ta có thể"
+  },
+  {
+   "id": 253,
+   "src": "借时间长河中",
+   "text": "Mượn trong dòng sông thời gian"
+  },
+  {
+   "id": 254,
+   "src": "那些精彩绝强者的",
+   "text": "Thiên phú trí tuệ và khí vận của những cường giả tuyệt đỉnh đó"
+  },
+  {
+   "id": 255,
+   "src": "天赋 智惠和气韵",
+   "text": "Để tạo ra công pháp mới không"
+  },
+  {
+   "id": 256,
+   "src": "打造新功法",
+   "text": "Ba mươi năm trước"
+  },
+  {
+   "id": 257,
+   "src": "三十年前",
+   "text": "Ta từng nghe hắn giảng đạo"
+  },
+  {
+   "id": 258,
+   "src": "我听过他讲道",
+   "text": "Liền mượn thiên phú khí vận của hắn"
+  },
+  {
+   "id": 259,
+   "src": "就借他的天赋气韵",
+   "text": "Pháp này không hoàn chỉnh"
+  },
+  {
+   "id": 260,
+   "src": "此法不完整",
+   "text": "Nhưng giới hạn rất cao"
+  },
+  {
+   "id": 261,
+   "src": "但上限很高",
+   "text": "Người tu luyện có thể tự suy diễn bổ sung"
+  },
+  {
+   "id": 262,
+   "src": "修炼者可推言补全",
+   "text": "Là"
+  },
+  {
+   "id": 263,
+   "src": "是",
+   "text": "Triệu hồi"
+  },
+  {
+   "id": 264,
+   "src": "召回",
+   "text": "Mỗi một chữ đều ẩn chứa ý sâu xa"
+  },
+  {
+   "id": 265,
+   "src": "每一个字都蕴含深意",
+   "text": "Chính là phương pháp suy diễn cực hạn của Dạ Hồn Thiên"
+  },
+  {
+   "id": 266,
+   "src": "竟是夜魂天的",
+   "text": "Thứ ta nhận được là"
+  },
+  {
+   "id": 267,
+   "src": "极致推言",
+   "text": "Truyền thừa cả đời của Hồn Thiên Tôn Giả"
+  },
+  {
+   "id": 268,
+   "src": "我得的是",
+   "text": "Quả không hổ danh là"
+  },
+  {
+   "id": 269,
+   "src": "魂添尊者必生传承",
+   "text": "Đại nhân vật được ghi vào cổ tịch"
+  },
+  {
+   "id": 270,
+   "src": "真不愧是",
+   "text": "Thiên phú này"
+  },
+  {
+   "id": 271,
+   "src": "载入古籍大人物",
+   "text": "Hâm mộ không tới"
+  },
+  {
+   "id": 272,
+   "src": "这份天赋",
+   "text": "Đây là"
+  },
+  {
+   "id": 273,
+   "src": "羡慕不来",
+   "text": "Hắn đã trở thành các chủ Thiên Tước Các"
+  },
+  {
+   "id": 274,
+   "src": "这是",
+   "text": "Chứ không phải phó các chủ"
+  },
+  {
+   "id": 275,
+   "src": "他成了天雀阁阁主",
+   "text": "Vận mệnh của Dạ Hồn Thiên"
+  },
+  {
+   "id": 276,
+   "src": "而不是副阁组",
+   "text": "Vì một lần phóng của ta"
+  },
+  {
+   "id": 277,
+   "src": "夜魂天的命运",
+   "text": "Mà thay đổi hoàn toàn"
+  },
+  {
+   "id": 278,
+   "src": "因我一次投放",
+   "text": "Lúc đó ta mới chợt nhận ra"
+  },
+  {
+   "id": 279,
+   "src": "天翻地覆",
+   "text": "Việc phóng đi là có thật"
+  },
+  {
+   "id": 280,
+   "src": "我才猛然意识到",
+   "text": "Có thể ảnh hưởng đến hướng đi của lịch sử"
+  },
+  {
+   "id": 281,
+   "src": "投放是真实存在的",
+   "text": "Tam Dương Quyết bình thường không có gì lạ"
+  },
+  {
+   "id": 282,
+   "src": "能影响历史走向",
+   "text": "Nhưng thời cơ ta phóng đi"
+  },
+  {
+   "id": 283,
+   "src": "三阳绝平平无奇",
+   "text": "Quá mấu chốt"
+  },
+  {
+   "id": 284,
+   "src": "可我投放的时机",
+   "text": "Đúng vào ngày nàng vừa tiếp xúc với tu luyện"
+  },
+  {
+   "id": 285,
+   "src": "太关键",
+   "text": "Câu nói đùa bừa của ta"
+  },
+  {
+   "id": 286,
+   "src": "正好在",
+   "text": "Nàng lại suy diễn thành thánh kinh"
+  },
+  {
+   "id": 287,
+   "src": "她刚接触修炼那天",
+   "text": "Sáng tạo ra Thiên Dương Cốc Uyên Quyết"
+  },
+  {
+   "id": 288,
+   "src": "我胡揍的那句",
+   "text": "Tranh giành qua các đời Uyên Thiên Tôn"
+  },
+  {
+   "id": 289,
+   "src": "她竟推演为圣经",
+   "text": "Nàng khổ công tìm kiếm vô kết quả"
+  },
+  {
+   "id": 290,
+   "src": "创出了《天阳谷冤觉》",
+   "text": "Bởi vì ta ở tương lai"
+  },
+  {
+   "id": 291,
+   "src": "历世争夺了冤添尊",
+   "text": "Không ở quá khứ"
+  },
+  {
+   "id": 292,
+   "src": "她苦寻无果",
+   "text": "Nàng tuyệt đối không ngờ tới"
+  },
+  {
+   "id": 293,
+   "src": "因为我在未来",
+   "text": "Uyên Thiên Tôn đang tĩnh dưỡng"
+  },
+  {
+   "id": 294,
+   "src": "不再过去",
+   "text": "Chỉ là một tiểu tu sĩ Kim Đan"
+  },
+  {
+   "id": 295,
+   "src": "她绝想不到",
+   "text": "Trong mắt nàng"
+  },
+  {
+   "id": 296,
+   "src": "静养的冤天尊",
+   "text": "Ta chỉ là con kiến hôi"
+  },
+  {
+   "id": 297,
+   "src": "只是个金丹小修士",
+   "text": "Mời vào"
+  },
+  {
+   "id": 298,
+   "src": "在她眼里",
+   "text": "Trưởng lão Khương"
+  },
+  {
+   "id": 299,
+   "src": "我是蝼蚁",
+   "text": "Sao ngài lại đến đây"
+  },
+  {
+   "id": 300,
+   "src": "请进",
+   "text": "Ngươi trách lão phu"
+  },
+  {
+   "id": 301,
+   "src": "姜老",
+   "text": "Đã vứt ngươi ở Tàng Thư Các này sao"
+  },
+  {
+   "id": 302,
+   "src": "你怎么来了",
+   "text": "Ân cứu mạng của trưởng lão Khương"
+  },
+  {
+   "id": 303,
+   "src": "你怪老夫",
+   "text": "Ta khắc ghi trong lòng"
+  },
+  {
+   "id": 304,
+   "src": "把你丢在这藏经阁吗",
+   "text": "Chưa từng oán hận"
+  },
+  {
+   "id": 305,
+   "src": "姜大的治愈之恩",
+   "text": "Ngươi có thể nghĩ như vậy"
+  },
+  {
+   "id": 306,
+   "src": "我铭记于心",
+   "text": "Lão phu cũng yên tâm rồi"
+  },
+  {
+   "id": 307,
+   "src": "从未记恨",
+   "text": "Trưởng lão Khương"
+  },
+  {
+   "id": 308,
+   "src": "你能这样想",
+   "text": "Ta có một mối nghi hoặc"
+  },
+  {
+   "id": 309,
+   "src": "老夫就放心了",
+   "text": "Muốn thỉnh giáo ngài"
+  },
+  {
+   "id": 310,
+   "src": "姜大",
+   "text": "Nói nghe thử xem"
+  },
+  {
+   "id": 311,
+   "src": "我有一个疑惑",
+   "text": "Trưởng lão Khương"
+  },
+  {
+   "id": 312,
+   "src": "想请您解惑",
+   "text": "Ta trong cổ tịch"
+  },
+  {
+   "id": 313,
+   "src": "说来听听",
+   "text": "Nhìn thấy danh hiệu của một vị Uyên Thiên Tôn"
+  },
+  {
+   "id": 314,
+   "src": "姜葬",
+   "text": "Nhưng lại không tra ra được bất kỳ thông tin nào"
+  },
+  {
+   "id": 315,
+   "src": "我在古籍里",
+   "text": "Ngài là người của thế hệ trước"
+  },
+  {
+   "id": 316,
+   "src": "看到一个冤天尊的名讳",
+   "text": "Đã từng nghe qua chưa"
+  },
+  {
+   "id": 317,
+   "src": "却查不到任何信息",
+   "text": "Uyên Thiên Tôn"
+  },
+  {
+   "id": 318,
+   "src": "你是上一世代的人",
+   "text": "Cái tên quen thuộc quá"
+  },
+  {
+   "id": 319,
+   "src": "可曾听过",
+   "text": "Để ta nghĩ xem"
+  },
+  {
+   "id": 320,
+   "src": "冤 天 尊",
+   "text": "Ta nhớ ra rồi"
+  },
+  {
+   "id": 321,
+   "src": "好熟悉的名字",
+   "text": "Trong lịch sử Hạo Nhiên Tông"
+  },
+  {
+   "id": 322,
+   "src": "我想想",
+   "text": "Hình như thực sự có một vị tiền bối như vậy"
+  },
+  {
+   "id": 323,
+   "src": "我想起来了",
+   "text": "Ta nhớ ra rồi"
+  },
+  {
+   "id": 324,
+   "src": "昊然宗历史上",
+   "text": "Trong lịch sử Hạo Nhiên Tông"
+  },
+  {
+   "id": 325,
+   "src": "好像真有这么一位前辈",
+   "text": "hình như thực sự có một vị tiền bối như vậy"
+  },
+  {
+   "id": 326,
+   "src": "不对 我记错了",
+   "text": "Không đúng ta nhớ nhầm rồi"
+  },
+  {
+   "id": 327,
+   "src": "冤天尊只是个莫虚有的名讳",
+   "text": "Oan Thiên Tôn chỉ là một danh hiệu hư cấu"
+  },
+  {
+   "id": 328,
+   "src": "我师尊说过",
+   "text": "Sư tôn ta từng nói"
+  },
+  {
+   "id": 329,
+   "src": "几千年前",
+   "text": "mấy ngàn năm trước"
+  },
+  {
+   "id": 330,
+   "src": "魂天尖者与昊然宗",
+   "text": "Hồn Thiên Kiếm Giả và Hạo Nhiên Tông"
+  },
+  {
+   "id": 331,
+   "src": "有过一段过节",
+   "text": "từng có một đoạn ân oán"
+  },
+  {
+   "id": 332,
+   "src": "他还放言",
+   "text": "Hắn ta còn lớn tiếng tuyên bố"
+  },
+  {
+   "id": 333,
+   "src": "昊燃宗若有这样一位先祖",
+   "text": "Hạo Nhiên Tông mà có một vị tiên tổ thế này"
+  },
+  {
+   "id": 334,
+   "src": "她便加入昊人宗",
+   "text": "thì hắn sẽ gia nhập Hạo Nhiên Tông"
+  },
+  {
+   "id": 335,
+   "src": "可惜啊",
+   "text": "Tiếc là"
+  },
+  {
+   "id": 336,
+   "src": "她若真留如今的昊云宗",
+   "text": "nếu bà ấy thực sự ở lại Hạo Nhiên Tông bây giờ"
+  },
+  {
+   "id": 337,
+   "src": "何止这光景",
+   "text": "thì đâu chỉ có mỗi cảnh này"
+  },
+  {
+   "id": 338,
+   "src": "那时我还没出生",
+   "text": "Lúc đó ta còn chưa ra đời"
+  },
+  {
+   "id": 339,
+   "src": "师尘也只是一个小知识",
+   "text": "sư tôn cũng chỉ là một tiểu bối"
+  },
+  {
+   "id": 340,
+   "src": "只剩几位太上长老了",
+   "text": "trong tông chỉ còn vài vị Thái thượng trưởng lão"
+  },
+  {
+   "id": 341,
+   "src": "你叫苏渊",
+   "text": "Ngươi tên là Tô Uyên"
+  },
+  {
+   "id": 342,
+   "src": "命中的冤 天 尊",
+   "text": "Oan Thiên Tôn trong truyền thuyết"
+  },
+  {
+   "id": 343,
+   "src": "莫非是您哪位老祖",
+   "text": "chẳng lẽ là lão tổ nhà ngươi sao?"
+  },
+  {
+   "id": 344,
+   "src": "咋可能",
+   "text": "Sao có thể chứ?"
+  },
+  {
+   "id": 345,
+   "src": "我那出身您还不知道",
+   "text": "Xuất thân của ta ngài còn lạ gì"
+  },
+  {
+   "id": 346,
+   "src": "他暗疾禅身",
+   "text": "Ông ấy mang trọng bệnh lâu năm"
+  },
+  {
+   "id": 347,
+   "src": "没多少日子了",
+   "text": "chẳng còn mấy ngày nữa"
+  },
+  {
+   "id": 348,
+   "src": "一片胜古果叶子",
+   "text": "Chỉ một chiếc lá Thắng Cổ Quả"
+  },
+  {
+   "id": 349,
+   "src": "就能救他",
+   "text": "là có thể cứu ông ấy"
+  },
+  {
+   "id": 350,
+   "src": "可我才半不自负",
+   "text": "Nhưng ta lại bất tài vô dụng"
+  },
+  {
+   "id": 351,
+   "src": "一旦暴露",
+   "text": "một khi bại lộ"
+  },
+  {
+   "id": 352,
+   "src": "迎来的是无穷劫难",
+   "text": "thì sẽ là kiếp nạn vô tận"
+  },
+  {
+   "id": 353,
+   "src": "木修玉灵",
+   "text": "Ôm ngọc quý trong nhà"
+  },
+  {
+   "id": 354,
+   "src": "没有绝对实力",
+   "text": "không có thực lực tuyệt đối"
+  },
+  {
+   "id": 355,
+   "src": "不能忘了",
+   "text": "thì không thể quên được"
+  },
+  {
+   "id": 356,
+   "src": "苏渊",
+   "text": "Tô Uyên"
+  },
+  {
+   "id": 357,
+   "src": "老夫要走了",
+   "text": "lão phu phải đi đây"
+  },
+  {
+   "id": 358,
+   "src": "人老啦",
+   "text": "Già rồi"
+  },
+  {
+   "id": 359,
+   "src": "算日子",
+   "text": "tính ra thì"
+  },
+  {
+   "id": 360,
+   "src": "没几年活头了",
+   "text": "chẳng còn sống được mấy năm"
+  },
+  {
+   "id": 361,
+   "src": "一定要走吗",
+   "text": "Nhất định phải đi sao?"
+  },
+  {
+   "id": 362,
+   "src": "家乡在何处",
+   "text": "Quê nhà ở đâu?"
+  },
+  {
+   "id": 363,
+   "src": "风阳镇",
+   "text": "Trấn Phong Dương"
+  },
+  {
+   "id": 364,
+   "src": "正想落叶归根",
+   "text": "Lại muốn lá rụng về cội"
+  },
+  {
+   "id": 365,
+   "src": "也好再见见儿时的风景",
+   "text": "cũng tốt để ngắm lại phong cảnh thời thơ ấu"
+  },
+  {
+   "id": 366,
+   "src": "回下去",
+   "text": "Đi thôi"
+  },
+  {
+   "id": 367,
+   "src": "今儿月亮正亮",
+   "text": "Trăng đêm nay rất sáng"
+  },
+  {
+   "id": 368,
+   "src": "我也该出发了",
+   "text": "ta cũng nên lên đường rồi"
+  },
+  {
+   "id": 369,
+   "src": "万一无人",
+   "text": "Hay là không ai tiễn"
+  },
+  {
+   "id": 370,
+   "src": "我来送你",
+   "text": "để ta tiễn ngài"
+  },
+  {
+   "id": 371,
+   "src": "臭小子",
+   "text": "Thằng nhóc thối"
+  },
+  {
+   "id": 372,
+   "src": "说不定",
+   "text": "nói không chừng"
+  },
+  {
+   "id": 373,
+   "src": "我还能回去抱抱玄孙呢",
+   "text": "ta còn có thể về bế chắt ấy chứ"
+  },
+  {
+   "id": 374,
+   "src": "走了",
+   "text": "Đi đây"
+  },
+  {
+   "id": 375,
+   "src": "若没有系统",
+   "text": "Nếu không có hệ thống"
+  },
+  {
+   "id": 376,
+   "src": "这一幕",
+   "text": "cảnh này"
+  },
+  {
+   "id": 377,
+   "src": "或许就是我的未来",
+   "text": "có lẽ chính là tương lai của ta"
+  },
+  {
+   "id": 378,
+   "src": "短短几日",
+   "text": "Chỉ vỏn vẹn mấy ngày"
+  },
+  {
+   "id": 379,
+   "src": "我看见了两种人生",
+   "text": "ta đã nhìn thấy hai loại cuộc đời"
+  },
+  {
+   "id": 380,
+   "src": "岁月",
+   "text": "Thời gian"
+  },
+  {
+   "id": 381,
+   "src": "唯有强大",
+   "text": "Chỉ có sự cường đại"
+  },
+  {
+   "id": 382,
+   "src": "才能抵挡岁阅",
+   "text": "mới có thể chống lại thời gian"
+  },
+  {
+   "id": 383,
+   "src": "召回",
+   "text": "Triệu hồi"
+  },
+  {
+   "id": 384,
+   "src": "召 回",
+   "text": "triệu hồi"
+  },
+  {
+   "id": 385,
+   "src": "那些时间地点有灾",
+   "text": "Những thời gian địa điểm nào gặp tai họa"
+  },
+  {
+   "id": 386,
+   "src": "逐一记下",
+   "text": "đều ghi lại từng cái"
+  },
+  {
+   "id": 387,
+   "src": "下次避开",
+   "text": "Lần sau sẽ tránh đi"
+  },
+  {
+   "id": 388,
+   "src": "这些灵药",
+   "text": "Những linh dược này"
+  },
+  {
+   "id": 389,
+   "src": "足够我冲击子府了",
+   "text": "đủ để ta xung kích Tử Phủ rồi"
+  },
+  {
+   "id": 390,
+   "src": "接下来",
+   "text": "Tiếp theo"
+  },
+  {
+   "id": 391,
+   "src": "我要用它们",
+   "text": "ta muốn dùng chúng"
+  },
+  {
+   "id": 392,
+   "src": "做一次全新的投放尝试",
+   "text": "để thử nghiệm một lần đầu tư hoàn toàn mới"
+  },
+  {
+   "id": 393,
+   "src": "这个设想",
+   "text": "Ý tưởng này"
+  },
+  {
+   "id": 394,
+   "src": "会不会太大胆了",
+   "text": "liệu có quá táo bạo không?"
+  },
+  {
+   "id": 395,
+   "src": "一次次投放",
+   "text": "Sau bao lần đầu tư"
+  },
+  {
+   "id": 396,
+   "src": "材料",
+   "text": "nguyên liệu"
+  },
+  {
+   "id": 397,
+   "src": "终于集齐了",
+   "text": "cuối cùng cũng đã gom đủ"
+  },
+  {
+   "id": 398,
+   "src": "可材量齐喽",
+   "text": "Nhưng gom đủ nguyên liệu rồi"
+  },
+  {
+   "id": 399,
+   "src": "还得有人炼",
+   "text": "thì vẫn phải có người luyện"
+  },
+  {
+   "id": 400,
+   "src": "这丹",
+   "text": "Đơn dược này"
+  },
+  {
+   "id": 401,
+   "src": "要八品炼丹尸",
+   "text": "cần luyện đan sư bậc 8"
+  },
+  {
+   "id": 402,
+   "src": "浩然宗首席",
+   "text": "Hạo Nhiên Tông thủ tịch"
+  },
+  {
+   "id": 403,
+   "src": "六品",
+   "text": "mới bậc 6"
+  },
+  {
+   "id": 404,
+   "src": "整个北黄玉",
+   "text": "Toàn bộ Bắc Hoang Vực"
+  },
+  {
+   "id": 405,
+   "src": "八品煉丹师",
+   "text": "luyện đan sư bậc 8"
+  },
+  {
+   "id": 406,
+   "src": "仅三位",
+   "text": "chỉ có ba người"
+  },
+  {
+   "id": 407,
+   "src": "请他们出手",
+   "text": "Mời họ ra tay"
+  },
+  {
+   "id": 408,
+   "src": "代价极高",
+   "text": "giá đắt cực kỳ"
+  },
+  {
+   "id": 409,
+   "src": "借上古丹圣之手",
+   "text": "Mượn tay đan thánh thượng cổ"
+  },
+  {
+   "id": 410,
+   "src": "材疗送过去",
+   "text": "đưa nguyên liệu qua đó"
+  },
+  {
+   "id": 411,
+   "src": "万一被人当耗材用了",
+   "text": "lỡ bị người ta dùng làm củi thì sao?"
+  },
+  {
+   "id": 412,
+   "src": "天地炉火窟",
+   "text": "Thiên Địa Lô Hỏa Quật"
+  },
+  {
+   "id": 413,
+   "src": "以为身形模糊的",
+   "text": "Đan thánh thượng cổ với bóng dáng mờ ảo"
+  },
+  {
+   "id": 414,
+   "src": "上古单胜施展伪礼",
+   "text": "thi triển thần thông"
+  },
+  {
+   "id": 415,
+   "src": "将整座火窝",
+   "text": "mang toàn bộ hỏa quật"
+  },
+  {
+   "id": 416,
+   "src": "连同其中的天顶",
+   "text": "cùng với thiên đỉnh trong đó"
+  },
+  {
+   "id": 417,
+   "src": "一同挖走",
+   "text": "cùng nhau đào đi"
+  },
+  {
+   "id": 418,
+   "src": "百万年前",
+   "text": "Triệu năm trước"
+  },
+  {
+   "id": 419,
+   "src": "它还在",
+   "text": "nó vẫn còn ở đó"
+  },
+  {
+   "id": 420,
+   "src": "我",
+   "text": "Ta"
+  },
+  {
+   "id": 421,
+   "src": "就借着天地之炉一用",
+   "text": "xin mượn Thiên Địa Chi Lô một dùng"
+  },
+  {
+   "id": 422,
+   "src": "是",
+   "text": "Là"
+  },
+  {
+   "id": 423,
+   "src": "何方神圣",
+   "text": "thần thánh phương nào"
+  },
+  {
+   "id": 424,
+   "src": "竟以天地人火空炼丹",
+   "text": "mà dám dùng Thiên Địa Nhân Hỏa Quật để luyện đan?"
+  },
+  {
+   "id": 425,
+   "src": "好死",
+   "text": "Thu hoạch"
+  },
+  {
+   "id": 426,
+   "src": "赵汇",
+   "text": "Thu hồi"
+  },
+  {
+   "id": 427,
+   "src": "完美的八品丹药",
+   "text": "Đan dược bậc 8 hoàn hảo"
+  },
+  {
+   "id": 428,
+   "src": "夜长梦多",
+   "text": "Đêm dài lắm mộng"
+  },
+  {
+   "id": 429,
+   "src": "现在",
+   "text": "bây giờ"
+  },
+  {
+   "id": 430,
+   "src": "就炼化",
+   "text": "luyện hóa luôn"
+  },
+  {
+   "id": 431,
+   "src": "在眉心疯狂汇聚",
+   "text": "Đang cuồng nhiệt tụ họp ở mi tâm"
+  },
+  {
+   "id": 432,
+   "src": "向无形的瓶颈",
+   "text": "hướng về bình chướng vô hình"
+  },
+  {
+   "id": 433,
+   "src": "灵气",
+   "text": "linh khí"
+  },
+  {
+   "id": 434,
+   "src": "这个动静",
+   "text": "Động tĩnh này"
+  },
+  {
+   "id": 435,
+   "src": "是有人突破到了化神镜",
+   "text": "là có người đột phá đến cảnh giới Hóa Thần sao?"
+  },
+  {
+   "id": 436,
+   "src": "不对",
+   "text": "Không đúng"
+  },
+  {
+   "id": 437,
+   "src": "这气息不太像化神",
+   "text": "khí tức này không giống Hóa Thần lắm"
+  },
+  {
+   "id": 438,
+   "src": "应该是冲击子府镜",
+   "text": "chắc là đang xung kích cảnh giới Tử Phủ"
+  },
+  {
+   "id": 439,
+   "src": "冲鸡子府",
+   "text": "Xung kích Tử Phủ"
+  },
+  {
+   "id": 440,
+   "src": "能搞出这么大的动靖",
+   "text": "mà lại gây ra động tĩnh lớn thế này"
+  },
+  {
+   "id": 441,
+   "src": "那就不知道了",
+   "text": "thì chịu không biết"
+  },
+  {
+   "id": 442,
+   "src": "但不管怎么说",
+   "text": "Nhưng dù sao đi nữa"
+  },
+  {
+   "id": 443,
+   "src": "咱们昊然宗",
+   "text": "Hạo Nhiên Tông chúng ta"
+  },
+  {
+   "id": 444,
+   "src": "又多一位子府强者",
+   "text": "lại có thêm một cường giả Tử Phủ rồi"
+  },
+  {
+   "id": 445,
+   "src": "这就是",
+   "text": "Đây chính là"
+  },
+  {
+   "id": 446,
+   "src": "子府的实力吗",
+   "text": "sức mạnh của Tử Phủ sao?"
+  },
+  {
+   "id": 447,
+   "src": "金丹与子府",
+   "text": "Kim Đan và Tử Phủ"
+  },
+  {
+   "id": 448,
+   "src": "果然隔着一道天前",
+   "text": "quả nhiên cách nhau một khoảng trời vực"
+  },
+  {
+   "id": 449,
+   "src": "可以投放生灵了",
+   "text": "Có thể đầu tư sinh linh rồi"
+  },
+  {
+   "id": 450,
+   "src": "也就是说",
+   "text": "Nói cách khác"
+  },
+  {
+   "id": 451,
+   "src": "我能培育灵兽",
+   "text": "ta có thể nuôi dưỡng linh thú"
+  },
+  {
+   "id": 452,
+   "src": "入了子府",
+   "text": "Đã bước vào Tử Phủ"
+  },
+  {
+   "id": 453,
+   "src": "不仅能投放声明",
+   "text": "không chỉ có thể đầu tư sinh mệnh"
+  },
+  {
+   "id": 454,
+   "src": "连声明的信息",
+   "text": "thậm chí cả thông tin của sinh mệnh"
+  },
+  {
+   "id": 455,
+   "src": "也能看了",
+   "text": "cũng có thể xem được rồi"
+  },
+  {
+   "id": 456,
+   "src": "苏长老",
+   "text": "Tô trưởng lão"
+  },
+  {
+   "id": 457,
+   "src": "这两本功法",
+   "text": "hai bộ công pháp này"
+  },
+  {
+   "id": 458,
+   "src": "我 我有些看不明白",
+   "text": "ta ta có chút không nhìn hiểu"
+  },
+  {
+   "id": 459,
+   "src": "不知道哪本适合我",
+   "text": "không biết bộ nào hợp với ta"
+  },
+  {
+   "id": 460,
+   "src": "这本虽是凡街中品",
+   "text": "Bộ này tuy là Phàm giai trung phẩm"
+  },
+  {
+   "id": 461,
+   "src": "潜力却比那本凡阶上品大",
+   "text": "nhưng tiềm năng lại lớn hơn bộ Phàm giai thượng phẩm kia"
+  },
+  {
+   "id": 462,
+   "src": "也更适合你",
+   "text": "và cũng hợp với ngươi hơn"
+  },
+  {
+   "id": 463,
+   "src": "多谢苏长老指点",
+   "text": "Đa tạ Tô trưởng lão chỉ điểm"
+  },
+  {
+   "id": 464,
+   "src": "苏 苏長老",
+   "text": "Tô Tô trưởng lão"
+  },
+  {
+   "id": 465,
+   "src": "这本功法",
+   "text": "bộ công pháp này"
+  },
+  {
+   "id": 466,
+   "src": "需要多少贡献典",
+   "text": "cần bao nhiêu cống hiến điểm?"
+  },
+  {
+   "id": 467,
+   "src": "五百贡犬典",
+   "text": "Năm trăm cống hiến điểm"
+  },
+  {
+   "id": 468,
+   "src": "魁氏神钗",
+   "text": "Quỷ Thị Thần Trâm"
+  },
+  {
+   "id": 469,
+   "src": "查一下它",
+   "text": "tra cứu nó xem"
+  }
+ ]
+}
