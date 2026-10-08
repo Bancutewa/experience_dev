@@ -1,3 +1,4 @@
+claude --resume 1129e3a3-a48b-4444-b199-16ab22c99a69
 # Tasks: Character Intelligence / Translation Knowledge Base
 
 > Spec: [`4kstudio-character-intelligence-translation-spec.md`](4kstudio-character-intelligence-translation-spec.md).
@@ -74,7 +75,7 @@ Ký hiệu: ✅ xong · ⏸ chờ user · ⏭ đã bỏ · ⬜ chưa làm
 ## Vấn đề đã biết
 
 - **Xưng hô `daitunhanxung` chưa tốt hơn baseline** (CI08): AI ghi 老板 là người chồng (nam) trong khi chủ quán là nữ, và 老板 bị khóa thành "ông chủ" trong thuật ngữ cố định. Chỉ đọc chữ thì AI không biết giới tính.
-- **Tóm tắt (`summary`) trong hồ sơ vẫn có thể ra pinyin** (vd "Ye Lingyun") vì nằm đầu JSON, viết khi chưa chốt tên. Đề xuất chưa làm: chuyển `summary` xuống cuối mẫu JSON.
+- **Tóm tắt (`summary`) có thể lọt chữ Hán:** project 57 lưu "tàng kinh阁". Hàm lọc hồ sơ chưa kiểm `summary` (chỉ kiểm cách gọi và thuật ngữ). Lỗi pinyin ("Ye Lingyun") chỉ thấy một lần trên mẫu thử 14 câu; chạy đủ transcript thì project 55 ra "Diệp Linh Vân", nên không coi là vấn đề.
 - **Chưa đo lệch id** sau khi thêm hồ sơ và `speaker` (project 52).
 - **Người nói sai nếu hồ sơ sai**, và AI chỉ chắc ~80% câu có người nói.
 
