@@ -1,3 +1,4 @@
+claude --resume dd7ae788-d099-4c81-9399-48b0229b61b7
 # Ảnh GIF động ở tab Chèn ảnh — Studio
 
 Cho phép tải ảnh **GIF** lên tab **Chèn ảnh** (và lưu trong Setting Profile). Video xuất ra có GIF **chạy chuyển động** trong khoảng thời gian của vùng ảnh, không đứng hình.
