@@ -141,14 +141,17 @@ Backend trước UI. Mỗi phase xong thì dừng cho user review.
 
 ### P1: BE upload, lưu trữ, profile
 
-- [ ] `projects_studio.py:736` nhận `.gif`, câu lỗi + docstring
-- [ ] `asset_keys.py:158` thêm `logo.gif`
-- [ ] `profile_assets.py` `_MAGIC` / `_EXTENSIONS` thêm GIF
+✅ Xong 2026-10-08, đã commit.
 
-Test:
-- [ ] `tests/test_studio_logo.py`: upload `.gif` (bytes `GIF89a…`) → 201, asset key đuôi `logo.gif`, mime `image/gif`, đọc lại đúng bytes; `.bmp` vẫn 400
-- [ ] `tests/test_studio_profile_logo_assets.py`: lưu profile có vùng GIF → áp profile vào project → project có asset `logo_*.gif`, bytes giữ nguyên
-- [ ] `logo_image_key(..., extension="gif")` → `…/logo.gif`
+- [x] `projects_studio.py:736` nhận `.gif`, câu lỗi + docstring
+- [x] `asset_keys.py:158` thêm `logo.gif`
+- [x] `profile_assets.py` `_MAGIC` / `_EXTENSIONS` thêm GIF
+
+Test (viết trước, fail đúng chỗ rồi mới sửa code):
+- [x] `test_studio_logo.py::test_upload_studio_logo_accepts_a_gif`: upload `.gif` → 201, asset key đuôi `/logo.gif`, mime `image/gif`, đọc lại đúng bytes; `.bmp` vẫn 400. Trước khi sửa: 400.
+- [x] `test_studio_profile_logo_assets.py::test_applying_a_profile_copies_a_gif_as_a_gif`: lưu profile có vùng GIF → áp profile vào project → asset key đuôi `/logo.gif`, bytes giữ nguyên. Trước khi sửa: `KeyError: 'application/octet-stream'`, vùng GIF bị bỏ.
+- [x] ~~Test riêng `logo_image_key(..., extension="gif")`~~: test upload đã kiểm key đuôi `/logo.gif` (đi qua `logo_image_key`), không viết thêm.
+- [x] 20 file test đụng `asset_keys` / `profile_assets` / upload / profile: **512 passed**.
 
 ```bash
 cd backend && POSTGRES_TEST_URL="postgresql+psycopg://clipflow_test:clipflow_test@127.0.0.1:5433/clipflow_test" .venv/Scripts/python -m pytest -q tests/test_studio_logo.py tests/test_studio_profile_logo_assets.py tests/test_s3_user_subtitle_logo.py tests/test_s3_durable_artifacts.py
@@ -156,15 +159,20 @@ cd backend && POSTGRES_TEST_URL="postgresql+psycopg://clipflow_test:clipflow_tes
 
 ### P2: BE render GIF lặp
 
-- [ ] `editor.py`: `_GIF_MAGIC`, `_is_gif`, nhánh image thêm 3 thứ khi là GIF (mục 4.1)
-- [ ] Type hint `add_input_fn: Callable[..., int]`
+✅ Xong 2026-10-08, chưa commit.
 
-Test (`tests/test_studio_logo.py` hoặc file mới `tests/test_editor_gif_logo.py`):
-- [ ] Vùng GIF `startTime=2, endTime=20` → `add_input` nhận `["-stream_loop", "-1"]`; chain có `setpts=PTS-STARTPTS+2.000/TB`; overlay có cả `enable='between(t,2.00,20.00)'` lẫn `shortest=1`
-- [ ] Vùng GIF `endTime=0` → overlay không có `enable`, vẫn có `shortest=1`
-- [ ] Nhận theo bytes, không theo tên: file `s3_asset_12` có header GIF → xử lý GIF; file `logo.gif` mà bytes PNG → xử lý như PNG
-- [ ] PNG: filter graph y hệt trước (test cũ `test_append_logo_regions_*` vẫn pass, không sửa fake `add_input`)
-- [ ] Render thật (bỏ qua nếu máy không có ffmpeg): video nền lavfi 5s + GIF **chạy 1 lần** (`ffmpeg … -loop -1 x.gif`) → video ra đủ 5s, vùng GIF đổi frame theo thời gian
+- [x] `editor.py`: `_GIF_MAGIC`, `_is_gif`, nhánh image thêm 3 thứ khi là GIF (mục 4.1)
+- [x] Type hint `add_input_fn: Callable[..., int]`
+
+Test (file mới `tests/test_editor_gif_logo.py`, viết trước, fail đúng chỗ rồi mới sửa code):
+- [x] Vùng GIF `startTime=2, endTime=20` → `add_input` nhận `["-stream_loop", "-1"]`; chain có `setpts=PTS-STARTPTS+2.000/TB`; overlay có cả `enable='between(t,2.00,20.00)'` lẫn `shortest=1`
+- [x] Vùng GIF `endTime=0` → overlay không có `enable`, vẫn có `shortest=1`
+- [x] Nhận theo bytes, không theo tên: file `s3_asset_12` có header GIF → xử lý GIF; file `logo.gif` mà bytes PNG → xử lý như PNG
+- [x] PNG: filter graph y hệt trước (so nguyên chuỗi; test cũ `test_append_logo_regions_*` pass, không sửa fake `add_input`)
+- [x] Render thật: video đen 3s + GIF **chạy 1 lần**, 10 frame xám, frame n sáng ~25n, vùng từ 1s tới hết → video đủ 3s; độ sáng vùng GIF ở 0.5s ≈ 0 (chưa hiện), 1.3s ≈ 75 (frame 3), 2.8s ≈ 200 (frame 8, đã lặp). Bỏ phần sửa `editor.py` thì fail: 0.5s đã sáng 124 (GIF chạy từ giây 0).
+  - Lần đầu dùng GIF từ `testsrc` 60×60: các frame gần giống nhau nên không phân biệt được chạy hay đứng → đổi sang GIF xám theo bậc.
+- [x] 14 file test editor / render / logo / profile: **177 passed**.
+- [x] Chạy qua `editor.transform` thật với `1.mp4` + GIF Monsters Inc (stage tên `s3_asset_99`, không đuôi), vùng 2s–20s: encode 2.9s, video đủ 27.83s, còn tiếng; 1s và 21s không có GIF, 3s / 10s / 19.9s là 3 frame khác nhau. File: `C:\project\tool-cutclip\test_gif_p2_editor.mp4`.
 
 ```bash
 cd backend && .venv/Scripts/python -m pytest -q tests/test_studio_logo.py tests/test_editor_gif_logo.py tests/test_editor_text_overlay.py tests/test_free_tier.py tests/test_render_logo_asset_name.py
@@ -172,9 +180,13 @@ cd backend && .venv/Scripts/python -m pytest -q tests/test_studio_logo.py tests/
 
 ### P3: FE
 
-- [ ] `StudioImagePanel.tsx:95`, `mobile/MobileLogoPanel.tsx:126`: `accept` thêm `image/gif`
-- [ ] `vi.json:600`, `en.json:593`: "PNG, JPG, WEBP, GIF"
-- [ ] `StudioImagePanel.test.tsx`: input file có `accept` chứa `image/gif`; chọn file `.gif` → gọi `uploadStudioLogoImage`
+P1 + P2 đã commit `84b7eba1`. P3 ✅ xong 2026-10-08, chưa commit.
+
+- [x] `StudioImagePanel.tsx:95`, `mobile/MobileLogoPanel.tsx:126`: `accept` thêm `image/gif`
+- [x] `vi.json:600`, `en.json:593`: "PNG, JPG, WEBP, GIF"
+- [x] `StudioImagePanel.test.tsx` (+1, viết trước, fail đúng chỗ): input file có `accept` chứa `image/gif`; chọn file `.gif` → gọi `uploadStudioLogoImage`, thẻ nhận `imageName: 'hug.gif'`
+- [x] `Studio.mobileShell.test.tsx:1027` (FE-511) ghi cứng `accept` cũ → cập nhật thêm `image/gif`
+- [x] `tsc -b --noEmit` sạch; vitest `src/features/studio src/pages/Studio src/components/projects`: **868 passed** (89 file)
 
 ```bash
 cd frontend && npx tsc -b --noEmit && npx vitest run src/features/studio
@@ -182,13 +194,15 @@ cd frontend && npx tsc -b --noEmit && npx vitest run src/features/studio
 
 ### P4: Nghiệm thu (local, Chrome + render thật)
 
-- [ ] Desktop: upload GIF ở tab Chèn ảnh → thẻ và preview hiện GIF chạy
-- [ ] Mobile: upload GIF được
-- [ ] Vùng GIF 2s–20s, render → khung 3s / 10s / 19.9s khác nhau; 1s và 21s không có GIF; video đủ độ dài, còn tiếng
-- [ ] GIF "chạy 1 lần" → video **không bị cắt**
-- [ ] 2 GIF + 1 PNG cùng video, khác khoảng thời gian → đều đúng
-- [ ] Render lại project chỉ có PNG → giống trước khi sửa
-- [ ] Lưu profile có GIF → tạo project từ profile, và chọn profile trong Studio → GIF còn, render chạy
+✅ Xong 2026-10-09, project test 75 + 76 (từ `1.mp4`, 27.83s). Lưu ý local: compute worker không `--reload`, sửa `editor.py` xong phải tắt bật lại worker, không thì render vẫn chạy code cũ (GIF đứng hình).
+
+- [x] Desktop: upload GIF ở tab Chèn ảnh → thẻ hiện `hug.gif`, preview GIF chạy (3 lần chụp ra 3 frame khác nhau)
+- [x] Mobile (khung 400px): `accept` có `image/gif`, upload lưu thành `logo.gif` / `image/gif`
+- [x] Vùng GIF 2s–20s: lệch so với video gốc ~2 (không có GIF) ở 1s và 1.9s, 66–148 từ 2.1s đến 19.9s, ~2 ở 20.2s và 21s; frame 3s / 10s / 19.9s khác nhau; video 27.83s, còn tiếng
+- [x] GIF "chạy 1 lần" (testsrc 2s, vùng từ 5s tới hết): video **không bị cắt**; dò frame: 5.05s → frame 0, 6.35s → 13, 7.15s → 1, … 26.55s → 15, đúng `(t-5) mod 2`
+- [x] 2 GIF (2–20s, 5s–hết) + 1 PNG (8–15s) + watermark → mỗi ảnh hiện đúng khoảng của nó
+- [x] PNG: graph ffmpeg của PNG / watermark / chữ giống hệt code trước P2 (so `_append_logo_regions` cũ với mới). Chưa render riêng project chỉ có PNG
+- [x] Profile: lưu thì GIF chép nguyên byte; project 76 tạo từ profile nhận `logo.gif` / `image/gif`, thời gian 0/0; chọn profile trong Studio project 75 → bản sao mới; render → 3 ảnh hiện suốt video, GIF chạy tới cuối, `once.gif` khớp frame từ 0s
 
 ## 8. Bẫy
 
@@ -208,4 +222,4 @@ cd frontend && npx tsc -b --noEmit && npx vitest run src/features/studio
 
 ## 10. Deploy
 
-Compute worker (P2) lên **cùng lúc hoặc trước** Main + FE (P1, P3). Worker cũ không crash nhưng render GIF đứng hình như hiện nay.
+Compute worker (P2) lên **cùng lúc hoặc trước** Main + FE (P1, P3). Worker cũ không crash nhưng render GIF đứng hình như hiện nay. Đã gặp thật ở local 2026-10-09: worker chạy từ trước lúc sửa → `full_output_2.mp4` GIF chạy ~1s rồi đứng.
