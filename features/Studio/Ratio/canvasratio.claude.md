@@ -8,7 +8,7 @@ Nghiên cứu, benchmark và các lựa chọn đã cân nhắc nằm ở `featu
 
 ## Chốt
 
-- **Tỉ lệ:** Gốc và 9:16 (1080×1920). Bảng kích thước ở FE và BE cùng tên `ASPECT_DIMS`. BE có sẵn 9:16, 16:9, 1:1 từ tính năng cắt khung cũ; FE chỉ liệt kê những tỉ lệ cho chọn. Muốn thêm tỉ lệ thì thêm vào `ASPECT_DIMS` ở FE, và ở BE nếu BE chưa có.
+- **Tỉ lệ:** Gốc, 16:9 (1920×1080), 4:3 (1440×1080), 9:16 (1080×1920), 3:4 (1080×1440); thêm 2026-10-09, xem `features/Studio/Ratio/canvas_ratio_more.claude.md`. Panel Ratio là danh sách dọc có ✓ và icon khung giống CapCut. Bảng kích thước ở FE và BE cùng tên `ASPECT_DIMS`. BE còn có 1:1 từ tính năng cắt khung cũ; FE chỉ liệt kê những tỉ lệ cho chọn, theo đúng thứ tự hiện trong panel. Nền mờ dùng ảnh nhỏ cố định 135×240 cho mọi khung, nên khung ngang nhoè ngang hơn preview; đã chấp nhận. Muốn thêm tỉ lệ thì thêm vào `ASPECT_DIMS` ở FE, và ở BE nếu BE chưa có.
 - **Nền:** đen hoặc mờ. Độ mờ **cố định 60**, không có thanh kéo.
 - **Lưu theo từng project**, giống flip, không vào Studio profile. Document lưu `inspector.canvas = { ratio, background }`.
 - **Hai hệ toạ độ:**
