@@ -1,0 +1,457 @@
+{
+    "code": 200,
+    "request_id": "ea30a92e-0f2b-4a8c-b89c-4c040d8556e7",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-15 01:29:07",
+    "time_stamp": 1792052947,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/Bilibili-Web-API/fetch_video_play_info_api_v1_bilibili_web_fetch_video_play_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": "https://cache.tikhub.io/api/v1/cache/public/ea30a92e-0f2b-4a8c-b89c-4c040d8556e7?sign=d225c3afe007151e0d7bb6721cb92db6df7a4085c9a35f525bb1d931c6c66906",
+    "router": "/api/v1/bilibili/web/fetch_video_play_info",
+    "params": {
+        "url": "https://www.bilibili.com/video/BV1S5uKzzE4r"
+    },
+    "data": {
+        "from": "local",
+        "result": "suee",
+        "message": "",
+        "quality": 32,
+        "format": "flv480",
+        "timelength": 2176490,
+        "accept_format": "hdflv2,hdflv2,flv,flv720,flv480,mp4",
+        "accept_description": [
+            "超清 4K",
+            "高清 1080P+",
+            "高清 1080P",
+            "高清 720P",
+            "清晰 480P",
+            "流畅 360P"
+        ],
+        "accept_quality": [
+            120,
+            112,
+            80,
+            64,
+            32,
+            16
+        ],
+        "video_codecid": 7,
+        "seek_param": "start",
+        "seek_type": "offset",
+        "dash": {
+            "duration": 2177,
+            "minBufferTime": 1.5,
+            "min_buffer_time": 1.5,
+            "video": [
+                {
+                    "id": 32,
+                    "baseUrl": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-100047.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&platform=pc&nbs=1&gen=playurlv3&os=cosovbv&og=ali&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&deadline=1792060146&upsig=97f6efbda5a1829cf1c3ccf9c75dff91&uparams=e,uipk,platform,nbs,gen,os,og,oi,trid,mid,deadline&bvc=vod&nettype=0&bw=261996&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=0,2",
+                    "base_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-100047.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&platform=pc&nbs=1&gen=playurlv3&os=cosovbv&og=ali&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&deadline=1792060146&upsig=97f6efbda5a1829cf1c3ccf9c75dff91&uparams=e,uipk,platform,nbs,gen,os,og,oi,trid,mid,deadline&bvc=vod&nettype=0&bw=261996&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=0,2",
+                    "backupUrl": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-100047.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&os=akam&og=ali&uipk=5&nbs=1&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&deadline=1792060146&platform=pc&oi=1119789116&upsig=5bd44da500803d4a10998f14c9af6b15&uparams=e,gen,os,og,uipk,nbs,trid,mid,deadline,platform,oi&hdnts=exp=1792060146~hmac=3511b99a9a24f52e980455319b42af7e8fa41660b5b77aad0457d623b7a7af44&bvc=vod&nettype=0&bw=261996&lrs=0&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&orderid=1,2"
+                    ],
+                    "backup_url": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-100047.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&os=akam&og=ali&uipk=5&nbs=1&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&deadline=1792060146&platform=pc&oi=1119789116&upsig=5bd44da500803d4a10998f14c9af6b15&uparams=e,gen,os,og,uipk,nbs,trid,mid,deadline,platform,oi&hdnts=exp=1792060146~hmac=3511b99a9a24f52e980455319b42af7e8fa41660b5b77aad0457d623b7a7af44&bvc=vod&nettype=0&bw=261996&lrs=0&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&orderid=1,2"
+                    ],
+                    "bandwidth": 261921,
+                    "mimeType": "video/mp4",
+                    "mime_type": "video/mp4",
+                    "codecs": "avc1.64001F",
+                    "width": 854,
+                    "height": 426,
+                    "frameRate": "30.000",
+                    "frame_rate": "30.000",
+                    "sar": "N/A",
+                    "startWithSap": 1,
+                    "start_with_sap": 1,
+                    "SegmentBase": {
+                        "Initialization": "0-929",
+                        "indexRange": "930-6193"
+                    },
+                    "segment_base": {
+                        "initialization": "0-929",
+                        "index_range": "930-6193"
+                    },
+                    "codecid": 7
+                },
+                {
+                    "id": 32,
+                    "baseUrl": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&nbs=1&deadline=1792060146&uipk=5&gen=playurlv3&os=cosovbv&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&og=ali&upsig=1d3cc19e58a9775a206cad25968fab03&uparams=e,platform,nbs,deadline,uipk,gen,os,oi,trid,mid,og&bvc=vod&nettype=0&bw=177357&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=0,2",
+                    "base_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&nbs=1&deadline=1792060146&uipk=5&gen=playurlv3&os=cosovbv&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&og=ali&upsig=1d3cc19e58a9775a206cad25968fab03&uparams=e,platform,nbs,deadline,uipk,gen,os,oi,trid,mid,og&bvc=vod&nettype=0&bw=177357&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=0,2",
+                    "backupUrl": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&platform=pc&nbs=1&gen=playurlv3&trid=4dcea79c97a5409cb0a4d66aa4b1543u&deadline=1792060146&os=akam&og=ali&oi=1119789116&mid=0&upsig=b2a8946624ee977895be21cd39358abd&uparams=e,uipk,platform,nbs,gen,trid,deadline,os,og,oi,mid&hdnts=exp=1792060146~hmac=a10e48a7daffc7f3398c783f7da51cb70bef1b1f704a7fe90e1253206c9c46f2&bvc=vod&nettype=0&bw=177357&lrs=0&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&orderid=1,2"
+                    ],
+                    "backup_url": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&platform=pc&nbs=1&gen=playurlv3&trid=4dcea79c97a5409cb0a4d66aa4b1543u&deadline=1792060146&os=akam&og=ali&oi=1119789116&mid=0&upsig=b2a8946624ee977895be21cd39358abd&uparams=e,uipk,platform,nbs,gen,trid,deadline,os,og,oi,mid&hdnts=exp=1792060146~hmac=a10e48a7daffc7f3398c783f7da51cb70bef1b1f704a7fe90e1253206c9c46f2&bvc=vod&nettype=0&bw=177357&lrs=0&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&orderid=1,2"
+                    ],
+                    "bandwidth": 177298,
+                    "mimeType": "video/mp4",
+                    "mime_type": "video/mp4",
+                    "codecs": "hev1.1.6.L120.90",
+                    "width": 854,
+                    "height": 426,
+                    "frameRate": "30.000",
+                    "frame_rate": "30.000",
+                    "sar": "N/A",
+                    "startWithSap": 1,
+                    "start_with_sap": 1,
+                    "SegmentBase": {
+                        "Initialization": "0-1092",
+                        "indexRange": "1093-6356"
+                    },
+                    "segment_base": {
+                        "initialization": "0-1092",
+                        "index_range": "1093-6356"
+                    },
+                    "codecid": 12
+                },
+                {
+                    "id": 32,
+                    "baseUrl": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&deadline=1792060146&uipk=5&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&os=cosovbv&og=cos&platform=pc&nbs=1&gen=playurlv3&upsig=fdf350e29dc47767cdf3c0e125a25bc2&uparams=e,mid,deadline,uipk,oi,trid,os,og,platform,nbs,gen&bvc=vod&nettype=0&bw=159501&lrs=0&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&orderid=0,2",
+                    "base_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&deadline=1792060146&uipk=5&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&os=cosovbv&og=cos&platform=pc&nbs=1&gen=playurlv3&upsig=fdf350e29dc47767cdf3c0e125a25bc2&uparams=e,mid,deadline,uipk,oi,trid,os,og,platform,nbs,gen&bvc=vod&nettype=0&bw=159501&lrs=0&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&orderid=0,2",
+                    "backupUrl": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&os=akam&og=cos&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&deadline=1792060146&uipk=5&platform=pc&nbs=1&oi=1119789116&gen=playurlv3&upsig=310edae9ccdccc496b2dd8572dbd745b&uparams=e,os,og,trid,mid,deadline,uipk,platform,nbs,oi,gen&hdnts=exp=1792060146~hmac=af38f055e4a8495b8ab164423a404e51da827d778d219cf35a1248f4658c3250&bvc=vod&nettype=0&bw=159501&lrs=0&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&orderid=1,2"
+                    ],
+                    "backup_url": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&os=akam&og=cos&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&deadline=1792060146&uipk=5&platform=pc&nbs=1&oi=1119789116&gen=playurlv3&upsig=310edae9ccdccc496b2dd8572dbd745b&uparams=e,os,og,trid,mid,deadline,uipk,platform,nbs,oi,gen&hdnts=exp=1792060146~hmac=af38f055e4a8495b8ab164423a404e51da827d778d219cf35a1248f4658c3250&bvc=vod&nettype=0&bw=159501&lrs=0&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&orderid=1,2"
+                    ],
+                    "bandwidth": 159447,
+                    "mimeType": "video/mp4",
+                    "mime_type": "video/mp4",
+                    "codecs": "av01.0.00M.10.0.110.01.01.01.0",
+                    "width": 854,
+                    "height": 426,
+                    "frameRate": "30.000",
+                    "frame_rate": "30.000",
+                    "sar": "N/A",
+                    "startWithSap": 1,
+                    "start_with_sap": 1,
+                    "SegmentBase": {
+                        "Initialization": "0-994",
+                        "indexRange": "995-6258"
+                    },
+                    "segment_base": {
+                        "initialization": "0-994",
+                        "index_range": "995-6258"
+                    },
+                    "codecid": 13
+                },
+                {
+                    "id": 16,
+                    "baseUrl": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-100046.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&nbs=1&mid=0&deadline=1792060146&platform=pc&oi=1119789116&gen=playurlv3&os=cosovbv&og=cos&trid=4dcea79c97a5409cb0a4d66aa4b1543u&upsig=8b45d2b52b29a1c435976689b82b4c8a&uparams=e,uipk,nbs,mid,deadline,platform,oi,gen,os,og,trid&bvc=vod&nettype=0&bw=149435&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=0,2",
+                    "base_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-100046.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&nbs=1&mid=0&deadline=1792060146&platform=pc&oi=1119789116&gen=playurlv3&os=cosovbv&og=cos&trid=4dcea79c97a5409cb0a4d66aa4b1543u&upsig=8b45d2b52b29a1c435976689b82b4c8a&uparams=e,uipk,nbs,mid,deadline,platform,oi,gen,os,og,trid&bvc=vod&nettype=0&bw=149435&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=0,2",
+                    "backupUrl": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-100046.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&platform=pc&nbs=1&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&os=akam&oi=1119789116&deadline=1792060146&gen=playurlv3&og=cos&upsig=6760940678a89957804af4cac315c5bd&uparams=e,uipk,platform,nbs,trid,mid,os,oi,deadline,gen,og&hdnts=exp=1792060146~hmac=d2fbc029bccc1a6f67420395bb22914544e764eb04a5c12871c1417b095c346d&bvc=vod&nettype=0&bw=149435&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=1,2"
+                    ],
+                    "backup_url": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-100046.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&platform=pc&nbs=1&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&os=akam&oi=1119789116&deadline=1792060146&gen=playurlv3&og=cos&upsig=6760940678a89957804af4cac315c5bd&uparams=e,uipk,platform,nbs,trid,mid,os,oi,deadline,gen,og&hdnts=exp=1792060146~hmac=d2fbc029bccc1a6f67420395bb22914544e764eb04a5c12871c1417b095c346d&bvc=vod&nettype=0&bw=149435&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=1,2"
+                    ],
+                    "bandwidth": 149382,
+                    "mimeType": "video/mp4",
+                    "mime_type": "video/mp4",
+                    "codecs": "avc1.64001E",
+                    "width": 640,
+                    "height": 320,
+                    "frameRate": "30.000",
+                    "frame_rate": "30.000",
+                    "sar": "N/A",
+                    "startWithSap": 1,
+                    "start_with_sap": 1,
+                    "SegmentBase": {
+                        "Initialization": "0-934",
+                        "indexRange": "935-6198"
+                    },
+                    "segment_base": {
+                        "initialization": "0-934",
+                        "index_range": "935-6198"
+                    },
+                    "codecid": 7
+                },
+                {
+                    "id": 16,
+                    "baseUrl": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1792060146&platform=pc&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&os=cosovbv&uipk=5&nbs=1&gen=playurlv3&og=cos&upsig=4604554f91805ade0c737aa1e3590144&uparams=e,deadline,platform,oi,trid,mid,os,uipk,nbs,gen,og&bvc=vod&nettype=0&bw=124740&lrs=0&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&orderid=0,2",
+                    "base_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1792060146&platform=pc&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&os=cosovbv&uipk=5&nbs=1&gen=playurlv3&og=cos&upsig=4604554f91805ade0c737aa1e3590144&uparams=e,deadline,platform,oi,trid,mid,os,uipk,nbs,gen,og&bvc=vod&nettype=0&bw=124740&lrs=0&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&orderid=0,2",
+                    "backupUrl": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&gen=playurlv3&os=akam&mid=0&deadline=1792060146&platform=pc&nbs=1&og=cos&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&upsig=6d8e7b7ea0e1e6d46e895415edb36525&uparams=e,uipk,gen,os,mid,deadline,platform,nbs,og,oi,trid&hdnts=exp=1792060146~hmac=d9143e3db636529ae7c1a7df799686d9b1f466924e04d0684ccd3d0ad6b03b79&bvc=vod&nettype=0&bw=124740&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=1,2"
+                    ],
+                    "backup_url": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&gen=playurlv3&os=akam&mid=0&deadline=1792060146&platform=pc&nbs=1&og=cos&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&upsig=6d8e7b7ea0e1e6d46e895415edb36525&uparams=e,uipk,gen,os,mid,deadline,platform,nbs,og,oi,trid&hdnts=exp=1792060146~hmac=d9143e3db636529ae7c1a7df799686d9b1f466924e04d0684ccd3d0ad6b03b79&bvc=vod&nettype=0&bw=124740&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=1,2"
+                    ],
+                    "bandwidth": 124691,
+                    "mimeType": "video/mp4",
+                    "mime_type": "video/mp4",
+                    "codecs": "hev1.1.6.L120.90",
+                    "width": 640,
+                    "height": 320,
+                    "frameRate": "30.000",
+                    "frame_rate": "30.000",
+                    "sar": "N/A",
+                    "startWithSap": 1,
+                    "start_with_sap": 1,
+                    "SegmentBase": {
+                        "Initialization": "0-1091",
+                        "indexRange": "1092-6355"
+                    },
+                    "segment_base": {
+                        "initialization": "0-1091",
+                        "index_range": "1092-6355"
+                    },
+                    "codecid": 12
+                },
+                {
+                    "id": 16,
+                    "baseUrl": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&og=cos&uipk=5&platform=pc&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&deadline=1792060146&nbs=1&gen=playurlv3&os=cosovbv&upsig=895dfc19c8c50d80970749fe16e9bdc3&uparams=e,og,uipk,platform,oi,trid,mid,deadline,nbs,gen,os&bvc=vod&nettype=0&bw=111114&lrs=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&orderid=0,2",
+                    "base_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&og=cos&uipk=5&platform=pc&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&deadline=1792060146&nbs=1&gen=playurlv3&os=cosovbv&upsig=895dfc19c8c50d80970749fe16e9bdc3&uparams=e,og,uipk,platform,oi,trid,mid,deadline,nbs,gen,os&bvc=vod&nettype=0&bw=111114&lrs=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&orderid=0,2",
+                    "backupUrl": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&oi=1119789116&mid=0&deadline=1792060146&gen=playurlv3&os=akam&nbs=1&trid=4dcea79c97a5409cb0a4d66aa4b1543u&uipk=5&og=cos&upsig=4ed1a2f43cc2f9fee3898aa79373a3a9&uparams=e,platform,oi,mid,deadline,gen,os,nbs,trid,uipk,og&hdnts=exp=1792060146~hmac=3220481bf5171919eb4669d87520205f7cfe261e96b3d8317f76c65cfa435dfd&bvc=vod&nettype=0&bw=111114&lrs=0&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&orderid=1,2"
+                    ],
+                    "backup_url": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&oi=1119789116&mid=0&deadline=1792060146&gen=playurlv3&os=akam&nbs=1&trid=4dcea79c97a5409cb0a4d66aa4b1543u&uipk=5&og=cos&upsig=4ed1a2f43cc2f9fee3898aa79373a3a9&uparams=e,platform,oi,mid,deadline,gen,os,nbs,trid,uipk,og&hdnts=exp=1792060146~hmac=3220481bf5171919eb4669d87520205f7cfe261e96b3d8317f76c65cfa435dfd&bvc=vod&nettype=0&bw=111114&lrs=0&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&orderid=1,2"
+                    ],
+                    "bandwidth": 111068,
+                    "mimeType": "video/mp4",
+                    "mime_type": "video/mp4",
+                    "codecs": "av01.0.00M.10.0.110.01.01.01.0",
+                    "width": 640,
+                    "height": 320,
+                    "frameRate": "30.000",
+                    "frame_rate": "30.000",
+                    "sar": "N/A",
+                    "startWithSap": 1,
+                    "start_with_sap": 1,
+                    "SegmentBase": {
+                        "Initialization": "0-994",
+                        "indexRange": "995-6258"
+                    },
+                    "segment_base": {
+                        "initialization": "0-994",
+                        "index_range": "995-6258"
+                    },
+                    "codecid": 13
+                }
+            ],
+            "audio": [
+                {
+                    "id": 30216,
+                    "baseUrl": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&oi=1119789116&mid=0&os=cosovbv&og=hw&uipk=5&trid=4dcea79c97a5409cb0a4d66aa4b1543u&deadline=1792060146&gen=playurlv3&platform=pc&upsig=5ddab3e5b45e54e8244c412c80f36c83&uparams=e,nbs,oi,mid,os,og,uipk,trid,deadline,gen,platform&bvc=vod&nettype=0&bw=75347&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=0,2",
+                    "base_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&oi=1119789116&mid=0&os=cosovbv&og=hw&uipk=5&trid=4dcea79c97a5409cb0a4d66aa4b1543u&deadline=1792060146&gen=playurlv3&platform=pc&upsig=5ddab3e5b45e54e8244c412c80f36c83&uparams=e,nbs,oi,mid,os,og,uipk,trid,deadline,gen,platform&bvc=vod&nettype=0&bw=75347&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=0,2",
+                    "backupUrl": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&nbs=1&og=hw&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&platform=pc&gen=playurlv3&os=akam&deadline=1792060146&upsig=089a225d8833e5f23dbb1913c2d96e91&uparams=e,uipk,nbs,og,oi,trid,mid,platform,gen,os,deadline&hdnts=exp=1792060146~hmac=20ddb49d48a6d8edb78623208ada88998b1881c68ea2f884fcd7a4488f6495d8&bvc=vod&nettype=0&bw=75347&lrs=0&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&orderid=1,2"
+                    ],
+                    "backup_url": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&nbs=1&og=hw&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&mid=0&platform=pc&gen=playurlv3&os=akam&deadline=1792060146&upsig=089a225d8833e5f23dbb1913c2d96e91&uparams=e,uipk,nbs,og,oi,trid,mid,platform,gen,os,deadline&hdnts=exp=1792060146~hmac=20ddb49d48a6d8edb78623208ada88998b1881c68ea2f884fcd7a4488f6495d8&bvc=vod&nettype=0&bw=75347&lrs=0&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&orderid=1,2"
+                    ],
+                    "bandwidth": 75307,
+                    "mimeType": "audio/mp4",
+                    "mime_type": "audio/mp4",
+                    "codecs": "mp4a.40.2",
+                    "width": 0,
+                    "height": 0,
+                    "frameRate": "",
+                    "frame_rate": "",
+                    "sar": "",
+                    "startWithSap": 0,
+                    "start_with_sap": 0,
+                    "SegmentBase": {
+                        "Initialization": "0-825",
+                        "indexRange": "826-6089"
+                    },
+                    "segment_base": {
+                        "initialization": "0-825",
+                        "index_range": "826-6089"
+                    },
+                    "codecid": 0
+                },
+                {
+                    "id": 30280,
+                    "baseUrl": "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=1119789116&deadline=1792060146&uipk=5&platform=pc&trid=4dcea79c97a5409cb0a4d66aa4b1543u&gen=playurlv3&os=akam&og=hw&mid=0&nbs=1&upsig=30cc0063207f6d06cfb982d35e7e3a79&uparams=e,oi,deadline,uipk,platform,trid,gen,os,og,mid,nbs&hdnts=exp=1792060146~hmac=5fb472b1866271093339a7dfa8c6c531ef73c3903d88827351b79c70287f2d6a&bvc=vod&nettype=0&bw=83512&lrs=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&orderid=0,2",
+                    "base_url": "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=1119789116&deadline=1792060146&uipk=5&platform=pc&trid=4dcea79c97a5409cb0a4d66aa4b1543u&gen=playurlv3&os=akam&og=hw&mid=0&nbs=1&upsig=30cc0063207f6d06cfb982d35e7e3a79&uparams=e,oi,deadline,uipk,platform,trid,gen,os,og,mid,nbs&hdnts=exp=1792060146~hmac=5fb472b1866271093339a7dfa8c6c531ef73c3903d88827351b79c70287f2d6a&bvc=vod&nettype=0&bw=83512&lrs=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&orderid=0,2",
+                    "backupUrl": [
+                        "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&og=hw&mid=0&deadline=1792060146&uipk=5&platform=pc&os=cosovbv&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&nbs=1&gen=playurlv3&upsig=1c9135684dcb1baf6a03d80750bfe12c&uparams=e,og,mid,deadline,uipk,platform,os,oi,trid,nbs,gen&bvc=vod&nettype=0&bw=83512&lrs=0&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&orderid=1,2"
+                    ],
+                    "backup_url": [
+                        "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&og=hw&mid=0&deadline=1792060146&uipk=5&platform=pc&os=cosovbv&oi=1119789116&trid=4dcea79c97a5409cb0a4d66aa4b1543u&nbs=1&gen=playurlv3&upsig=1c9135684dcb1baf6a03d80750bfe12c&uparams=e,og,mid,deadline,uipk,platform,os,oi,trid,nbs,gen&bvc=vod&nettype=0&bw=83512&lrs=0&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&orderid=1,2"
+                    ],
+                    "bandwidth": 83470,
+                    "mimeType": "audio/mp4",
+                    "mime_type": "audio/mp4",
+                    "codecs": "mp4a.40.2",
+                    "width": 0,
+                    "height": 0,
+                    "frameRate": "",
+                    "frame_rate": "",
+                    "sar": "",
+                    "startWithSap": 0,
+                    "start_with_sap": 0,
+                    "SegmentBase": {
+                        "Initialization": "0-817",
+                        "indexRange": "818-6081"
+                    },
+                    "segment_base": {
+                        "initialization": "0-817",
+                        "index_range": "818-6081"
+                    },
+                    "codecid": 0
+                },
+                {
+                    "id": 30232,
+                    "baseUrl": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&os=cosovbv&nbs=1&oi=1119789116&gen=playurlv3&og=ali&deadline=1792060146&uipk=5&platform=pc&trid=4dcea79c97a5409cb0a4d66aa4b1543u&upsig=9b2c8721d470530eff4177aa91494599&uparams=e,mid,os,nbs,oi,gen,og,deadline,uipk,platform,trid&bvc=vod&nettype=0&bw=83512&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=0,2",
+                    "base_url": "https://upos-sz-mirrorcosov.bilivideo.com/upgcxcode/81/89/30966218981/30966218981-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&os=cosovbv&nbs=1&oi=1119789116&gen=playurlv3&og=ali&deadline=1792060146&uipk=5&platform=pc&trid=4dcea79c97a5409cb0a4d66aa4b1543u&upsig=9b2c8721d470530eff4177aa91494599&uparams=e,mid,os,nbs,oi,gen,og,deadline,uipk,platform,trid&bvc=vod&nettype=0&bw=83512&lrs=0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&orderid=0,2",
+                    "backupUrl": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&og=ali&oi=1119789116&mid=0&deadline=1792060146&uipk=5&gen=playurlv3&os=akam&trid=4dcea79c97a5409cb0a4d66aa4b1543u&platform=pc&upsig=58d50fa95395987d0962f19fad22924d&uparams=e,nbs,og,oi,mid,deadline,uipk,gen,os,trid,platform&hdnts=exp=1792060146~hmac=aa6825b042325d858f9097b875a6eb9e9374cfbf7090462ecd46f8eef13f0b58&bvc=vod&nettype=0&bw=83512&lrs=0&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&orderid=1,2"
+                    ],
+                    "backup_url": [
+                        "https://upos-hz-mirrorakam.akamaized.net/upgcxcode/81/89/30966218981/30966218981-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&og=ali&oi=1119789116&mid=0&deadline=1792060146&uipk=5&gen=playurlv3&os=akam&trid=4dcea79c97a5409cb0a4d66aa4b1543u&platform=pc&upsig=58d50fa95395987d0962f19fad22924d&uparams=e,nbs,og,oi,mid,deadline,uipk,gen,os,trid,platform&hdnts=exp=1792060146~hmac=aa6825b042325d858f9097b875a6eb9e9374cfbf7090462ecd46f8eef13f0b58&bvc=vod&nettype=0&bw=83512&lrs=0&agrr=1&buvid=5590B2DB-EDE8-26FC-B299-A95EC45F4B2646398infoc&build=0&dl=0&f=u_0_0&qn_dyeid=cb47f3e0ace6edb800a85c326ad08ed2&orderid=1,2"
+                    ],
+                    "bandwidth": 83470,
+                    "mimeType": "audio/mp4",
+                    "mime_type": "audio/mp4",
+                    "codecs": "mp4a.40.2",
+                    "width": 0,
+                    "height": 0,
+                    "frameRate": "",
+                    "frame_rate": "",
+                    "sar": "",
+                    "startWithSap": 0,
+                    "start_with_sap": 0,
+                    "SegmentBase": {
+                        "Initialization": "0-817",
+                        "indexRange": "818-6081"
+                    },
+                    "segment_base": {
+                        "initialization": "0-817",
+                        "index_range": "818-6081"
+                    },
+                    "codecid": 0
+                }
+            ],
+            "dolby": {
+                "type": 0,
+                "audio": null
+            },
+            "flac": null
+        },
+        "support_formats": [
+            {
+                "quality": 120,
+                "format": "hdflv2",
+                "new_description": "4K 超高清",
+                "display_desc": "4K",
+                "superscript": "",
+                "codecs": [
+                    "av01.0.00M.10.0.110.01.01.01.0",
+                    "avc1.640033",
+                    "hev1.1.6.L153.90"
+                ],
+                "can_watch_qn_reason": 0,
+                "limit_watch_reason": 0,
+                "report": {}
+            },
+            {
+                "quality": 112,
+                "format": "hdflv2",
+                "new_description": "1080P 高码率",
+                "display_desc": "1080P",
+                "superscript": "高码率",
+                "codecs": [
+                    "av01.0.00M.10.0.110.01.01.01.0",
+                    "avc1.640032",
+                    "hev1.1.6.L150.90"
+                ],
+                "can_watch_qn_reason": 0,
+                "limit_watch_reason": 0,
+                "report": {}
+            },
+            {
+                "quality": 80,
+                "format": "flv",
+                "new_description": "1080P 高清",
+                "display_desc": "1080P",
+                "superscript": "",
+                "codecs": [
+                    "av01.0.00M.10.0.110.01.01.01.0",
+                    "avc1.640032",
+                    "hev1.1.6.L150.90"
+                ],
+                "can_watch_qn_reason": 0,
+                "limit_watch_reason": 0,
+                "report": {}
+            },
+            {
+                "quality": 64,
+                "format": "flv720",
+                "new_description": "720P 准高清",
+                "display_desc": "720P",
+                "superscript": "",
+                "codecs": [
+                    "av01.0.00M.10.0.110.01.01.01.0",
+                    "avc1.640028",
+                    "hev1.1.6.L120.90"
+                ],
+                "can_watch_qn_reason": 0,
+                "limit_watch_reason": 0,
+                "report": {}
+            },
+            {
+                "quality": 32,
+                "format": "flv480",
+                "new_description": "480P 标清",
+                "display_desc": "480P",
+                "superscript": "",
+                "codecs": [
+                    "av01.0.00M.10.0.110.01.01.01.0",
+                    "avc1.64001F",
+                    "hev1.1.6.L120.90"
+                ],
+                "can_watch_qn_reason": 0,
+                "limit_watch_reason": 0,
+                "report": {}
+            },
+            {
+                "quality": 16,
+                "format": "mp4",
+                "new_description": "360P 流畅",
+                "display_desc": "360P",
+                "superscript": "",
+                "codecs": [
+                    "av01.0.00M.10.0.110.01.01.01.0",
+                    "avc1.64001E",
+                    "hev1.1.6.L120.90"
+                ],
+                "can_watch_qn_reason": 0,
+                "limit_watch_reason": 0,
+                "report": {}
+            }
+        ],
+        "high_format": null,
+        "volume": {
+            "measured_i": -23.6,
+            "measured_lra": 8.1,
+            "measured_tp": 0.1,
+            "measured_threshold": -34.1,
+            "target_offset": 0.9,
+            "target_i": -14,
+            "target_tp": -1,
+            "multi_scene_args": {
+                "high_dynamic_target_i": "-24",
+                "normal_target_i": "-14",
+                "undersized_target_i": "-28"
+            }
+        },
+        "last_play_time": 0,
+        "last_play_cid": 0,
+        "view_info": null,
+        "play_conf": {
+            "is_new_description": false
+        },
+        "cur_language": "",
+        "cur_production_type": 0,
+        "auto_qn_resp": {
+            "dyeid": "cb47f3e0ace6edb800a85c326ad08ed2"
+        }
+    }
+}
