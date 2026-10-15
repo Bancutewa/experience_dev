@@ -2,8 +2,8 @@ https://api.tikhub.io/api/v1/bilibili/web/fetch_video_play_info
 
 query params
 url:https://www.bilibili.com/video/BV1AkWA6yEQW
+```json
 
-response
 {
     "code": 200,
     "request_id": "f54bcbf0-22ff-4154-9607-2d5e458524bb",
@@ -466,3 +466,22 @@ response
         }
     }
 }
+```
+
+Mình đã stash xong phần Bilibili, tên là wip-bilibili-tikhub-single: fetch_video_play_info + migration 0009. Hiện nó đang ở stash@{0}, nhánh feat/aplly-tikhub-for-remove-cookies.
+
+Stash gồm 9 file:
+- File mới: tikhub_platforms/bilibili.py và migrations/versions/0009_seed_bilibili_analyze_pricing.py.
+- File sửa: tikhub_platforms/__init__.py, tikhub_platforms/base.py, services/download/analyze.py.
+- Test: pricing_seed.py, test_billing_pricing.py, test_download_analyze_billing.py, test_tikhub_platforms.py.
+
+Ba file bạn đang sửa dở (cache.py, whisper_presets.py, artifact_cleanup.py) mình không đụng tới, vẫn nằm nguyên trong working tree.
+
+Khi làm tiếp, chạy git stash list để tìm wip-bilibili-tikhub-single, rồi git stash pop stash@{N}. Số N có thể đổi nếu sau này bạn stash thêm.
+
+Mình cũng ghi vào memory tên stash và các việc còn dở để lần sau nhớ:
+- Chỉ được 480p, vì TikHub không gửi try_look=1 như yt-dlp cũ.
+- Chưa có tiêu đề và thumbnail.
+- Định thử web/fetch_one_video(bv_id) để lấy hai thứ này.
+
+claude --resume b15ca2c6-06b0-4361-8bc2-8a0c4cce48c7
