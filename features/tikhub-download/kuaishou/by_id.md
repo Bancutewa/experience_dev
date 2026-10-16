@@ -10,8 +10,6 @@ query params:
 
 và response sẽ trả về như
 ```json
-
-{
  {
     "code": 200,
     "request_id": "58e6ecb2-8d56-41c6-8f37-dcf4b121651e",

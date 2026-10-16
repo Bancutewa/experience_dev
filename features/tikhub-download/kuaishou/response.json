@@ -1,0 +1,866 @@
+{
+    "code": 200,
+    "request_id": "d7cd1475-3aa6-4451-ad7b-e128a5117806",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-15 20:56:20",
+    "time_stamp": 1792122980,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/Kuaishou-App-API/fetch_one_video_by_share_text_api_v1_kuaishou_app_fetch_one_video_by_url_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": "https://cache.tikhub.io/api/v1/cache/public/d7cd1475-3aa6-4451-ad7b-e128a5117806?sign=497bd100cc0068053c27a0b8f57cd160fc561b53225b9c5693d879b34b1524d7",
+    "router": "/api/v1/kuaishou/app/fetch_one_video_by_url",
+    "params": {
+        "share_text": "https://www.kuaishou.com/short-video/3xynehny2dawtf4?authorId=3xw53meexdwpqai&streamSource=find&area=homexxbrilliant"
+    },
+    "data": {
+        "result": 1,
+        "photos": [
+            {
+                "longVideo": true,
+                "supportType": 0,
+                "coronaVipInfo": {
+                    "vipPhoto": false,
+                    "inspireAdInfo": {
+                        "posId": 20578,
+                        "pageId": 100011251,
+                        "subPageId": 100024209
+                    },
+                    "enableFilmAd": false,
+                    "filmAdInfo": {
+                        "posId": 9777,
+                        "pageId": 100014436,
+                        "subPageId": 100017199
+                    }
+                },
+                "enableCoronaViewLater": true,
+                "canShowQuickCommentGuide": true,
+                "showSpecialFollowIcon": 2,
+                "danmakuInfo": {
+                    "hasDanmaku": true,
+                    "defaultDanmaku": "发个弹幕见证此刻",
+                    "danmakuShowDirection": 2,
+                    "photoDanmakuGuide": false,
+                    "paster": false
+                },
+                "inputPromptGuide": "广告太多了",
+                "enableFullScreenPlay": false,
+                "recreationSetting": 1,
+                "showGrDetailPage": false,
+                "sourcePhotoPage": "sp",
+                "commentTopBarPriority": [
+                    {
+                        "bizType": "PLC",
+                        "subBizType": "51"
+                    },
+                    {
+                        "bizType": "SEARCH",
+                        "subBizType": "GUESS_SEARCH"
+                    },
+                    {
+                        "bizType": "PLC",
+                        "subBizType": "62"
+                    },
+                    {
+                        "bizType": "PLC",
+                        "subBizType": "44"
+                    },
+                    {
+                        "bizType": "PLC",
+                        "subBizType": "1"
+                    },
+                    {
+                        "bizType": "PLC",
+                        "subBizType": "3"
+                    },
+                    {
+                        "bizType": "PLC",
+                        "subBizType": "64"
+                    },
+                    {
+                        "bizType": "PLC",
+                        "subBizType": "2"
+                    },
+                    {
+                        "bizType": "PLC",
+                        "subBizType": "25"
+                    },
+                    {
+                        "bizType": "FANSTOP",
+                        "subBizType": "PROMOTION"
+                    },
+                    {
+                        "bizType": "PLC",
+                        "subBizType": "52"
+                    },
+                    {
+                        "bizType": "PLC",
+                        "subBizType": "63"
+                    }
+                ],
+                "musicStrategy": {
+                    "isMusicMuted": false
+                },
+                "user_settings": {
+                    "tabConfig": [],
+                    "display_photo_like_list": false,
+                    "display_photo_collect_list": false
+                },
+                "commentGuessSearch": {
+                    "searchWord": "云南滇西阿鹏",
+                    "iconUrl": "https://ali2.a.kwimgs.com/udata/pkg/se-cdn/search_blue3x.png",
+                    "displayPrefix": "相关搜索：",
+                    "searchWordMD5": "e64e7248047e661ba101c9c56935343e",
+                    "sessionId": "MzIwXzBfMTc5MjEyMjk4MDM4OF9fNDA",
+                    "searchWordUrl": "kwai://search?keyword=云南滇西阿鹏&sessionId=MzIwXzBfMTc5MjEyMjk4MDM4OF9fNDA&source=search_entrance_comment_trending&extParams={\"refer_photo_id\":\"206827300864\",\"adQuerySource\":\"\",\"biz_source\":\"cmt_gys\",\"statistic_flag\":\"0\",\"recall_source\":\"p2q_semantic_recall_v8\"}&alwaysUploadExtParams=true",
+                    "extParams": "{\"all_source\":\"p2q_semantic_recall_v8\",\"entrySource\":\"search_entrance_comment_trending\",\"rel_score\":\"0.074532\",\"stg_recall_source\":\"p2q_semantic_recall_v8\"}\n"
+                },
+                "videoColdStartType": 0,
+                "savePlayProgressStrategy": 1,
+                "musicDisk": {
+                    "expand": false
+                },
+                "enableCoronaDetailPage": false,
+                "feedSwitches": {
+                    "disableCommentLikeAnimation": false,
+                    "disable61ActivityAnimation": true,
+                    "enablePlayerPanel": true,
+                    "enablePictureCommentForPhoto": true
+                },
+                "editInfo": {},
+                "photoReward": {
+                    "favorGuideStrategy": 0,
+                    "canFreeFavorAuthor": false,
+                    "descNotClickText": "6 赞赏",
+                    "rewardCount": 6
+                },
+                "captionToComment": "",
+                "subscribeNotification": false,
+                "sharePassingParam": "{\"trendingType\":\"UNKNOWN\",\"mainTitle\":\"\",\"subTitle\":\"\",\"likeCount\":2190,\"commentCount\":0,\"shareCount\":0,\"collectCount\":0,\"authorId\":2545372333}",
+                "showProgressEnterDetail": true,
+                "ptp": "",
+                "collect_count": 73,
+                "hasVote": false,
+                "commentInfo": {
+                    "permissions": 191,
+                    "enableAIPresetGuide": false,
+                    "commentCountSpecialEffect": true,
+                    "commentEducationGuide": {
+                        "guideType": 0,
+                        "triggerCharCount": 0
+                    },
+                    "commentIconType": 0
+                },
+                "disableCommentDislike": false,
+                "type": 1,
+                "duration": 135299,
+                "plcFeatureEntryAbFlag": 3,
+                "noNeedToRequestPLCApi": true,
+                "plcResponseTime": 1792122980379,
+                "plcHighPriorityThanBottomEntry": false,
+                "plcFeatureEntry": {
+                    "bizType": 17,
+                    "styleInfo": {
+                        "weakStyle": {
+                            "category": "快影",
+                            "categoryMaxLength": 2,
+                            "title": "同款智能配音，小白也能上手",
+                            "iconUrl": "https://ali2.a.yximgs.com/udata/pkg/plc/kmovie_new2.png",
+                            "iconCdnUrlList": [
+                                {
+                                    "cdn": "p66-plat.wsbkwai.com",
+                                    "url": "http://p66-plat.wsbkwai.com/udata/pkg/plc/kmovie_new2.png?x-kcdn-pid=359"
+                                },
+                                {
+                                    "cdn": "p5-plat.wskwai.com",
+                                    "url": "http://p5-plat.wskwai.com/udata/pkg/plc/kmovie_new2.png?x-kcdn-pid=359"
+                                }
+                            ],
+                            "actionInfo": {
+                                "actionType": 3,
+                                "actionLabel": "",
+                                "actionIconUrl": "",
+                                "actionEndIconUrl": "",
+                                "actionUrl": "kwai://codcontainer?containerParams=%7B%22keepPlayerPause%22%3Atrue%2C%22bizType%22%3A17%2C%22type%22%3A2%2C%22url%22%3A%22kwai%3A%2F%2Fkrn%3FbundleId%3DKyGround%26componentName%3Dky-ground%26version%3D2%26pageType%3Dfeature%26pageStyle%3Dsingle%26from%3Dplc%26uid%3D0%26type%3D7%26contentType%3D7%26contentId%3DttsSpeaker%26sessionId%3D2006385184191112914_206827300864_ANDROID_187755633959c7e6%26photoId%3D206827300864%26kyTaskId%3D%26contextType%3D2%26strategyId%3D6%26autoClose%3Dtrue%26jumpUrl%3Dkwaiying%253A%252F%252Fpick%253FextraInfo%253D%25257B%252522materialType%252522%25253A%252522audio_tts%252522%25257D%2526launch_app_source%253D%25257B%252522photo_id%252522%25253A%252522206827300864%252522%25252C%252522content_type%252522%25253A%2525227%252522%25252C%252522launch_from%252522%25253A%252522kuaishou_plc_001%252522%25252C%252522content_id%252522%25253A%252522ttsSpeaker%252522%25257D%2526from%253Dplc%2526plc_photo_id%253D206827300864%2526photo_id%253D206827300864%2526tag%253DFEATURE%2526page_from%253Dsp%2526task_from%253Dplc%2526gid%253D%2526product%253DKS%2526ks_product%253Dks%2526typeDetail%253DttsSpeaker%2526ks_uid%253D0%2526ksDid%253DANDROID_187755633959c7e6%26minBundleVersion%3D713%26source%3DMAIN%26autoJump%3Dtrue%26photoPage%3Dsp%26buttonTagAbValue%3Dfalse%26themeStyle%3D1%26codcontainer%3D1%22%2C%22containerStyle%22%3A%7B%22dragStyle%22%3A1%7D%7D",
+                                "actionSubUrl": "",
+                                "downloadInfos": {},
+                                "secondaryConversionSeconds": 0,
+                                "secondaryActionLabel": "",
+                                "secondaryBackgroundColor": ""
+                            },
+                            "weakStyleType": 4,
+                            "weakStyleSubType": 0,
+                            "tagPackage": {
+                                "name": "快影",
+                                "identity": "kmovie",
+                                "type": 0,
+                                "secondaryType": "plc",
+                                "params": "{\"kyPlcType\":7,\"actionUrl\":\"kwai://codcontainer?containerParams=%7B%22keepPlayerPause%22%3Atrue%2C%22bizType%22%3A17%2C%22type%22%3A2%2C%22url%22%3A%22kwai%3A%2F%2Fkrn%3FbundleId%3DKyGround%26componentName%3Dky-ground%26version%3D2%26pageType%3Dfeature%26pageStyle%3Dsingle%26from%3Dplc%26uid%3D0%26type%3D7%26contentType%3D7%26contentId%3DttsSpeaker%26sessionId%3D2006385184191112914_206827300864_ANDROID_187755633959c7e6%26photoId%3D206827300864%26kyTaskId%3D%26contextType%3D2%26strategyId%3D6%26autoClose%3Dtrue%26jumpUrl%3Dkwaiying%253A%252F%252Fpick%253FextraInfo%253D%25257B%252522materialType%252522%25253A%252522audio_tts%252522%25257D%2526launch_app_source%253D%25257B%252522photo_id%252522%25253A%252522206827300864%252522%25252C%252522content_type%252522%25253A%2525227%252522%25252C%252522launch_from%252522%25253A%252522kuaishou_plc_001%252522%25252C%252522content_id%252522%25253A%252522ttsSpeaker%252522%25257D%2526from%253Dplc%2526plc_photo_id%253D206827300864%2526photo_id%253D206827300864%2526tag%253DFEATURE%2526page_from%253Dsp%2526task_from%253Dplc%2526gid%253D%2526product%253DKS%2526ks_product%253Dks%2526typeDetail%253DttsSpeaker%2526ks_uid%253D0%2526ksDid%253DANDROID_187755633959c7e6%26minBundleVersion%3D713%26source%3DMAIN%26autoJump%3Dtrue%26photoPage%3Dsp%26buttonTagAbValue%3Dfalse%26themeStyle%3D1%26codcontainer%3D1%22%2C%22containerStyle%22%3A%7B%22dragStyle%22%3A1%7D%7D\",\"typeDetail\":\"ttsSpeaker\"}"
+                            },
+                            "enableForceClose": false,
+                            "hideAdTag": false,
+                            "tagMaxLength": 0,
+                            "titleClipMode": 0,
+                            "enableClose": false,
+                            "enableRowLoop": false,
+                            "firstRowLoopIntervalMillis": 0,
+                            "otherRowLoopIntervalMillis": 0,
+                            "isRoundCornerIcon": true
+                        },
+                        "appLink": "",
+                        "showAdLabelInDetail": false,
+                        "showAdLabelInFeed": false,
+                        "packageName": "",
+                        "appName": "",
+                        "appIconUrl": "",
+                        "showWeakMillis": 0,
+                        "showWeakVideoMillis": 0,
+                        "weakToDisappearVideoMillis": 0,
+                        "showWeakVideoCountdownMillis": 0,
+                        "showWeakVideoPercent": 0.0,
+                        "weakToStrongVideoMillis": 0,
+                        "weakToStrongVideoCountdownMillis": 0,
+                        "weakToStrongVideoPercent": 0.0,
+                        "weakToStrongMillis": 0,
+                        "strongToDisappearVideoMillis": 0,
+                        "strongToDisappearVideoCountdownMillis": 0,
+                        "strongToDisappearVideoPercent": 0.0,
+                        "strongToDisappearMillis": 0,
+                        "hidePlcAfterStrongDisappear": false,
+                        "doWeakTransitionMillis": 0,
+                        "doWeakTransitionVideoMillis": 0,
+                        "refreshStyleBeforeWeakToStrongTransferMillis": 0,
+                        "subscriptDescription": "",
+                        "displayType": 0,
+                        "marketUri": "",
+                        "disableShieldStrong": false,
+                        "showWeakWhenStrongDisappear": false
+                    },
+                    "bizData": {},
+                    "eventTrackData": {
+                        "adEventTrackData": {
+                            "adTracks": [],
+                            "sourceType": 0,
+                            "adType": 0,
+                            "extData": "",
+                            "creativeId": 0,
+                            "coverId": 0,
+                            "chargeInfo": "",
+                            "merchantTitle": "",
+                            "merchantDescription": "",
+                            "clickInfo": "",
+                            "merchantCaption": "",
+                            "captionHints": [],
+                            "captionUrls": [],
+                            "captionUrlTitle": "",
+                            "poiId": 0,
+                            "businessCouponId": 0,
+                            "llsid": 0,
+                            "pageId": 0,
+                            "subPageId": 0,
+                            "gridPos": 0,
+                            "gridUnitId": "",
+                            "templateType": 0,
+                            "adPos": 0,
+                            "adOperationType": 0,
+                            "reportTrackInfoTime": 0,
+                            "advertiserUserId": 0,
+                            "adTrackInfos": [],
+                            "orderId": 0,
+                            "adPhotoId": 0,
+                            "missionId": 0,
+                            "taskId": 0,
+                            "liveReservationId": "",
+                            "liveReservationAuthorId": 0,
+                            "liveStreamId": "",
+                            "liveStatus": 0,
+                            "liveReservationStatus": 0,
+                            "orderSource": "",
+                            "trafficSource": "",
+                            "plcExtData": "",
+                            "itemId": 0
+                        },
+                        "photoPage": "",
+                        "kuaishouOrderId": ""
+                    },
+                    "forceShowOldStyle": false,
+                    "showPageType": 1,
+                    "photoPage": "sp",
+                    "categoryType": 33,
+                    "plcExtra": "{\"businessTypeDetail\":\"\"}"
+                },
+                "verified": false,
+                "kwaiId": "DXAP8686826",
+                "following": 0,
+                "headurls": [
+                    {
+                        "cdn": "p22.a.yximgs.com",
+                        "url": "http://p22.a.yximgs.com/uhead/AB/2024/08/16/22/BMjAyNDA4MTYyMjIxMDFfMjU0NTM3MjMzM18xX2hkNjI0XzQ4OQ==_s.jpg"
+                    },
+                    {
+                        "cdn": "p4.a.yximgs.com",
+                        "url": "http://p4.a.yximgs.com/uhead/AB/2024/08/16/22/BMjAyNDA4MTYyMjIxMDFfMjU0NTM3MjMzM18xX2hkNjI0XzQ4OQ==_s.jpg"
+                    }
+                ],
+                "user_sex": "M",
+                "user_name": "滇西阿鹏",
+                "us_l": true,
+                "location": {},
+                "timestamp": 1787657613019,
+                "time": "2026-08-25 19:33:33",
+                "originalPhotoId": "3xynehny2dawtf4",
+                "like_count": 2190,
+                "caption": "",
+                "forward_count": 0,
+                "view_count": 136516,
+                "share_count": 70,
+                "photo_status": 0,
+                "photo_id": 5216575951736875584,
+                "shareGuide": {
+                    "photoShareGuide": false,
+                    "minPlayDurationInSeconds": 15,
+                    "textDisplayDurationInSeconds": 4,
+                    "playTimes": 2
+                },
+                "us_d": 0,
+                "share_info": "userId=3xw53meexdwpqai&photoId=3xynehny2dawtf4",
+                "forward_stats_params": {
+                    "et": "1_i/0_sp0"
+                },
+                "enableShareToStory": true,
+                "liked": 0,
+                "streamManifest": {
+                    "version": "2.0.0",
+                    "businessType": 2,
+                    "mediaType": 2,
+                    "videoId": "1d610e2aa21f16d6",
+                    "hideAuto": false,
+                    "manualDefaultSelect": false,
+                    "stereoType": 0,
+                    "adaptationSet": [
+                        {
+                            "id": 1,
+                            "duration": 135366,
+                            "representation": [
+                                {
+                                    "id": 1,
+                                    "url": "http://v1.kwaicdn.com/ksc2/SXxCg9WzXm9wChcfkUhLJ4C68eHvtUBH31v11ZR4jEmrXMfhodi1TI2ybz9kI4bmrgNZOs6l4F_UWMu95SLlSSFzUf0d5REUJ-HXrpjKbb6MApAkysH37ymdEyrM4m7D.mp4?pkey=AAUSGEk9mL0xd7sSDGtRRe5Qb7_xx2nZQTWpbGLxt25nSxmkxvkz2HGAlHgLq3y_SQQbPt9nvNmZL-Zbvvhr0-2PVhXt-xcs78jow3_i8crRuriQN0T9zAjmKZt1rRVkjUg&tag=1-1792122980-sp-0-ckyqg3cbgt-0a50faec632fb9f8&clientCacheKey=3xynehny2dawtf4_4b725777&di=6b7a4676&bp=10321&kwai-not-alloc=35&tt=v8SlUtV4&ss=vpm",
+                                    "backupUrl": [
+                                        "http://v22.kwaicdn.com/ksc1/fJ_U0BZWc8sAQfQNk3yWlhSeFtvxPexuK8_plVXeX46qry_GDR1Sshii9g2_rE_tquH5UaB_D7fegJm3yatbtIFPn4LOyze-nL-nmnV51EP_bsJADkpLGuv3fPy01NHY.mp4?pkey=AAUSB_qVj7MfoNvSHc8klFx0bFAZkCRipWOx3mks4fKlsbWRZ0gIDIj52oQpNnDMCA40pODr7KKoabp92qWU3np8yaG1FLfFORGgN-ysRwRffGAWFU_3xkMXlMpsy0Lm-Ws&tag=1-1792122980-sp-1-b8k7r1byjw-0cf0483cb6e2890c&clientCacheKey=3xynehny2dawtf4_4b725777&di=6b7a4676&bp=10321&kwai-not-alloc=35&tt=v8SlUtV4&ss=vpm"
+                                    ],
+                                    "maxBitrate": 5700,
+                                    "avgBitrate": 1314,
+                                    "videoCodec": "v8-cape5-v1",
+                                    "width": 1080,
+                                    "height": 1920,
+                                    "frameRate": 30.0591,
+                                    "quality": 2.05,
+                                    "kvqScore": {
+                                        "FR": -1.0,
+                                        "NR": 4.6752,
+                                        "FRPost": -1.0,
+                                        "NRPost": 4.7792,
+                                        "kvqVersion": "v7",
+                                        "srModelVersion": "3.0_1080p_0",
+                                        "nnvcScore": -1.0,
+                                        "sharpness": 0.23330000042915344,
+                                        "blur": 0.156700000166893
+                                    },
+                                    "qualityType": "1080p",
+                                    "qualityLabel": "1080p",
+                                    "featureP2sp": false,
+                                    "p2spCode": "{\"fRsn\":0,\"fixOpt\":-1,\"schTask\":\"\",\"schCode\":-1,\"schRes\":\"\",\"pushTask\":\"v=0&p=0&s=0&d=0\",\"pushCode\":-1}",
+                                    "hidden": false,
+                                    "disableAdaptive": false,
+                                    "defaultSelect": false,
+                                    "comment": "videoId=1d610e2aa21f16d6/ttExplain=HEVC_VenusV8_1080P_高码率_2026-5 降锐档位/tt=v8SlUtV4",
+                                    "hdrType": 0,
+                                    "fileSize": 22248285,
+                                    "bitratePattern": [
+                                        1438,
+                                        692,
+                                        4101,
+                                        110,
+                                        598
+                                    ],
+                                    "adaptiveType": 0,
+                                    "minorInfo": "-b1f1",
+                                    "agc": true,
+                                    "mute": false,
+                                    "oriLoudness": -16.206,
+                                    "makeupGain": 2.043,
+                                    "realLoudness": -16.217,
+                                    "realNormalizeGain": 1.778,
+                                    "normalizeGain": 1.778,
+                                    "volumeInfo": {
+                                        "loudness": -15.3,
+                                        "th": -25.4,
+                                        "lra": 9.2,
+                                        "lraTh": -35.4,
+                                        "lraLow": -20.5,
+                                        "lraHigh": -11.3,
+                                        "tp": 2.1,
+                                        "chCorr": 0.1713
+                                    },
+                                    "colorInfo": {
+                                        "yMean": 81.7681,
+                                        "yMeanMax": 122.2046,
+                                        "yMeanMin": 42.0284,
+                                        "bright": 3.6913,
+                                        "contrast": 3.4916,
+                                        "saturation": 2.9154
+                                    }
+                                },
+                                {
+                                    "id": 2,
+                                    "url": "http://v1.kwaicdn.com/ksc2/SXxCg9WzXm9wChcfkUhLJ4C68eHvtUBH31v11ZR4jEmrXMfhodi1TI2ybz9kI4bmrgNZOs6l4F_UWMu95SLlSSFzUf0d5REUJ-HXrpjKbb6MApAkysH37ymdEyrM4m7D.mp4?pkey=AAXTntzwwlzbBj3K_GiK-WcHVFIR3P2vndgDrszVY7INYo-ZB9A84KiWxF6Y-BcF3JpmZpX81aZbL4fWV6UZCGMFFGi5s9tSqZ6id58O7mXra1l-wJvlzq_ay-sW43A-jG8&tag=1-1792122980-sp-0-ei6gorstfe-9eb10b7713a76773&clientCacheKey=3xynehny2dawtf4_4b725777&di=6b7a4676&bp=10321&kwai-not-alloc=35&tt=v8SlUtV4&ss=vpm",
+                                    "backupUrl": [
+                                        "http://v22.kwaicdn.com/ksc1/fJ_U0BZWc8sAQfQNk3yWlhSeFtvxPexuK8_plVXeX46qry_GDR1Sshii9g2_rE_tquH5UaB_D7fegJm3yatbtIFPn4LOyze-nL-nmnV51EP_bsJADkpLGuv3fPy01NHY.mp4?pkey=AAUt2kYrzOoJjznxbqbJONKJKzNpxYBYulfZog0loDpt1P5PXKMqlscc16LEcOXSSV1zm1wVKptyqjfg-OWIKsFz9MrR0M7OHq9NxrFRZL0EETX3FZtt0yeYzc-pr9WWvXA&tag=1-1792122980-sp-1-k6ixbcegfc-0dcbaf7fdb35945c&clientCacheKey=3xynehny2dawtf4_4b725777&di=6b7a4676&bp=10321&kwai-not-alloc=35&tt=v8SlUtV4&ss=vpm"
+                                    ],
+                                    "maxBitrate": 5700,
+                                    "avgBitrate": 1314,
+                                    "videoCodec": "v8-cape5-v1",
+                                    "width": 1080,
+                                    "height": 1920,
+                                    "frameRate": 30.0591,
+                                    "quality": 2.05,
+                                    "kvqScore": {
+                                        "FR": -1.0,
+                                        "NR": 4.6752,
+                                        "FRPost": -1.0,
+                                        "NRPost": 4.7792,
+                                        "kvqVersion": "v7",
+                                        "srModelVersion": "3.0_1080p_0",
+                                        "nnvcScore": -1.0,
+                                        "sharpness": 0.23330000042915344,
+                                        "blur": 0.156700000166893
+                                    },
+                                    "qualityType": "1080p",
+                                    "qualityLabel": "1080p",
+                                    "featureP2sp": false,
+                                    "p2spCode": "{\"fRsn\":0,\"fixOpt\":-1,\"schTask\":\"\",\"schCode\":-1,\"schRes\":\"\",\"pushTask\":\"v=0&p=0&s=0&d=0\",\"pushCode\":-1}",
+                                    "hidden": false,
+                                    "disableAdaptive": false,
+                                    "defaultSelect": false,
+                                    "comment": "videoId=1d610e2aa21f16d6/ttExplain=HEVC_VenusV8_1080P_高码率_2026-5 降锐档位/tt=v8SlUtV4",
+                                    "hdrType": 0,
+                                    "fileSize": 22248285,
+                                    "bitratePattern": [
+                                        1438,
+                                        692,
+                                        4101,
+                                        110,
+                                        598
+                                    ],
+                                    "adaptiveType": 0,
+                                    "minorInfo": "-b2f1",
+                                    "agc": true,
+                                    "mute": false,
+                                    "oriLoudness": -16.206,
+                                    "makeupGain": 2.043,
+                                    "realLoudness": -16.217,
+                                    "realNormalizeGain": 1.778,
+                                    "normalizeGain": 1.778,
+                                    "volumeInfo": {
+                                        "loudness": -15.3,
+                                        "th": -25.4,
+                                        "lra": 9.2,
+                                        "lraTh": -35.4,
+                                        "lraLow": -20.5,
+                                        "lraHigh": -11.3,
+                                        "tp": 2.1,
+                                        "chCorr": 0.1713
+                                    },
+                                    "colorInfo": {
+                                        "yMean": 81.7681,
+                                        "yMeanMax": 122.2046,
+                                        "yMeanMin": 42.0284,
+                                        "bright": 3.6913,
+                                        "contrast": 3.4916,
+                                        "saturation": 2.9154
+                                    }
+                                },
+                                {
+                                    "id": 3,
+                                    "url": "http://v1.kwaicdn.com/ksc2/M8Z6joXHztV-lqZlr8u0194c8gzpihaEW6F6zXNrhU2c44Q1ky0gcjEaoAHy0pTPcr3O3Jg88GD-7SaLpm4a2KOler5FwGPhBu6GJQJgYNoOXwlwylUwasWkM4lQZq0c.mp4?pkey=AAUcm_FHik9UrQ4_dPBvMCAO5u0PhvhReEVwtCIaxS66JNLmTgkxSI7N8zvyV0WZqUn7xxfnOKaK9m0AGnb1rzCCAqJ1EBI1KYGa-aIKZ9cOTjK-IaTyBunf1ttLgvxm6LM&tag=1-1792122980-sp-0-ue7r2lk2u7-eaeaca923c02490e&clientCacheKey=3xynehny2dawtf4_4961e955&di=6b7a4676&bp=10321&kwai-not-alloc=35&tt=v8SlHiV4&ss=vpm",
+                                    "backupUrl": [
+                                        "http://v22.kwaicdn.com/ksc1/hG1tDYbloPlBki4Ohz3GEzEM9SoS6ab9d9RdueJvmnOfUTnVFvuTAxk2Q857RdiWiTAWilsXDiqUNl2CmheuEdIaJP6SrnSSMEUv5pLWEMNvKvwSu6LxTOoljME0_aki.mp4?pkey=AAU-dupR9Ptj0G8UkQkAcb_X6cpDrhj_OSgNxZV5LqDt2KlyDCAOXPQYtRgDD15R9oARzlTE-bnd19myT3ZYTjp-GoMqtCUvf3OxILV9EkEczLVlemEel966Ty7rCXLGEhg&tag=1-1792122980-sp-1-awqhvvcln3-fe429107656b7fdf&clientCacheKey=3xynehny2dawtf4_4961e955&di=6b7a4676&bp=10321&kwai-not-alloc=35&tt=v8SlHiV4&ss=vpm"
+                                    ],
+                                    "maxBitrate": 3400,
+                                    "avgBitrate": 870,
+                                    "videoCodec": "v8-cape5-v1",
+                                    "width": 720,
+                                    "height": 1280,
+                                    "frameRate": 30.0591,
+                                    "quality": 1.92,
+                                    "kvqScore": {
+                                        "FR": -1.0,
+                                        "NR": 4.5149,
+                                        "FRPost": -1.0,
+                                        "NRPost": 4.6342,
+                                        "kvqVersion": "v7",
+                                        "srModelVersion": "3.0_1080p_0",
+                                        "nnvcScore": -1.0,
+                                        "sharpness": 0.1898999959230423,
+                                        "blur": 0.16760000586509705
+                                    },
+                                    "qualityType": "720p",
+                                    "qualityLabel": "高清",
+                                    "featureP2sp": false,
+                                    "p2spCode": "{\"fRsn\":0,\"fixOpt\":-1,\"schTask\":\"\",\"schCode\":-1,\"schRes\":\"\",\"pushTask\":\"v=0&p=0&s=0&d=0\",\"pushCode\":-1}",
+                                    "hidden": false,
+                                    "disableAdaptive": false,
+                                    "defaultSelect": false,
+                                    "comment": "videoId=1d610e2aa21f16d6/ttExplain=HEVC_VenusV8_720P_高码率_2026-5 降锐档位/tt=v8SlHiV4",
+                                    "hdrType": 0,
+                                    "fileSize": 14726128,
+                                    "bitratePattern": [
+                                        1140,
+                                        510,
+                                        2452,
+                                        88,
+                                        380
+                                    ],
+                                    "adaptiveType": 0,
+                                    "minorInfo": "-b1f1",
+                                    "agc": true,
+                                    "mute": false,
+                                    "oriLoudness": -16.206,
+                                    "makeupGain": 2.043,
+                                    "realLoudness": -16.217,
+                                    "realNormalizeGain": 1.778,
+                                    "normalizeGain": 1.778,
+                                    "volumeInfo": {
+                                        "loudness": -15.3,
+                                        "th": -25.4,
+                                        "lra": 9.2,
+                                        "lraTh": -35.4,
+                                        "lraLow": -20.5,
+                                        "lraHigh": -11.3,
+                                        "tp": 2.1,
+                                        "chCorr": 0.1713
+                                    },
+                                    "colorInfo": {
+                                        "yMean": 81.793,
+                                        "yMeanMax": 122.3464,
+                                        "yMeanMin": 41.7618,
+                                        "bright": 3.6706,
+                                        "contrast": 3.5037,
+                                        "saturation": 2.8798
+                                    }
+                                },
+                                {
+                                    "id": 4,
+                                    "url": "http://v1.kwaicdn.com/ksc2/qohJ7NKazJPRFnTM28wNoO0UtikFgNDngSX7xq91U8Xsw7tYsCfuZ3g1U9MA1SNqwdbbrnZwVSRlRuPRNY4FzRJYdtew7J1ZEKsT7ww_sPU2r8PDPQJcXtHcJ_yCf1bT.mp4?pkey=AAUJTnif2EEEZ0oMyu6UMUGyKsqxXbEGxug7ftWhVEIJzHzdG4CExOUQ0UY-gnuWT-zg8ooduuq4Kuy2foeg8jefIexCnqwGy8QkeHvwemSlaiCdRRpJyUHupDm910xKvrE&tag=1-1792122980-sp-0-koioauugeb-7bfe9175ef772f88&clientCacheKey=3xynehny2dawtf4_3052868c&di=6b7a4676&bp=10321&kwai-not-alloc=35&tt=v8SlHmV4&ss=vpm",
+                                    "backupUrl": [
+                                        "http://v22.kwaicdn.com/ksc1/rSDwyACKTjoWAKWIszMaIiSHNx3phWxDi0xVRLhrgliSeJyRvtTREu1dWPuaIo4XlkW_N33ZpjHBOO3Zrve91kvLjINoQrnuA1u-aiXBfZ0tM2Q-xcUwhO9w5JKq2w2Z.mp4?pkey=AAUloTcvvt74QpLz2Mf90koGdTuNx3DbhGE71nUAZ4OHELc2U2_mgtYcHtESr_92UrKlCY6zaJQ8xqz3ox69lOVHxRCXq7Zxhnp9zAUL-XrJAdAilf3zlsI2xwLlnDrw1KQ&tag=1-1792122980-sp-1-7ldbsxrwif-39e23a018c22f933&clientCacheKey=3xynehny2dawtf4_3052868c&di=6b7a4676&bp=10321&kwai-not-alloc=35&tt=v8SlHmV4&ss=vpm"
+                                    ],
+                                    "maxBitrate": 3500,
+                                    "avgBitrate": 787,
+                                    "videoCodec": "v8-cape5-v1",
+                                    "width": 720,
+                                    "height": 1280,
+                                    "frameRate": 30.0591,
+                                    "quality": 1.5,
+                                    "kvqScore": {
+                                        "FR": -1.0,
+                                        "NR": 4.3997,
+                                        "FRPost": -1.0,
+                                        "NRPost": 4.5114,
+                                        "kvqVersion": "v7",
+                                        "srModelVersion": "3.0_1080p_0",
+                                        "nnvcScore": -1.0,
+                                        "sharpness": 0.20190000534057617,
+                                        "blur": 0.17949999868869781
+                                    },
+                                    "qualityType": "720p",
+                                    "qualityLabel": "高清",
+                                    "featureP2sp": false,
+                                    "p2spCode": "{\"fRsn\":0,\"fixOpt\":-1,\"schTask\":\"\",\"schCode\":-1,\"schRes\":\"\",\"pushTask\":\"v=0&p=0&s=0&d=0\",\"pushCode\":-1}",
+                                    "hidden": false,
+                                    "disableAdaptive": false,
+                                    "defaultSelect": false,
+                                    "comment": "videoId=1d610e2aa21f16d6/ttExplain=HEVC_VenusV8_720P_中码率_2026-5 降锐档位/tt=v8SlHmV4",
+                                    "hdrType": 0,
+                                    "fileSize": 13325382,
+                                    "bitratePattern": [
+                                        963,
+                                        432,
+                                        2165,
+                                        78,
+                                        345
+                                    ],
+                                    "adaptiveType": 0,
+                                    "minorInfo": "-b2f1",
+                                    "agc": true,
+                                    "mute": false,
+                                    "oriLoudness": -16.206,
+                                    "makeupGain": 2.043,
+                                    "realLoudness": -16.217,
+                                    "realNormalizeGain": 1.778,
+                                    "normalizeGain": 1.778,
+                                    "volumeInfo": {
+                                        "loudness": -15.3,
+                                        "th": -25.4,
+                                        "lra": 9.2,
+                                        "lraTh": -35.4,
+                                        "lraLow": -20.5,
+                                        "lraHigh": -11.3,
+                                        "tp": 2.1,
+                                        "chCorr": 0.1713
+                                    },
+                                    "colorInfo": {
+                                        "yMean": 81.7962,
+                                        "yMeanMax": 122.3598,
+                                        "yMeanMin": 41.796,
+                                        "bright": 3.6813,
+                                        "contrast": 3.4908,
+                                        "saturation": 2.9
+                                    }
+                                },
+                                {
+                                    "id": 5,
+                                    "url": "http://v1.kwaicdn.com/ksc2/q96QIoyWpyBbVjsMcZBf7JyYAE9rzez_8KFh4c2wZ90JGQ-Ymq1fdtym85RDgHKwhJkVmCeNPKeewT94v3B0LHcFNUhW5ZDXfLE2XpL41btIBlc56U0cEMKGW3EL8o1K.mp4?pkey=AAWFPn0rcag101onKGK2cxn0EdfTkClW91dGyFIzydKieQz9rYBQMxN7-Oicpexs1tG22XbuiquhdV0Kam8oWAAX5NLd_eh9H2o4z-mKP1XMwkyBb6GABL6K9XPY0wi2Zog&tag=1-1792122980-sp-0-atn5w5yqtr-e7c7db24399057d9&clientCacheKey=3xynehny2dawtf4_9c5569ba&di=6b7a4676&bp=10321&kwai-not-alloc=35&tt=v8SlMiV4&ss=vpm",
+                                    "backupUrl": [
+                                        "http://v22.kwaicdn.com/ksc1/Ho3MN6MhzglcAD2W3fpozA1af6e-z7Y5jVGY4WZbNEGwKH6T_dqz9AHtOzVc3hHzbeqQ37ZcXXP7pfoOzvzHEQWKlKW4gDZf9Qpn0nEpkZBljE5zGBqBO1OXKtxpW6ZN.mp4?pkey=AAXhdryWZkruhPfaN3h98-LwPXkgt58HaqZ-UIkBjMiCOkZZcEBiw1FlMPLwVyX8Qkks24J0rskud1FVSGu-Br-KM7EeHE6boWjPonmk977LSEdC_6A9Foara_4hGjTrtn0&tag=1-1792122980-sp-1-arjdu5cshx-96b129045c8529f2&clientCacheKey=3xynehny2dawtf4_9c5569ba&di=6b7a4676&bp=10321&kwai-not-alloc=35&tt=v8SlMiV4&ss=vpm"
+                                    ],
+                                    "maxBitrate": 2100,
+                                    "avgBitrate": 674,
+                                    "videoCodec": "v8-cape5-v1",
+                                    "width": 576,
+                                    "height": 1024,
+                                    "frameRate": 30.0591,
+                                    "quality": 1.4,
+                                    "kvqScore": {
+                                        "FR": -1.0,
+                                        "NR": 4.1772,
+                                        "FRPost": -1.0,
+                                        "NRPost": 4.1723,
+                                        "kvqVersion": "v7",
+                                        "srModelVersion": "3.0_1080p_0",
+                                        "nnvcScore": -1.0,
+                                        "sharpness": 0.21060000360012054,
+                                        "blur": 0.19009999930858612
+                                    },
+                                    "qualityType": "576p",
+                                    "qualityLabel": "标清",
+                                    "featureP2sp": false,
+                                    "p2spCode": "{\"fRsn\":0,\"fixOpt\":-1,\"schTask\":\"\",\"schCode\":-1,\"schRes\":\"\",\"pushTask\":\"v=0&p=0&s=0&d=0\",\"pushCode\":-1}",
+                                    "hidden": false,
+                                    "disableAdaptive": false,
+                                    "defaultSelect": false,
+                                    "comment": "videoId=1d610e2aa21f16d6/ttExplain=HEVC_VenusV8_576P_高码率_2026-5 降锐档位/tt=v8SlMiV4",
+                                    "hdrType": 0,
+                                    "fileSize": 11420634,
+                                    "bitratePattern": [
+                                        953,
+                                        399,
+                                        1718,
+                                        66,
+                                        294
+                                    ],
+                                    "minorInfo": "-b1f1",
+                                    "agc": true,
+                                    "mute": false,
+                                    "oriLoudness": -16.206,
+                                    "makeupGain": 2.043,
+                                    "realLoudness": -16.217,
+                                    "realNormalizeGain": 1.778,
+                                    "normalizeGain": 1.778,
+                                    "volumeInfo": {
+                                        "loudness": -15.3,
+                                        "th": -25.4,
+                                        "lra": 9.2,
+                                        "lraTh": -35.4,
+                                        "lraLow": -20.5,
+                                        "lraHigh": -11.3,
+                                        "tp": 2.1,
+                                        "chCorr": 0.1713
+                                    },
+                                    "colorInfo": {
+                                        "yMean": 81.8972,
+                                        "yMeanMax": 122.3626,
+                                        "yMeanMin": 41.9674,
+                                        "bright": 3.6657,
+                                        "contrast": 3.5089,
+                                        "saturation": 2.8731
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "playInfo": {
+                        "bizType": 0,
+                        "cdnTimeRangeLevel": 0,
+                        "strategyBus": "{\n  \"isFreeNode\" : 0,\n  \"photoScore\" : {\n    \"adNotserialScore\" : 0,\n    \"commonLightnessScore\" : 9,\n    \"gmvClarityScore\" : 1,\n    \"commonLightness2Score\" : 0,\n    \"commonClarity3Score\" : 1,\n    \"commonClarityScore\" : 6,\n    \"gmvClarity2Score\" : 4,\n    \"commonKs1080pScore\" : 98,\n    \"commonLoudScore\" : 0,\n    \"commonPunishScore\" : 0,\n    \"commonBrightScore\" : 2,\n    \"commonStarScore\" : 0,\n    \"commonClarity2Score\" : 90,\n    \"adPostScore\" : 1,\n    \"commonMarkScore\" : 0,\n    \"commonGovScore\" : 0,\n    \"commonNb1080pScore\" : 0,\n    \"commonEqualizerScore\" : 0,\n    \"commonSharpScore\" : 0,\n    \"adRdScore\" : 3000,\n    \"gmvPostScore\" : 1,\n    \"commonRdScore\" : 3000,\n    \"commonLpmScore\" : 9\n  }\n}"
+                    },
+                    "videoFeature": {
+                        "blurProbability": 0.1998291015625,
+                        "blockyProbability": 0.4465537369251251,
+                        "avgEntropy": 11.415323328971862,
+                        "mosScore": 0.8917642831802368,
+                        "yMean": 83.42717,
+                        "yMeanMax": 123.87964,
+                        "yMeanMin": 43.11849,
+                        "contrast": 0.00897637,
+                        "underExposed": 0.22552118,
+                        "overExposed": 0.000011077524,
+                        "capSrc": 0.00001552403
+                    },
+                    "audioFeature": {
+                        "audioQuality": 82.9765,
+                        "musicProbability": 0.7976,
+                        "dialogProbability": 0.1763,
+                        "backgroundSoundProbability": 0.0261,
+                        "stereophonicRichness": 100.0,
+                        "audioClip": 0.0006,
+                        "audioSnr": 13.3204,
+                        "effectiveBandwidthInHz": 19750.44
+                    }
+                },
+                "main_mv_urls": [
+                    {
+                        "cdn": "v1.kwaicdn.com",
+                        "url": "http://v1.kwaicdn.com/ksc1/-0N2vXbxotEy31dJ2B-4vfx00InLMDJT0PDrR7PF1_rzlMcTFYWWif37QCiDri6MUMwkPSrUnNiqf605W5-dZTWQ8_0cHxOtZAx_AMi_rV6etM_J66WqwhpONGHpoXL69rZl0oga93YGtSmOMEDb-25ktv-LsSSX5L2KlUjsLLwCwoWiJvQb6P04b-vWIFMi.mp4?pkey=AAWJ0e--2OWt8fuA3c9cS0OkvOSnTJZdZxo539rh8CbOTXzbwcge4T4zLtWxLRan8DVB4yWmakF_xgMwH5-ScPYpFIce4SU5hb1RqqxgDLf6ClI39JdGn4_VK0ODf9bn11Y&tag=1-1792122980-sp-0-0s7cq3hr9o-d80251cee7ddf38d&clientCacheKey=3xynehny2dawtf4_b.mp4&tt=b&di=6b7a4676&bp=10321"
+                    },
+                    {
+                        "cdn": "v22.kwaicdn.com",
+                        "url": "http://v22.kwaicdn.com/ksc1/-0N2vXbxotEy31dJ2B-4vfx00InLMDJT0PDrR7PF1_rzlMcTFYWWif37QCiDri6MUMwkPSrUnNiqf605W5-dZTWQ8_0cHxOtZAx_AMi_rV6etM_J66WqwhpONGHpoXL69rZl0oga93YGtSmOMEDb-25ktv-LsSSX5L2KlUjsLLwCwoWiJvQb6P04b-vWIFMi.mp4?pkey=AAXeqtsz8-21E2DNkfsnFHsyyp9RDHb6p4p7hZ7Nxnxke5FpjM7UetMxKni6dsFgeuhsHWcnWktCx3pIbZR2CdGHfFn090ghLXU1KzYHlSN7hu8TYeuOqb3lL4xOpNc4_44&tag=1-1792122980-sp-1-gnyfxointg-62dd805c71d2a26f&clientCacheKey=3xynehny2dawtf4_b.mp4&tt=b&di=6b7a4676&bp=10321"
+                    }
+                ],
+                "cover_thumbnail_urls": [
+                    {
+                        "cdn": "ws2.a.kwimgs.com",
+                        "url": "http://ws2.a.kwimgs.com/upic/2026/08/25/19/BMjAyNjA4MjUxOTMyNDdfMjU0NTM3MjMzM18yMDY4MjczMDA4NjRfMV8z_hd_B178fcb0b5bc5b666b6f9e686a8fd2a38.kpg?tag=1-1792122980-sp-0-nnxkvdjnvc-6e2d3e171d18d149&clientCacheKey=3xynehny2dawtf4_hd.kpg&di=6b7a4676&bp=10321"
+                    },
+                    {
+                        "cdn": "tx2.a.kwimgs.com",
+                        "url": "http://tx2.a.kwimgs.com/upic/2026/08/25/19/BMjAyNjA4MjUxOTMyNDdfMjU0NTM3MjMzM18yMDY4MjczMDA4NjRfMV8z_hd_B178fcb0b5bc5b666b6f9e686a8fd2a38.kpg?tag=1-1792122980-sp-1-rua6qgvhvq-36a3329ea6c2001a&clientCacheKey=3xynehny2dawtf4_hd.kpg&di=6b7a4676&bp=10321"
+                    }
+                ],
+                "ff_cover_thumbnail_urls": [
+                    {
+                        "cdn": "ws2.a.kwimgs.com",
+                        "url": "http://ws2.a.kwimgs.com/upic/2026/08/25/19/BMjAyNjA4MjUxOTMyNDdfMjU0NTM3MjMzM18yMDY4MjczMDA4NjRfMV8z_ff_Bc5a227da090f65f345ed73d3e65c6b7c.kpg?tag=1-1792122980-sp-0-ypjxwjdvej-e19642729bcbeca3&clientCacheKey=3xynehny2dawtf4_ff.kpg&di=6b7a4676&bp=10321"
+                    },
+                    {
+                        "cdn": "tx2.a.kwimgs.com",
+                        "url": "http://tx2.a.kwimgs.com/upic/2026/08/25/19/BMjAyNjA4MjUxOTMyNDdfMjU0NTM3MjMzM18yMDY4MjczMDA4NjRfMV8z_ff_Bc5a227da090f65f345ed73d3e65c6b7c.kpg?tag=1-1792122980-sp-1-9rd1cxmtft-a6ac72b0b18cbaeb&clientCacheKey=3xynehny2dawtf4_ff.kpg&di=6b7a4676&bp=10321"
+                    }
+                ],
+                "us_c": 0,
+                "comment_count": 90,
+                "slideCommentEntryDisabled": false,
+                "frameStyle": 0,
+                "photoTextLocationInfo": {
+                    "leftRatio": 0.06111,
+                    "topRatio": 0.0,
+                    "widthRatio": 0.89722,
+                    "heightRatio": 0.7276
+                },
+                "recoTags": [],
+                "soundTrack": {
+                    "name": "滇西阿鹏的作品原声",
+                    "duration": 135,
+                    "user": {
+                        "kwaiId": "DXAP8686826",
+                        "following": false,
+                        "user_id": 2545372333,
+                        "profilePagePrefetchInfo": {
+                            "profilePageType": 2
+                        },
+                        "headurl": "http://p22.a.yximgs.com/uhead/AB/2024/08/16/22/BMjAyNDA4MTYyMjIxMDFfMjU0NTM3MjMzM18xX2hkNjI0XzQ4OQ==_s.jpg",
+                        "user_sex": "M",
+                        "eid": "3xw53meexdwpqai",
+                        "user_name": "滇西阿鹏",
+                        "visitorBeFollowed": false,
+                        "headurls": [
+                            {
+                                "cdn": "p22.a.yximgs.com",
+                                "url": "http://p22.a.yximgs.com/uhead/AB/2024/08/16/22/BMjAyNDA4MTYyMjIxMDFfMjU0NTM3MjMzM18xX2hkNjI0XzQ4OQ==_s.jpg"
+                            },
+                            {
+                                "cdn": "p4.a.yximgs.com",
+                                "url": "http://p4.a.yximgs.com/uhead/AB/2024/08/16/22/BMjAyNDA4MTYyMjIxMDFfMjU0NTM3MjMzM18xX2hkNjI0XzQ4OQ==_s.jpg"
+                            }
+                        ]
+                    },
+                    "photoId": 5216575951736875584,
+                    "imageUrls": [
+                        {
+                            "cdn": "tx2.a.yximgs.com",
+                            "url": "http://tx2.a.yximgs.com/bs2/ost/MjA2ODI3MzAwODY0XzI1NDUzNzIzMzM.jpg"
+                        },
+                        {
+                            "cdn": "hw.a.yximgs.com",
+                            "url": "http://hw.a.yximgs.com/bs2/ost/MjA2ODI3MzAwODY0XzI1NDUzNzIzMzM.jpg"
+                        }
+                    ],
+                    "avatarUrls": [
+                        {
+                            "cdn": "tx2.a.yximgs.com",
+                            "url": "http://tx2.a.yximgs.com/bs2/ost/MjA2ODI3MzAwODY0XzI1NDUzNzIzMzM.jpg"
+                        },
+                        {
+                            "cdn": "hw.a.yximgs.com",
+                            "url": "http://hw.a.yximgs.com/bs2/ost/MjA2ODI3MzAwODY0XzI1NDUzNzIzMzM.jpg"
+                        }
+                    ],
+                    "artist": "滇西阿鹏",
+                    "audioUrls": [
+                        {
+                            "cdn": "tx2.a.yximgs.com",
+                            "url": "http://tx2.a.yximgs.com/bs2/ost/MjA2ODI3MzAwODY0XzI1NDUzNzIzMzM.m4a"
+                        },
+                        {
+                            "cdn": "hw.a.yximgs.com",
+                            "url": "http://hw.a.yximgs.com/bs2/ost/MjA2ODI3MzAwODY0XzI1NDUzNzIzMzM.m4a"
+                        }
+                    ],
+                    "id": "5x88t9g2wz6yijk",
+                    "type": 9,
+                    "audioType": 1,
+                    "loudness": -15.0,
+                    "finalStatus": 0,
+                    "genreId": 0,
+                    "isOffline": false,
+                    "hasCopyright": true,
+                    "disableEnhancedEntry": true
+                },
+                "tag_hash_type": 1,
+                "tags": [],
+                "sameFrame": {
+                    "allow": true,
+                    "availableDepth": 7
+                },
+                "adminTags": [],
+                "user_id": 2545372333,
+                "ext_params": {
+                    "mtype": 3,
+                    "color": "E8DCD4",
+                    "w": 720,
+                    "sound": 135339,
+                    "h": 1280,
+                    "interval": 60,
+                    "video": 135299
+                },
+                "serverExpTag": "feed_photo|5216575951736875584|2545372333|1_i/0_sp0",
+                "profilePagePrefetchInfo": {
+                    "profilePageType": 2
+                },
+                "exp_tag": "1_i/0_sp0",
+                "followShoot": {
+                    "isLipsSyncPhoto": false
+                },
+                "feedLogCtx": {
+                    "stidContainer": "CkMxfDIwMDYzODUxODQxOTExMTI5MTR8cGhvdG86NTIxNjU3NTk1MTczNjg3NTU4NHx7InBnIjoic3AifXx7InIiOjB9",
+                    "stExParams": "",
+                    "logParams": "{}"
+                }
+            }
+        ],
+        "host-name": "public-bjzey-c34-kce-node1004.idchb1az3.hb1.kwaidc.com"
+    }
+}
