@@ -65,4 +65,4 @@ tikhub_platforms/
 
 **Thêm nền tảng:** 1 file + import trong `__init__.py` + dòng giá trong migration. Nền tảng mới (chưa có trong app) còn cần: handler `pipeline/platforms/<name>.py`, danh sách `detect_platform` trong `pipeline/source.py`, catalog `services/download/platforms.py`, bỏ khỏi `COMING_SOON_PLATFORM_IDS` ở SPA.
 
-Chi tiết từng nền tảng: [douyin](douyin_dowload_single.md) · [tiktok](tiktok_dowload_single.md) · [xiaohongshu](xiaohongshu_dowload_single.md) · [kuaishou](kuaishou/kuaishou_dowload_single.md).
+Chi tiết từng nền tảng: [douyin](douyin/douyin_dowload_single.md) · [tiktok](tiktok/tiktok_dowload_single.md) · [xiaohongshu](xiaohongshu/xiaohongshu_dowload_single.md) · [kuaishou](kuaishou/kuaishou_dowload_single.md).

@@ -1,6 +1,6 @@
 # Xiaohongshu download single qua TikHub (cập nhật 2026-10-16, commit `f79e119f`)
 
-Kiến trúc chung + công tắc: [kien-truc-tikhub.md](kien-truc-tikhub.md). Code: `tikhub_platforms/xiaohongshu.py`.
+Kiến trúc chung + công tắc: [kien-truc-tikhub.md](../kien-truc-tikhub.md). Code: `tikhub_platforms/xiaohongshu.py`.
 
 ## Endpoint
 

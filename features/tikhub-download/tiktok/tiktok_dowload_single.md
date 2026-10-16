@@ -1,6 +1,6 @@
 # TikTok download single qua TikHub (cập nhật 2026-10-16)
 
-Kiến trúc chung + công tắc: [kien-truc-tikhub.md](kien-truc-tikhub.md). Code: `tikhub_platforms/tiktok.py` (`TikTokTikHub`). Commit `14d64f80`.
+Kiến trúc chung + công tắc: [kien-truc-tikhub.md](../kien-truc-tikhub.md). Code: `tikhub_platforms/tiktok.py` (`TikTokTikHub`). Commit `14d64f80`.
 
 - **Phạm vi:** Download Single (`analyze` + `start`), thêm video vào Project và ROI preview. TikTok không có liệt kê kênh → không có batch.
 - Có key: không còn dùng extractor TikTok của yt-dlp, `storage/cookies/tiktok.txt`, hay Cookie Profile.

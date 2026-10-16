@@ -1,6 +1,6 @@
 # Douyin download single qua TikHub (cập nhật 2026-10-16)
 
-Kiến trúc chung + công tắc: [kien-truc-tikhub.md](kien-truc-tikhub.md). Code: `tikhub_platforms/douyin.py` (`DouyinTikHub`). Đường dẫn tính từ `tool-reup-video/backend/app/`.
+Kiến trúc chung + công tắc: [kien-truc-tikhub.md](../kien-truc-tikhub.md). Code: `tikhub_platforms/douyin.py` (`DouyinTikHub`). Đường dẫn tính từ `tool-reup-video/backend/app/`.
 
 - **Phạm vi:** Download Single (`analyze` + `start`), thêm video vào Project và ROI preview (chung `download_platform_media`). Batch: chỉ bước tải từng video (tải thẳng link CDN); liệt kê kênh vẫn dùng cookie.
 - **SDK:** `tikhub>=2.2,<3`. Bật bằng `TIKHUB_API_KEY`.
@@ -58,7 +58,7 @@ Analyze Douyin hiện thông báo chung "Hệ thống đang gặp lỗi…" (own
 
 ## Còn tồn tại
 
-1. Chưa xoá luồng cookie cũ (`douyin_detail.py`, nhóm A trong [xoa-luong-cookie.md](xoa-luong-cookie.md)).
+1. Chưa xoá luồng cookie cũ (`douyin_detail.py`, nhóm A trong [xoa-luong-cookie.md](../xoa-luong-cookie.md)).
 2. Liệt kê kênh / batch vẫn `DouyinAPIClient` + Cookie Profile.
 3. Bản quyền: chờ owner quyết.
 4. Server ở Trung Quốc đại lục phải dùng `https://api.tikhub.dev` (`base_url`), code chưa cấu hình được.

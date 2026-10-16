@@ -3,7 +3,7 @@
 Mục tiêu cuối: bỏ hết luồng cookie, mọi nền tảng lấy dữ liệu qua TikHub (`TIKHUB_API_KEY`).
 Tài liệu này ghi **cái gì xoá được lúc nào** và **cái gì đang dùng chung**, để không xoá nhầm.
 
-Hiện trạng: [luong-tai-hien-tai.md](luong-tai-hien-tai.md) · Douyin single: [douyin_dowload_single.md](douyin_dowload_single.md).
+Hiện trạng: [luong-tai-hien-tai.md](luong-tai-hien-tai.md) · Douyin single: [douyin_dowload_single.md](douyin/douyin_dowload_single.md).
 Đường dẫn tính từ `tool-reup-video/backend/`.
 
 ---
