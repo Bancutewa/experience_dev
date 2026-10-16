@@ -132,6 +132,9 @@ Tại thư mục gốc của dự án (`c:\project\tool-cutclip\tool-reup-video`
   python -m app.compute_services.main
 ```
 
+quay ngược phiên bản
+alembic stamp --purge 0008
+
 *Lệnh này sẽ tự động bật PO Token Provider (giúp tải video YouTube 1080p) và khởi chạy FastAPI backend Uvicorn ở cổng **8000**.*
 
 - Swagger API Specs: `http://localhost:8000/docs`
