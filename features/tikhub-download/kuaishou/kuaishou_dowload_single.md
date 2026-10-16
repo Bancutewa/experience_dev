@@ -1,3 +1,4 @@
+claude --resume 59764067-6048-44ba-9922-918866b5d8c9
 # Kuaishou download single qua TikHub (cập nhật 2026-10-16)
 
 Kiến trúc chung + công tắc: [../kien-truc-tikhub.md](../kien-truc-tikhub.md). Code: `tikhub_platforms/kuaishou.py` (`KuaishouTikHub`). Commit `47a6aa95`. Đường dẫn tính từ `tool-reup-video/backend/app/`.
