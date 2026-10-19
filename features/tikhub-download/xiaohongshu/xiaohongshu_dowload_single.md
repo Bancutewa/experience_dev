@@ -45,4 +45,4 @@ Về scraper cũ (httpx UA mobile qua proxy, không cookie), tính `download.ana
 
 1. `pipeline/source.py` (project chạy) vẫn dùng scraper.
 2. ffprobe origin đôi khi quá 8 giây → mất format origin lần đó.
-3. Batch Xiaohongshu chưa qua TikHub.
+3. ~~Batch Xiaohongshu chưa qua TikHub.~~ Đã làm: [xiaohongshu_download_batch.md](xiaohongshu_download_batch.md).
