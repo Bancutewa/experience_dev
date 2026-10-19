@@ -31,7 +31,7 @@ Kiến trúc chung + công tắc: [kien-truc-tikhub.md](../kien-truc-tikhub.md).
 
 ## Billing
 
-Seed `0007_seed_tikhub_analyze_pricing`, 0 credit. Dòng tắt → yt-dlp + cookie, tính `download.analyze`. Quote/claim chung `analyze_pricing_key` như Douyin. `download.media` không đổi.
+Seed `0007_tikhub_download`, 0 credit. Dòng tắt → yt-dlp + cookie, tính `download.analyze`. Quote/claim chung `analyze_pricing_key` như Douyin. `download.media` không đổi.
 
 ## Test
 

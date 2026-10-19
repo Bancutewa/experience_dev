@@ -51,7 +51,7 @@ Link stream `rednotecdn.com/stream/...mp4` tĩnh, không `sign`, giống single 
 | `tikhub_platforms/xiaohongshu.py` | `channel_endpoint = "user_notes"` (chỉ đánh dấu có liệt kê kênh; khoá giá luôn kết thúc bằng `.batch`); hook `parse_channel_url`, `request_posts`, `parse_posts`, `channel_item`, `channel_title`, `cursor_after`; tách `_stream_formats` khỏi `_formats` |
 | `tikhub_platforms/base.py` | Hook `cursor_after(raw)` (mặc định `None`); `list_videos` dùng nó khi cắt giữa trang |
 | `services/download/platforms.py` | `ChannelMeta` cho xiaohongshu (`/user/profile/`, cap 200, mặc định 30). `channel_list` vẫn `False`, API tự bật khi TikHub đọc được |
-| `migrations/versions/0009_seed_tikhub_channel_batch_pricing.py` | 1 file seed dòng giá batch cho cả 3 nền tảng: `download.channel_analyze.tikhub.{douyin,tiktok,xiaohongshu}.batch`, item, 0 credit, bật. Thay 0009/0010 cũ; `0008` chỉ còn cột `formats_json`. Xiaohongshu tắt hoặc thiếu dòng → `channel_list_unsupported` (không có luồng cũ) |
+| `migrations/versions/0007_tikhub_download.py` | Migration TikHub duy nhất (gộp 0007/0008/0009 cũ, 2026-10-19): cột `formats_json` + dòng giá analyze + dòng giá batch `download.channel_analyze.tikhub.{douyin,tiktok,xiaohongshu,kuaishou}.batch`, item, 0 credit, bật. Xiaohongshu tắt hoặc thiếu dòng → `channel_list_unsupported` (không có luồng cũ) |
 | Test | `test_tikhub_channel_list.py` +6 hàm (9 case); `test_download_platforms.py`, `test_billing_pricing.py`, `pricing_seed.py` |
 
 FE không sửa: đọc `url_example` / `path_hints` / `channel_list` từ `/platforms`.

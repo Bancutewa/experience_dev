@@ -57,7 +57,7 @@ tikhub_platforms/
 - `TIKHUB_ONLY_PLATFORMS` hiện chỉ có `kuaishou`. Task 2: thêm Douyin, TikTok để bỏ luồng cookie, fail giống nhau.
 - Luồng cũ chỉ chạy khi còn cookie/identity ([xoa-luong-cookie.md](xoa-luong-cookie.md)).
 
-## Giá (migration `0007_seed_tikhub_analyze_pricing`, 0 credit, bật)
+## Giá (migration `0007_tikhub_download`, 0 credit, bật)
 
 `download.analyze.tikhub.` + `douyin.aweme_id` · `douyin.share_url` · `tiktok.aweme_id` · `tiktok.share_url` · `xiaohongshu.video_note` · `kuaishou.photo_id` · `kuaishou.share_url`
 

@@ -70,7 +70,7 @@ Task 2 (chưa làm): thêm Douyin, TikTok vào `TIKHUB_ONLY_PLATFORMS` để fai
 
 ## Billing
 
-- Seed trong `0007_seed_tikhub_analyze_pricing`, 0 credit, bật: `download.analyze.tikhub.kuaishou.photo_id`, `download.analyze.tikhub.kuaishou.share_url`.
+- Seed trong `0007_tikhub_download`, 0 credit, bật: `download.analyze.tikhub.kuaishou.photo_id`, `download.analyze.tikhub.kuaishou.share_url`.
 - ⚠️ DB đã chạy `0007` trước commit này **không** có 2 dòng (Alembic không chạy lại). DB dev đã insert tay bằng `upgrade()` của `0007` (insert-if-missing). Staging/prod cần admin thêm hoặc tách sang `0008`.
 - Quote/claim chung `analyze_pricing_key` như Douyin. Quote lấy lúc thiếu dòng mang khoá `download.analyze` → phải lấy quote mới.
 

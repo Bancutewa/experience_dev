@@ -66,4 +66,4 @@ Analyze Douyin hiện thông báo chung "Hệ thống đang gặp lỗi…" (own
 
 ## Triển khai
 
-`TIKHUB_API_KEY` vào `backend/.env` → restart → `alembic upgrade head` (seed `0007_seed_tikhub_analyze_pricing`).
+`TIKHUB_API_KEY` vào `backend/.env` → restart → `alembic upgrade head` (seed `0007_tikhub_download`).
