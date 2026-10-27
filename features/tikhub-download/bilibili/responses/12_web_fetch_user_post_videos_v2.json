@@ -1,0 +1,145 @@
+{
+  "request": {
+    "path": "/api/v1/bilibili/web/fetch_user_post_videos_v2",
+    "params": {
+      "uid": 245069296,
+      "pn": 1,
+      "ps": 5
+    }
+  },
+  "http_status": 200,
+  "response": {
+    "code": 200,
+    "request_id": "8b87b473-058d-4824-a751-a289be424c8b",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:42",
+    "time_stamp": 1793075202,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/Bilibili-Web-API/fetch_user_post_videos_v2_api_v1_bilibili_web_fetch_user_post_videos_v2_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": "https://cache.tikhub.io/api/v1/cache/public/8b87b473-058d-4824-a751-a289be424c8b?sign=8e41d1f84290395c874d6e5cf8635239fabd859632c41d527b0e0398664f4ef4",
+    "router": "/api/v1/bilibili/web/fetch_user_post_videos_v2",
+    "params": {
+      "uid": "245069296",
+      "pn": "1",
+      "ps": "5"
+    },
+    "data": {
+      "code": 0,
+      "message": "0",
+      "ttl": 1,
+      "data": {
+        "archives": [
+          {
+            "aid": 117443129250093,
+            "title": "【万字拆解】神秘数字预言世界末日，99.999%狗带！《神秘代码》老夫掐指一算，我也难逃一死！——我信命，但不信你",
+            "pubdate": 1792051200,
+            "ctime": 1792040682,
+            "state": 0,
+            "pic": "http://i2.hdslb.com/bfs/archive/7d7bbc4247cb29852d04b20c550ad3f2869b34b6.jpg",
+            "duration": 2676,
+            "stat": {
+              "view": 551421
+            },
+            "bvid": "BV1mLJC6SEen",
+            "ugc_pay": 0,
+            "interactive_video": false,
+            "enable_vt": 0,
+            "vt_display": "",
+            "playback_position": 0,
+            "desc": "灾难片我们看得多了，总是感叹命运的猝不及防，各种地震、海啸、飓风、冰雹招呼都不打，就把我们可爱的人类打个措手不及。\n\t你会说，这不公平！那...双方各退一步如何？\n\t如果灾难早在50年前就给你发出预警，时间、地点、人物都给你标得明明白白——这回你是不是顿感贴心？\n\t别急着感动，《神秘代码》会给你答案。这部电影也被我称为《死神来了》终极版，只不过这次死神他老人家要收割全世界....",
+            "upMid": 245069296
+          },
+          {
+            "aid": 117407226009350,
+            "title": "【万字拆解】食人魔，为何如此迷人？《汉尼拔》将恶烹饪出一道优雅的盛宴！九村烤脑花——巴适",
+            "pubdate": 1791532800,
+            "ctime": 1791492254,
+            "state": 0,
+            "pic": "http://i1.hdslb.com/bfs/archive/65a508da1e75c5f263e404793179a5b56e488d20.jpg",
+            "duration": 2787,
+            "stat": {
+              "view": 599264
+            },
+            "bvid": "BV1HfpW68Eg2",
+            "ugc_pay": 0,
+            "interactive_video": false,
+            "enable_vt": 0,
+            "vt_display": "",
+            "playback_position": 0,
+            "desc": "高端的食材往往只需要最朴素的烹饪方式~\n食物是人与世界最古老的联系，人生有时就像一盘五味杂陈的菜，只要放到火上炙烤，隐藏在皮囊之下的人性，就会慢慢释放出醇厚美妙的味道。\n新鲜的脑花，帶着温热的体温，勃勃的生机与深邃的思想，在咀嚼中绽放出复杂的层次。这是生命的交融，是肉体与精神的完美升华。\n有些晚餐吃下去的是食物，有些晚餐吃下去的是一个人的过去和罪恶，以及无法回头的人生。\n现在让我们进入汉尼拔的美味人生，欢迎收看大型犯罪心理系列纪录片第二部，《汉尼拔》~",
+            "upMid": 245069296
+          },
+          {
+            "aid": 117343204153058,
+            "title": "【万字合集】又活了一天真不容易！假期安全教育，一口气看完《死神来了》电影1-6集全系列！说一千道一万，我跟死神掰手腕~",
+            "pubdate": 1790516524,
+            "ctime": 1790516332,
+            "state": 0,
+            "pic": "http://i0.hdslb.com/bfs/archive/8fd917541e81ef0ddd093a24bd65c5abd0cc6b0e.jpg",
+            "duration": 16745,
+            "stat": {
+              "view": 611277
+            },
+            "bvid": "BV1rUaa6rEHT",
+            "ugc_pay": 0,
+            "interactive_video": false,
+            "enable_vt": 0,
+            "vt_display": "",
+            "playback_position": 0,
+            "desc": "阎王要你三更死，谁能留你到五更。\n当你刚刚逃过一劫，自以为踩在死神头上蹦迪而沾沾自喜的时候，死神就在下一个街角等着你！\n其实每个人的一生都是迈向死亡的旅途，有的旅途轻松愉快，有的惊险刺激，有的就离了大谱。\n摔死淹死被气死，浴缸滑倒死，烤箱烤头死，大难不死住进ICU氧气泄露又被烧死，怎么死，全看死神的灵临场发挥，所有你以为的意外，你觉得的巧合，早就在死神小本本上记着呢...\n本期节目，我们终于开启万众瞩目的死神系列，这个系列中，迷影UP我将带大家再次回到那个胆战心惊的青葱岁月，剧情解析，线索排查，离谱指数，",
+            "upMid": 245069296
+          },
+          {
+            "aid": 117321997750418,
+            "title": "【万字拆解】吃人配巴赫，讲究~！不想当厨子的食人魔不是好汉尼拔！《沉默的羔羊》一部恐怖片凭什么横扫奥斯卡？",
+            "pubdate": 1790236800,
+            "ctime": 1790191916,
+            "state": 0,
+            "pic": "http://i0.hdslb.com/bfs/archive/e752e17863cce6af96465d40e3811b8c5238ad75.jpg",
+            "duration": 3255,
+            "stat": {
+              "view": 848609
+            },
+            "bvid": "BV1yrhZ6EE7J",
+            "ugc_pay": 0,
+            "interactive_video": false,
+            "enable_vt": 0,
+            "vt_display": "",
+            "playback_position": 0,
+            "desc": "有人在挣扎中作茧自缚，有人在沉默中破茧成蝶。\n\t一个FBI新手，为了追捕一个痴迷于剥皮的连环杀人狂，求助于一个精通心理学却喜欢吃人的精神科医生。\n\t作为一部惊悚恐怖片，本片横扫当年的奥斯卡最佳影片、最佳导演、最佳男主角、最佳女主角和最佳改编剧本五项大奖，荣誉等身，长年霸榜惊悚片TOP榜首。\n\t那么，片名为什么叫《沉默的羔羊》？汉尼拔为什么吃人？野牛比尔为什么要缝制人皮大衣？\n\t影片里，汉尼拔分析史达琳，也分析野牛比尔。这一次，轮到我们化身FBI，用犯罪学、心理学，从精神分析的角度好好解剖一下汉尼拔。\n\t万",
+            "upMid": 245069296
+          },
+          {
+            "aid": 117304616555854,
+            "title": "【万字合集】午夜梦回，恶灵古堡！爆发夜之前重温《生化危机》系列！丧尸题材千千万，它才是我心中的红月光~",
+            "pubdate": 1789977600,
+            "ctime": 1789926643,
+            "state": 0,
+            "pic": "http://i1.hdslb.com/bfs/archive/e16d2ff981e3a1da3764231e9bfc73c60d51a878.jpg",
+            "duration": 13131,
+            "stat": {
+              "view": 2962371
+            },
+            "bvid": "BV1LUhh6fE9x",
+            "ugc_pay": 0,
+            "interactive_video": false,
+            "enable_vt": 0,
+            "vt_display": "",
+            "playback_position": 0,
+            "desc": "《生化危机：爆发夜》可以视为《生化危机》系列的番外起源篇，另起炉灶，时间线几乎与第二部平行，从一个普通牛马的视角，补全了浣熊市沦陷之夜。\n距离《生化危机》在2002年在银幕登场，已经过去20年，丧尸题材千千万，但它在许多人心中就是那个独特的存在。\n话不多说，爆发夜之前，让我们跟着不管怎么打打杀杀还是美美哒的老婆米拉·乔沃维奇，回到那个恶灵古堡。",
+            "upMid": 245069296
+          }
+        ],
+        "page": {
+          "num": 1,
+          "size": 5,
+          "total": 207
+        }
+      }
+    }
+  }
+}

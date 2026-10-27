@@ -1,0 +1,133 @@
+{
+  "video": "https://www.bilibili.com/video/BV1S5uKzzE4r",
+  "aid": 114830681840711,
+  "cid": 30966218981,
+  "mid": 245069296,
+  "calls": [
+    {
+      "file": "01_web_bv_to_aid.json",
+      "path": "/api/v1/bilibili/web/bv_to_aid",
+      "params": {
+        "bv_id": "BV1S5uKzzE4r"
+      },
+      "http_status": 200,
+      "code": 200
+    },
+    {
+      "file": "02_web_fetch_one_video.json",
+      "path": "/api/v1/bilibili/web/fetch_one_video",
+      "params": {
+        "bv_id": "BV1S5uKzzE4r"
+      },
+      "http_status": 200,
+      "code": 200
+    },
+    {
+      "file": "03_web_fetch_video_parts.json",
+      "path": "/api/v1/bilibili/web/fetch_video_parts",
+      "params": {
+        "bv_id": "BV1S5uKzzE4r"
+      },
+      "http_status": 200,
+      "code": 200
+    },
+    {
+      "file": "04_web_fetch_one_video_v2.json",
+      "path": "/api/v1/bilibili/web/fetch_one_video_v2",
+      "params": {
+        "a_id": 114830681840711,
+        "c_id": 30966218981
+      },
+      "http_status": 200,
+      "code": 200
+    },
+    {
+      "file": "05_web_fetch_one_video_v3.json",
+      "path": "/api/v1/bilibili/web/fetch_one_video_v3",
+      "params": {
+        "url": "https://www.bilibili.com/video/BV1S5uKzzE4r"
+      },
+      "http_status": 200,
+      "code": 200
+    },
+    {
+      "file": "06_web_fetch_video_detail.json",
+      "path": "/api/v1/bilibili/web/fetch_video_detail",
+      "params": {
+        "aid": 114830681840711
+      },
+      "http_status": 200,
+      "code": 200
+    },
+    {
+      "file": "07_web_fetch_video_play_info.json",
+      "path": "/api/v1/bilibili/web/fetch_video_play_info",
+      "params": {
+        "url": "https://www.bilibili.com/video/BV1S5uKzzE4r"
+      },
+      "http_status": 200,
+      "code": 200
+    },
+    {
+      "file": "08_web_fetch_video_playurl.json",
+      "path": "/api/v1/bilibili/web/fetch_video_playurl",
+      "params": {
+        "bv_id": "BV1S5uKzzE4r",
+        "cid": 30966218981
+      },
+      "http_status": 200,
+      "code": 200
+    },
+    {
+      "file": "09_app_fetch_one_video.json",
+      "path": "/api/v1/bilibili/app/fetch_one_video",
+      "params": {
+        "bv_id": "BV1S5uKzzE4r"
+      },
+      "http_status": 200,
+      "code": 200
+    },
+    {
+      "file": "10_web_fetch_get_user_id.json",
+      "path": "/api/v1/bilibili/web/fetch_get_user_id",
+      "params": {
+        "share_link": "https://space.bilibili.com/245069296"
+      },
+      "http_status": 200,
+      "code": 200
+    },
+    {
+      "file": "11_web_fetch_user_post_videos.json",
+      "path": "/api/v1/bilibili/web/fetch_user_post_videos",
+      "params": {
+        "uid": 245069296,
+        "pn": 1,
+        "ps": 5
+      },
+      "http_status": 200,
+      "code": 200
+    },
+    {
+      "file": "12_web_fetch_user_post_videos_v2.json",
+      "path": "/api/v1/bilibili/web/fetch_user_post_videos_v2",
+      "params": {
+        "uid": 245069296,
+        "pn": 1,
+        "ps": 5
+      },
+      "http_status": 200,
+      "code": 200
+    },
+    {
+      "file": "13_app_fetch_user_videos.json",
+      "path": "/api/v1/bilibili/app/fetch_user_videos",
+      "params": {
+        "user_id": 245069296,
+        "page": 1,
+        "ps": 5
+      },
+      "http_status": 200,
+      "code": 200
+    }
+  ]
+}

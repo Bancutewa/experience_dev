@@ -1,0 +1,54 @@
+[
+  {
+    "source": "07_web_fetch_video_play_info.json",
+    "host": "cn-hbwh-cm-01-02.bilivideo.com",
+    "referer": null,
+    "status": 403,
+    "bytes": 552,
+    "deadline": [
+      "1793082380"
+    ],
+    "platform": [
+      "pc"
+    ]
+  },
+  {
+    "source": "07_web_fetch_video_play_info.json",
+    "host": "cn-hbwh-cm-01-02.bilivideo.com",
+    "referer": "https://www.bilibili.com/",
+    "status": 206,
+    "bytes": 1024,
+    "deadline": [
+      "1793082380"
+    ],
+    "platform": [
+      "pc"
+    ]
+  },
+  {
+    "source": "08_web_fetch_video_playurl.json",
+    "host": "upos-sz-mirrorcosov.bilivideo.com",
+    "referer": null,
+    "status": 403,
+    "bytes": 548,
+    "deadline": [
+      "1793082382"
+    ],
+    "platform": [
+      "pc"
+    ]
+  },
+  {
+    "source": "08_web_fetch_video_playurl.json",
+    "host": "upos-sz-mirrorcosov.bilivideo.com",
+    "referer": "https://www.bilibili.com/",
+    "status": 206,
+    "bytes": 1024,
+    "deadline": [
+      "1793082382"
+    ],
+    "platform": [
+      "pc"
+    ]
+  }
+]

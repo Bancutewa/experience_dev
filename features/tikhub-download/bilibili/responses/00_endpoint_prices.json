@@ -1,0 +1,353 @@
+{
+  "/api/v1/bilibili/web/bv_to_aid": {
+    "code": 200,
+    "request_id": "4ec41631-7f9f-455e-9a8e-618565b3fd42",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:03",
+    "time_stamp": 1793075163,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/TikHub-User-API/get_endpoint_info_api_v1_tikhub_user_get_endpoint_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": null,
+    "router": "/api/v1/tikhub/user/get_endpoint_info",
+    "params": {
+      "endpoint": "/api/v1/bilibili/web/bv_to_aid"
+    },
+    "data": {
+      "endpoint_uri": "/api/v1/bilibili/web/bv_to_aid",
+      "endpoint_cost": 0.001,
+      "allow_free_credit": true,
+      "allow_discount": true,
+      "rate_limit": "10/second",
+      "endpoint_type": "self-operated",
+      "endpoint_owner": "TikHub"
+    }
+  },
+  "/api/v1/bilibili/web/fetch_one_video": {
+    "code": 200,
+    "request_id": "74f6d945-e356-4f14-b56d-fd2ae26e7a34",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:03",
+    "time_stamp": 1793075163,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/TikHub-User-API/get_endpoint_info_api_v1_tikhub_user_get_endpoint_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": null,
+    "router": "/api/v1/tikhub/user/get_endpoint_info",
+    "params": {
+      "endpoint": "/api/v1/bilibili/web/fetch_one_video"
+    },
+    "data": {
+      "endpoint_uri": "/api/v1/bilibili/web/fetch_one_video",
+      "endpoint_cost": 0.001,
+      "allow_free_credit": true,
+      "allow_discount": true,
+      "rate_limit": "10/second",
+      "endpoint_type": "self-operated",
+      "endpoint_owner": "TikHub"
+    }
+  },
+  "/api/v1/bilibili/web/fetch_video_parts": {
+    "code": 200,
+    "request_id": "099610f5-e698-4369-9a7d-951fdf12402f",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:03",
+    "time_stamp": 1793075163,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/TikHub-User-API/get_endpoint_info_api_v1_tikhub_user_get_endpoint_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": null,
+    "router": "/api/v1/tikhub/user/get_endpoint_info",
+    "params": {
+      "endpoint": "/api/v1/bilibili/web/fetch_video_parts"
+    },
+    "data": {
+      "endpoint_uri": "/api/v1/bilibili/web/fetch_video_parts",
+      "endpoint_cost": 0.001,
+      "allow_free_credit": true,
+      "allow_discount": true,
+      "rate_limit": "10/second",
+      "endpoint_type": "self-operated",
+      "endpoint_owner": "TikHub"
+    }
+  },
+  "/api/v1/bilibili/web/fetch_one_video_v2": {
+    "code": 200,
+    "request_id": "b8f9f430-e50c-4c7e-984c-46d72fb4351e",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:03",
+    "time_stamp": 1793075163,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/TikHub-User-API/get_endpoint_info_api_v1_tikhub_user_get_endpoint_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": null,
+    "router": "/api/v1/tikhub/user/get_endpoint_info",
+    "params": {
+      "endpoint": "/api/v1/bilibili/web/fetch_one_video_v2"
+    },
+    "data": {
+      "endpoint_uri": "/api/v1/bilibili/web/fetch_one_video_v2",
+      "endpoint_cost": 0.002,
+      "allow_free_credit": false,
+      "allow_discount": true,
+      "rate_limit": "10/second",
+      "endpoint_type": "self-operated",
+      "endpoint_owner": "TikHub"
+    }
+  },
+  "/api/v1/bilibili/web/fetch_one_video_v3": {
+    "code": 200,
+    "request_id": "2aea4199-3bcd-4d0e-97a3-4b90d8f79ab8",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:04",
+    "time_stamp": 1793075164,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/TikHub-User-API/get_endpoint_info_api_v1_tikhub_user_get_endpoint_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": null,
+    "router": "/api/v1/tikhub/user/get_endpoint_info",
+    "params": {
+      "endpoint": "/api/v1/bilibili/web/fetch_one_video_v3"
+    },
+    "data": {
+      "endpoint_uri": "/api/v1/bilibili/web/fetch_one_video_v3",
+      "endpoint_cost": 0.001,
+      "allow_free_credit": true,
+      "allow_discount": true,
+      "rate_limit": "10/second",
+      "endpoint_type": "self-operated",
+      "endpoint_owner": "TikHub"
+    }
+  },
+  "/api/v1/bilibili/web/fetch_video_detail": {
+    "code": 200,
+    "request_id": "0f199789-2dab-485f-b606-61fcedbd72f3",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:04",
+    "time_stamp": 1793075164,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/TikHub-User-API/get_endpoint_info_api_v1_tikhub_user_get_endpoint_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": null,
+    "router": "/api/v1/tikhub/user/get_endpoint_info",
+    "params": {
+      "endpoint": "/api/v1/bilibili/web/fetch_video_detail"
+    },
+    "data": {
+      "endpoint_uri": "/api/v1/bilibili/web/fetch_video_detail",
+      "endpoint_cost": 0.001,
+      "allow_free_credit": false,
+      "allow_discount": true,
+      "rate_limit": "10/second",
+      "endpoint_type": "self-operated",
+      "endpoint_owner": "TikHub"
+    }
+  },
+  "/api/v1/bilibili/web/fetch_video_play_info": {
+    "code": 200,
+    "request_id": "f1b58898-4146-49e4-b563-44b7912284d9",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:04",
+    "time_stamp": 1793075164,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/TikHub-User-API/get_endpoint_info_api_v1_tikhub_user_get_endpoint_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": null,
+    "router": "/api/v1/tikhub/user/get_endpoint_info",
+    "params": {
+      "endpoint": "/api/v1/bilibili/web/fetch_video_play_info"
+    },
+    "data": {
+      "endpoint_uri": "/api/v1/bilibili/web/fetch_video_play_info",
+      "endpoint_cost": 0.001,
+      "allow_free_credit": true,
+      "allow_discount": true,
+      "rate_limit": "10/second",
+      "endpoint_type": "self-operated",
+      "endpoint_owner": "TikHub"
+    }
+  },
+  "/api/v1/bilibili/web/fetch_video_playurl": {
+    "code": 200,
+    "request_id": "70f3e634-ab31-4e15-b433-0261d61e043c",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:04",
+    "time_stamp": 1793075164,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/TikHub-User-API/get_endpoint_info_api_v1_tikhub_user_get_endpoint_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": null,
+    "router": "/api/v1/tikhub/user/get_endpoint_info",
+    "params": {
+      "endpoint": "/api/v1/bilibili/web/fetch_video_playurl"
+    },
+    "data": {
+      "endpoint_uri": "/api/v1/bilibili/web/fetch_video_playurl",
+      "endpoint_cost": 0.001,
+      "allow_free_credit": true,
+      "allow_discount": true,
+      "rate_limit": "10/second",
+      "endpoint_type": "self-operated",
+      "endpoint_owner": "TikHub"
+    }
+  },
+  "/api/v1/bilibili/app/fetch_one_video": {
+    "code": 200,
+    "request_id": "0cb5eaa3-27e3-47b5-869e-357c6c6b5778",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:04",
+    "time_stamp": 1793075164,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/TikHub-User-API/get_endpoint_info_api_v1_tikhub_user_get_endpoint_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": null,
+    "router": "/api/v1/tikhub/user/get_endpoint_info",
+    "params": {
+      "endpoint": "/api/v1/bilibili/app/fetch_one_video"
+    },
+    "data": {
+      "endpoint_uri": "/api/v1/bilibili/app/fetch_one_video",
+      "endpoint_cost": 0.001,
+      "allow_free_credit": false,
+      "allow_discount": false,
+      "rate_limit": "10/second",
+      "endpoint_type": "self-operated",
+      "endpoint_owner": "TikHub"
+    }
+  },
+  "/api/v1/bilibili/web/fetch_get_user_id": {
+    "code": 200,
+    "request_id": "f869a6f3-d004-40e5-9e6f-4bae3835ddb0",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:05",
+    "time_stamp": 1793075165,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/TikHub-User-API/get_endpoint_info_api_v1_tikhub_user_get_endpoint_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": null,
+    "router": "/api/v1/tikhub/user/get_endpoint_info",
+    "params": {
+      "endpoint": "/api/v1/bilibili/web/fetch_get_user_id"
+    },
+    "data": {
+      "endpoint_uri": "/api/v1/bilibili/web/fetch_get_user_id",
+      "endpoint_cost": 0.001,
+      "allow_free_credit": true,
+      "allow_discount": true,
+      "rate_limit": "10/second",
+      "endpoint_type": "self-operated",
+      "endpoint_owner": "TikHub"
+    }
+  },
+  "/api/v1/bilibili/web/fetch_user_post_videos": {
+    "code": 200,
+    "request_id": "d7fa9d66-d209-4c9f-840b-9a3ad45d2278",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:05",
+    "time_stamp": 1793075165,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/TikHub-User-API/get_endpoint_info_api_v1_tikhub_user_get_endpoint_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": null,
+    "router": "/api/v1/tikhub/user/get_endpoint_info",
+    "params": {
+      "endpoint": "/api/v1/bilibili/web/fetch_user_post_videos"
+    },
+    "data": {
+      "endpoint_uri": "/api/v1/bilibili/web/fetch_user_post_videos",
+      "endpoint_cost": 0.001,
+      "allow_free_credit": true,
+      "allow_discount": true,
+      "rate_limit": "10/second",
+      "endpoint_type": "self-operated",
+      "endpoint_owner": "TikHub"
+    }
+  },
+  "/api/v1/bilibili/web/fetch_user_post_videos_v2": {
+    "code": 200,
+    "request_id": "c9034072-c480-4f76-b015-243af4f4c936",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:05",
+    "time_stamp": 1793075165,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/TikHub-User-API/get_endpoint_info_api_v1_tikhub_user_get_endpoint_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": null,
+    "router": "/api/v1/tikhub/user/get_endpoint_info",
+    "params": {
+      "endpoint": "/api/v1/bilibili/web/fetch_user_post_videos_v2"
+    },
+    "data": {
+      "endpoint_uri": "/api/v1/bilibili/web/fetch_user_post_videos_v2",
+      "endpoint_cost": 0.001,
+      "allow_free_credit": false,
+      "allow_discount": false,
+      "rate_limit": "10/second",
+      "endpoint_type": "self-operated",
+      "endpoint_owner": "TikHub"
+    }
+  },
+  "/api/v1/bilibili/app/fetch_user_videos": {
+    "code": 200,
+    "request_id": "2a231a10-a4a7-4fdf-89f9-06efc649cf16",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:05",
+    "time_stamp": 1793075165,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/TikHub-User-API/get_endpoint_info_api_v1_tikhub_user_get_endpoint_info_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": null,
+    "router": "/api/v1/tikhub/user/get_endpoint_info",
+    "params": {
+      "endpoint": "/api/v1/bilibili/app/fetch_user_videos"
+    },
+    "data": {
+      "endpoint_uri": "/api/v1/bilibili/app/fetch_user_videos",
+      "endpoint_cost": 0.001,
+      "allow_free_credit": false,
+      "allow_discount": false,
+      "rate_limit": "10/second",
+      "endpoint_type": "self-operated",
+      "endpoint_owner": "TikHub"
+    }
+  }
+}

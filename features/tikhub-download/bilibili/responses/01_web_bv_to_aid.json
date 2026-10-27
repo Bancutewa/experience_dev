@@ -1,0 +1,28 @@
+{
+  "request": {
+    "path": "/api/v1/bilibili/web/bv_to_aid",
+    "params": {
+      "bv_id": "BV1S5uKzzE4r"
+    }
+  },
+  "http_status": 200,
+  "response": {
+    "code": 200,
+    "request_id": "9f0b6b5f-9a98-48cd-a92c-f1bf0a22a2bd",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:05",
+    "time_stamp": 1793075165,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/Bilibili-Web-API/fetch_one_video_api_v1_bilibili_web_bv_to_aid_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": "https://cache.tikhub.io/api/v1/cache/public/9f0b6b5f-9a98-48cd-a92c-f1bf0a22a2bd?sign=af3267309c5534371c44f0c265498f788c9fc0be59be43784a2f2b4dfcffccfe",
+    "router": "/api/v1/bilibili/web/bv_to_aid",
+    "params": {
+      "bv_id": "BV1S5uKzzE4r"
+    },
+    "data": 25411351559
+  }
+}

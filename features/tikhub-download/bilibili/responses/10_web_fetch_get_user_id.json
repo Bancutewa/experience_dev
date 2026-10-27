@@ -1,0 +1,30 @@
+{
+  "request": {
+    "path": "/api/v1/bilibili/web/fetch_get_user_id",
+    "params": {
+      "share_link": "https://space.bilibili.com/245069296"
+    }
+  },
+  "http_status": 200,
+  "response": {
+    "code": 200,
+    "request_id": "599ac93e-0f00-4e70-ae7b-81be00b4869c",
+    "message": "Request successful. This request will incur a charge.",
+    "message_zh": "请求成功，本次请求将被计费。",
+    "support": "Discord: https://discord.gg/aMEAS8Xsvz",
+    "time": "2026-10-26 21:26:25",
+    "time_stamp": 1793075185,
+    "time_zone": "America/Los_Angeles",
+    "docs": "https://api.tikhub.io/#/Bilibili-Web-API/fetch_get_user_id_api_v1_bilibili_web_fetch_get_user_id_get",
+    "cache_message": "This response is cached and accessible via the URL below for 24 hours at no extra cost. The cache is for request tracing only — it doesn't affect the API's data freshness and won't be returned through the API again.",
+    "cache_message_zh": "本次响应已缓存，可通过下方 URL 直接查看，有效期 24 小时，访问缓存链接无额外费用。缓存仅用于请求溯源，不影响接口数据的时效性，也不会再次通过接口返回。",
+    "cache_url": "https://cache.tikhub.io/api/v1/cache/public/599ac93e-0f00-4e70-ae7b-81be00b4869c?sign=5bf77d36ae82851db3ae4b64158659429790e30e890a4cb4929a483153f3bf65",
+    "router": "/api/v1/bilibili/web/fetch_get_user_id",
+    "params": {
+      "share_link": "https://space.bilibili.com/245069296"
+    },
+    "data": {
+      "user_id": "245069296"
+    }
+  }
+}
