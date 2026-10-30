@@ -45,7 +45,7 @@ Thay vì xem toàn bộ hệ thống là "Web Server", dự án phân tách rõ 
 graph TD
     subgraph Control_Plane ["CONTROL PLANE (BỘ NÃO ĐIỀU HÀNH)"]
         direction TB
-        CP_Desc["- Nhẹ, ổn định, chạy 24/7 trên VPS thường\n- Quản lý Database SQLite, User JWT, Quota\n- Điều phối công việc, không trực tiếp xử lý nặng\n- Rơi vào trạng thái I/O-bound"]
+        CP_Desc["- Nhẹ, ổn định, chạy 24/7 trên VPS thường\n- Quản lý Database PostgreSQL, User JWT, Quota\n- Điều phối công việc, không trực tiếp xử lý nặng\n- Rơi vào trạng thái I/O-bound"]
     end
 
     subgraph Broker ["MESSAGE BROKER (CẦU NỐI ĐỒNG BỘ)"]
@@ -70,7 +70,7 @@ graph TD
 | Tiêu chí | Mô hình cũ (Monolith) | Mô hình mới (Compute Plane) |
 | :--- | :--- | :--- |
 | **Độ ổn định (Reliability)** | Worker crash (OOM) làm **sập toàn bộ API web**. | Worker crash thì Main API vẫn chạy bình thường, job được requeue tự động. |
-| **Khả năng mở rộng (Scalability)** | Không thể scale ngang vì dính Database SQLite. | Main API giữ nguyên 1 node, Compute Worker có thể scale lên **5, 10, 50 GPU** tùy tải. |
+| **Khả năng mở rộng (Scalability)** | Không thể scale ngang vì model AI nằm chung process với API. | Main API giữ nguyên 1 node, Compute Worker có thể scale lên **5, 10, 50 GPU** tùy tải. |
 | **Chi phí hạ tầng (Cost)** | Phải nuôi VPS GPU đắt tiền liên tục 24/7. | Main chạy trên VPS 5$/tháng; Worker GPU chỉ bật khi có nhiều video cần xử lý. |
 | **Bảo trì & Build (CI/CD)** | Image 15GB, build mất 30-45 phút. | Image Main tách riêng (~1.5GB); Image Worker đóng gói riêng theo từng loại (`Dockerfile.worker`, `Dockerfile.worker-cpu`, `Dockerfile.worker-ocr-gpu`). |
 | **Môi trường phát triển (Dev Local)** | Máy không có GPU không chạy nổi dự án. | Máy không GPU vẫn chạy được Main + Worker CPU (`WHISPER_DEVICE=cpu`) cực kỳ mượt mà. |
@@ -81,7 +81,7 @@ graph TD
 
 Để kiến trúc này hoạt động hoàn hảo, hệ thống tuân thủ 3 nguyên tắc bất di bất dịch:
 
-1. 🔒 **Main is the sole DB writer:** Duy nhất Main API được quyền kết nối và ghi vào SQLite Database. Worker **tuyệt đối không kết nối trực tiếp vào file SQLite** (ngăn chặn triệt để lỗi Database Lock).
+1. 🔒 **Main is the sole DB writer:** Duy nhất Main API được quyền kết nối và ghi vào PostgreSQL. Worker **không có `DATABASE_URL`**, chỉ đọc/ghi qua Internal API của Main (máy GPU thuê ngoài không cầm credential DB).
 2. 📦 **Stateless Workers:** Worker không lưu trạng thái lâu dài. Mọi thông tin cần thiết đều được lấy qua API nội bộ của Main khi bắt đầu nhận Job.
 3. 📨 **Zero-Payload AMQP:** Tin nhắn bắn qua RabbitMQ chỉ chứa định danh ID ngắn gọn: `{ "job_id": "cjob_..." }`. Không truyền file video hay binary qua RabbitMQ để tránh nghẽn băng thông hàng đợi.
 

@@ -18,7 +18,7 @@ Hệ thống được tổ chức theo 3 khối vật lý độc lập nhưng k�
 │   ├── app/application/             (Studio Operations & Document Orchestrator) │
 │   ├── app/domain/                  (Business Entities & Error definitions)     │
 │   ├── app/models/                  (SQLAlchemy Models: Project, Studio, Asset) │
-│   └── app/core/db.py               (SQLite Engine & SessionLocal - SINGLE WRITER)
+│   └── app/core/db.py               (PostgreSQL Engine & SessionLocal - SINGLE WRITER)
 └─────────────────────────┬──────────────────────────────────────▲───────────────┘
                           │ 1. Publish Job ID                    │ 4. Consume Events
                           ▼                                      │
@@ -59,13 +59,14 @@ Hệ thống được tổ chức theo 3 khối vật lý độc lập nhưng k�
 - **Nhiệm vụ chính:**
   1. Xác thực người dùng (JWT HS256, User Quotas, Admin Role).
   2. Quản lý trạng thái Studio Document (cấu hình phụ đề, vùng xóa chữ blur, vị trí logo, audio tracks).
-  3. Chạy các tác vụ nhẹ trong tiến trình (In-process Queue): Tải video bằng `yt-dlp`, dịch văn bản bằng `LLM` (DeepSeek/Gemini), sinh audio lồng tiếng (`Edge-TTS` / `ElevenLabs`), tách lời (`Demucs`).
-  4. Quản lý cơ sở dữ liệu `SQLite` (`storage/clipflow.db`).
+  3. Chạy các tác vụ nhẹ trong tiến trình (In-process Queue): Tải video bằng `yt-dlp`, dịch văn bản bằng `LLM` (DeepSeek/Gemini), sinh audio lồng tiếng (`Edge-TTS` / `ElevenLabs`). (Tách giọng `Demucs` nay chạy ở worker qua `reup.demucs`.)
+  4. Quản lý cơ sở dữ liệu `PostgreSQL` (`DATABASE_URL`, migration bằng Alembic).
 
 #### 🔒 Nguyên tắc: "Main is the sole DB writer"
-- Trong các ứng dụng Microservice dùng database client-server (như PostgreSQL), nhiều service có thể kết nối vào DB cùng lúc.
-- Nhưng ClipFlow AI dùng **SQLite** để đạt tiêu chí **Local-first (không cần cài đặt DB phức tạp)**. SQLite là file cục bộ, nếu nhiều process cùng mở file để ghi sẽ gây lỗi nghiêm trọng: `sqlite3.OperationalError: database is locked`.
-- Do đó: **Compute Worker TUYỆT ĐỐI KHÔNG mở kết nối SQLite**. Worker chỉ đọc/ghi thông qua REST API của Main.
+- Dự án dùng **PostgreSQL** (client-server) — về kỹ thuật nhiều service có thể cùng kết nối.
+- Nhưng vẫn giữ nguyên tắc **chỉ Main ghi DB**: worker có thể chạy trên máy GPU thuê ngoài (RunPod/Vast.ai), không nên cầm credential DB; schema chỉ cần đồng bộ ở một nơi; mọi chuyển trạng thái job đi qua một chỗ (`handle_compute_event`) nên dễ chống trùng/đua.
+- Do đó: **Compute Worker KHÔNG có `DATABASE_URL`**. Worker chỉ đọc/ghi thông qua Internal API của Main và event RabbitMQ.
+- (Bản đầu của dự án dùng SQLite — khi đó lý do còn là tránh `database is locked`.)
 
 ---
 

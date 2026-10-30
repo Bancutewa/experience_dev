@@ -17,8 +17,8 @@ flowchart TB
     end
 
     subgraph Control_Plane ["2. Control Plane (Main API - Port 8000)"]
-        API["🚀 FastAPI Main Process\n- Auth JWT & User Quotas\n- Project & Studio Management\n- In-process: Download yt-dlp, Demucs, TTS, LLM"]
-        DB[("💾 SQLite Database\n(Main là bên DUY NHẤT ghi DB)")]
+        API["🚀 FastAPI Main Process\n- Auth JWT & User Quotas\n- Project & Studio Management\n- In-process: Download yt-dlp, TTS, LLM"]
+        DB[("💾 PostgreSQL\n(Main là bên DUY NHẤT ghi DB)")]
         InternalAPI["🔐 Internal API (/internal/*)\n- Cấp job info & signed asset URLs qua Token"]
         API <--> DB
         API --> InternalAPI
@@ -30,6 +30,7 @@ flowchart TB
             Q_OCR["📬 reup.ocr"]
             Q_Render["📬 reup.render"]
             Q_Transcode["📬 reup.transcode"]
+            Q_More["📬 reup.subtitle_region · reup.storyboard\nreup.demucs · reup.diarization"]
         end
         subgraph Event_Stream ["Event Stream (Feedback)"]
             Ex_Events["📢 reup.job.events (Exchange)"]
@@ -42,6 +43,7 @@ flowchart TB
         Worker1["⚙️ Worker 1 (Whisper ASR)\nCTranslate2 / faster-whisper"]
         Worker2["⚙️ Worker 2 (Visual OCR)\nPaddleOCR / VSE"]
         Worker3["⚙️ Worker 3 (Render/Transcode)\nFFmpeg NVENC / libx264"]
+        Worker4["⚙️ Worker khác\nDemucs · Diarization · Storyboard · Subtitle region"]
     end
 
     subgraph Storage_Layer ["5. Storage Layer"]
@@ -50,15 +52,16 @@ flowchart TB
     end
 
     %% Tương tác luồng
-    SPA <-->|HTTP REST / WebSocket| API
+    SPA <-->|HTTP REST + polling tiến độ| API
     API -->|1. Dispatch Job ID| Work_Queues
     Q_Whisper --> Worker1
     Q_OCR --> Worker2
     Q_Render & Q_Transcode --> Worker3
+    Q_More --> Worker4
 
-    Worker1 & Worker2 & Worker3 <-->|2. Fetch Task Metadata| InternalAPI
-    Worker1 & Worker2 & Worker3 <-->|3. Read / Write Media Files| Storage_Layer
-    Worker1 & Worker2 & Worker3 -->|4. Publish Progress / Completed / Failed| Ex_Events
+    Worker1 & Worker2 & Worker3 & Worker4 <-->|2. Fetch Task Metadata| InternalAPI
+    Worker1 & Worker2 & Worker3 & Worker4 <-->|3. Read / Write Media Files| Storage_Layer
+    Worker1 & Worker2 & Worker3 & Worker4 -->|4. Publish Progress / Completed / Failed| Ex_Events
     Q_Events -->|5. Update Job & Studio State| API
 ```
 
@@ -66,7 +69,7 @@ flowchart TB
 
 ## 📚 Lộ trình đọc & Danh mục tài liệu
 
-Bộ tài liệu gồm 7 bài học đi từ nền tảng đến chuyên sâu:
+Bộ tài liệu gồm 8 bài học đi từ nền tảng đến chuyên sâu. Muốn xem nhanh bằng hình: mở [**kien-truc-xu-ly-video-ai.html**](./kien-truc-xu-ly-video-ai.html) trên trình duyệt (ghi chú học tập: API, Worker, RabbitMQ, WebSocket).
 
 | STT | Bài viết | Nội dung chính |
 | :---: | :--- | :--- |
@@ -77,6 +80,7 @@ Bộ tài liệu gồm 7 bài học đi từ nền tảng đến chuyên sâu:
 | **05** | [**Chiến lược Lưu trữ Media & Assets**](./05-storage-and-assets.md) | Local Storage vs S3/MinIO; Signed GET/PUT URLs bảo vệ dữ liệu media dung lượng lớn. |
 | **06** | [**Cẩm nang Triển khai & Vận hành**](./06-deployment-and-runbook.md) | Hướng dẫn từng bước chạy trên Local CPU (Windows/Mac/Linux), Hybrid VPS GPU, và Full Docker Compose. |
 | **07** | [**Cẩm nang Xử lý sự cố & FAQ**](./07-troubleshooting-and-faq.md) | Khắc phục các lỗi thường gặp (401 token, RabbitMQ timeout, OOM, thiếu thư viện CUDA) & FAQ kiến trúc. |
+| **08** | [**Báo tiến độ realtime: Polling, SSE, WebSocket**](./08-realtime-progress-websocket.md) | FE đang polling thế nào, so sánh SSE/WebSocket/Socket.IO, gắn push vào `rabbit-main`, bẫy nhiều instance Main. |
 
 ---
 
@@ -86,6 +90,7 @@ Bộ tài liệu gồm 7 bài học đi từ nền tảng đến chuyên sâu:
 | :--- | :---: | :---: | :--- |
 | **FastAPI Backend** | `8000` | HTTP | Main API, Serve Frontend Dist, Internal APIs |
 | **Vite Dev Server** | `5173` | HTTP | Giao diện React SPA lúc lập trình (Hot Reload) |
+| **PostgreSQL** | `5432` | TCP | Database chính (chỉ Main kết nối) |
 | **RabbitMQ AMQP** | `5672` | AMQP | Giao tiếp hàng đợi giữa Main API và Workers |
 | **RabbitMQ Management UI** | `15672` | HTTP | Giao diện Web theo dõi Queue (`user: reup`) |
 | **PO Token Provider** | `4416` | HTTP | Node.js bypass YouTube 1080p throttling |

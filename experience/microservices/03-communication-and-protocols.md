@@ -14,7 +14,7 @@ sequenceDiagram
     actor User as 👤 Người dùng (Browser)
     participant SPA as 💻 React SPA
     participant API as 🚀 Main API (FastAPI)
-    participant DB as 💾 SQLite DB
+    participant DB as 💾 PostgreSQL
     participant RMQ as 📬 RabbitMQ
     participant W as ⚙️ Compute Worker
 
@@ -42,7 +42,7 @@ sequenceDiagram
         W->>RMQ: Publish {"event":"progress", "job_id":"cjob_123", "fraction": 0.45} -> reup.job.events
         RMQ->>API: Deliver Event -> Main Event Consumer
         API->>DB: UPDATE StudioOperation SET progress=45%
-        SPA->>API: GET /api/projects/{id}/studio/document (Polling)
+        SPA->>API: GET operation (Polling mỗi 1.8s — xem bài 08)
         API-->>SPA: Document JSON (progress: 45%)
     end
 

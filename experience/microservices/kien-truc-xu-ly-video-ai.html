@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiến trúc xử lý video AI: API, Worker, RabbitMQ và WebSocket</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#64748b;--line:#dce3ee;--blue:#2563eb;--green:#15803d;--orange:#c56a12;--purple:#7c3aed;--code:#101827}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.68 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#132b52,#2456a6);color:white;padding:52px 22px}
+header .wrap,main{max-width:980px;margin:auto}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:0 0 14px}header p{max-width:760px;color:#dbeafe;margin:0;font-size:1.08rem}
+main{padding:28px 18px 70px}section,.callout{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:25px;margin:18px 0;box-shadow:0 5px 20px #17203308}
+h2{font-size:1.55rem;margin:0 0 14px}h3{font-size:1.12rem;margin:20px 0 8px}p{margin:9px 0}ul,ol{padding-left:24px}li{margin:6px 0}.muted{color:var(--muted)}.tag{display:inline-block;padding:3px 9px;border-radius:99px;background:#eaf1ff;color:#1d4ed8;font-size:.82rem;font-weight:700}
+.diagram{display:flex;flex-direction:column;align-items:center;gap:8px;margin:22px 0}.node{width:min(100%,560px);padding:15px 18px;border:2px solid var(--line);border-radius:12px;text-align:center;background:#fff}.node strong{display:block;font-size:1.08rem}.node small{color:var(--muted)}.api{border-color:#60a5fa;background:#eff6ff}.worker{border-color:#4ade80;background:#f0fdf4}.mq{border-color:#fbbf24;background:#fffbeb}.db{border-color:#c4b5fd;background:#f5f3ff}.arrow{color:#64748b;font-weight:700;text-align:center}.split{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,700px)}.split .node{width:100%}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f1f5f9}
+pre{background:var(--code);color:#e5edf8;padding:17px;border-radius:12px;overflow:auto;font-size:.9rem;line-height:1.55}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.inline{background:#eef2f7;padding:2px 5px;border-radius:5px}
+.callout{border-left:5px solid var(--blue);background:#eff6ff}.good{border-left-color:var(--green);background:#f0fdf4}.warn{border-left-color:var(--orange);background:#fffbeb}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills span{padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:white}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
+@media(max-width:650px){section{padding:19px}.split{grid-template-columns:1fr}table{display:block;overflow-x:auto}}
+@media print{body{background:white}header{padding:30px}section,.callout{box-shadow:none;break-inside:avoid}main{max-width:none}a{color:inherit}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="tag">Ghi chú kiến trúc Backend</span>
+<h1>Hệ thống xử lý video AI</h1>
+<p>Hiểu bản chất API, Worker, RabbitMQ, WebSocket và cách chúng phối hợp để xử lý tác vụ nền dài hạn.</p>
+</div></header>
+<main>
+<section>
+<h2>1. Bức tranh tổng thể</h2>
+<p>Trong ứng dụng tải video lên rồi xử lý qua nhiều bước (bóc lời, dịch, tạo voice, ghép video), có hai nhóm việc khác nhau:</p>
+<ul>
+<li><b>Tiếp nhận và điều phối:</b> nhận yêu cầu, kiểm tra dữ liệu, tạo project, trả lời Frontend.</li>
+<li><b>Thực thi tác vụ nặng:</b> chạy mô hình AI, xử lý audio/video, chờ dịch vụ bên ngoài và ghi kết quả.</li>
+</ul>
+<div class="diagram">
+<div class="node api"><strong>Frontend</strong><small>Upload video · xem tiến độ · tải kết quả</small></div>
+<div class="arrow">↓ HTTP request</div>
+<div class="node api"><strong>API Server</strong><small>Nhận request · tạo project · phát task · cung cấp API / WebSocket</small></div>
+<div class="arrow">↓ Publish task</div>
+<div class="node mq"><strong>RabbitMQ</strong><small>Message broker · queue · phân phối task</small></div>
+<div class="arrow">↓ Consume task</div>
+<div class="split">
+<div class="node worker"><strong>Worker A</strong><small>Bóc lời</small></div>
+<div class="node worker"><strong>Worker B</strong><small>Dịch / tạo voice</small></div>
+<div class="node worker"><strong>Worker C</strong><small>Ghép video</small></div>
+</div>
+<div class="arrow">↕ Đọc / ghi dữ liệu</div>
+<div class="node db"><strong>Database + Object Storage</strong><small>Trạng thái chính thức · transcript · file video/audio</small></div>
+</div>
+<div class="callout good"><b>Ý chính:</b> API là cửa tiếp nhận và điều phối; Worker là tiến trình chuyên thực hiện công việc nền. Chúng có thể dùng chung repository nhưng chạy thành process/container riêng.</div>
+</section>
+
+<section>
+<h2>2. API và Worker là gì?</h2>
+<h3>API Server – người tiếp nhận yêu cầu</h3>
+<ul><li>Nhận request upload video.</li><li>Xác thực người dùng, kiểm tra dữ liệu.</li><li>Tạo project và lưu trạng thái ban đầu.</li><li>Đẩy task vào RabbitMQ.</li><li>Trả về ngay <code class="inline">project_id</code> và trạng thái <code class="inline">queued</code>.</li></ul>
+<h3>AI Worker – người thực hiện công việc</h3>
+<ul><li>Lấy task từ RabbitMQ.</li><li>Tải/đọc video từ Object Storage.</li><li>Chạy Faster Whisper, dịch, TTS, FFmpeg...</li><li>Cập nhật trạng thái và kết quả vào Database.</li><li>Phát event để Backend thông báo cho Frontend.</li></ul>
+<p>Ví dụ API không cần chờ 10 phút để xử lý video xong. API nhận yêu cầu, xếp việc vào hàng đợi rồi phản hồi người dùng.</p>
+</section>
+
+<section>
+<h2>3. Nếu gộp API và Worker thì có vấn đề gì?</h2>
+<h3>API bị giữ lâu</h3>
+<p>Nếu một HTTP request chạy toàn bộ pipeline 10 phút, request đó phải chờ tác vụ dài hạn. Khi nhiều người dùng gửi video cùng lúc, tài nguyên phục vụ HTTP dễ bị chiếm dụng và có nguy cơ timeout.</p>
+<h3>Không scale độc lập được</h3>
+<p>API thường cần tài nguyên vừa phải; AI Worker có thể cần nhiều CPU, RAM hoặc GPU. Khi gộp chung, khó tăng riêng năng lực xử lý AI mà không tăng cả API.</p>
+<h3>Lỗi tác vụ có thể ảnh hưởng API</h3>
+<p>Worker có thể hết RAM, crash do thư viện AI hoặc gặp lỗi FFmpeg. Chạy riêng process/container giúp cô lập lỗi tốt hơn: Worker gặp sự cố không nhất thiết làm API ngừng phục vụ.</p>
+<table><thead><tr><th>Tiêu chí</th><th>Gộp chung</th><th>Tách riêng</th></tr></thead><tbody>
+<tr><td>Chạy tác vụ nền dài</td><td>Có thể, nhưng dễ giữ request/tài nguyên</td><td>Phù hợp hơn</td></tr>
+<tr><td>Scale API và AI độc lập</td><td>Khó</td><td>Dễ</td></tr>
+<tr><td>Cô lập lỗi</td><td>Kém hơn</td><td>Tốt hơn</td></tr>
+<tr><td>Phân bổ CPU/GPU riêng</td><td>Khó</td><td>Linh hoạt</td></tr>
+<tr><td>Vận hành / triển khai riêng</td><td>Ít linh hoạt</td><td>Độc lập</td></tr>
+</tbody></table>
+<div class="callout warn"><b>Lưu ý:</b> Không phải dự án nào cũng bắt buộc tách Worker. Với tác vụ ngắn, nhẹ, ít người dùng, chạy chung có thể đơn giản hơn. Tách ra có giá trị khi tác vụ dài, nặng, cần chạy nền hoặc scale độc lập.</div>
+</section>
+
+<section>
+<h2>4. RabbitMQ làm nhiệm vụ gì?</h2>
+<p>RabbitMQ là message broker. Nó tạo một lớp trung gian để API và Worker không cần gọi trực tiếp nhau.</p>
+<div class="diagram">
+<div class="node api"><strong>API</strong><small>Publish: “Hãy xử lý project 123”</small></div>
+<div class="arrow">↓</div>
+<div class="node mq"><strong>RabbitMQ Queue</strong><small>Giữ message chờ consumer nhận và xử lý</small></div>
+<div class="arrow">↓</div>
+<div class="node worker"><strong>Worker</strong><small>Consume task · xử lý · acknowledge khi hoàn tất</small></div>
+</div>
+<p>API không cần biết chính xác Worker nào sẽ nhận task. Có thể tăng số Worker cùng consume một queue; RabbitMQ phân phối message cho các consumer theo cấu hình và trạng thái tải.</p>
+<p>RabbitMQ hỗ trợ các cơ chế như acknowledgement, routing, retry (thường cần thiết kế thêm), dead-letter queue. Điều này phù hợp với việc giao task mà không muốn mất message khi consumer tạm thời không hoạt động.</p>
+<h3>Command và Event</h3>
+<table><thead><tr><th>Loại</th><th>Ý nghĩa</th><th>Ví dụ</th></tr></thead><tbody>
+<tr><td>Command</td><td>Yêu cầu ai đó làm việc</td><td><code>transcribe_video</code></td></tr>
+<tr><td>Event</td><td>Thông báo việc đã xảy ra</td><td><code>transcription_completed</code></td></tr>
+<tr><td>Notification</td><td>Thông báo đến giao diện</td><td>Node bóc lời hoàn thành 100%</td></tr>
+</tbody></table>
+</section>
+
+<section>
+<h2>5. Redis có giống RabbitMQ không?</h2>
+<p>Cả hai đều có thể truyền message giữa các thành phần, nhưng không hoàn toàn thay thế nhau.</p>
+<table><thead><tr><th>Khía cạnh</th><th>RabbitMQ</th><th>Redis Pub/Sub</th></tr></thead><tbody>
+<tr><td>Thiết kế chính</td><td>Message broker / queue</td><td>In-memory data store có Pub/Sub</td></tr>
+<tr><td>Message chờ consumer online</td><td>Có thể lưu trong queue</td><td>Pub/Sub không lưu cho subscriber offline</td></tr>
+<tr><td>Acknowledgement</td><td>Có</td><td>Pub/Sub không có ACK theo kiểu queue</td></tr>
+<tr><td>Routing</td><td>Exchange, binding, routing key</td><td>Kênh publish/subscribe đơn giản</td></tr>
+<tr><td>Use case</td><td>Giao việc nền, phân phối task</td><td>Thông báo tức thời, broadcast</td></tr>
+</tbody></table>
+<div class="callout good"><b>Với hệ thống đã có RabbitMQ:</b> chưa cần thêm Redis chỉ để chuyển event từ Worker đến WebSocket Server. Có thể dùng RabbitMQ tiếp, nếu thiết kế exchange/queue phù hợp.</div>
+</section>
+
+<section>
+<h2>6. WebSocket và Socket.IO giải quyết vấn đề gì?</h2>
+<p>Nếu Frontend gọi API mỗi 2 giây để hỏi trạng thái node, đó là <b>polling</b>. Cách này dễ triển khai nhưng tạo nhiều request, trong đó nhiều request không có cập nhật mới.</p>
+<table><thead><tr><th>Polling</th><th>WebSocket</th></tr></thead><tbody>
+<tr><td>Frontend hỏi định kỳ: “Đã xong chưa?”</td><td>Backend chủ động gửi event khi có thay đổi</td></tr>
+<tr><td>Có thể trễ đến chu kỳ polling tiếp theo</td><td>Gần real-time</td></tr>
+<tr><td>Nhiều request lặp lại</td><td>Duy trì kết nối hai chiều</td></tr>
+</tbody></table>
+<h3>WebSocket</h3>
+<p>Là giao thức giao tiếp hai chiều qua kết nối được duy trì. Client và Server đều có thể gửi dữ liệu khi cần.</p>
+<h3>Socket.IO</h3>
+<p>Là thư viện/framework cung cấp giao tiếp theo event, room, namespace, acknowledgement và tự reconnect. Socket.IO không phải WebSocket thuần; client Socket.IO cần server Socket.IO tương ứng.</p>
+<h3>Ví dụ event</h3>
+<pre><code>{
+  "event": "node_progress",
+  "project_id": "123",
+  "node": "translate",
+  "status": "processing",
+  "progress": 50
+}</code></pre>
+<p>Frontend có thể join room <code>project_123</code> và chỉ nhận event thuộc project đó.</p>
+</section>
+
+<section>
+<h2>7. Kết hợp RabbitMQ và WebSocket trong dự án</h2>
+<div class="diagram">
+<div class="node api"><strong>Frontend</strong><small>HTTP upload · WebSocket subscribe</small></div>
+<div class="arrow">↓ HTTP / ↕ WebSocket</div>
+<div class="node api"><strong>Backend API + WebSocket Server</strong><small>Nhận request · quản lý room · phát notification</small></div>
+<div class="arrow">↓ Task / ↑ Event</div>
+<div class="node mq"><strong>RabbitMQ</strong><small>Queue cho command · exchange/queue cho event</small></div>
+<div class="arrow">↓ Task / ↑ Event</div>
+<div class="node worker"><strong>AI Worker</strong><small>Thực thi pipeline và cập nhật trạng thái</small></div>
+<div class="arrow">↕</div>
+<div class="node db"><strong>Database + Object Storage</strong><small>Trạng thái bền vững và file đầu vào/đầu ra</small></div>
+</div>
+<ol>
+<li>Frontend upload video qua HTTP API.</li>
+<li>API tạo project trong Database và publish task vào RabbitMQ.</li>
+<li>API trả về <code>project_id</code>; Frontend mở WebSocket và join room của project.</li>
+<li>Worker nhận task, xử lý từng node.</li>
+<li>Worker cập nhật trạng thái vào Database và phát event qua RabbitMQ.</li>
+<li>Backend consume event rồi emit qua Socket.IO đến room tương ứng.</li>
+<li>Frontend nhận event và cập nhật UI.</li>
+</ol>
+<p><b>Phân chia trách nhiệm:</b></p>
+<div class="pills"><span>HTTP: upload / truy vấn</span><span>RabbitMQ: giao task / chuyển event</span><span>Database: trạng thái chuẩn</span><span>WebSocket: cập nhật realtime</span><span>Object Storage: lưu file lớn</span></div>
+</section>
+
+<section>
+<h2>8. Vì sao Database vẫn cần thiết?</h2>
+<p>WebSocket là kênh thông báo, không nên là nơi lưu trạng thái duy nhất.</p>
+<p>Ví dụ người dùng mất mạng từ 10:00:03 đến 10:00:10, trong lúc node dịch hoàn thành lúc 10:00:05. Frontend có thể bỏ lỡ event. Khi kết nối lại, nó cần gọi API để lấy trạng thái mới nhất từ Database.</p>
+<div class="callout good"><b>Nguyên tắc:</b> Database là nguồn trạng thái chính thức (source of truth); WebSocket chỉ thông báo rằng trạng thái có thể vừa thay đổi. Khi reconnect, Frontend đồng bộ lại bằng HTTP API.</div>
+</section>
+
+<section>
+<h2>9. Không nhất thiết phải tách thành hai repository</h2>
+<p>Tách API và Worker là tách cách chạy (process/container/deployment), không bắt buộc tách source code thành hai repository.</p>
+<pre><code>video-ai-project/
+├── app/
+│   ├── api/
+│   │   ├── routes/
+│   │   └── main.py
+│   ├── workers/
+│   │   ├── transcribe.py
+│   │   ├── translate.py
+│   │   └── voice.py
+│   ├── services/
+│   ├── models/
+│   └── database/
+├── docker-compose.yml
+└── requirements.txt</code></pre>
+<p>Cùng một codebase có thể chạy thành hai container với command khác nhau:</p>
+<pre><code>services:
+  api:
+    build: .
+    command: uvicorn app.api.main:app --host 0.0.0.0
+
+  worker:
+    build: .
+    command: python -m app.workers.main
+
+  rabbitmq:
+    image: rabbitmq:management</code></pre>
+<p>API và Worker có thể được restart, cấp CPU/RAM/GPU và scale độc lập.</p>
+</section>
+
+<section>
+<h2>10. Checklist thiết kế thực tế</h2>
+<ul>
+<li>API trả về sớm sau khi đã nhận và xếp task, không giữ HTTP request trong suốt pipeline dài.</li>
+<li>Mỗi task có ID/project ID rõ ràng; message có thể được xử lý idempotent để tránh chạy trùng gây sai dữ liệu.</li>
+<li>Worker chỉ ACK message sau khi xử lý thành công theo đúng chiến lược của ứng dụng.</li>
+<li>Có chiến lược retry, timeout và dead-letter queue cho task lỗi.</li>
+<li>Trạng thái node được lưu vào Database, không chỉ nằm trong RAM hoặc WebSocket.</li>
+<li>Frontend có API để lấy snapshot trạng thái ban đầu và đồng bộ sau reconnect.</li>
+<li>Event có project ID, node, status, progress và thời điểm phát sinh nếu cần.</li>
+<li>Không gửi file video lớn qua RabbitMQ; nên truyền ID hoặc đường dẫn object storage.</li>
+<li>Giới hạn số Worker theo năng lực CPU, RAM, GPU và dịch vụ AI bên ngoài.</li>
+<li>Bảo vệ WebSocket: xác thực người dùng và kiểm tra quyền truy cập project trước khi join room.</li>
+</ul>
+</section>
+
+<section>
+<h2>11. Từ khóa nên học tiếp</h2>
+<div class="pills">
+<span>Background Job Processing</span><span>Message Broker</span><span>Event-Driven Architecture</span><span>Producer / Consumer</span><span>Horizontal Scaling</span><span>Decoupled Architecture</span><span>WebSocket</span><span>Socket.IO Rooms</span><span>Idempotency</span><span>Retry / Dead Letter Queue</span><span>Source of Truth</span>
+</div>
+</section>
+<footer>Ghi chú học tập · Kiến trúc hệ thống xử lý video AI</footer>
+</main>
+</body>
+</html>

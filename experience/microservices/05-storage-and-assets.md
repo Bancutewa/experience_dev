@@ -30,7 +30,6 @@ flowchart TD
 ### Cấu trúc thư mục `storage/`:
 ```text
 storage/
-├── clipflow.db           # SQLite Database chính
 ├── downloads/            # Video tải từ YouTube, TikTok, Douyin
 ├── media_cache/          # Cache video gốc (tái sử dụng giữa nhiều project)
 ├── projects/             # Dữ liệu riêng từng project (cut clips, draft audio)

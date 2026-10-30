@@ -35,7 +35,7 @@ React SPA  --JWT/JSON-->  FastAPI (/api/*)
 | Pipeline | `backend/app/pipeline/` | Máy thật: `editor.py`, whisper, translator, tts |
 | SPA | `frontend/src/pages/Studio.tsx` + `features/studio/` | State + player + panel |
 
-Không Celery/Redis. Queue = `queue.Queue` + thread. Crash → đọc `status` trong DB, làm tiếp.
+Không Celery/Redis. ~~Queue = `queue.Queue` + thread~~ (kiến trúc cũ, nay ở `legacy_jobs/`). Hiện tại: Main (PostgreSQL) dispatch job qua **RabbitMQ** cho compute worker; worker báo event về `reup.job.events`; FE polling tiến độ. Crash → job `queued` quá hạn được republish. Xem `experience/microservices/`.
 
 ---
 

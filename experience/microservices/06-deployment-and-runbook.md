@@ -89,13 +89,13 @@ python -m app.scripts.create_admin --email admin@example.com --password AdminPas
 ## 🚀 Mô hình 2: Mô hình Hybrid (Main trên VPS thường + Worker trên VPS GPU)
 
 Mô hình này tối ưu chi phí nhất khi đưa lên môi trường thực tế:
-- **Main VPS (Control Plane):** Thuê VPS 5$/tháng (2 Core, 4GB RAM) cài API, SQLite và RabbitMQ.
+- **Main VPS (Control Plane):** Thuê VPS 5$/tháng (2 Core, 4GB RAM) cài API, PostgreSQL và RabbitMQ.
 - **GPU VPS (Compute Plane):** Thuê VPS có GPU NVIDIA (như RTX 3090, 4090, A4000) trên RunPod / Vast.ai / Hetzner để xử lý tác vụ nặng.
 
 ```mermaid
 flowchart LR
     subgraph Main_VPS ["Main VPS (Control Plane)"]
-        API["FastAPI + SQLite (:8000)"]
+        API["FastAPI + PostgreSQL (:8000)"]
         RabbitMQ["RabbitMQ Broker (:5672)"]
     end
 

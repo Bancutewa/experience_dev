@@ -1,3 +1,5 @@
+> ⚠️ **Cập nhật 2026-10-30:** Phần dưới mô tả kiến trúc **cũ** (SQLite + `queue.Queue` + thread trong Main) — nay chỉ còn ở `legacy_jobs/`, đã đóng băng. Luồng chính hiện tại: **PostgreSQL + RabbitMQ + compute workers**, xem `experience/microservices/README.md`.
+
 1. Dự án làm gì (chức năng)
 
 ClipFlow AI là ứng dụng local-first (chạy trên máy bạn, video không gửi lên cloud) nhận một URL (TikTok / Douyin / YouTube / Facebook Reel) hoặc file MP4/MOV/WebM, rồi chạy hai luồng công việc:
