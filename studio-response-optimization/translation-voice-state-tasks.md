@@ -182,12 +182,24 @@ Test:
 
 Files: `StudioContext.tsx` (effect theo `selectedTool`)
 
-- [ ] Đã tải dữ liệu của tab (phân biệt `undefined` = chưa tải với `[]`) → không GET.
-- [ ] Chưa tải → GET như cũ. Đổi project → reset cờ đã tải.
+- [x] Đã tải dữ liệu của tab (phân biệt `undefined` = chưa tải với `[]`) → không GET.
+- [x] Chưa tải → GET như cũ. Đổi project → reset cờ đã tải.
+- [x] Operation xong (trừ TTS), automation nhận bước đã xong, import asset, `refreshOperations` → xóa cờ đã tải, để lần đổi tab sau lấy bản mới.
 
 Test (`StudioContext.autoOpenTool.test.tsx` hoặc file mới):
-- [ ] translate → subtitles → translate: chỉ 1 lần GET translate.
-- [ ] Đổi project: GET lại.
+- [x] translate → subtitles → translate: chỉ 1 lần GET translate.
+- [x] Đổi project: GET lại.
+- [x] Whisper xong rồi đổi tab → GET lại (không hiện transcript cũ).
+
+## Dọn code: FE hiển thị đúng thứ BE trả
+
+- [x] BE: TTS xong, `GET /studio/operations/{id}` trả thêm `output.dubSegments` (dạng như GET, không text).
+- [x] FE `pollOperation`: gán thẳng `output.dubSegments` vào state, không PATCH. Bỏ option `alreadySaved`.
+- [x] Xóa đoạn hydrate manifest sau TTS trong `Studio.tsx` (~130 dòng) và test của nó.
+- [x] Xóa `dubSourceId` trong `dialogueRows.ts` (BE đã gắn dub với câu qua `sourceSegmentId`).
+- Giữ `splitTranslateLines`: PATCH dub, request TTS, báo giá đều cần danh sách dub riêng.
+
+Test: `test_studio_operations_api.py` (`dubSegments` trong output TTS xong), `StudioContext.ttsDone.test.tsx` (dub từ output, không GET, không PATCH).
 
 ---
 
@@ -196,7 +208,6 @@ Test (`StudioContext.autoOpenTool.test.tsx` hoặc file mới):
 - [ ] Thêm/xóa/tách câu chỉ gửi câu thay đổi, không PATCH cả mảng `translateSegments`/`dubSegments`.
 - [ ] Xóa `translatedOverrides`.
 - [ ] Chỉnh tốc độ 1 câu rồi tạo lại giọng: người dùng báo chưa chỉnh được (kiểm tra lại từ UI `changeDialogueDubSpeed` → PATCH `dubSegments` → `generateTargetDubs`). Thêm: "Tạo giọng đọc" cả bài (`generateDub` dựng lại dub bằng `createDubSegments`) đang bỏ `speedRatio` đã chỉnh, kể cả câu không đổi text.
-- [ ] Hydrate sau TTS chỉ chạy khi TTS vừa xong trong phiên đang mở; lúc mở trang, dub lấy từ GET (hiện đang so lại với output lần TTS gần nhất, có thể hiện lại tốc độ/thời gian cũ).
 
 ## Kiểm tra tay (sau khi xong hết)
 

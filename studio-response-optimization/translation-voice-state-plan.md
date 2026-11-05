@@ -123,4 +123,4 @@ FE
 - Thêm/xóa/tách câu không gửi cả mảng: hiện vẫn PATCH `document` với toàn bộ `translateSegments` (và `dubSegments`). Đổi sang chỉ gửi câu thêm/xóa/tách.
 - Xóa `translatedOverrides` (`subtitle.json`): bỏ nguồn text thứ ba, text câu chỉ còn ở `translate.json`.
 - Tốc độ tự chỉnh: người dùng báo chỉnh tốc độ rồi tạo lại giọng chưa được; "Tạo giọng đọc" cả bài (`generateDub`) bỏ `speedRatio` của mọi câu, kể cả câu không đổi text.
-- Hydrate sau TTS (`Studio.tsx`) chạy cả lúc mở trang, so dub từ GET với output lần TTS gần nhất; nên chỉ chạy khi TTS vừa xong trong phiên.
+
