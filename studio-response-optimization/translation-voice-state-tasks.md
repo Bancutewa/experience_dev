@@ -206,19 +206,19 @@ Test: `test_studio_operations_api.py` (`dubSegments` trong output TTS xong), `St
 ## Làm sau (chưa làm, quay lại khi xong các task trên)
 
 - [ ] Thêm/xóa/tách câu chỉ gửi câu thay đổi, không PATCH cả mảng `translateSegments`/`dubSegments`.
-- [ ] Xóa `translatedOverrides`.
+- [ ] Xóa `translatedOverrides` → plan và task riêng: `translated-overrides-removal-plan.md`, `translated-overrides-removal-tasks.md`.
 - [ ] Chỉnh tốc độ 1 câu rồi tạo lại giọng: người dùng báo chưa chỉnh được (kiểm tra lại từ UI `changeDialogueDubSpeed` → PATCH `dubSegments` → `generateTargetDubs`). Thêm: "Tạo giọng đọc" cả bài (`generateDub` dựng lại dub bằng `createDubSegments`) đang bỏ `speedRatio` đã chỉnh, kể cả câu không đổi text.
 
 ## Kiểm tra tay (sau khi xong hết)
 
-- [ ] F5 tab Dịch & Lồng tiếng: phụ đề, audio, timeline hiển thị đúng; Network chỉ 1 GET studio.
-- [ ] Sửa 1 câu: Network chỉ 1 PATCH chứa câu đó, không GET; câu hiện cảnh báo tạo lại giọng.
-- [ ] Sửa về text cũ: cảnh báo mất. F5: kết quả giữ nguyên.
-- [ ] Tạo lại 1 câu: câu khác không bị tạo lại (không tốn credit); cảnh báo mất; không GET studio; audio mới phát được.
-- [ ] Chỉnh tốc độ 1 câu rồi tạo lại (không sửa text): giữ tốc độ đã chỉnh.
-- [ ] Rút ngắn nhiều câu: 1 PATCH; không đủ credit → không lưu text.
-- [ ] Nhiều giọng: đổi giọng nhân vật → vẫn báo cần tạo lại.
-- [ ] Kéo clip giọng trên timeline: lưu được, text dub trong manifest không đổi.
-- [ ] Đổi tab qua lại: không GET thêm. Đổi project: không lẫn dữ liệu.
-- [ ] Render/export vẫn chạy.
+- [ ] F5 tab Dịch & Lồng tiếng: phụ đề, audio, timeline hiển thị đúng; Network chỉ 1 GET studio. - done
+- [ ] Sửa 1 câu: Network chỉ 1 PATCH chứa câu đó, không GET; câu hiện cảnh báo tạo lại giọng. - done
+- [ ] Sửa về text cũ: cảnh báo mất. F5: kết quả giữ nguyên. - done
+- [ ] Tạo lại 1 câu: câu khác không bị tạo lại (không tốn credit); cảnh báo mất; không GET studio; audio mới phát được. - done
+- [ ] Chỉnh tốc độ 1 câu rồi tạo lại (không sửa text): giữ tốc độ đã chỉnh. - chưa được. tôi test thủ chỉnh ở ô input nhập tốc độ của câu lồng tiếng thì khi tăng tốc độ lên thì mới có nút tạo lại giọng. nhưng bấm xong nó không mất đi mà vẫn giữ nguôn
+- [ ] Rút ngắn nhiều câu: 1 PATCH; không đủ credit → không lưu text. -chưa test, lát chạy test thử
+- [ ] Nhiều giọng: đổi giọng nhân vật → vẫn báo cần tạo lại.-chưa test, lát bật /chrome len test thử. tôi mong muốn là không ảnh hưởng luồng gì đến phần lồng tiếng đa giọng này. vì nó outscope hiện tại
+- [ ] Kéo clip giọng trên timeline: lưu được, text dub trong manifest không đổi.-done
+- [ ] Đổi tab qua lại: không GET thêm. Đổi project: không lẫn dữ liệu.-done
+- [ ] Render/export vẫn chạy. -- không chạy được
 - [ ] `./scripts/test-all.sh` pass.
