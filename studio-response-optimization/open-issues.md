@@ -4,17 +4,18 @@ Mỗi mục: hiện tượng → nguyên nhân (đã đọc code) → ảnh hư�
 
 | # | Việc | Loại | Mức |
 |---|---|---|---|
-| 1 | Thêm/xóa câu, mọi sửa dub PATCH cả mảng | Dung lượng request | Đang làm |
-| 2 | Chỉnh tốc độ rồi tạo lại giọng không giữ tốc độ | Lỗi chức năng | Chưa điều tra |
+| 1 | Thêm/xóa câu, mọi sửa dub PATCH cả mảng | Dung lượng request | **Xong** (`af0183e8`, `4d0a2354`, `ac94cb8d`) |
+| 1b | Xóa câu có giọng: giọng vẫn còn trong voiceover | Lỗi chức năng | **Xong** (`ac94cb8d`) |
+| 2 | Chỉnh tốc độ rồi tạo lại giọng không giữ tốc độ | Lỗi chức năng | Một phần: "Tạo giọng đọc / Cập nhật lồng tiếng" đã giữ tốc độ (`ac94cb8d`); còn nút "+"/"−" không đối xứng, nút tạo giọng từng câu chưa điều tra |
 | 3 | Output TTS chở cả manifest (có `text`) | Dung lượng response | Trung bình |
-| 4 | Request TTS gửi cả danh sách dub | Dung lượng request | Trung bình — làm chung #1 |
+| 4 | Request TTS gửi cả danh sách dub | Dung lượng request | Trung bình |
 | 5 | `translation-context` gọi 2 lần | Không phải lỗi (chỉ bản dev) | Không sửa |
 | 6 | Lỗi "chưa chọn chế độ dịch" bị ẩn | Lỗi UX | Nhỏ, nên sửa sớm |
 | 7 | Chưa test tay | Kiểm chứng | — |
 
 ---
 
-## 1. Thêm/xóa câu (và mọi sửa dub) PATCH cả mảng — đang làm
+## 1. Thêm/xóa câu (và mọi sửa dub) PATCH cả mảng — xong
 
 **Hiện tượng**: thêm 1 câu → PATCH `translateSegments` 154 câu (24.6 KB) + PATCH `dubSegments` 154 dub (45.0 KB). Xóa tương tự. Đổi tốc độ / kéo clip giọng → PATCH cả mảng dub (~45 KB).
 
@@ -54,7 +55,7 @@ Vì sao: dub nháp khi thêm câu chỉ để dòng có chỗ gắn cảnh báo/
 
 ---
 
-## 1b. Xóa câu có giọng: giọng vẫn còn trong voiceover — đang làm
+## 1b. Xóa câu có giọng: giọng vẫn còn trong voiceover — xong
 
 **Hiện tượng**: xóa một câu đã có giọng → text mất nhưng `voiceover.wav` vẫn còn giọng câu đó (preview phát file tổng vì `DUB_AUDIO_LAYER_ENABLED = false`). Banner "Cập nhật lồng tiếng" hiện, nhưng F5 thì mất. Render bị chặn: *"Dub đã thay đổi sau lần Generate TTS"* (`_render_voiceover_ref`, so `voice_hash`). Có từ trước (đường xóa cũ cũng vậy).
 
