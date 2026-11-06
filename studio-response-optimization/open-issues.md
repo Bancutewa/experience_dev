@@ -1,5 +1,7 @@
 # Việc còn mở
 
+> **Scope đã đóng (2026-11-06).** Không làm tiếp các mục còn mở bên dưới; giữ lại để tra cứu.
+
 Mỗi mục: hiện tượng → nguyên nhân (đã đọc code) → ảnh hưởng → hướng sửa. Số đo lấy từ project 18 (153 câu, 2026-11-06). Thứ tự đề xuất ở `README.md`.
 
 | # | Việc | Loại | Mức |
@@ -11,8 +13,7 @@ Mỗi mục: hiện tượng → nguyên nhân (đã đọc code) → ảnh hư�
 | 3 | Output TTS chở cả manifest (có `text`) | Dung lượng response | **Xong** (`3f05940b`, nhánh `refactor/studio-tts-partial-dubs`, chưa push) |
 | 4 | Request TTS / rút gọn / render gửi cả danh sách dub | Dung lượng request | **Xong** (`3f05940b`); còn test tay render, câu mới, xóa câu, rút gọn AI |
 | 5 | `translation-context` gọi 2 lần | Không phải lỗi (chỉ bản dev) | Không sửa |
-| 6 | Lỗi "chưa chọn chế độ dịch" bị ẩn | Lỗi UX | Nhỏ, nên sửa sớm |
-| 7 | Chưa test tay | Kiểm chứng | — |
+| 6 | Chưa test tay | Kiểm chứng | Không làm tiếp (scope đóng) |
 
 ---
 
@@ -213,24 +214,7 @@ Ngoài phạm vi: thu nhỏ `input_json` trong DB.
 
 ---
 
-## 6. Lỗi "chưa chọn chế độ dịch" bị ẩn
-
-**Hiện tượng**: project tạo với "Tự động tạo transcript và dịch". Xóa trắng 1 câu → banner "Dịch lỗi — Dịch lại 1 câu" → bấm, báo giá hiện bình thường → xác nhận → POST trả `translate_mode_required` ("Hãy chọn chế độ dịch…"). Người dùng không thấy gì ở chỗ vừa bấm.
-
-**Nguyên nhân**:
-1. Automation bỏ qua kiểm tra chế độ dịch (`_validate_create`, `studio_operations.py:1364`: `authorization_source != "automation_plan"`) → project tự động **không lưu `translateMode`**. Mọi lần dịch tay về sau đều bị chặn tới khi chọn chế độ.
-2. Báo giá không kiểm chế độ → nút xác nhận vẫn bật.
-3. Lỗi có được lưu (`createStudioOperation` → `operationErrors.translate`) và hiển thị ở khung đỏ cuối phần cấu hình dịch (`StudioInspector.tsx:588`) — nhưng phần này ở đầu panel, có thanh cuộn riêng, xa banner. `useTranslateRetry` (`useTranslateRetry.ts:77`) nuốt lỗi bằng `.catch(() => undefined)`.
-4. Cùng lúc, nút chính đổi thành "Thử lại" (`translateFailed` bật vì `operationErrors.translate`) — bấm nó sẽ dịch lại **toàn bộ**, không phải 1 câu. Dễ gây hiểu nhầm và tốn credit.
-
-**Hướng sửa (cần chốt)**:
-- (a) Gốc: automation lưu chế độ dịch nó đã dùng vào document → project tự động không còn thiếu chế độ. Cần kiểm automation dịch bằng chế độ nào.
-- (b) Banner dịch lại câu trống: khi chưa có chế độ thì báo "chọn chế độ dịch" thay vì cho bấm.
-- Đề xuất làm (a); (b) chỉ cần nếu còn đường khác tạo ra project thiếu chế độ.
-
----
-
-## 7. Chưa test tay
+## 6. Chưa test tay
 
 - "Dịch lại" toàn bộ sau khi bỏ override.
 - Nhiều giọng: đổi giọng nhân vật → vẫn báo cần tạo lại; luồng lồng tiếng đa giọng không bị ảnh hưởng.

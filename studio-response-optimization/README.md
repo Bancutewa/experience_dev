@@ -1,6 +1,8 @@
 # Tối ưu API Studio — đọc file này trước
 
-Nhánh code: `refactor/studio-partial-payload` (repo `tool-reup-video`), PR #284 → `develop`.
+> **Scope đã đóng (2026-11-06).**
+
+Nhánh code (repo `tool-reup-video`): `refactor/studio-partial-payload` (PR #284, đã merge vào `develop`); `refactor/studio-tts-partial-dubs` (`3f05940b`, chưa push).
 
 ## Thư mục có gì
 
@@ -54,14 +56,13 @@ DB `studio_documents`: tracks, inspector, cast, `revision`.
 | 4 | Thêm/xóa câu + sửa dub chỉ gửi phần thay đổi; dub do BE quản lý khi thêm/xóa; `voiceoverNeedsRebuild`; "Cập nhật lồng tiếng" giữ tốc độ (`open-issues.md` #1, #1b) | Xong (`af0183e8`, `4d0a2354`, `ac94cb8d`), test tay xong |
 | 5 | Response TTS bỏ manifest; render không gửi dub; TTS / rút gọn chỉ gửi dub thay đổi (`open-issues.md` #3, #4) | Xong (`3f05940b`, nhánh `refactor/studio-tts-partial-dubs`, chưa push); test tay một phần (nhiều giọng đã test) |
 
-## Việc tiếp theo (thứ tự đề xuất)
+## Đóng scope (2026-11-06)
 
-Chi tiết từng việc: `open-issues.md`.
-
-1. #6 Lỗi "chưa chọn chế độ dịch" bị ẩn (nhỏ, người dùng gặp thật).
-2. Test tay phần còn lại của #3 + #4 (render, câu mới, xóa câu, rút gọn AI) — danh sách ở `open-issues.md`.
-3. Lời thoại (transcript) vẫn gửi cả mảng; dọn các mảng + metadata thừa khỏi `document` của PATCH.
-4. Chưa test tay: kéo clip giọng, render sau khi dựng lại voiceover, dịch lại toàn bộ, rút gọn nhiều câu; `./scripts/test-all.sh`.
+Không làm tiếp. Còn lại (chi tiết ở `open-issues.md`, chỉ để tra cứu):
+- Test tay phần còn lại của #3 + #4: render, câu mới, xóa câu có giọng, rút gọn AI, popup rút gọn tự động.
+- #6 Chưa test tay: kéo clip giọng, render sau khi dựng lại voiceover, dịch lại toàn bộ, rút gọn nhiều câu; `./scripts/test-all.sh`.
+- #1c: bỏ `speaker`/`status` của câu dịch.
+- Lời thoại (transcript) vẫn gửi cả mảng; dọn mảng + metadata thừa khỏi `document` của PATCH.
 
 ## Quy tắc khi code
 
