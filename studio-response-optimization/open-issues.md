@@ -4,7 +4,7 @@ Mỗi mục: hiện tượng → nguyên nhân (đã đọc code) → ảnh hư�
 
 | # | Việc | Loại | Mức |
 |---|---|---|---|
-| 1 | Thêm/xóa/tách câu PATCH cả mảng | Dung lượng request | Trung bình — đã chốt thiết kế |
+| 1 | Thêm/xóa câu, mọi sửa dub PATCH cả mảng | Dung lượng request | Đang làm |
 | 2 | Chỉnh tốc độ rồi tạo lại giọng không giữ tốc độ | Lỗi chức năng | Chưa điều tra |
 | 3 | Output TTS chở cả manifest (có `text`) | Dung lượng response | Trung bình |
 | 4 | Request TTS gửi cả danh sách dub | Dung lượng request | Trung bình — làm chung #1 |
@@ -14,13 +14,64 @@ Mỗi mục: hiện tượng → nguyên nhân (đã đọc code) → ảnh hư�
 
 ---
 
-## 1. Thêm/xóa/tách câu PATCH cả mảng
+## 1. Thêm/xóa câu (và mọi sửa dub) PATCH cả mảng — đang làm
 
-**Hiện tượng**: thêm 1 câu → 2 PATCH: `translateSegments` 154 câu (24.6 KB) + `dubSegments` 154 dub (45.0 KB). Xóa tương tự.
+**Hiện tượng**: thêm 1 câu → PATCH `translateSegments` 154 câu (24.6 KB) + PATCH `dubSegments` 154 dub (45.0 KB). Xóa tương tự. Đổi tốc độ / kéo clip giọng → PATCH cả mảng dub (~45 KB).
 
-**Nguyên nhân**: `changedTranslateLines` (`studioSegmentStore.ts`) trả `null` khi danh sách đổi số câu/thứ tự → FE gửi cả mảng. Dub luôn gửi cả mảng.
+**Nguyên nhân**: (1) BE trả 400 khi `segmentUpdates` có id chưa tồn tại, và không có field để xóa. (2) FE: `changedTranslateLines` trả `null` khi số câu đổi → gửi cả mảng; hàm lưu dub luôn gửi cả mảng.
 
-**Hướng sửa (đã chốt)**: thay `segmentUpdates` bằng `translateChanges` / `dubChanges`, mỗi cái `{insert, update, delete}`, phủ mọi thay đổi dub. BE gộp thay đổi, sắp theo `start`, rồi gọi hàm ghi hiện có. Cần plan + task riêng trước khi code.
+**Plan (đã chốt — làm giống phần sửa, không đổi kiến trúc)**
+
+```json
+{ "base_revision": 82, "segmentUpdates": [câu mới hoặc câu sửa], "deletedSegmentIds": ["id"] }
+{ "base_revision": 83, "dubUpdates": [dub mới hoặc dub sửa], "deletedDubIds": ["dub_id"] }
+```
+
+- Vẫn 2 PATCH riêng (câu, dub) như hôm nay; mỗi request có `base_revision` của nó.
+- Một request chỉ một loại: `document`, hoặc nhóm câu (`segmentUpdates` / `deletedSegmentIds`), hoặc nhóm dub (`dubUpdates` / `deletedDubIds`).
+- BE: id đã có → thay; id chưa có → thêm; `deleted…Ids` → bỏ; rồi gọi hàm ghi hiện có (tự sắp theo `start`; dub cũ giữ `text`; dub mới thiếu `text` → 400). Xóa id không tồn tại, hoặc vừa sửa vừa xóa cùng id → 400. Không đụng `document_json`, revision +1. Response có `needsRevoiceIds`.
+- Guard cũ giữ nguyên: câu dịch rỗng hết mà đã có translate xong → không xóa `translate.json`.
+- FE: `changedTranslateLines` trả câu mới/đổi + id bị xóa thay vì `null`; hàm lưu dub làm giống vậy. Các chỗ gọi trong `Studio.tsx` không đổi.
+- Ngoài phạm vi: transcript, dọn đường `document` cũ.
+
+**Tasks**
+- [x] BE: schema 3 field mới + validator; `save_draft` áp thay đổi cho câu và dub; test. (`af0183e8`)
+- [x] FE: câu + dub gửi thay đổi; test; build. Sửa lỗi làm tròn: dub chưa đụng bị gửi lại lần đầu. (`4d0a2354`)
+
+**Bước 2 (đã chốt): thêm/xóa câu không đụng dub ở FE — mỗi thao tác 1 PATCH**
+
+Vì sao: dub nháp khi thêm câu chỉ để dòng có chỗ gắn cảnh báo/nút tạo giọng. BE đã trả `needsRevoiceIds`, worker đã tự dùng lại audio cũ và chỉ đọc câu mới/đổi text (`generateDub` dựng dub từ câu dịch, id `dub_<idCâu>`). Thao tác người dùng không đổi; banner vẫn có.
+
+- [x] BE `needs_revoice_ids`: câu chưa có dub, trong project đã có dub có audio → cần tạo giọng. Xóa câu (`deletedSegmentIds`) → xóa luôn dub của câu đó trong manifest. Test.
+- [x] FE: `addTranslatedSegments` bỏ tạo dub nháp; xóa câu bỏ lọc dub (BE xóa); dòng không có dub mà id nằm trong `needsRevoiceIds` vẫn hiện cảnh báo + nút (id `dub_<idCâu>`), banner đếm cả dòng đó. Test; build.
+- [x] Test tay (Chrome, project 18, 2026-11-06):
+  - Thêm câu → 1 PATCH 196 B (`segmentUpdates`), response `needsRevoiceIds` có câu mới, banner hiện; F5 vẫn hiện.
+  - Nút tạo giọng của dòng mới: báo giá chỉ tính 8 ký tự (câu mới), TTS xong dub `ready`, banner tắt. (Phát hiện + sửa: 2 chỗ dựng báo giá theo dòng — desktop/mobile — chưa có dub của câu mới → `dubsWithTargetText`.)
+  - Xóa câu đã có giọng → 1 PATCH (`deletedSegmentIds`), không PATCH dub; GET + `tts_manifest.json` không còn câu/dub đó.
+  - Đổi tốc độ lần đầu sau khi tải trang → 1 PATCH ~390 B, `dubUpdates` 1 phần tử.
+  - Chưa test: kéo clip giọng trên timeline (cùng hàm lưu dub).
+  - Ghi nhận: dòng mới hiện chữ "Đã đổi bản dịch — cần tạo lại giọng" (hơi sai nghĩa với câu mới); nút "+"/"−" tốc độ không đối xứng (1.000 → 1.347 → 1.097) — xem #2.
+
+---
+
+## 1b. Xóa câu có giọng: giọng vẫn còn trong voiceover — đang làm
+
+**Hiện tượng**: xóa một câu đã có giọng → text mất nhưng `voiceover.wav` vẫn còn giọng câu đó (preview phát file tổng vì `DUB_AUDIO_LAYER_ENABLED = false`). Banner "Cập nhật lồng tiếng" hiện, nhưng F5 thì mất. Render bị chặn: *"Dub đã thay đổi sau lần Generate TTS"* (`_render_voiceover_ref`, so `voice_hash`). Có từ trước (đường xóa cũ cũng vậy).
+
+**Nguyên nhân**: banner dựa vào `dubSetChangedSinceGen` (FE so id dub với output TTS trong bộ nhớ). Khi xóa, `write_dub_segments` ghi đè cả bản sao manifest của operation (`studio/<op_id>/tts_manifest.json`) — chính bản output TTS đọc lại sau F5 → hết khác biệt.
+
+**Plan (đã chốt)**
+- BE `voiceover_needs_rebuild(db, project_id)`: `compute_voice_hash(dub trong tts_manifest.json) != output_json.voice_hash` của lần tạo giọng gần nhất (đúng phép so của render; `output_json` không bị ghi đè). Chưa có hash → `false`.
+- Trả `voiceoverNeedsRebuild` ở GET tab dịch, response PATCH (câu, dub), output TTS xong.
+- FE: banner "Cập nhật lồng tiếng" + modal xuất dùng cờ này thay `dubSetChangedSinceGen` → còn sau F5, chỉ tắt khi dựng lại xong.
+- Sửa luôn #2 phần "Tạo giọng đọc / Cập nhật lồng tiếng" (`generateDub`): dựng danh sách từ dub đang có, **giữ `speedRatio`/`start`** của câu giữ audio; chỉ bỏ tốc độ cũ ở câu sẽ đọc lại (`row.dub.needsRevoice`: đổi text / ngôn ngữ / giọng); câu chưa có dub thì tạo mới. Báo giá banner dùng cùng danh sách.
+- Lưu ý: chỉ 0 credit khi không có câu đổi text; câu trong `needsRevoiceIds` vẫn được đọc + tính tiền như hôm nay.
+
+**Tasks**
+- [x] BE: hàm + 3 chỗ trả cờ; test (xóa dub / đổi tốc độ → true; vừa tạo giọng → false; chưa có giọng → false).
+- [x] FE: state cờ từ GET/PATCH/TTS xong; banner + modal dùng cờ (thay `dubSetChangedSinceGen`); `generateDub` + báo giá banner dùng `fullRunDubs` (giữ tốc độ); test; build.
+- [x] Test tay (Chrome, project 18): sau khi xóa câu có giọng + đổi tốc độ, F5 → GET `voiceoverNeedsRebuild: true`, banner "Cập nhật lồng tiếng" vẫn hiện. Bấm → báo giá 0 ký tự / 0 credit, dub câu #1 giữ `speedRatio` 1.097. Xong → cờ `false`, banner tắt, F5 vẫn tắt; voiceover mới (153 dub) không còn dub câu đã xóa.
+  - Chưa test: render sau khi dựng lại; nghe preview bằng tai.
 
 ---
 

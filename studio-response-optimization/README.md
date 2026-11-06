@@ -30,15 +30,19 @@ DB `studio_documents`: tracks, inspector, cast, `revision`.
 
 | Thao tác | Request | Response / ghi chú |
 |---|---|---|
-| Vào trang, F5 | `GET /studio?tab=translate` | `translateSegments[]` mỗi câu kèm `dub` (không `text`), `needsRevoiceIds`. Không có `dubSegments`, `translatedOverrides`. |
+| Vào trang, F5 | `GET /studio?tab=translate` | `translateSegments[]` mỗi câu kèm `dub` (không `text`), `needsRevoiceIds`, `voiceoverNeedsRebuild`. Không có `dubSegments`, `translatedOverrides`. |
 | Đổi tab | Không request (tab đã tải). Lần đầu vào tab Lời thoại: `GET ?tab=transcript`. | |
-| Sửa câu | `PATCH {base_revision, segmentUpdates: [câu đã sửa]}` | `{status, revision, needsRevoiceIds}`. Không GET sau đó. |
-| Thêm/xóa/tách câu, kéo timeline | `PATCH {document: {translateSegments | dubSegments: cả mảng}}` | `{status, revision}`. Còn gửi cả mảng → `open-issues.md` #1. |
-| Tạo giọng xong | Poll `GET /studio/operations/{id}` | `output.dubSegments` (không `text`) + `output.needsRevoiceIds`. Không GET studio, không PATCH. |
+| Sửa / thêm câu | `PATCH {base_revision, segmentUpdates: [câu sửa hoặc câu mới]}` | `{status, revision, needsRevoiceIds, voiceoverNeedsRebuild}`. Không GET sau đó. Câu mới chưa có dub → nằm trong `needsRevoiceIds`. |
+| Xóa câu | `PATCH {base_revision, deletedSegmentIds: [id]}` | Như trên. BE xóa luôn dub của câu đó. |
+| Đổi tốc độ, kéo clip giọng | `PATCH {base_revision, dubUpdates: [dub đó]}` (`deletedDubIds` để xóa dub) | Như trên. Dub cũ giữ `text`. |
+| Sửa lời thoại (tab Lời thoại) | `PATCH {document: {transcriptSegments: cả mảng}}` | `{status, revision}`. Còn gửi cả mảng. |
+| Tạo giọng xong | Poll `GET /studio/operations/{id}` | `output.dubSegments` (không `text`) + `output.needsRevoiceIds` + `output.voiceoverNeedsRebuild`. Không GET studio, không PATCH. |
 | Operation khác xong (translate, separate, render…) | Poll, rồi `GET ?tab=…` | Tải lại tab vì dữ liệu file đã đổi. |
 | Sai revision | PATCH → 409 | FE GET bản mới rồi gửi lại. |
 
-`needsRevoiceIds` = câu có dub `ready` + có `file`, và `trim(câu.text) != trim(dub.text)`. BE tính (`studio_document.needs_revoice_ids`), FE chỉ hiển thị.
+`needsRevoiceIds` = câu cần đọc giọng (tốn credit): dub `ready` + có `file` mà `trim(câu.text) != trim(dub.text)`, hoặc câu chưa có dub trong project đã có giọng. BE tính (`studio_document.needs_revoice_ids`), FE chỉ hiển thị.
+
+`voiceoverNeedsRebuild` = file `voiceover.wav` không còn khớp dub hiện tại (xóa câu có giọng, đổi tốc độ, kéo clip): `voice_hash` của dub hiện tại khác hash chốt lúc tạo giọng — đúng phép so render dùng để chặn. Bấm "Cập nhật lồng tiếng" dựng lại (0 credit nếu không có câu đổi text). BE tính (`studio_document.voiceover_needs_rebuild`).
 
 ## Trạng thái
 
@@ -46,18 +50,18 @@ DB `studio_documents`: tracks, inspector, cast, `revision`.
 |---|---|---|
 | 1 | GET theo tab, revision check trước khi ghi, PATCH trả gọn | Xong, đã push |
 | 2 | Gộp câu + dub, `needsRevoiceIds` ở BE, `segmentUpdates`, không GET sau TTS/đổi tab | Xong, đã push |
-| 3 | Bỏ `translatedOverrides` | BE đã commit (`210a01bd`); FE xong + test tay xong, **chưa commit** |
+| 3 | Bỏ `translatedOverrides` | Xong (`210a01bd`, `f3118448`), test tay xong |
+| 4 | Thêm/xóa câu + sửa dub chỉ gửi phần thay đổi; dub do BE quản lý khi thêm/xóa; `voiceoverNeedsRebuild`; "Cập nhật lồng tiếng" giữ tốc độ (`open-issues.md` #1, #1b) | Xong (`af0183e8`, `4d0a2354`, `ac94cb8d`), test tay xong |
 
 ## Việc tiếp theo (thứ tự đề xuất)
 
 Chi tiết từng việc: `open-issues.md`.
 
-1. Commit OV-FE (đợt 3).
-2. #1 Thêm/xóa/tách câu chỉ gửi phần thay đổi (đã chốt thiết kế).
-3. #6 Lỗi "chưa chọn chế độ dịch" bị ẩn (nhỏ, người dùng gặp thật).
-4. #2 Chỉnh tốc độ rồi tạo lại giọng (người dùng báo, chưa điều tra).
-5. #3 Output TTS chở cả manifest; #4 request TTS gửi cả danh sách dub (cùng hướng "chỉ gửi phần cần").
-6. Chưa test tay: dịch lại toàn bộ, nhiều giọng, rút gọn nhiều câu; `./scripts/test-all.sh`.
+1. #6 Lỗi "chưa chọn chế độ dịch" bị ẩn (nhỏ, người dùng gặp thật).
+2. #2 Phần còn lại của lỗi tốc độ: nút "+"/"−" không đối xứng (1.000 → 1.347 → 1.097); nút tạo giọng từng câu.
+3. #3 Output TTS chở cả manifest; #4 request TTS gửi cả danh sách dub (cùng hướng "chỉ gửi phần cần").
+4. Lời thoại (transcript) vẫn gửi cả mảng; dọn các mảng + metadata thừa khỏi `document` của PATCH.
+5. Chưa test tay: kéo clip giọng, render sau khi dựng lại voiceover, dịch lại toàn bộ, nhiều giọng, rút gọn nhiều câu; `./scripts/test-all.sh`.
 
 ## Quy tắc khi code
 
