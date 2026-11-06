@@ -6,6 +6,7 @@ Mỗi mục: hiện tượng → nguyên nhân (đã đọc code) → ảnh hư�
 |---|---|---|---|
 | 1 | Thêm/xóa câu, mọi sửa dub PATCH cả mảng | Dung lượng request | **Xong** (`af0183e8`, `4d0a2354`, `ac94cb8d`) |
 | 1b | Xóa câu có giọng: giọng vẫn còn trong voiceover | Lỗi chức năng | **Xong** (`ac94cb8d`) |
+| 1c | Field thừa trong response GET dịch | Dung lượng response | **Xong** phần dub + `document`; còn `speaker`/`status` của câu (để riêng) |
 | 2 | Chỉnh tốc độ rồi tạo lại giọng không giữ tốc độ | Lỗi chức năng | Một phần: "Tạo giọng đọc / Cập nhật lồng tiếng" đã giữ tốc độ (`ac94cb8d`); còn nút "+"/"−" không đối xứng, nút tạo giọng từng câu chưa điều tra |
 | 3 | Output TTS chở cả manifest (có `text`) | Dung lượng response | Trung bình |
 | 4 | Request TTS gửi cả danh sách dub | Dung lượng request | Trung bình |
@@ -73,6 +74,23 @@ Vì sao: dub nháp khi thêm câu chỉ để dòng có chỗ gắn cảnh báo/
 - [x] FE: state cờ từ GET/PATCH/TTS xong; banner + modal dùng cờ (thay `dubSetChangedSinceGen`); `generateDub` + báo giá banner dùng `fullRunDubs` (giữ tốc độ); test; build.
 - [x] Test tay (Chrome, project 18): sau khi xóa câu có giọng + đổi tốc độ, F5 → GET `voiceoverNeedsRebuild: true`, banner "Cập nhật lồng tiếng" vẫn hiện. Bấm → báo giá 0 ký tự / 0 credit, dub câu #1 giữ `speedRatio` 1.097. Xong → cờ `false`, banner tắt, F5 vẫn tắt; voiceover mới (153 dub) không còn dub câu đã xóa.
   - Chưa test: render sau khi dựng lại; nghe preview bằng tai.
+
+---
+
+## 1c. Dọn field thừa trong response GET dịch — xong (trừ `speaker`/`status` của câu)
+
+Đối chiếu `GET ?tab=translate` (project 15, 67 câu, 60.9 KB) với code FE: field nào FE không đọc thì bỏ.
+
+- `dub.id` = luôn `dub_<idCâu>` (FE `createDubSegments`, BE automation, worker giữ id; tách clip tạo id khác nhưng đang tắt `TIMELINE_SPLIT_ENABLED`) → FE tự ghép.
+- `dub.slot_start`, `slot_end`, `slot_duration`, `fits_slot`, `duration`: FE tự tính `slotEnd`/`fitsSlot` (`dialogueRows`), dùng `rawDuration`; `autoShorten` đọc các field này từ output TTS (`output.segments`), không từ GET.
+- `document.dubSourceOperationId`, `dubSourceTranslateOperationId` (chỉ chép vào `ttsResult.source_*`, không ai đọc), `transcriptSourceOperationId` (chỉ gán `appliedWhisperIdRef`, không ai đọc), `translateSourceTranscriptOperationId` (chép vào `translatedResult`, không ai đọc).
+- Giữ: `dub.start/end/status/speedRatio/rawDuration/file/leadIn`; `translateSourceOperationId` (tự mở tab Dịch); câu `speaker/status/review` (xuất file, nhãn kiểm tra); `tracks` để việc dọn `document`.
+
+**Tasks**
+- [x] BE: xóa 5 field slot/`duration` tại nguồn (`_to_frontend_segment`); GET bỏ `dub.id` (output TTS vẫn giữ `id` vì không lồng trong câu); bỏ 4 field `document`. Test.
+- [x] FE: `splitTranslateLines` tự ghép `id = dub_<idCâu>`; xóa `appliedWhisperIdRef`, `ttsResult.source_*`, `source_transcript_operation_id` và field trong kiểu dữ liệu. Test; build.
+- [ ] Test tay: F5, sửa/thêm/xóa câu, đổi tốc độ, tạo giọng 1 câu → chạy như cũ; đo lại cỡ GET.
+- [ ] Để riêng: `speaker`, `status` của câu dịch — không ai ghi, FE không đọc (chỉ normalizer gán `""`); bỏ cần sửa normalizer/kiểu FE và bỏ key khi đọc `translate.json` cũ (schema `extra: forbid`). `review` cần giữ.
 
 ---
 
