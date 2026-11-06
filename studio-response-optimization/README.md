@@ -52,16 +52,16 @@ DB `studio_documents`: tracks, inspector, cast, `revision`.
 | 2 | Gộp câu + dub, `needsRevoiceIds` ở BE, `segmentUpdates`, không GET sau TTS/đổi tab | Xong, đã push |
 | 3 | Bỏ `translatedOverrides` | Xong (`210a01bd`, `f3118448`), test tay xong |
 | 4 | Thêm/xóa câu + sửa dub chỉ gửi phần thay đổi; dub do BE quản lý khi thêm/xóa; `voiceoverNeedsRebuild`; "Cập nhật lồng tiếng" giữ tốc độ (`open-issues.md` #1, #1b) | Xong (`af0183e8`, `4d0a2354`, `ac94cb8d`), test tay xong |
+| 5 | Response TTS bỏ manifest; render không gửi dub; TTS / rút gọn chỉ gửi dub thay đổi (`open-issues.md` #3, #4) | Xong (`7270f920`, nhánh `refactor/studio-tts-partial-dubs`, chưa push); test tay một phần (nhiều giọng đã test) |
 
 ## Việc tiếp theo (thứ tự đề xuất)
 
 Chi tiết từng việc: `open-issues.md`.
 
 1. #6 Lỗi "chưa chọn chế độ dịch" bị ẩn (nhỏ, người dùng gặp thật).
-2. #2 Phần còn lại của lỗi tốc độ: nút "+"/"−" không đối xứng (1.000 → 1.347 → 1.097); nút tạo giọng từng câu.
-3. #3 Output TTS chở cả manifest; #4 request TTS gửi cả danh sách dub (cùng hướng "chỉ gửi phần cần").
-4. Lời thoại (transcript) vẫn gửi cả mảng; dọn các mảng + metadata thừa khỏi `document` của PATCH.
-5. Chưa test tay: kéo clip giọng, render sau khi dựng lại voiceover, dịch lại toàn bộ, nhiều giọng, rút gọn nhiều câu; `./scripts/test-all.sh`.
+2. Test tay phần còn lại của #3 + #4 (render, câu mới, xóa câu, rút gọn AI) — danh sách ở `open-issues.md`.
+3. Lời thoại (transcript) vẫn gửi cả mảng; dọn các mảng + metadata thừa khỏi `document` của PATCH.
+4. Chưa test tay: kéo clip giọng, render sau khi dựng lại voiceover, dịch lại toàn bộ, rút gọn nhiều câu; `./scripts/test-all.sh`.
 
 ## Quy tắc khi code
 

@@ -7,9 +7,9 @@ Mỗi mục: hiện tượng → nguyên nhân (đã đọc code) → ảnh hư�
 | 1 | Thêm/xóa câu, mọi sửa dub PATCH cả mảng | Dung lượng request | **Xong** (`af0183e8`, `4d0a2354`, `ac94cb8d`) |
 | 1b | Xóa câu có giọng: giọng vẫn còn trong voiceover | Lỗi chức năng | **Xong** (`ac94cb8d`) |
 | 1c | Field thừa trong response GET dịch | Dung lượng response | **Xong** phần dub + `document`; còn `speaker`/`status` của câu (để riêng) |
-| 2 | Chỉnh tốc độ rồi tạo lại giọng không giữ tốc độ | Lỗi chức năng | Một phần: "Tạo giọng đọc / Cập nhật lồng tiếng" đã giữ tốc độ (`ac94cb8d`); còn nút "+"/"−" không đối xứng, nút tạo giọng từng câu chưa điều tra |
-| 3 | Output TTS chở cả manifest (có `text`) | Dung lượng response | Trung bình |
-| 4 | Request TTS gửi cả danh sách dub | Dung lượng request | Trung bình |
+| 2 | Chỉnh tốc độ rồi tạo lại giọng không giữ tốc độ | Không phải lỗi (debounce ô tốc độ) | Đóng. Kèm theo đã sửa "Tạo giọng đọc / Cập nhật lồng tiếng" giữ tốc độ (`ac94cb8d`) |
+| 3 | Output TTS chở cả manifest (có `text`) | Dung lượng response | **Xong** (`7270f920`, nhánh `refactor/studio-tts-partial-dubs`, chưa push) |
+| 4 | Request TTS / rút gọn / render gửi cả danh sách dub | Dung lượng request | **Xong** (`7270f920`); còn test tay render, câu mới, xóa câu, rút gọn AI |
 | 5 | `translation-context` gọi 2 lần | Không phải lỗi (chỉ bản dev) | Không sửa |
 | 6 | Lỗi "chưa chọn chế độ dịch" bị ẩn | Lỗi UX | Nhỏ, nên sửa sớm |
 | 7 | Chưa test tay | Kiểm chứng | — |
@@ -52,7 +52,7 @@ Vì sao: dub nháp khi thêm câu chỉ để dòng có chỗ gắn cảnh báo/
   - Xóa câu đã có giọng → 1 PATCH (`deletedSegmentIds`), không PATCH dub; GET + `tts_manifest.json` không còn câu/dub đó.
   - Đổi tốc độ lần đầu sau khi tải trang → 1 PATCH ~390 B, `dubUpdates` 1 phần tử.
   - Chưa test: kéo clip giọng trên timeline (cùng hàm lưu dub).
-  - Ghi nhận: dòng mới hiện chữ "Đã đổi bản dịch — cần tạo lại giọng" (hơi sai nghĩa với câu mới); nút "+"/"−" tốc độ không đối xứng (1.000 → 1.347 → 1.097) — xem #2.
+  - Ghi nhận: dòng mới hiện chữ "Đã đổi bản dịch — cần tạo lại giọng" (hơi sai nghĩa với câu mới); nút "+"/"−" tốc độ tưởng không đối xứng (1.000 → 1.347 → 1.097) — không phải lỗi, xem #2.
 
 ---
 
@@ -94,58 +94,112 @@ Vì sao: dub nháp khi thêm câu chỉ để dòng có chỗ gắn cảnh báo/
 
 ---
 
-## 2. Chỉnh tốc độ rồi tạo lại giọng không giữ tốc độ
+## 2. Chỉnh tốc độ rồi tạo lại giọng không giữ tốc độ — không phải lỗi
 
-**Hiện tượng** (người dùng báo): nhập tốc độ ở ô input của câu → hiện nút tạo lại giọng → bấm xong nút không mất, tốc độ không như đã chỉnh.
+**Hiện tượng** (người dùng báo): nhập tốc độ ở ô input → bấm tạo lại giọng → tốc độ không như đã chỉnh.
 
-**Đã biết**:
-- `revoiceSegments` (`Studio.tsx`) bỏ `speedRatio` khi câu nằm trong `needsRevoiceIds` (text đổi) — có chủ đích: tốc độ cũ là của audio cũ.
-- "Tạo giọng đọc" cả bài (`generateDub`, `Studio.tsx:1634`) dựng lại dub bằng `createDubSegments` → bỏ `speedRatio` của mọi câu, kể cả câu không đổi text.
-- Ở chế độ một giọng, nút "Tạo lại giọng N câu" trên banner cũng gọi `generateDub` (xem #4), nên cũng mất tốc độ.
+**Kết luận (người dùng xác nhận 2026-11-06)**: ô tốc độ có debounce — bấm trước khi giá trị kịp lưu nên tưởng mất. Nút "+"/"−" cũng đúng: mỗi lần ±0.25 trên `speedRatio` (`StudioDialoguePanel.tsx:779/803`); dãy 1.000 → 1.347 → 1.097 ghi được là do giá trị thật lúc đầu là 1.097 (1.097 + 0.25 = 1.347), ô hiện giá trị cũ.
 
-**Chưa điều tra**: luồng `changeDialogueDubSpeed` → PATCH `dubSegments` → nút tạo lại giọng 1 câu (`generateTargetDubs`) → worker có tôn trọng `speedRatio` gửi lên không. Cần tái hiện trước, rồi mới plan.
+Đã sửa kèm (không liên quan debounce): "Tạo giọng đọc / Cập nhật lồng tiếng" bỏ tốc độ của mọi câu → giờ giữ tốc độ câu không đọc lại (`ac94cb8d`, xem #1b).
 
 ---
 
-## 3. Output TTS chở cả manifest (có `text`)
+## 3. Output TTS chở cả manifest (có `text`) — xong
 
-**Hiện tượng**: poll cuối của TTS nặng 96.3 KB. F5 tải danh sách operations cũng mang khối này.
+Mô tả dưới đây là hiện trạng **trước khi sửa**; cách sửa + kết quả ở "Plan #3 + #4".
 
-**Nguyên nhân** (`backend/app/api/project_presenters.py:219`, `studio_operation_json`): với TTS đã xong, `output` bị thay bằng **toàn bộ** `tts_manifest` — 153 dòng, mỗi dòng có `text`, `window`, `slot_*`, `lead_in`… (≈56 KB). Hàm này dùng chung cho:
-- poll `GET /studio/operations/{id}` — ở đây BE thêm `dubSegments` (đợt 2) → cùng dữ liệu dub đi 2 lần;
-- `GET /studio/operations` (danh sách, mỗi F5 và `refreshOperations`).
+**Khi nào**: mọi response có operation TTS đã `done`:
+- `GET /studio/operations` (danh sách) — mỗi F5 / vào Studio. Khi TTS mới xong, BE xóa các operation TTS cũ (`studio_operations.py` ~2731), nên danh sách chỉ có **1** TTS `done`.
+- Poll cuối `GET /studio/operations/{id}` khi TTS vừa xong.
 
-Hệ quả phụ: `dub.text` vẫn tới FE qua đường này, trái với ý "text dub ở lại server" của đợt 2.
+**Hiện trạng** (`backend/app/api/project_presenters.py:219`, `studio_operation_json`): TTS `done` → `output` = **toàn bộ** `tts_manifest.json` (`language`, `provider`, `voice`, `segments` 153 dòng, mỗi dòng có `text`, `window`, `slot_*`, `lead_in`, `duration`, `fits_slot`…) ≈56 KB. Poll cuối (`projects_studio.py:477`) ghép thêm `dubSegments` (cùng danh sách, bỏ `text`) → dữ liệu dub đi 2 lần, ≈96 KB. Hệ quả phụ: `dub.text` vẫn tới FE qua đường này.
 
-**FE còn đọc `output.segments` ở 3 chỗ** (vì vậy chưa bỏ được ngay):
+**FE còn đọc `output.segments` ở 2 chỗ** (`dubSetChangedSinceGen` đã bỏ ở 1b):
 
-| Chỗ | Dùng gì | Có trong `dubSegments`? |
+| Chỗ | Dùng gì | Thay bằng |
 |---|---|---|
-| `dubSetChangedSinceGen` (`Studio.tsx:593`) | `id` | Có |
-| `dubPreviewSegments` (`Studio.tsx:785`) | `id`, `file`, `raw_duration`, `duration` | Có (`rawDuration`) |
-| Gợi ý rút gọn tự động (`Studio.tsx:1958` → `rushedManifestLines`, `autoShorten.ts:81`) | `text`, `raw_duration`, `window` / `slot_duration` + `lead_in` | Thiếu `text`, `window` |
+| `dubPreviewSegments` (`Studio.tsx:766`) | `id`, `file`, `raw_duration` | `dubSegments` — đã có `file`, `rawDuration` |
+| Gợi ý rút gọn tự động (`Studio.tsx:1911` → `rushedManifestLines`, `autoShorten.ts:81`) | `text`, `raw_duration`, `speed_ratio`, `fits_slot`, `window` | `output.dubSegments` của poll + text câu dịch (theo `sourceSegmentId`); `window` thêm vào dub; `fits` tự tính `rawDuration / speedRatio <= window + 0.05` (đúng công thức worker, `studio_nodes.py`) |
 
-**Hướng sửa**: 2 chỗ đầu đổi sang `dubSegments`. Chỗ thứ 3 lấy `text` từ câu dịch (ngay sau TTS, text câu = text vừa đọc) và thêm `window` vào metadata dub. Sau đó `studio_operation_json` bỏ `segments`. Tiết kiệm ≈56 KB mỗi lần TTS xong và mỗi F5.
+Còn lại FE đọc từ `output`: `voice`, `provider`, `language` (`dialogueRows.ts:192`, `StudioDubConfig`, `MobileDubControls`) → phải giữ. `mapWhisperTranscript` đọc `output.segments` nhưng chỉ cho whisper.
+
+`window` (= slot + lead-in + thời gian mượn câu sau) chỉ worker tính được → BE phải trả, FE không tự tính.
+
+**Kiểm chứng (DevTools → Network)**: F5 → request `studio/operations` → Response, tìm `"node":"tts"` → `output.segments` 153 phần tử có `text`. Tạo giọng 1 câu → poll cuối `operations/<id>` có cả `segments` lẫn `dubSegments`. Sau khi sửa: `output` của TTS chỉ còn `language/provider/voice` (+ `dubSegments`… ở poll).
 
 ---
 
-## 4. Request TTS gửi cả danh sách dub
+## 4. Request TTS / rút gọn / render gửi cả danh sách dub — xong
 
-**Hiện tượng**:
+Mô tả dưới đây là hiện trạng **trước khi sửa**.
 
-| Thao tác | Body POST | Ghi chú |
-|---|---|---|
-| Banner "Tạo lại giọng 1 câu" (một giọng) | 26.8 KB, 153 dub **có** `text`, `target_segment_ids: []` | Chạy lại cả bài |
-| Rút gọn AI 1 câu | 44.9 KB, cả danh sách dub, 1 target | |
-| Render | 45.1 KB, 153 dub không `text` | |
+**Khi nào** — mỗi thao tác gửi 2 lần (POST `billing/quote` + POST `studio/operations`), trừ render (quote render không mang dub):
 
-Mỗi lần còn có thêm 1 request báo giá mang cùng danh sách. BE lưu lại vào `input_json` của operation (TTS 54.8 KB, render 36.2 KB trong DB).
+| Thao tác | Code | Gửi | Cỡ (project 18) |
+|---|---|---|---|
+| Banner "Tạo lại giọng N câu", một giọng | `generateDub` (`Studio.tsx:1588`), chọn ở `:1756` | 153 dub **có `text`**, `target_segment_ids: []` | 26.8 KB |
+| "Tạo giọng đọc" / "Cập nhật lồng tiếng" | `generateDub` | như trên | ~27 KB |
+| Tạo giọng 1 câu; banner nhiều giọng | `generateTargetDubs` (`:1686`) | 153 dub + `target_segment_ids` | ~45 KB |
+| Rút gọn AI 1 câu / nhiều câu | `:2172`, `:1975` | cả danh sách, câu mục tiêu mang text mới, bỏ `speedRatio` | 44.9 KB |
+| Render | `:2289` | `dubSegments` cả danh sách | 45.1 KB |
 
-**Nguyên nhân**:
-- Banner một giọng gọi `generateDub` (`Studio.tsx:1634`, chọn ở `:1803` `revoiceTargeted = cast multi && …`): dựng lại toàn bộ dub từ text hiện tại, có chủ đích — worker dùng lại clip đã cache, chỉ đọc và tính tiền câu đổi text, và câu mới thêm cũng được đọc.
-- `generateTargetDubs` (`Studio.tsx:1733`): gửi cả danh sách + `target_segment_ids` vì `run_tts` (`studio_operations.py:2493`) dựng `voiceover` từ **mọi** dub.
+**Vì sao FE gửi cả danh sách**: worker dựng `voiceover` từ **mọi** dub; FE còn chỉnh dub ngay trong danh sách gửi đi — text mới + bỏ tốc độ cho câu đọc lại (`fullRunDubs`, `revoiceSegments`), câu mới thêm (chưa có dub), giọng từng câu (`withLineVoices`: một giọng → xóa `voice`; nhiều giọng → câu mục tiêu lấy giọng nhân vật, câu khác giữ `voice` cũ hoặc giọng của lần chạy trước).
 
-**Hướng sửa**: FE chỉ gửi dub mục tiêu (+ `target_segment_ids`); BE tự đọc các dub còn lại từ `tts_manifest.json` (FE đã `flushDubSegments()` trước khi gửi, nên manifest là bản mới nhất). Lưu ý nhiều giọng: giọng của câu không chọn hiện do FE gắn (`withLineVoices` → `usedVoice`), BE phải tự làm được việc này. Cùng tinh thần với #1 ("chỉ gửi phần đổi") → nên plan chung.
+**BE đã có sẵn**: `_dub_segments` (`studio_operations.py:1294`) — không gửi `dubSegments` → đọc manifest; dub gửi thiếu `text` → lấy text đã lưu (`_with_stored_dub_text`). Quote (`resolve_studio_billing`) và tạo operation đi chung hàm này → quote và lần chạy luôn khớp. FE luôn `flushDubSegments()` trước khi gửi (kể cả render, `:2255`) → manifest là bản mới nhất.
+
+**Không giảm được**: `input_json` trong DB — BE ghi danh sách đã gộp vào `options["dubSegments"]` (`:1910`) vì worker cần đủ. Chỉ request nhỏ lại.
+
+**Kiểm chứng (Network, bật Preserve log, lọc `operations|quote`)**: một giọng, sửa text 1 câu có giọng → bấm banner → Payload `options.dubSegments` 153 phần tử có `text`, `target_segment_ids: []`. Nút tạo giọng 1 dòng → vẫn 153 phần tử, `target_segment_ids` 1 id. Render → `dubSegments` 153 phần tử. DB: `select id, node, length(input_json::text)/1024 kb from studio_operations where project_id=18 order by created_at desc limit 10;`
+
+---
+
+## Plan #3 + #4 — đã làm (`7270f920`)
+
+Nguyên tắc chung với #1: FE chỉ gửi phần khác với server; BE gộp vào bản đang lưu. Không đổi thao tác người dùng, không đổi worker.
+
+**Đợt A — #3, response (rủi ro thấp)**
+- BE: `_to_frontend_segment` thêm `window` khi manifest có. `studio_operation_json`: TTS `done` → bỏ `segments` (giữ `language/provider/voice`; fallback `output_json` cũng bỏ `segments`).
+- FE: `dubPreviewSegments` đọc `dubSegments` (bỏ `manifestById`). Rút gọn tự động: hàm mới nhận `output.dubSegments` + câu dịch → `RushedLine[]` (thay `rushedManifestLines`).
+- Test: BE response TTS không còn `segments`/`text`; FE test hàm rushed mới (vượt 1.5x, không vừa slot, thiếu `window` → bỏ qua). Build.
+- Test tay: F5 đo cỡ danh sách operations; tạo giọng cả bài có câu bị đọc nhanh → popup rút gọn vẫn hiện; preview giọng phát đúng.
+
+**Đợt B — render (rủi ro thấp)**
+- FE: bỏ `dubSegments` khỏi options render. BE đã đọc manifest khi không có.
+- Test: BE render không `dubSegments` → qua gate `voice_hash`; dub sửa sau TTS → vẫn bị chặn. Test tay: render 1 lần.
+
+**Đợt C — TTS + rút gọn chỉ gửi dub thay đổi**
+- Hợp đồng: `options.dubSegments` = chỉ dub **khác bản lưu** (câu đổi text / đọc lại / đổi giọng / mới thêm / text rút gọn). BE: lấy manifest → thay theo id, thêm id mới (thiếu `text` → 400 như cũ) → sắp theo `start` → áp luật giọng như `withLineVoices` (đọc `dubCast.mode` trong document: một giọng → bỏ `voice`; nhiều giọng → dub không gửi giữ `voice` của nó, thiếu thì lấy `voice` của TTS gần nhất). Gửi cả danh sách như cũ vẫn chạy (gộp đè toàn bộ = như hôm nay).
+- FE: `fullRunDubs` / `revoiceSegments` / 2 chỗ rút gọn / `dubQuoteSegments` / params `useRevoiceRetry` lọc ra phần khác (so với `dubSegments` đã lưu: text, `speedRatio`, `voice`, chưa có).
+- Test then chốt: BE — với cùng dữ liệu, danh sách gộp từ phần khác **bằng** danh sách đầy đủ FE gửi hôm nay (một giọng, nhiều giọng, câu mới, đổi ngôn ngữ → gửi tất cả); quote cùng số ký tự. FE — hàm lọc phần khác.
+- Test tay: mỗi dòng trong bảng trên → payload < 1 KB với 1 câu; báo giá như trước; giọng/tốc độ câu không đụng giữ nguyên; nhiều giọng đổi giọng 1 nhân vật.
+
+Ngoài phạm vi: thu nhỏ `input_json` trong DB.
+
+**Đã làm khác plan / phát sinh**
+- `StudioDubSegment` (BE schema, `extra: forbid`) thêm `window` — FE gửi lại dub khi PATCH/TTS, thiếu field là 400. Chỉ đọc, `write_dub_segments` không ghi lại (manifest mất `window` sau PATCH dub đầu tiên; rút gọn tự động chỉ chạy ngay sau TTS nên không ảnh hưởng).
+- FE full run gửi dub khi: khác bản lưu (bỏ qua `text`), **hoặc** dòng nằm trong `revoicedLineIds` ∪ `needsRevoiceIds` (dub draft đổi text không có cờ `needsRevoice` ở dòng). Hàm `fullRunChanges`.
+- Lượt tạo giọng theo câu / rút gọn: chỉ gửi dub mục tiêu (lọc theo id).
+- Danh sách gửi có thể rỗng (chỉ dựng lại voiceover) → bỏ điều kiện `quoteSegments.length === 0` ở `StudioDubConfig` / `MobileDubControls` (`canGenerate` đã chặn trường hợp không có câu).
+- Báo giá theo dòng (desktop `StudioDialoguePanel`, mobile `MobileDialogueSegmentList`) dựng riêng → `dubsWithTargetText` đổi thành `targetDubWithText`, trả 1 dub. Lộ ra khi test Chrome.
+- 10 file test Studio: mock `useStudio` thêm `needsRevoiceIds: []` (Studio đọc field này khi render).
+- Automation (`studio_automation_runner`) vẫn gửi cả danh sách; BE gộp → dub đã lưu mà không có trong danh sách sẽ được giữ (trước: bị bỏ). Project tự động chạy lần đầu không có dub lưu nên không đổi.
+
+**Tasks**
+- [x] Đợt A: BE bỏ `segments`, thêm `window`; FE preview đọc `dubSegments`, `rushedDubLines` thay `rushedManifestLines`. Test.
+- [x] Đợt B: render không gửi `dubSegments`. Test BE (`test_render_without_a_dub_list_reads_the_stored_one`).
+- [x] Đợt C: BE `_with_stored_dubs`; FE `fullRunChanges`, lọc mục tiêu, `targetDubWithText`. Test BE `test_studio_tts_partial_dubs.py` (gộp = danh sách đầy đủ, một/nhiều giọng). FE 888/888, build. BE các file studio/render/TTS/billing: 830 qua, 2 đỏ có sẵn.
+- [x] Test tay Chrome (Edge, project 18, 2026-11-06):
+  - F5: `GET studio/operations` 2.5 KB cả danh sách, output TTS chỉ `language/provider/voice` (trước ~56 KB).
+  - Một giọng, sửa câu 2 → banner: quote + POST 1 dub, 0.34–0.39 KB (trước 26.8 KB), quote đúng 22 ký tự. Poll cuối 33.9 KB (trước 96 KB), 153 dub không `text`; câu 2 audio mới, các câu khác giữ tốc độ; banner tắt.
+  - Nút tạo giọng 1 dòng: POST 1 dub + `target_segment_ids` 1 id, 0.44 KB; quote theo dòng 0.41 KB (sau khi sửa, trước 33 KB).
+- [x] Test tay nhiều giọng (Edge, project 18):
+  - Gán #2 → A (Quang Vinh), #3 → B (Ngọc Ánh); banner "Tạo lại giọng 2 câu": quote + POST 2 dub, 0.85 KB, 65 ký tự. Sau chạy: #2/#3 đúng giọng, 151 câu còn lại ghi giọng lần chạy (BE tự gán); banner tắt.
+  - Đổi giọng A → Duy Khánh: chỉ #2 bị đánh dấu; gửi 1 dub, 0.50 KB. Sau chạy: #2 giọng mới, #3 giữ giọng B, 151 câu giữ giọng cũ.
+  - "Tạo lại lồng tiếng" không đổi gì → `dubSegments: []`, quote 0.
+  - Phát hiện + sửa: lần đầu bật nhiều giọng, quote cả bài gửi 153 dub (41.8 KB, kết quả vẫn đúng 65 ký tự) vì dub chưa có `voice`. `fullRunChanges` so giọng theo luật BE (`dub.voice` hoặc giọng lần chạy) → 2 dub, 0.61 KB.
+  - Project 18 đang để chế độ nhiều giọng (#2, #3 có nhân vật).
+- [ ] Test tay còn lại: render (không `dubSegments`; đổi tốc độ rồi render → bị chặn); thêm câu mới → tạo giọng; xóa câu có giọng → "Cập nhật lồng tiếng" gửi `[]`, voiceover không còn câu đó; rút gọn AI 1 câu; popup rút gọn tự động sau khi tạo giọng cả bài có câu > 1.5x.
+- [ ] (Nhỏ, chưa làm) `_with_stored_dubs` lấy giọng lần chạy chỉ từ `studio/tts_manifest.json`; thiếu file đó (chỉ còn manifest trong thư mục operation) → dub không gửi ghi thiếu `voice`, có thể làm cảnh báo đổi giọng hiện sai.
 
 ---
 
