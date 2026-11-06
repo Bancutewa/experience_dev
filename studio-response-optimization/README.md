@@ -52,7 +52,7 @@ DB `studio_documents`: tracks, inspector, cast, `revision`.
 | 2 | Gộp câu + dub, `needsRevoiceIds` ở BE, `segmentUpdates`, không GET sau TTS/đổi tab | Xong, đã push |
 | 3 | Bỏ `translatedOverrides` | Xong (`210a01bd`, `f3118448`), test tay xong |
 | 4 | Thêm/xóa câu + sửa dub chỉ gửi phần thay đổi; dub do BE quản lý khi thêm/xóa; `voiceoverNeedsRebuild`; "Cập nhật lồng tiếng" giữ tốc độ (`open-issues.md` #1, #1b) | Xong (`af0183e8`, `4d0a2354`, `ac94cb8d`), test tay xong |
-| 5 | Response TTS bỏ manifest; render không gửi dub; TTS / rút gọn chỉ gửi dub thay đổi (`open-issues.md` #3, #4) | Xong (`7270f920`, nhánh `refactor/studio-tts-partial-dubs`, chưa push); test tay một phần (nhiều giọng đã test) |
+| 5 | Response TTS bỏ manifest; render không gửi dub; TTS / rút gọn chỉ gửi dub thay đổi (`open-issues.md` #3, #4) | Xong (`3f05940b`, nhánh `refactor/studio-tts-partial-dubs`, chưa push); test tay một phần (nhiều giọng đã test) |
 
 ## Việc tiếp theo (thứ tự đề xuất)
 

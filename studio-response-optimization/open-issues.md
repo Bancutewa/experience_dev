@@ -8,8 +8,8 @@ Mỗi mục: hiện tượng → nguyên nhân (đã đọc code) → ảnh hư�
 | 1b | Xóa câu có giọng: giọng vẫn còn trong voiceover | Lỗi chức năng | **Xong** (`ac94cb8d`) |
 | 1c | Field thừa trong response GET dịch | Dung lượng response | **Xong** phần dub + `document`; còn `speaker`/`status` của câu (để riêng) |
 | 2 | Chỉnh tốc độ rồi tạo lại giọng không giữ tốc độ | Không phải lỗi (debounce ô tốc độ) | Đóng. Kèm theo đã sửa "Tạo giọng đọc / Cập nhật lồng tiếng" giữ tốc độ (`ac94cb8d`) |
-| 3 | Output TTS chở cả manifest (có `text`) | Dung lượng response | **Xong** (`7270f920`, nhánh `refactor/studio-tts-partial-dubs`, chưa push) |
-| 4 | Request TTS / rút gọn / render gửi cả danh sách dub | Dung lượng request | **Xong** (`7270f920`); còn test tay render, câu mới, xóa câu, rút gọn AI |
+| 3 | Output TTS chở cả manifest (có `text`) | Dung lượng response | **Xong** (`3f05940b`, nhánh `refactor/studio-tts-partial-dubs`, chưa push) |
+| 4 | Request TTS / rút gọn / render gửi cả danh sách dub | Dung lượng request | **Xong** (`3f05940b`); còn test tay render, câu mới, xóa câu, rút gọn AI |
 | 5 | `translation-context` gọi 2 lần | Không phải lỗi (chỉ bản dev) | Không sửa |
 | 6 | Lỗi "chưa chọn chế độ dịch" bị ẩn | Lỗi UX | Nhỏ, nên sửa sớm |
 | 7 | Chưa test tay | Kiểm chứng | — |
@@ -153,7 +153,7 @@ Mô tả dưới đây là hiện trạng **trước khi sửa**.
 
 ---
 
-## Plan #3 + #4 — đã làm (`7270f920`)
+## Plan #3 + #4 — đã làm (`3f05940b`)
 
 Nguyên tắc chung với #1: FE chỉ gửi phần khác với server; BE gộp vào bản đang lưu. Không đổi thao tác người dùng, không đổi worker.
 
@@ -199,7 +199,7 @@ Ngoài phạm vi: thu nhỏ `input_json` trong DB.
   - Phát hiện + sửa: lần đầu bật nhiều giọng, quote cả bài gửi 153 dub (41.8 KB, kết quả vẫn đúng 65 ký tự) vì dub chưa có `voice`. `fullRunChanges` so giọng theo luật BE (`dub.voice` hoặc giọng lần chạy) → 2 dub, 0.61 KB.
   - Project 18 đang để chế độ nhiều giọng (#2, #3 có nhân vật).
 - [ ] Test tay còn lại: render (không `dubSegments`; đổi tốc độ rồi render → bị chặn); thêm câu mới → tạo giọng; xóa câu có giọng → "Cập nhật lồng tiếng" gửi `[]`, voiceover không còn câu đó; rút gọn AI 1 câu; popup rút gọn tự động sau khi tạo giọng cả bài có câu > 1.5x.
-- [ ] (Nhỏ, chưa làm) `_with_stored_dubs` lấy giọng lần chạy chỉ từ `studio/tts_manifest.json`; thiếu file đó (chỉ còn manifest trong thư mục operation) → dub không gửi ghi thiếu `voice`, có thể làm cảnh báo đổi giọng hiện sai.
+- [x] `_with_stored_dubs` lấy giọng lần chạy qua `current_dub_manifest` (manifest project, thiếu thì bản trong thư mục operation — cùng đường với `read_dub_segments`). Test `test_stored_dubs_take_the_run_voice_from_the_operation_copy_when_the_project_copy_is_gone`.
 
 ---
 
