@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PR 284 Walkthrough</title><style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#1c1d1f;--muted:#5f6368;--line:#e3e3df;--accent:#0f766e;--accent-soft:#e6f4f2;
+--warn:#b45309;--warn-soft:#fdf3e4;--code-bg:#f2f2ef;--bad:#b42318;--good:#067647;--chip:#eef0f2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121314;--panel:#1b1c1e;--ink:#e8e8e6;--muted:#a1a4a8;
+--line:#2d2f32;--accent:#5eead4;--accent-soft:#12302d;--warn:#f5b45b;--warn-soft:#33240f;--code-bg:#232427;--bad:#ff8a80;--good:#6ee7b7;--chip:#26282b}}
+:root[data-theme="dark"]{--bg:#121314;--panel:#1b1c1e;--ink:#e8e8e6;--muted:#a1a4a8;--line:#2d2f32;--accent:#5eead4;
+--accent-soft:#12302d;--warn:#f5b45b;--warn-soft:#33240f;--code-bg:#232427;--bad:#ff8a80;--good:#6ee7b7;--chip:#26282b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px}
+h2{font-size:23px;margin:48px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 8px}
+p{margin:8px 0}
+code{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+.sub{color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:var(--chip);border-radius:999px;padding:3px 12px;font-size:14px}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:20px 0}
+nav.toc ol{margin:6px 0;padding-left:20px;columns:2;column-gap:32px}
+nav.toc a{color:var(--accent);text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card .k{font-size:13px;color:var(--muted)}
+.card .v{font-size:24px;font-weight:650;margin:2px 0}
+.card .d{font-size:14px;color:var(--muted)}
+.callout{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:14px 0}
+.callout.warn{background:var(--warn-soft);border-color:var(--warn)}
+table.t{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0;font-size:15px}
+table.t th,table.t td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{background:var(--chip);font-weight:600}
+table.t tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.bad{color:var(--bad)} .good{color:var(--good)}
+figure.seq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;overflow-x:auto}
+figure.seq figcaption{font-weight:650;margin-bottom:10px}
+.sh,.sr{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));min-width:640px}
+.sa{text-align:center;font-size:13px;font-weight:600;color:var(--muted);padding:6px;border-bottom:2px solid var(--line)}
+.sr{position:relative;padding:5px 0;background:linear-gradient(90deg,transparent calc(12.5% - 1px),var(--line) calc(12.5% - 1px),var(--line) calc(12.5% + 1px),transparent calc(12.5% + 1px),
+transparent calc(37.5% - 1px),var(--line) calc(37.5% - 1px),var(--line) calc(37.5% + 1px),transparent calc(37.5% + 1px),
+transparent calc(62.5% - 1px),var(--line) calc(62.5% - 1px),var(--line) calc(62.5% + 1px),transparent calc(62.5% + 1px),
+transparent calc(87.5% - 1px),var(--line) calc(87.5% - 1px),var(--line) calc(87.5% + 1px),transparent calc(87.5% + 1px))}
+.sm{position:relative;margin:0 10px;padding:6px 10px 6px 34px;border-radius:8px;background:var(--accent-soft);border:1px solid var(--accent);font-size:14px}
+.sm.left{background:var(--chip);border-color:var(--muted)}
+.sm.self{background:var(--warn-soft);border-color:var(--warn);border-style:dashed}
+.sm.right::after{content:"▶";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:13px}
+.sm.left::before{content:"◀";position:absolute;left:-9px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px}
+.sn{position:absolute;left:8px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:12px;display:grid;place-items:center}
+.sl{display:block;font-family:ui-monospace,Consolas,monospace;font-size:13px;word-break:break-word}
+.sd{display:block;color:var(--muted);font-size:13px}
+.seqnote{font-size:14px;color:var(--muted);margin:10px 4px 0}
+.codecard{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:18px 0;overflow:hidden}
+.codehead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:10px 14px;background:var(--chip);border-bottom:1px solid var(--line)}
+.ct{font-weight:650}.cp{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--muted)}
+.ci{padding:0 14px;color:var(--muted);font-size:15px}
+.codegrid{border-top:1px solid var(--line)}
+.cl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.cl:last-child{border-bottom:0}
+pre.c{margin:0;padding:10px 14px;background:var(--code-bg);font:13px/1.55 ui-monospace,"Cascadia Code",Consolas,monospace;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+.n{padding:10px 14px;font-size:14.5px}
+@media (max-width:760px){.cl{grid-template-columns:1fr} nav.toc ol{columns:1}}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.file{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.file b{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.file ul{margin:6px 0;padding-left:18px;font-size:14.5px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.theme{position:fixed;top:12px;right:12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+</style></head>
+<body><button class="theme" id="theme" type="button">Sáng / Tối</button>
+<div class="wrap">
+<h1>Tối ưu request &amp; response Studio: dịch &amp; lồng tiếng</h1>
+<p class="sub">Tài liệu đọc lại toàn bộ thay đổi của PR #284 — để hiểu luồng và trình bày lại.</p>
+<div class="meta"><span class="chip">PR #284 → develop</span><span class="chip">branch refactor/studio-partial-payload</span>
+<span class="chip">24 commit</span><span class="chip">49 file · +2200 / −859 (gồm test)</span></div>
+
+<nav class="toc"><b>Mục lục</b><ol>
+<li><a href="#tomtat">Tóm tắt 1 phút</a></li><li><a href="#dulieu">Dữ liệu nằm ở đâu</a></li>
+<li><a href="#truocsau">Trước và sau (theo thao tác)</a></li><li><a href="#luong">Sơ đồ luồng sau thay đổi</a></li>
+<li><a href="#code">Giải thích code từng phần</a></li><li><a href="#commit">Danh sách commit</a></li>
+<li><a href="#test">Test chứng minh điều gì</a></li><li><a href="#hoidap">Câu hỏi mentor có thể hỏi</a></li>
+<li><a href="#gioihan">Giới hạn &amp; việc làm sau</a></li></ol></nav>
+
+<h2 id="tomtat">1. Tóm tắt 1 phút</h2>
+<p><b>Vấn đề:</b> Studio tải và gửi lại những cục dữ liệu dài: GET chứa mọi mảng (transcript, bản dịch, dub), mỗi lần lưu thì PATCH cả mảng và nhận lại cả document,
+tạo giọng xong lại GET cả document rồi PATCH cả lớp dub. Text câu nằm ở 3 nơi, FE phải tự so text để biết câu nào cần tạo lại giọng, và xóa câu xong giọng của câu đó vẫn còn trong file voiceover.</p>
+<p><b>Cách làm:</b> GET theo tab, gộp dub vào từng câu và chỉ gửi field FE dùng; BE tự tính câu nào cần đọc giọng (<code>needsRevoiceIds</code>) và file giọng tổng có cần ghép lại không (<code>voiceoverNeedsRebuild</code>);
+mọi lần lưu chỉ gửi câu/dub mới, sửa, xóa; thêm/xóa câu không đụng dub ở FE (BE xóa dub theo câu); TTS xong lấy kết quả ngay từ poll; đổi tab dùng lại dữ liệu đã có.</p>
+<div class="cards">
+<div class="card"><div class="k">Sửa 1 câu</div><div class="v">10.7 KB → 264 B</div><div class="d">gửi 1 câu thay vì cả mảng</div></div>
+<div class="card"><div class="k">Thêm 1 câu</div><div class="v">≈ 70 KB → 196 B</div><div class="d">trước: cả mảng câu + cả mảng dub (2 PATCH); giờ 1 PATCH</div></div>
+<div class="card"><div class="k">Đổi tốc độ 1 câu</div><div class="v">≈ 45 KB → ≈ 390 B</div><div class="d">chỉ dub đó thay vì cả lớp dub</div></div>
+<div class="card"><div class="k">GET tab dịch</div><div class="v">28.7 → 19.5 KB</div><div class="d">−32% khi bỏ field FE không đọc (project 15, 67 câu)</div></div>
+<div class="card"><div class="k">Đổi tab</div><div class="v">0 request</div><div class="d">đo trên Chrome: 6 lần chuyển tab</div></div>
+<div class="card"><div class="k">TTS xong</div><div class="v">0 GET · 0 PATCH</div><div class="d">trước: GET cả document + PATCH lớp dub</div></div>
+</div>
+<div class="callout"><b>Một câu để nhớ:</b> “BE là nơi giữ sự thật và tự so sánh; FE chỉ gửi phần thay đổi và hiển thị đúng thứ BE trả.”</div>
+
+<h2 id="dulieu">2. Dữ liệu nằm ở đâu</h2>
+<div class="files">
+<div class="file"><b>studio/translate.json</b><ul><li>Các câu dịch: id, start, end, <b>text</b>, originalText, review…</li><li><b>Nơi duy nhất</b> chứa text câu (đã bỏ <code>translatedOverrides</code>).</li></ul></div>
+<div class="file"><b>studio/tts_manifest.json</b><ul><li>Các dub: id = <code>dub_&lt;id câu&gt;</code>, file audio, start/end, speed_ratio…</li><li><b>text = text đã dùng để thu âm</b>. Chỉ đổi khi TTS chạy xong.</li></ul></div>
+<div class="file"><b>output_json của lần tạo giọng (DB)</b><ul><li><code>voice_hash</code> của bộ dub dùng để ghép <code>voiceover.wav</code>.</li><li>Chốt lúc tạo giọng, sửa dub không ghi đè → nguồn so cho <code>voiceoverNeedsRebuild</code> và cổng render.</li></ul></div>
+<div class="file"><b>FE: React state trong StudioProvider</b><ul><li><code>translatedResult.segments</code> — câu dịch</li><li><code>dubSegments</code> — dub (không text)</li><li><code>needsRevoiceIds</code>, <code>voiceoverNeedsRebuild</code></li><li>Sống trong RAM của tab; F5 thì GET lại.</li></ul></div>
+</div>
+<div class="callout"><b>Hai câu hỏi BE trả lời:</b> câu nào cần đọc giọng? = <code>translate.json.text ≠ tts_manifest.json.text</code> (hoặc câu chưa có dub).
+File giọng tổng còn khớp không? = <code>voice_hash(dub hiện tại) == voice_hash đã chốt</code>. BE tính lại mỗi lần đọc dữ liệu thật, nên không cần lưu lịch sử và không mất sau F5.</div>
+
+<h2 id="truocsau">3. Trước và sau (theo thao tác)</h2>
+<div class="tw"><table class="t">
+<tr><th>Thao tác</th><th>Trước PR</th><th>Sau PR</th></tr>
+<tr><td>Mở trang / F5</td><td>GET 1 cục: transcript + bản dịch + <code>dubSegments</code> (dub có text)</td><td>GET theo tab; câu dịch gộp dub (chỉ 7 field, không text, không id) + <code>needsRevoiceIds</code> + <code>voiceoverNeedsRebuild</code></td></tr>
+<tr><td>Đổi tab</td><td>Không GET (GET đầu đã chứa mọi mảng)</td><td class="good">Mỗi mảng chỉ tải 1 lần; đổi tab không GET</td></tr>
+<tr><td>Sửa 1 câu dịch</td><td class="bad">PATCH cả mảng; response trả lại cả document</td><td class="good"><code>segmentUpdates</code> 1 câu; response: revision + 2 cờ</td></tr>
+<tr><td>Thêm câu</td><td class="bad">PATCH cả mảng câu + tạo dub nháp rồi PATCH cả lớp dub</td><td class="good">1 PATCH <code>segmentUpdates</code> (câu mới); BE báo câu cần giọng</td></tr>
+<tr><td>Xóa câu</td><td class="bad">PATCH cả mảng câu + PATCH cả lớp dub; giọng câu đó vẫn trong voiceover, banner mất sau F5</td><td class="good">1 PATCH <code>deletedSegmentIds</code>; BE xóa dub; banner “Cập nhật lồng tiếng” còn tới khi ghép lại</td></tr>
+<tr><td>Đổi tốc độ / kéo clip</td><td class="bad">PATCH cả lớp dub, gửi cả text</td><td class="good"><code>dubUpdates</code> 1 dub; BE giữ text đã thu</td></tr>
+<tr><td>Cảnh báo “cần tạo lại”</td><td>FE so <code>dub.text</code> với text câu</td><td>FE đọc <code>needsRevoiceIds</code> do BE tính</td></tr>
+<tr><td>“Tạo giọng đọc” / “Cập nhật lồng tiếng”</td><td>Dựng lại dub từ câu → mất tốc độ đã chỉnh</td><td>Giữ dub + tốc độ của câu không đọc lại</td></tr>
+<tr><td>Tạo lại giọng xong</td><td class="bad">GET cả document + hydrate + PATCH cả lớp dub</td><td class="good">Poll mang dubSegments + 2 cờ; gán thẳng</td></tr>
+<tr><td>Render</td><td>Gửi dub có text</td><td>Gửi dub không text; BE bù text rồi kiểm voice_hash</td></tr>
+</table></div>
+
+<h2 id="luong">4. Sơ đồ luồng sau thay đổi</h2>
+<p class="sub">Đọc từ trên xuống. Ô xanh = gửi sang phải, ô xám = trả về bên trái, ô viền đứt = tự xử lý bên trong.</p>
+<figure class="seq"><figcaption>Luồng A — Mở trang / F5</figcaption><div class="sh"><div class="sa">Người dùng</div><div class="sa">FE (React)</div><div class="sa">BE API</div><div class="sa">File trên server</div></div><div class="sr"><div class="sm right" style="grid-column:1/3"><span class="sn">1</span><span class="sl">Mở /projects/15/studio</span></div></div><div class="sr"><div class="sm right" style="grid-column:2/4"><span class="sn">2</span><span class="sl">GET /studio?tab=transcript</span><span class=sd>tab mặc định lúc mở trang</span></div></div><div class="sr"><div class="sm right" style="grid-column:3/5"><span class="sn">3</span><span class="sl">Đọc transcript.json, translate.json, tts_manifest.json</span></div></div><div class="sr"><div class="sm left" style="grid-column:2/4"><span class="sn">4</span><span class="sl">transcriptSegments + metadata (translateSourceOperationId…)</span><span class=sd>không gửi translateSegments vì tab=transcript</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">5</span><span class="sl">Có translateSourceOperationId → tự mở tab Dịch & Lồng tiếng</span></div></div><div class="sr"><div class="sm right" style="grid-column:2/4"><span class="sn">6</span><span class="sl">GET /studio?tab=translate</span><span class=sd>lần đầu mở tab này → chưa có dữ liệu → GET</span></div></div><div class="sr"><div class="sm left" style="grid-column:2/4"><span class="sn">7</span><span class="sl">translateSegments (mỗi câu kèm dub: không text, không id) + needsRevoiceIds + voiceoverNeedsRebuild</span><span class=sd>BE-1 + BE-2</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">8</span><span class="sl">splitTranslateLines → translatedResult + dubSegments (id = dub_&lt;id câu&gt;)</span><span class=sd>FE-1; bật cờ loaded</span></div></div><p class="seqnote">Từ giờ đổi tab qua lại không GET nữa (FE-5), trừ khi có operation làm đổi dữ liệu.</p></figure><figure class="seq"><figcaption>Luồng B — Sửa 1 câu dịch (abc → abd)</figcaption><div class="sh"><div class="sa">Người dùng</div><div class="sa">FE (React)</div><div class="sa">BE API</div><div class="sa">File trên server</div></div><div class="sr"><div class="sm right" style="grid-column:1/3"><span class="sn">1</span><span class="sl">Gõ sửa câu “a”: abc → abd</span><span class=sd>updateTranslatedSegment</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">2</span><span class="sl">persistTranslateSegments: listChanges(bản đã lưu, bản mới) = {updates: [câu a], deletedIds: []}</span><span class=sd>FE-3, sau debounce ~1 s</span></div></div><div class="sr"><div class="sm right" style="grid-column:2/4"><span class="sn">3</span><span class="sl">PATCH {base_revision: 11, segmentUpdates: [{id:a, text:abd…}]}</span><span class=sd>≈ 264 byte thay vì ≈ 10.7 KB</span></div></div><div class="sr"><div class="sm self" style="grid-column:3/4"><span class="sn">4</span><span class="sl">save_draft: base_revision == revision? (sai → 409)</span><span class=sd>kiểm revision TRƯỚC khi ghi file</span></div></div><div class="sr"><div class="sm right" style="grid-column:3/5"><span class="sn">5</span><span class="sl">_apply_segment_changes → _merge_by_id: thay câu a trong translate.json</span><span class=sd>BE-3; tts_manifest.json không đổi</span></div></div><div class="sr"><div class="sm self" style="grid-column:3/4"><span class="sn">6</span><span class="sl">needs_revoice_ids: 'abd' ≠ dub.text 'abc' → ['a']</span><span class=sd>BE-1</span></div></div><div class="sr"><div class="sm left" style="grid-column:2/4"><span class="sn">7</span><span class="sl">{status:'ok', revision: 12, needsRevoiceIds: ['a'], voiceoverNeedsRebuild: false}</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">8</span><span class="sl">setNeedsRevoiceIds(['a']) → câu a hiện cảnh báo</span><span class=sd>FE-2; không GET</span></div></div><p class="seqnote">Sửa lại abd → abc: PATCH tiếp theo trả needsRevoiceIds = [] vì 'abc' == dub.text 'abc' → cảnh báo tự mất. BE so sánh mỗi lần với dữ liệu thật nên không cần lưu lịch sử sửa.</p></figure><figure class="seq"><figcaption>Luồng C — Thêm 1 câu (dự án đã có giọng)</figcaption><div class="sh"><div class="sa">Người dùng</div><div class="sa">FE (React)</div><div class="sa">BE API</div><div class="sa">File trên server</div></div><div class="sr"><div class="sm right" style="grid-column:1/3"><span class="sn">1</span><span class="sl">Bấm “+” sau câu #1</span><span class=sd>updateTranslatedSegments — không tạo dub nháp</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">2</span><span class="sl">listChanges: id mới → nằm trong updates</span><span class=sd>FE-3</span></div></div><div class="sr"><div class="sm right" style="grid-column:2/4"><span class="sn">3</span><span class="sl">PATCH {segmentUpdates: [câu mới]}</span><span class=sd>1 PATCH ≈ 196 B (trước: ≈ 25 KB câu + ≈ 45 KB dub)</span></div></div><div class="sr"><div class="sm right" style="grid-column:3/5"><span class="sn">4</span><span class="sl">_merge_by_id: id chưa có → thêm; write_translate_segments tự sắp theo start</span><span class=sd>BE-3</span></div></div><div class="sr"><div class="sm self" style="grid-column:3/4"><span class="sn">5</span><span class="sl">needs_revoice_ids: câu chưa có dub trong dự án đã có giọng → cần giọng</span><span class=sd>BE-1</span></div></div><div class="sr"><div class="sm left" style="grid-column:2/4"><span class="sn">6</span><span class="sl">{…, needsRevoiceIds: [id câu mới]}</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">7</span><span class="sl">dialogueRows: dòng không có dub nhưng nằm trong needsRevoiceIds → dub giữ chỗ (chỉ để hiển thị)</span><span class=sd>FE-2: banner + nút tạo giọng như cũ</span></div></div><div class="sr"><div class="sm right" style="grid-column:1/3"><span class="sn">8</span><span class="sl">Bấm tạo giọng dòng đó</span><span class=sd>dubsWithTargetText / revoiceSegments dựng dub dub_&lt;id câu&gt; lúc gửi request</span></div></div><p class="seqnote">Báo giá chỉ tính câu mới (đo: 8 ký tự). TTS xong → dub ready, banner tắt.</p></figure><figure class="seq"><figcaption>Luồng D — Xóa 1 câu đã có giọng</figcaption><div class="sh"><div class="sa">Người dùng</div><div class="sa">FE (React)</div><div class="sa">BE API</div><div class="sa">File trên server</div></div><div class="sr"><div class="sm right" style="grid-column:1/3"><span class="sn">1</span><span class="sl">Bấm xóa câu</span><span class=sd>chỉ updateTranslatedSegments — không lọc dub</span></div></div><div class="sr"><div class="sm right" style="grid-column:2/4"><span class="sn">2</span><span class="sl">PATCH {deletedSegmentIds: [id]}</span><span class=sd>1 PATCH; không có PATCH dub</span></div></div><div class="sr"><div class="sm right" style="grid-column:3/5"><span class="sn">3</span><span class="sl">Bỏ câu trong translate.json + bỏ dub của câu đó trong tts_manifest.json</span><span class=sd>BE-3: xóa câu kéo theo dub</span></div></div><div class="sr"><div class="sm self" style="grid-column:3/4"><span class="sn">4</span><span class="sl">voiceover_needs_rebuild: voice_hash(dub hiện tại) ≠ hash chốt lúc tạo giọng → true</span><span class=sd>BE-1</span></div></div><div class="sr"><div class="sm left" style="grid-column:2/4"><span class="sn">5</span><span class="sl">{…, needsRevoiceIds: [], voiceoverNeedsRebuild: true}</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">6</span><span class="sl">dropDubsOfDeletedLines: bỏ dub của câu đó khỏi state (coi như đã lưu)</span><span class=sd>FE-3</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">7</span><span class="sl">Banner “Cập nhật lồng tiếng” hiện — F5 vẫn còn (BE tính lại mỗi GET)</span><span class=sd>trước: F5 là mất, giọng câu đã xóa vẫn nằm trong voiceover.wav</span></div></div><div class="sr"><div class="sm right" style="grid-column:1/4"><span class="sn">8</span><span class="sl">Bấm “Cập nhật lồng tiếng” → generateDub (fullRunDubs) → TTS chạy lại cả bài</span><span class=sd>0 ký tự / 0 credit: mọi clip dùng lại cache</span></div></div><div class="sr"><div class="sm left" style="grid-column:2/4"><span class="sn">9</span><span class="sl">TTS xong: voiceoverNeedsRebuild: false → banner tắt</span><span class=sd>voiceover.wav mới không còn câu đã xóa</span></div></div></figure><figure class="seq"><figcaption>Luồng E — Chỉnh tốc độ / kéo clip giọng trên timeline</figcaption><div class="sh"><div class="sa">Người dùng</div><div class="sa">FE (React)</div><div class="sa">BE API</div><div class="sa">File trên server</div></div><div class="sr"><div class="sm right" style="grid-column:1/3"><span class="sn">1</span><span class="sl">Đổi tốc độ câu b</span><span class=sd>changeDialogueDubSpeed → updateDubSegments</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">2</span><span class="sl">persistDubSegments: listChanges(bản đã lưu, bản mới) = {updates: [dub_b]}</span><span class=sd>bản đã lưu đi qua cùng hàm làm tròn → dub không đụng không bị gửi lại</span></div></div><div class="sr"><div class="sm right" style="grid-column:2/4"><span class="sn">3</span><span class="sl">PATCH {dubUpdates: [dub_b]}</span><span class=sd>≈ 390 B (trước: cả lớp dub ≈ 45 KB)</span></div></div><div class="sr"><div class="sm right" style="grid-column:3/5"><span class="sn">4</span><span class="sl">_apply_dub_changes → write_dub_segments: dub có sẵn giữ text cũ</span><span class=sd>BE-4</span></div></div><div class="sr"><div class="sm left" style="grid-column:2/4"><span class="sn">5</span><span class="sl">{…, voiceoverNeedsRebuild: true}</span><span class=sd>voiceover.wav còn tốc độ cũ → banner “Cập nhật lồng tiếng”</span></div></div><p class="seqnote">Bấm cập nhật: fullRunDubs giữ speedRatio đã chỉnh của câu không đọc lại (trước đây bị reset về 1.0).</p></figure><figure class="seq"><figcaption>Luồng F — Tạo lại giọng 1 câu (câu a, text 'abd')</figcaption><div class="sh"><div class="sa">Người dùng</div><div class="sa">FE (React)</div><div class="sa">BE API</div><div class="sa">File trên server</div></div><div class="sr"><div class="sm right" style="grid-column:1/3"><span class="sn">1</span><span class="sl">Bấm “Tạo lại giọng” ở câu a</span><span class=sd>regenerateDialogueDub → generateTargetDubs</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">2</span><span class="sl">revoiceSegments: chỉ dub_a có text 'abd'; câu a ∈ needsRevoiceIds → bỏ speedRatio cũ</span><span class=sd>FE-2</span></div></div><div class="sr"><div class="sm right" style="grid-column:2/4"><span class="sn">3</span><span class="sl">POST /operations {node: tts, dubSegments, target_segment_ids: [dub_a]}</span><span class=sd>trước đó 1 request báo giá cùng danh sách</span></div></div><div class="sr"><div class="sm right" style="grid-column:3/5"><span class="sn">4</span><span class="sl">_with_stored_dub_text: dub_b (không text) ← text cũ trong manifest</span><span class=sd>BE-5: câu không đổi → dùng lại audio, không tính tiền</span></div></div><div class="sr"><div class="sm self" style="grid-column:3/4"><span class="sn">5</span><span class="sl">Worker chỉ tạo lại dub_a; xong ghi studio/tts_manifest.json (dub_a.text = 'abd')</span></div></div><div class="sr"><div class="sm right" style="grid-column:2/4"><span class="sn">6</span><span class="sl">Poll GET /operations/{id}</span></div></div><div class="sr"><div class="sm left" style="grid-column:2/4"><span class="sn">7</span><span class="sl">status done + output.dubSegments + needsRevoiceIds = [] + voiceoverNeedsRebuild</span><span class=sd>BE-6</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">8</span><span class="sl">Gán thẳng dubSegments vào state → cảnh báo mất</span><span class=sd>FE-4: không GET, không PATCH</span></div></div></figure><figure class="seq"><figcaption>Luồng G — Render / Xuất video</figcaption><div class="sh"><div class="sa">Người dùng</div><div class="sa">FE (React)</div><div class="sa">BE API</div><div class="sa">File trên server</div></div><div class="sr"><div class="sm right" style="grid-column:1/3"><span class="sn">1</span><span class="sl">Bấm Render</span></div></div><div class="sr"><div class="sm right" style="grid-column:2/4"><span class="sn">2</span><span class="sl">POST /operations {node: render, dubSegments (không text), voice_operation_id…}</span></div></div><div class="sr"><div class="sm self" style="grid-column:3/4"><span class="sn">3</span><span class="sl">_render_dub_segments → _dub_segments(requested): bù text đã thu từ manifest</span><span class=sd>fix c2415e62</span></div></div><div class="sr"><div class="sm self" style="grid-column:3/4"><span class="sn">4</span><span class="sl">Kiểm voice_hash với hash chốt lúc tạo giọng (_render_voiceover_ref)</span><span class=sd>khác → chặn “Dub đã thay đổi…”</span></div></div><div class="sr"><div class="sm left" style="grid-column:2/4"><span class="sn">5</span><span class="sl">202 operation render</span></div></div><p class="seqnote">voiceoverNeedsRebuild dùng đúng phép so này, nên banner bật đúng những lúc render sẽ bị chặn.</p></figure><figure class="seq"><figcaption>Luồng H — Đổi tab</figcaption><div class="sh"><div class="sa">Người dùng</div><div class="sa">FE (React)</div><div class="sa">BE API</div><div class="sa">File trên server</div></div><div class="sr"><div class="sm right" style="grid-column:1/3"><span class="sn">1</span><span class="sl">Dịch → Phụ đề → Lời thoại → Dịch</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">2</span><span class="sl">loadedSegmentsRef: transcript ✓, translate ✓ → alreadyLoaded</span><span class=sd>FE-5</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">3</span><span class="sl">Không GET — dùng lại state</span><span class=sd>đo trên Chrome: 6 lần chuyển, 0 request API</span></div></div><div class="sr"><div class="sm left" style="grid-column:2/4"><span class="sn">4</span><span class="sl">(khi operation whisper/translate/import xong)</span></div></div><div class="sr"><div class="sm self" style="grid-column:2/3"><span class="sn">5</span><span class="sl">Xóa cờ loaded → lần đổi tab sau GET lại bản mới</span><span class=sd>tránh hiện transcript cũ</span></div></div></figure>
+
+<h2 id="code">5. Giải thích code từng phần</h2>
+<p class="sub">Cột trái là code trong PR (rút gọn phần không liên quan bằng <code>...</code>), cột phải là giải thích.</p>
+<div class="codecard"><div class="codehead"><span class="ct">BE-1 · Câu nào cần đọc giọng, voiceover có cần dựng lại</span><span class="cp">backend/app/application/studio_document.py</span></div><p class="ci">BE có đủ dữ liệu thật (translate.json + tts_manifest.json + hash chốt lúc tạo giọng) nên BE so, FE chỉ hiển thị 2 kết quả: <code>needsRevoiceIds</code> (câu phải đọc lại — tốn credit) và <code>voiceoverNeedsRebuild</code> (file giọng tổng phải ghép lại — 0 credit nếu không có câu đổi text).</p><div class="codegrid"><div class="cl"><pre class="c">def _dub_line_id(dub):
+    source_id = dub.get(&quot;sourceSegmentId&quot;)
+    if source_id and source_id != &quot;0&quot;:
+        return source_id
+    if dub[&quot;id&quot;].startswith(&quot;dub_&quot;):
+        return dub[&quot;id&quot;].removeprefix(&quot;dub_&quot;)
+    return &quot;&quot;</pre><div class="n">Tìm câu dịch mà dub thuộc về: ưu tiên <code>sourceSegmentId</code>; dữ liệu cũ thì cắt tiền tố <code>dub_</code> của id.</div></div><div class="cl"><pre class="c">def dubs_by_line_id(dubs):
+    ...
+            result.setdefault(line_id, dub)</pre><div class="n">Bảng tra <code>{id câu: dub}</code>; giữ <b>dub đầu tiên</b> của mỗi câu (cùng quy tắc FE).</div></div><div class="cl"><pre class="c">def needs_revoice_ids(db, project_id) -&gt; list[str]:
+    dubs = dubs_by_line_id(read_dub_segments(db, project_id))
+    project_voiced = any(dub.get(&quot;status&quot;) == &quot;ready&quot; and dub.get(&quot;file&quot;) for dub in dubs.values())</pre><div class="n">Đọc dub, và xem dự án đã từng tạo giọng chưa (có dub ready + có file).</div></div><div class="cl"><pre class="c">    for line in read_translate_segments(project_id):
+        text = (line.get(&quot;text&quot;) or &quot;&quot;).strip()
+        dub = dubs.get(line_id)
+        if dub is None:
+            if project_voiced and text:
+                stale_ids.append(line_id)
+            continue</pre><div class="n"><b>Câu chưa có dub</b> (thêm sau lần tạo giọng): cần giọng. Câu rỗng thì không. Chưa từng tạo giọng thì không báo gì.</div></div><div class="cl"><pre class="c">        if dub.get(&quot;status&quot;) != &quot;ready&quot; or not dub.get(&quot;file&quot;):
+            continue</pre><div class="n">Dub chưa có audio → không có gì để “tạo lại”.</div></div><div class="cl"><pre class="c">        if text != (dub.get(&quot;text&quot;) or &quot;&quot;).strip():
+            stale_ids.append(line_id)</pre><div class="n"><b>Quy tắc chính:</b> text câu (chỉ còn ở translate.json) khác text đã thu âm → cần đọc lại. So với dữ liệu thật mỗi lần, nên abc → abd → abc tự hết cảnh báo.</div></div><div class="cl"><pre class="c">def voiceover_needs_rebuild(db, project_id) -&gt; bool:
+    operation = latest_tts_operation(db, project_id)
+    sealed_hash = output.get(&quot;voice_hash&quot;)
+    if not sealed_hash:
+        return False</pre><div class="n"><code>voice_hash</code> = dấu vân tay bộ dub (id, start, speed_ratio) dùng để ghép voiceover.wav, chốt vào <code>output_json</code> lúc tạo giọng. Sửa dub không ghi đè nó.</div></div><div class="cl"><pre class="c">    manifest = read_dub_manifest(project_id) or _load_manifest(...)
+    return compute_voice_hash(segments) != sealed_hash</pre><div class="n">Hash dub hiện tại khác hash đã chốt (xóa câu có giọng, đổi tốc độ, kéo clip) → <b>cần ghép lại</b>. Đúng phép so render dùng để chặn (<code>_render_voiceover_ref</code>), nên còn sau F5.</div></div></div></div><div class="codecard"><div class="codehead"><span class="ct">BE-2 · GET: gộp dub vào từng câu, chỉ field FE dùng</span><span class="cp">backend/app/api/projects_studio.py · studio_document.py</span></div><p class="ci">GET không còn mảng <code>dubSegments</code> riêng. Mỗi câu mang <code>dub</code> của nó, chỉ gồm <code>start, end, status, speedRatio, rawDuration, file, leadIn</code>.</p><div class="codegrid"><div class="cl"><pre class="c">def _lines_with_dub(lines, dubs):
+    dub_by_line_id = studio_document_uc.dubs_by_line_id(dubs)
+    for line in lines:
+        dub = dub_by_line_id.get(str(line.get(&quot;id&quot;)))</pre><div class="n">Dùng lại bảng tra của BE-1 để ghép dub đúng câu.</div></div><div class="cl"><pre class="c">            dub_metadata = {key: value for key, value in dub.items()
+                            if key not in (&quot;id&quot;, &quot;text&quot;, &quot;sourceSegmentId&quot;)}</pre><div class="n">Bỏ <code>text</code> (chỉ BE cần để so), <code>sourceSegmentId</code> (dub đã nằm trong câu) và <code>id</code> (luôn là <code>dub_&lt;id câu&gt;</code> → FE tự ghép).</div></div><div class="cl"><pre class="c">        result.append({**line, &quot;dub&quot;: dub_metadata})</pre><div class="n">Câu = đúng dữ liệu translate.json + <code>dub</code> (hoặc <code>null</code>). Không còn gộp <code>translatedOverrides</code>.</div></div><div class="cl"><pre class="c"># _to_frontend_segment (studio_document.py): đã xóa
+#   for key in (&quot;slot_start&quot;, &quot;slot_end&quot;, &quot;slot_duration&quot;, &quot;duration&quot;, &quot;fits_slot&quot;): ...</pre><div class="n">5 field này xóa tại chỗ sinh ra: FE tự tính <code>slotEnd</code>/<code>fitsSlot</code> (dialogueRows), dùng <code>rawDuration</code>; worker tự tính slot.</div></div><div class="cl"><pre class="c">    payload[&quot;document&quot;].pop(&quot;dubSegments&quot;, None)
+    if &quot;translateSegments&quot; in payload[&quot;document&quot;]:
+        ...[&quot;translateSegments&quot;] = _lines_with_dub(...)
+        ...[&quot;needsRevoiceIds&quot;] = needs_revoice_ids(db, project_id)
+        ...[&quot;voiceoverNeedsRebuild&quot;] = voiceover_needs_rebuild(db, project_id)</pre><div class="n">Chỉ khi response có câu dịch mới gộp dub và tính 2 kết quả của BE-1.</div></div><div class="cl"><pre class="c"># Đã bỏ khỏi document: dubSourceOperationId, dubSourceTranslateOperationId,
+#   transcriptSourceOperationId, translateSourceTranscriptOperationId</pre><div class="n">FE không đọc các field này (chỉ chép vào state không ai dùng). Response GET dịch (project 15, 67 câu): 28.7 → 19.5 KB.</div></div></div></div><div class="codecard"><div class="codehead"><span class="ct">BE-3 · PATCH chỉ phần thay đổi: thêm, sửa, xóa (câu và dub)</span><span class="cp">backend/app/models/schemas.py · backend/app/application/studio_document.py · projects_studio.py</span></div><p class="ci">Một endpoint PATCH, 3 loại body: <code>document</code> (cấu hình: style, blur, cast…), thay đổi câu, hoặc thay đổi dub.</p><div class="codegrid"><div class="cl"><pre class="c">class StudioDraftPatch(BaseModel):
+    document: StudioDocumentBody | None = None
+    segment_updates: list[StudioTranslateSegment] | None   # alias segmentUpdates
+    deleted_segment_ids: list[str] | None                  # alias deletedSegmentIds
+    dub_updates: list[StudioDubSegment] | None             # alias dubUpdates
+    deleted_dub_ids: list[str] | None                      # alias deletedDubIds</pre><div class="n"><code>segmentUpdates</code>: câu sửa <b>hoặc câu mới</b> (id chưa có = thêm). <code>deleted…Ids</code>: xóa theo id. Dub có cặp tương tự.</div></div><div class="cl"><pre class="c">    def validate_one_change_kind(self):
+        kinds = [self.document is not None,
+                 self.segment_updates is not None or self.deleted_segment_ids is not None,
+                 self.dub_updates is not None or self.deleted_dub_ids is not None]
+        if sum(kinds) != 1: raise ValueError(...)</pre><div class="n">Mỗi request đúng <b>một</b> loại → 422 nếu sai. Thêm câu = 2 request riêng nếu cần cả dub.</div></div><div class="cl"><pre class="c">def save_draft(db, project_id, payload):
+    if payload.base_revision != revision:
+        raise StudioRevisionConflict</pre><div class="n">(7713f0a8) Kiểm revision <b>trước khi ghi bất kỳ file nào</b>.</div></div><div class="cl"><pre class="c">    if payload.document is None:
+        if payload.dub_updates is not None or payload.deleted_dub_ids is not None:
+            _apply_dub_changes(db, project_id, ...)
+        else:
+            _apply_segment_changes(db, project_id, ...)
+        ...revision += 1; commit; return</pre><div class="n">Thay đổi câu/dub không đụng <code>document_json</code> (tracks, inspector, cast) — chỉ file và revision.</div></div><div class="cl"><pre class="c">def _merge_by_id(stored, updates, deleted_ids, model):
+    if set(deleted_ids) - stored_ids: raise AppError(&quot;studio_segment_not_found&quot;)
+    if update_by_id.keys() &amp; set(deleted_ids): raise AppError(&quot;studio_segment_conflict&quot;)
+    merged = [update_by_id.get(id) or model.model_validate(item)
+              for item in stored if id not in deleted_ids]
+    merged += [item for id, item in update_by_id.items() if id not in stored_ids]</pre><div class="n">Một hàm dùng chung cho câu và dub: id có → thay, id mới → thêm cuối (hàm ghi tự sắp theo <code>start</code>), id xóa → bỏ. Xóa id lạ, hoặc vừa sửa vừa xóa → 400, không ghi gì.</div></div><div class="cl"><pre class="c">def _apply_segment_changes(db, project_id, updates, deleted_ids):
+    lines = _merge_by_id(read_translate_segments(project_id), ...)
+    if not lines and latest_translate_operation_id(db, project_id):
+        return
+    write_translate_segments(project_id, lines)</pre><div class="n">Guard cũ giữ nguyên: xóa hết câu không được xóa bản dịch đã xong (cổng xuất video đọc file này).</div></div><div class="cl"><pre class="c">    dubs = read_dub_segments(db, project_id)
+    kept_dubs = [dub for dub in dubs if _dub_line_id(dub) not in deleted_ids]
+    if len(kept_dubs) != len(dubs):
+        write_dub_segments(db, project_id, [...])</pre><div class="n"><b>Xóa câu kéo theo dub</b> → FE không phải gửi PATCH dub.</div></div><div class="cl"><pre class="c">def _apply_dub_changes(db, project_id, updates, deleted_ids):
+    dubs = _merge_by_id(read_dub_segments(db, project_id), updates, deleted_ids, StudioDubSegment)
+    write_dub_segments(db, project_id, dubs)</pre><div class="n">Đổi tốc độ / kéo clip: chỉ dub đó. <code>write_dub_segments</code> giữ text cũ của dub có sẵn (BE-4).</div></div><div class="cl"><pre class="c">    if payload.document is None:
+        return {&quot;status&quot;: &quot;ok&quot;, &quot;revision&quot;: document.revision,
+                &quot;needsRevoiceIds&quot;: ..., &quot;voiceoverNeedsRebuild&quot;: ...}
+    return {&quot;status&quot;: &quot;ok&quot;, &quot;revision&quot;: document.revision}</pre><div class="n">(fa3e824a) PATCH không trả lại document. Thay đổi câu/dub trả thêm 2 kết quả BE-1 để FE bật/tắt cảnh báo ngay.</div></div></div></div><div class="codecard"><div class="codehead"><span class="ct">BE-4 · Lưu dub nhưng giữ text đã thu</span><span class="cp">backend/app/models/schemas.py · studio_document.py (write_dub_segments)</span></div><p class="ci">FE không giữ <code>dub.text</code>, nên khi sửa dub FE gửi dub không có text.</p><div class="codegrid"><div class="cl"><pre class="c">    text: str | None = Field(default=None, min_length=1, max_length=4000)</pre><div class="n"><code>StudioDubSegment.text</code> tùy chọn; vẫn cấm chuỗi rỗng.</div></div><div class="cl"><pre class="c">        text = prev.get(&quot;text&quot;) or segment.text</pre><div class="n">Dub đã có trong manifest → <b>luôn giữ text cũ</b>. Dub mới → dùng text gửi lên.</div></div><div class="cl"><pre class="c">        if not text:
+            raise AppError(&quot;studio_dub_text_required&quot;, segment.id)</pre><div class="n">Dub mới không có text → 400.</div></div></div></div><div class="codecard"><div class="codehead"><span class="ct">BE-5 + fix render · Bù text đã thu khi tạo TTS / báo giá / render</span><span class="cp">backend/app/application/studio_operations.py</span></div><p class="ci">Worker và kiểm voice_hash cần text của mọi dub. FE chỉ gửi text cho câu được đọc, BE bù cho các câu còn lại.</p><div class="codegrid"><div class="cl"><pre class="c">def _with_stored_dub_text(db, project_id, requested):
+    stored_text = {dub[&quot;id&quot;]: dub.get(&quot;text&quot;) for dub in read_dub_segments(...)}
+    for dub in requested:
+        if not dub.get(&quot;text&quot;):
+            dub = {**dub, &quot;text&quot;: stored_text.get(dub[&quot;id&quot;])}</pre><div class="n">Dub thiếu text → lấy text đã thu. Câu không đổi text → worker dùng lại audio, <b>không tính tiền</b>.</div></div><div class="cl"><pre class="c">def _dub_segments(db, project_id, requested=None):
+    if requested is not None:
+        return _parse_dub_segments(_with_stored_dub_text(db, project_id, requested))</pre><div class="n">Điểm vào duy nhất cho TTS, báo giá và render.</div></div><div class="cl"><pre class="c">    segments = _dub_segments(db, project_id, requested_segments)   # _render_dub_segments</pre><div class="n"><b>Fix c2415e62:</b> render trước dùng thẳng dub FE gửi → <code>KeyError 'text'</code>.</div></div></div></div><div class="codecard"><div class="codehead"><span class="ct">BE-6 · TTS xong trả luôn dữ liệu cho FE</span><span class="cp">backend/app/api/projects_studio.py (get_studio_operation)</span></div><p class="ci">Khi TTS xong, response poll mang luôn danh sách dub mới và 2 kết quả BE-1 → FE không GET cả document.</p><div class="codegrid"><div class="cl"><pre class="c">    if operation.node == &quot;tts&quot; and operation.status == &quot;done&quot;:
+        dub_segments = [{k: v for k, v in dub.items() if k != &quot;text&quot;}
+                        for dub in read_dub_segments(db, project.id)]</pre><div class="n">Đọc tts_manifest.json TTS vừa ghi, bỏ text. Danh sách này không lồng trong câu nên giữ <code>id</code> + <code>sourceSegmentId</code>.</div></div><div class="cl"><pre class="c">        payload[&quot;output&quot;] = {**payload[&quot;output&quot;], &quot;dubSegments&quot;: dub_segments,
+            &quot;needsRevoiceIds&quot;: ..., &quot;voiceoverNeedsRebuild&quot;: ...}</pre><div class="n">Gắn thêm vào <code>output</code> của operation.</div></div></div></div><div class="codecard"><div class="codehead"><span class="ct">FE-1 · Tách mảng gộp ngay khi nhận GET</span><span class="cp">frontend/src/features/studio/studioSegmentStore.ts · StudioContext.tsx</span></div><p class="ci">Phần lớn FE (dòng thoại, timeline, tạo giọng, lưu dub) làm việc trên 2 danh sách. Tách 1 lần ở cửa vào thì không phải sửa hàng trăm chỗ đọc.</p><div class="codegrid"><div class="cl"><pre class="c">  for (const { dub, ...line } of lines) {
+    translateSegments.push(line)</pre><div class="n">Tách <code>dub</code> ra khỏi câu.</div></div><div class="cl"><pre class="c">    if (dub) dubSegments.push({ ...dub, id: `dub_${line.id}`, sourceSegmentId: line.id })</pre><div class="n">Ghép lại <code>id</code> và <code>sourceSegmentId</code> từ id câu (BE không gửi 2 field này).</div></div><div class="cl"><pre class="c">  dubSegments.sort((a, b) =&gt; a.start - b.start)</pre><div class="n">TTS và timeline cần dub theo thời gian.</div></div><div class="cl"><pre class="c">setNeedsRevoiceIds(document.document.needsRevoiceIds ?? [])
+setVoiceoverNeedsRebuild(document.document.voiceoverNeedsRebuild ?? false)</pre><div class="n">Lưu 2 kết quả BE-1 vào state (chỉ khi response có câu dịch).</div></div><div class="cl"><pre class="c">savedTranslateLinesRef.current = fileTranslate.map(normalizeTranslateLine)
+// nạp câu đúng như BE trả — không còn gộp translatedOverrides</pre><div class="n">Text câu chỉ còn 1 nguồn (translate.json). State override, setter và tham số override đã xóa khỏi FE.</div></div></div></div><div class="codecard"><div class="codehead"><span class="ct">FE-2 · Cảnh báo theo needsRevoiceIds, cả dòng chưa có dub</span><span class="cp">frontend/src/features/studio/dialogueRows.ts</span></div><p class="ci">FE không so text nữa, chỉ nhìn danh sách BE trả.</p><div class="codegrid"><div class="cl"><pre class="c">needsRevoice:
+  status === &#x27;ready&#x27; &amp;&amp;
+  (languageChanged || textChangedIds.has(segment.id) || voiceChanged),</pre><div class="n">Dòng đã có giọng: BE báo text đổi, <i>hoặc</i> đổi ngôn ngữ, <i>hoặc</i> (nhiều giọng) đổi giọng nhân vật.</div></div><div class="cl"><pre class="c">} else if (textChangedIds.has(segment.id)) {
+  dub = { id: `dub_${segment.id}`, status: &#x27;draft&#x27;, needsRevoice: true,
+          speedRatio: 1, slotEnd, fitsSlot: true, speech: ... }
+}</pre><div class="n"><b>Dòng mới thêm</b> (chưa có dub) mà BE báo cần giọng → dub giữ chỗ <b>chỉ để hiển thị</b>, nên cảnh báo, nút và banner chạy như cũ. Không lưu.</div></div><div class="cl"><pre class="c">const revoiceIds = dialogueRows.flatMap((row) =&gt;
+  row.dub?.needsRevoice &amp;&amp; row.text.trim() !== &quot;&quot; ? [row.dub.id] : [])</pre><div class="n">Banner “Cần tạo lại giọng N câu” đếm cả dòng giữ chỗ.</div></div></div></div><div class="codecard"><div class="codehead"><span class="ct">FE-3 · Chỉ gửi câu/dub mới, đã sửa, đã xóa</span><span class="cp">frontend/src/features/studio/studioSegmentStore.ts · StudioContext.tsx</span></div><p class="ci">Mọi thao tác (gõ sửa, thêm, xóa, kéo thời gian, đổi tốc độ) vẫn đưa cả danh sách vào state. Chỉ chỗ gửi lên server so khác biệt, nên các nút trong Studio.tsx không đổi.</p><div class="codegrid"><div class="cl"><pre class="c">export function listChanges(saved, next) {
+  const savedById = new Map(saved.map((item) =&gt; [item.id, item]))
+  const nextIds = new Set(next.map((item) =&gt; item.id))
+  return {
+    updates: next.filter((item) =&gt; JSON.stringify(item) !== JSON.stringify(savedById.get(item.id))),
+    deletedIds: saved.filter((item) =&gt; !nextIds.has(item.id)).map((item) =&gt; item.id),
+  }
+}</pre><div class="n">So theo <code>id</code>: mới hoặc khác → <code>updates</code>; mất → <code>deletedIds</code>. Chỉ đổi thứ tự không phải thay đổi (BE tự sắp). Dùng chung cho câu và dub.</div></div><div class="cl"><pre class="c">const { updates, deletedIds } = listChanges(savedTranslateLinesRef.current, nextSegments)
+if (updates.length === 0 &amp;&amp; deletedIds.length === 0) { /* chỉ đổi thứ tự */ return }
+await saveDraftChanges(base, {
+  ...(updates.length &gt; 0 ? { segmentUpdates: updates } : {}),
+  ...(deletedIds.length &gt; 0 ? { deletedSegmentIds: deletedIds } : {}),
+})
+if (deletedIds.length &gt; 0) dropDubsOfDeletedLines(deletedIds)</pre><div class="n">Lưu câu. Xóa thành công → bỏ dub của câu đó khỏi state, coi như đã lưu (BE đã xóa) → không PATCH dub.</div></div><div class="cl"><pre class="c">const saved = validateDubSegments(JSON.parse(lastPersistedDubJsonRef.current))
+const { updates, deletedIds } = listChanges(saved, segments)
+await saveDraftChanges(base, { dubUpdates…, deletedDubIds… })</pre><div class="n">Lưu dub. <code>validateDubSegments</code> làm tròn start/end về 2 chữ số mỗi lần sửa; bản đã lưu cũng đi qua nó, nếu không lần sửa đầu sau F5 gửi lại gần hết dub (lỗi đã bắt khi test tay).</div></div><div class="cl"><pre class="c">const saveDraftChanges = async (base, changes) =&gt; {
+  const saved = await patchStudioDocument(projectId, { base_revision: base.revision, ..., ...changes })
+  setNeedsRevoiceIds(saved.needsRevoiceIds ?? [])
+  setVoiceoverNeedsRebuild(saved.voiceoverNeedsRebuild ?? false)
+}</pre><div class="n">Một hàm gửi cho câu và dub; nhận revision + 2 kết quả BE-1. <b>Không GET.</b></div></div><div class="cl"><pre class="c">} catch (error) {
+  if (error.status !== 409) throw error
+  const latest = await getStudioDocument(projectId)
+  await write(latest)</pre><div class="n">409 → GET revision mới nhất rồi gửi lại cùng thay đổi.</div></div></div></div><div class="codecard"><div class="codehead"><span class="ct">FE-4 · TTS xong: lấy thẳng từ response poll</span><span class="cp">frontend/src/features/studio/StudioContext.tsx (pollOperation)</span></div><p class="ci">Trước: TTS xong → GET cả document + effect ~130 dòng tự đọc manifest rồi PATCH cả lớp dub. Giờ: BE trả sẵn, FE gán thẳng.</p><div class="codegrid"><div class="cl"><pre class="c">if (current.node === &#x27;tts&#x27;) {
+  const dubs = current.output?.dubSegments
+  if (Array.isArray(dubs)) {
+    dubSegmentsRef.current = segments
+    lastPersistedDubJsonRef.current = JSON.stringify(segments)
+    dubDirtyRef.current = false
+    setDubSegments(segments)
+  }</pre><div class="n">Gán dub BE trả vào state, đánh dấu “đã lưu” → autosave không PATCH lại thứ BE vừa ghi.</div></div><div class="cl"><pre class="c">  setNeedsRevoiceIds(...output.needsRevoiceIds)
+  setVoiceoverNeedsRebuild(current.output?.voiceoverNeedsRebuild === true)</pre><div class="n">Cảnh báo câu và banner voiceover tự tắt.</div></div><div class="cl"><pre class="c">} else {
+  loadedSegmentsRef.current = { transcript: false, translate: false }
+  void reloadStudioDocument(isActive)
+}</pre><div class="n">Operation khác (translate, separate, render…): GET lại vì file trên server đã đổi.</div></div></div></div><div class="codecard"><div class="codehead"><span class="ct">FE-5 · Đổi tab không GET lại</span><span class="cp">frontend/src/features/studio/StudioContext.tsx</span></div><p class="ci">Dữ liệu nằm trong React state của <code>StudioProvider</code> (bọc cả trang Studio), nên đổi tab không mất. Chỉ cần nhớ đã tải mảng nào.</p><div class="codegrid"><div class="cl"><pre class="c">const loadedSegmentsRef = useRef({ transcript: false, translate: false })</pre><div class="n">Hai cờ “đã tải”.</div></div><div class="cl"><pre class="c">if (alreadyLoaded) return
+void reloadStudioDocument()</pre><div class="n">Tab Lời thoại cần transcript, tab Dịch cần bản dịch; các tab khác cần cả hai.</div></div><div class="cl"><pre class="c">loadedSegmentsRef.current = { transcript: false, translate: false }</pre><div class="n">Xóa cờ ở: operation xong (trừ TTS), automation, import asset, <code>refreshOperations</code>, đổi project.</div></div></div></div><div class="codecard"><div class="codehead"><span class="ct">FE-6 · Danh sách dub gửi khi tạo giọng</span><span class="cp">frontend/src/features/studio/studioSegmentStore.ts · pages/Studio.tsx</span></div><p class="ci">Dub do BE quản lý khi thêm/xóa câu, nên lúc tạo giọng FE dựng danh sách từ câu dịch + dub đang có.</p><div class="codegrid"><div class="cl"><pre class="c">export function fullRunDubs(lines, dubs, revoicedLineIds) {
+  return lines.map((line) =&gt; {
+    const dub = dubByLine.get(line.id)
+    if (!dub) return createDubSegments([...line])[0]
+    if (revoicedLineIds.has(line.id)) return { ...dub, text, speedRatio: undefined, rawDuration: undefined }
+    return { ...dub, text }
+  })
+}</pre><div class="n">“Tạo giọng đọc” / “Cập nhật lồng tiếng”: câu giữ audio → <b>giữ dub, start, tốc độ đã chỉnh</b> (trước đây bị reset về 1.0); câu sẽ đọc lại → bỏ tốc độ cũ; câu chưa có dub → tạo mới. Báo giá banner dùng cùng danh sách.</div></div><div class="cl"><pre class="c">export function dubsWithTargetText(dubs, targetDubId, line) {
+  if (dubs.some((dub) =&gt; dub.id === targetDubId))
+    return dubs.map((dub) =&gt; (dub.id === targetDubId ? { ...dub, text: line.text } : dub))
+  return [...dubs, createDubSegments([line])[0]].sort(...)
+}</pre><div class="n">Báo giá nút “Tạo lại giọng” từng dòng (desktop + mobile): câu mới chưa có dub → dựng ngay, nếu không BE báo “target không tồn tại”.</div></div><div class="cl"><pre class="c">const revoiceSegments = (segmentIds) =&gt; {
+  const added = createDubSegments(lines chưa có dub mà nằm trong segmentIds)
+  ...
+  return [...existing, ...added].sort((a, b) =&gt; a.start - b.start)
+}</pre><div class="n">Request tạo giọng từng câu: cùng ý tưởng. Giữ thứ tự thời gian vì worker xếp mỗi câu theo câu kế tiếp.</div></div></div></div><div class="codecard"><div class="codehead"><span class="ct">Nền · response theo tab, revision, bỏ translatedOverrides</span><span class="cp">c8eba3f6 · d0353c42 · 9aec2839 · 8a730f91 · 7713f0a8 · fa3e824a · 210a01bd · f3118448</span></div><p class="ci">Phần nền của PR và đợt dọn text câu về 1 nơi.</p><div class="codegrid"><div class="cl"><pre class="c">export function getStudioDocument(projectId, tab?) {
+  const query = tab === undefined ? &quot;&quot; : `?${new URLSearchParams({ tab })}`</pre><div class="n">FE gửi <code>?tab=</code>; BE lọc mảng. Kết quả bị bỏ nếu người dùng đã đổi tab/project trong lúc chờ.</div></div><div class="cl"><pre class="c">&quot;document&quot;: dict(document.document_json or {}),</pre><div class="n"><code>project_presenters.py</code>: copy dict trước khi lọc, không sửa nhầm JSON của object ORM.</div></div><div class="cl"><pre class="c">const saveStudioDraft = async (base, changes) =&gt; {
+  const saved = await patchStudioDocument(...)
+  studioDocumentRef.current = { ...current, revision: saved.revision, document: {...} }</pre><div class="n">(fa3e824a) PATCH <code>document</code> chỉ trả revision; FE tự ghép phần vừa gửi. Gom 8 chỗ PATCH lặp code thành 1 hàm.</div></div><div class="cl"><pre class="c"># 210a01bd + f3118448: đã xóa read/write_translated_overrides, field schema,
+#   state + setter + tham số override ở FE (16 file test)</pre><div class="n">Text câu từng có 3 nơi (translate.json, override trong subtitle.json, state FE). Giờ chỉ còn <b>translate.json</b>. Key cũ trong subtitle.json bị bỏ qua; PATCH gửi field này → 422.</div></div></div></div>
+
+<h2 id="commit">6. Danh sách commit</h2>
+<h3>Nền</h3><table class="t"><tr><th style="width:110px">Commit</th><th>Nội dung</th></tr><tr><td><code>c8eba3f6</code></td><td>BE lọc mảng câu trong response theo <code>fields</code></td></tr><tr><td><code>d0353c42</code></td><td>FE đọc được response thiếu mảng</td></tr><tr><td><code>9aec2839</code></td><td>FE GET theo tab đang mở</td></tr><tr><td><code>8a730f91</code></td><td>Đổi <code>?fields=</code> thành <code>?tab=</code></td></tr><tr><td><code>7713f0a8</code></td><td>Kiểm revision trước khi ghi file; bỏ autosave override trùng</td></tr><tr><td><code>fa3e824a</code></td><td>PATCH chỉ trả status + revision</td></tr></table><h3>Gộp câu + dub (backend)</h3><table class="t"><tr><th style="width:110px">Commit</th><th>Nội dung</th></tr><tr><td><code>9f25036e</code></td><td>BE-1: tính <code>needsRevoiceIds</code> ở BE</td></tr><tr><td><code>daaebc40</code></td><td>BE-2: GET gộp dub vào từng câu dịch, bỏ <code>dubSegments</code></td></tr><tr><td><code>0a465ae1</code></td><td>BE-3: PATCH <code>segmentUpdates</code> chỉ câu đã sửa</td></tr><tr><td><code>b0ed6ab5</code></td><td>BE-4: lưu dub nhưng giữ text đã thu</td></tr><tr><td><code>e02b4b1a</code></td><td>BE-5: bù text đã thu cho request TTS/báo giá</td></tr><tr><td><code>330a5de0</code></td><td>BE-6: TTS xong trả <code>needsRevoiceIds</code> trong poll</td></tr></table><h3>Gộp câu + dub (frontend)</h3><table class="t"><tr><th style="width:110px">Commit</th><th>Nội dung</th></tr><tr><td><code>5744d074</code></td><td>FE-1: tách mảng gộp, lưu <code>needsRevoiceIds</code></td></tr><tr><td><code>9f75974f</code></td><td>FE-2: cảnh báo theo <code>needsRevoiceIds</code></td></tr><tr><td><code>20e04cbf</code></td><td>FE-3: lưu bản dịch bằng <code>segmentUpdates</code></td></tr><tr><td><code>86b4aaf5</code></td><td>FE-4: TTS xong không GET</td></tr><tr><td><code>0e8bd457</code></td><td>FE-5 + dọn code: đổi tab không GET; BE trả dub list khi TTS xong; xóa hydrate</td></tr><tr><td><code>c2415e62</code></td><td>Fix: render bù text đã thu (lỗi <code>KeyError 'text'</code>)</td></tr></table><h3>Text câu về 1 nơi</h3><table class="t"><tr><th style="width:110px">Commit</th><th>Nội dung</th></tr><tr><td><code>210a01bd</code></td><td>BE bỏ <code>translatedOverrides</code>: text câu chỉ đọc từ translate.json</td></tr><tr><td><code>f3118448</code></td><td>FE bỏ state/setter/tham số <code>translatedOverrides</code></td></tr></table><h3>Thêm / xóa câu, dub do BE quản lý</h3><table class="t"><tr><th style="width:110px">Commit</th><th>Nội dung</th></tr><tr><td><code>af0183e8</code></td><td>BE: <code>segmentUpdates</code> nhận câu mới, thêm <code>deletedSegmentIds</code>, <code>dubUpdates</code>, <code>deletedDubIds</code></td></tr><tr><td><code>4d0a2354</code></td><td>FE: <code>listChanges</code> — chỉ gửi câu/dub mới, sửa, xóa; sửa lỗi làm tròn gửi lại cả dub</td></tr><tr><td><code>ac94cb8d</code></td><td>Thêm/xóa câu không đụng dub ở FE; xóa câu kéo theo dub; câu mới vào <code>needsRevoiceIds</code>; <code>voiceoverNeedsRebuild</code>; “Cập nhật lồng tiếng” giữ tốc độ</td></tr><tr><td><code>c447364d</code></td><td>Dọn response: bỏ <code>dub.id</code>, 5 field slot/duration, 4 field document FE không đọc</td></tr></table>
+
+<h2 id="test">7. Test chứng minh điều gì</h2>
+<div class="tw"><table class="t">
+<tr><th>File test</th><th>Chứng minh</th></tr>
+<tr><td><code>backend/tests/test_studio_needs_revoice.py</code></td><td>So text: chưa có giọng thì bỏ qua; khác text → có ID; sửa về như cũ → hết; câu thêm sau lần tạo giọng → cần giọng (câu rỗng thì không). <code>voiceover_needs_rebuild</code>: vừa tạo giọng → false; xóa dub / đổi tốc độ → true; chưa có giọng → false.</td></tr>
+<tr><td><code>backend/tests/test_studio_api.py</code></td><td>GET gộp dub (không text, không id), lọc theo tab, có 2 cờ; key <code>translatedOverrides</code> cũ bị bỏ qua. PATCH: sửa/thêm/xóa câu, xóa câu kéo theo dub, xóa hết không xóa bản dịch đã xong; dub sửa giữ text, thêm, xóa; 409/400 không ghi gì; 422 khi gửi lẫn loại hoặc gửi <code>translatedOverrides</code>.</td></tr>
+<tr><td><code>backend/tests/test_studio_tts_dub_text.py</code></td><td>Request TTS thiếu text được bù từ manifest; câu mới không text bị từ chối.</td></tr>
+<tr><td><code>backend/tests/test_studio_operations_api.py</code></td><td>TTS xong: output có dubSegments (không text) + needsRevoiceIds; operation khác thì không.</td></tr>
+<tr><td><code>backend/tests/test_render_voice_hash_hit_miss.py</code></td><td>Render với dub không text vẫn tạo được (tái hiện lỗi KeyError trước fix).</td></tr>
+<tr><td><code>studioSegmentStore.test.ts</code></td><td><code>splitTranslateLines</code> ghép id <code>dub_&lt;id câu&gt;</code>; <code>listChanges</code> thêm/xóa/sửa, đổi thứ tự không tính; <code>fullRunDubs</code> giữ tốc độ / bỏ khi đọc lại / tạo dub mới; <code>dubsWithTargetText</code>.</td></tr>
+<tr><td><code>dialogueRows.test.ts</code></td><td>Cảnh báo theo needsRevoiceIds; dòng chưa có dub mà BE báo → dub giữ chỗ có cảnh báo; ngôn ngữ/giọng đổi vẫn báo.</td></tr>
+<tr><td><code>StudioContext.translatePersist / translateFlush</code></td><td>Sửa 1 câu → 1 phần tử; thêm → chỉ câu mới; xóa → chỉ id; đổi tốc độ → 1 dub (cả khi manifest có số 3 chữ số); xóa câu bỏ dub khỏi state không PATCH dub; nhận <code>voiceoverNeedsRebuild</code> từ PATCH.</td></tr>
+<tr><td><code>Studio.mobileTranslateDub / ttsGenerate</code></td><td>Thêm/xóa câu không gọi <code>updateDubSegments</code>; “Tạo giọng đọc” giữ tốc độ đã chỉnh.</td></tr>
+<tr><td><code>StudioContext.ttsDone / autoOpenTool</code></td><td>TTS xong không GET/PATCH; translate xong vẫn GET; đổi tab đã tải không GET; đổi project GET lại.</td></tr>
+</table></div>
+<p class="sub">Đã test tay trên Chrome: F5, sửa câu, sửa về như cũ, thêm câu (1 PATCH, banner, tạo giọng chỉ câu mới), xóa câu có giọng (1 PATCH, banner còn sau F5, “Cập nhật lồng tiếng” 0 credit giữ tốc độ, voiceover mới không còn câu đã xóa), đổi tốc độ, tạo lại 1 câu, rút gọn AI, dịch lại câu trống, đổi tab, render.</p>
+
+<h2 id="hoidap">8. Câu hỏi mentor có thể hỏi</h2>
+<details><summary>Thêm, sửa, xóa đều dùng chung 1 PATCH — có ổn không?</summary>
+<p>Studio có 1 bản nháp mỗi project; thêm/xóa 1 câu là sửa một phần bản nháp nên PATCH hợp lệ. Một endpoint giữ 1 chỗ kiểm revision (409) và gom được nhiều thay đổi trong 1 lần debounce. Body phân loại rõ: thay đổi câu, thay đổi dub, hoặc <code>document</code>.</p></details>
+<details><summary>Vì sao thêm câu không tạo dub nữa?</summary>
+<p>Dub nháp chỉ để dòng có chỗ gắn nút. Giờ BE trả câu mới trong <code>needsRevoiceIds</code>, FE hiện dub giữ chỗ để hiển thị, và dub thật được dựng lúc gửi request tạo giọng. Worker dùng lại audio cũ nên chỉ câu mới bị tính tiền.</p></details>
+<details><summary><code>needsRevoiceIds</code> và <code>voiceoverNeedsRebuild</code> khác nhau thế nào?</summary>
+<p><code>needsRevoiceIds</code>: câu phải <b>đọc lại</b> (tốn credit). <code>voiceoverNeedsRebuild</code>: file giọng tổng phải <b>ghép lại</b> từ clip có sẵn (0 credit nếu không có câu đổi text) — bật khi xóa câu có giọng, đổi tốc độ, kéo clip. Cờ thứ hai dùng đúng phép so <code>voice_hash</code> mà render dùng để chặn.</p></details>
+<details><summary>Sao bỏ <code>dub.id</code> khỏi response?</summary>
+<p>Mọi chỗ tạo dub (FE <code>createDubSegments</code>, BE automation, worker giữ id) đều đặt <code>dub_&lt;id câu&gt;</code>; chỉ chức năng tách clip (đang tắt) tạo id khác. FE tự ghép ở <code>splitTranslateLines</code>.</p></details>
+<details><summary>Sao bỏ <code>translatedOverrides</code> mà không chuyển dữ liệu cũ?</summary>
+<p>Override là bản sao trùng của text câu (FE luôn ghi song song). Project không hoạt động bị xóa sau <code>PROJECT_RETENTION_HOURS</code> (mặc định 24h) và ít người sửa tay, nên chấp nhận rủi ro thay vì viết migrate. Key cũ trong subtitle.json bị bỏ qua.</p></details>
+<details><summary>Sao để BE so text mà không để FE so?</summary>
+<p>Text đã thu chỉ cần cho phép so; nếu FE giữ thì phải gửi đi gửi lại và có nguy cơ ghi đè. BE có đủ file, so một chỗ, trả danh sách ID nhỏ.</p></details>
+<details><summary>Hai người cùng sửa thì sao?</summary>
+<p>Mọi PATCH kèm <code>base_revision</code>. Lệch → 409, BE kiểm <b>trước</b> khi ghi file. FE nhận 409 thì GET revision mới và gửi lại cùng thay đổi; nếu không áp được nữa (câu đã bị xóa ở tab khác) → 400.</p></details>
+<details><summary>Dữ liệu FE giữ ở đâu, có mất khi đổi tab không?</summary>
+<p>React state trong <code>StudioProvider</code>, bọc cả trang Studio. Đổi tab không mất. F5 thì GET lại; bản thật luôn trên server.</p></details>
+
+<h2 id="gioihan">9. Giới hạn &amp; việc làm sau</h2>
+<ul>
+<li>Output TTS (poll + danh sách operations khi F5) vẫn mang cả manifest có <code>text</code> (~56 KB) song song với <code>dubSegments</code>.</li>
+<li>Request tạo giọng / báo giá / render vẫn gửi cả danh sách dub (27–45 KB, 2 lần); BE có thể tự dựng từ translate.json + manifest.</li>
+<li>Tab Lời thoại vẫn PATCH cả mảng transcript; <code>document</code> của PATCH còn các mảng/metadata cũ.</li>
+<li><code>speaker</code>, <code>status</code> của câu dịch không ai ghi, FE không đọc.</li>
+<li>Nút “+”/“−” tốc độ không đối xứng; lỗi “chưa chọn chế độ dịch” bị ẩn xa nút bấm.</li>
+<li>Mở 2 tab cùng project: tab B không tự thấy thay đổi của tab A (phải F5); ghi đè đã chặn bằng revision.</li>
+</ul>
+</div>
+<script>
+(function(){var b=document.getElementById('theme'),r=document.documentElement;
+try{var s=localStorage.getItem('pr284-theme');if(s)r.setAttribute('data-theme',s)}catch(e){}
+b.addEventListener('click',function(){var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('pr284-theme',n)}catch(e){}})})();
+</script>
+</body></html>

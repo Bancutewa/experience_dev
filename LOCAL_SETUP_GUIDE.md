@@ -199,6 +199,12 @@ cd backend
 source .venv/Scripts/activate
 uvicorn app.main:app --reload --port 8000
 ```
+```powershell
+cd backend
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload --port 8000
+```
 * **API Documentation:** `http://localhost:8000/docs`
 * **Health Check:** `http://localhost:8000/api/health`
 
