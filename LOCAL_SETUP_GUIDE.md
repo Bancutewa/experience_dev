@@ -16,7 +16,7 @@ Hệ thống hoạt động theo mô hình tách rời Control-Plane và Compute
   * **MinIO**: Giả lập S3 Object Storage lưu trữ video, audio, assets (cổng `9000` / Console `9001`).
   * **RabbitMQ**: Message broker điều phối tác vụ cho Worker (cổng `5672` / Management `15672`).
   * **POT Provider**: Cung cấp PO Token giúp tải YouTube 1080p+ không bị chặn (cổng `4416`).
-* **Compute Workers** (`Whisper, Demucs, Render, OCR`): Chạy đa tiến trình nhận việc từ RabbitMQ, không chạy chung luồng với API chính để tránh nghẽn server.
+* **Compute Workers** (`Whisper, Demucs, Render, OCR, Diarization`): Chạy đa tiến trình nhận việc từ RabbitMQ, không chạy chung luồng với API chính để tránh nghẽn server.
 
 ---
 
@@ -153,6 +153,11 @@ VISUAL_OCR_DEVICE=cpu
 # DECODE_DEVICE=cuda
 # VISUAL_OCR_DEVICE=gpu
 
+# === Phân tích giọng (nút "Phân tích giọng" ở Lồng tiếng → Nhiều giọng → Thiết lập) ===
+# Mặc định false → nút bị ẩn. Cần thêm worker diarization (Bước 4.5).
+STUDIO_SPEAKER_INTELLIGENCE_ENABLED=true
+SPEAKER_DEVICE=auto
+
 # === LLM API Key (DeepSeek / Gemini / OpenAI) ===
 LLM_PROVIDER=deepseek
 LLM_API_KEY=sk-...
@@ -164,6 +169,26 @@ Do app chạy chế độ strict Alembic Head (không tự sinh bảng lúc runt
 ```bash
 alembic upgrade head
 ```
+
+### **Bước 4.5: Venv riêng cho worker Phân tích giọng (diarization) — tùy chọn**
+Worker `diarization` (CAM++ / FunASR) dùng venv **riêng** `backend/.venv-speaker` (torch CUDA 13.0), không cài chung `.venv` (CUDA 12.x). Yêu cầu driver NVIDIA ≥ 580 (RTX 3060 driver 610.88 chạy tốt).
+
+File `requirements-speaker-gpu.lock` được sinh cho Linux — cài thẳng trên Windows sẽ lỗi
+`nvidia-cufile==... has no wheels with a matching platform tag (win_amd64)`. Bỏ các gói chỉ có trên Linux (wheel torch cu130 trên Windows đã kèm sẵn CUDA):
+
+```bash
+cd backend
+uv venv .venv-speaker --python 3.12
+grep -vE "^(nvidia-|triton|cuda-|uvloop)" requirements-speaker-gpu.lock > /tmp/speaker-win.lock
+uv pip install --python .venv-speaker --no-deps --torch-backend cu130 -r /tmp/speaker-win.lock
+
+# Kiểm tra (phải in True + tên GPU)
+.venv-speaker/Scripts/python -c "import torch,funasr;print(torch.__version__,torch.cuda.is_available(),torch.cuda.get_device_name(0))"
+```
+
+* Lần chạy job đầu tiên worker tự tải model CAM++ từ ModelScope (`~/.cache/modelscope`) và model giới tính giọng từ Hugging Face — không cần token.
+* Thực đo: video 8 phút / 133 câu → 9 nhóm giọng trong ~26 giây trên RTX 3060. Không trừ credit.
+* Chi tiết: `docs/dev/speaker-worker.md`.
 
 ---
 
@@ -208,12 +233,13 @@ uvicorn app.main:app --reload --port 8000
 * **API Documentation:** `http://localhost:8000/docs`
 * **Health Check:** `http://localhost:8000/api/health`
 
-### **Terminal 2: Khởi chạy Compute Workers (Xử lý Whisper, Demucs, Render, OCR)**
+### **Terminal 2: Khởi chạy Compute Workers (Xử lý Whisper, Demucs, Render, OCR, Diarization)**
 ```bash
 cd /c/project/tool-cutclip/tool-reup-video
-./scripts/start-all-workers.sh whisper render demucs ocr
+./scripts/start-all-workers.sh whisper render demucs ocr diarization
 ```
-*(Script này sẽ gom toàn bộ tiến trình con vào chung 1 màn hình với nhãn `[whisper]`, `[render]`, `[demucs]`... Nhấn `Ctrl + C` để dừng tất cả an toàn).*
+*(Script này sẽ gom toàn bộ tiến trình con vào chung 1 màn hình với nhãn `[whisper]`, `[render]`, `[demucs]`, `[diarization]`... Nhấn `Ctrl + C` để dừng tất cả an toàn).*
+*`diarization` cần `backend/.venv-speaker` (Bước 4.5). Chưa cài thì bỏ `diarization` khỏi lệnh — các worker khác vẫn chạy bình thường.*
 
 ### **Terminal 3: Khởi chạy Frontend Vite**
 ```bash
@@ -251,4 +277,8 @@ Nếu máy bạn có GPU NVIDIA, hãy chuyển đổi các cấu hình sau để
 | **`PostgreSQL is not reachable (OperationalError)`** | Docker Postgres chưa bật hoặc sai cổng. | Kiểm tra Docker: `docker compose ps`. Cổng trong `backend/.env` phải khớp với `.env` gốc (mặc định cổng `5433`). |
 | **App dừng không khởi động, báo Alembic revision** | CSDL chưa chạy các bản cập nhật bảng mới nhất. | Chạy lệnh: `alembic upgrade head`. |
 | **Tác vụ Whisper/Render/Demucs treo vô tận** | Chưa bật RabbitMQ hoặc chưa khởi chạy Worker. | Đảm bảo Docker RabbitMQ đang chạy và Terminal 2 đang chạy `./scripts/start-all-workers.sh`. |
+| **Không thấy nút "Phân tích giọng"** | `STUDIO_SPEAKER_INTELLIGENCE_ENABLED` chưa bật (mặc định `false`). | Thêm `STUDIO_SPEAKER_INTELLIGENCE_ENABLED=true` vào `backend/.env`, restart backend, tải lại trang. Kiểm tra: `/api/health` trả `"speaker_intelligence_enabled": true`. |
+| **Bấm "Phân tích giọng" xong treo ở "Đang chờ"** | Chưa chạy worker `diarization`. | Chạy `./scripts/start-all-workers.sh diarization` (cần `.venv-speaker`, Bước 4.5). |
+| **`ERROR: .venv-speaker missing`** | Chưa tạo venv riêng cho diarization. | Làm Bước 4.5. |
+| **`nvidia-cufile ... has no wheels ... win_amd64`** | Cài thẳng `requirements-speaker-gpu.lock` (lock Linux) trên Windows. | Lọc bỏ `nvidia-*`, `cuda-*`, `triton`, `uvloop` rồi cài lại (Bước 4.5). |
 | **Video YouTube chỉ tải được ~360p** | Thiếu dịch vụ PO Token Provider. | Đảm bảo container `pot-provider` đang chạy trong Docker (`docker compose ps`). |

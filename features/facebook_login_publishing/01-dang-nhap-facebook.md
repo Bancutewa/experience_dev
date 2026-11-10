@@ -62,9 +62,20 @@ Nếu người dùng bấm "Huỷ" ở bước 3 → Facebook trả `error=acces
 ```bash
 FACEBOOK_APP_ID=...
 FACEBOOK_APP_SECRET=...
-FACEBOOK_REDIRECT_URI=http://localhost:8000/api/auth/oauth-callback
-FACEBOOK_GRAPH_VERSION=v2X.0      # 🔍 lấy version hiện hành
+FACEBOOK_REDIRECT_URI=http://localhost:5173/api/auth/oauth-callback   # giống GOOGLE_REDIRECT_URI (đi qua Vite proxy)
+FACEBOOK_GRAPH_VERSION=v26.0
 ```
+
+- Redirect dùng chung endpoint `/api/auth/oauth-callback` với Google; backend biết là Facebook nhờ `state` trong `oauth_sessions`.
+- Graph API version (theo changelog Meta, 2026-11-10): v26.0 phát hành 29/07/2026; changelog cũng nhắc v27.0 nhưng chưa có ngày. Dùng v26.0; đối chiếu với **App settings → Advanced → Upgrade API version** trên dashboard.
+- ⚠️ Code chưa đọc các biến này: phải thêm vào `backend/app/core/config.py` + `backend/.env.example` khi làm GĐ1.
+
+### Tài khoản test
+
+- Meta **đang tạm tắt tạo test user** (báo *"The ability to create test users is disabled temporarily"*, đã gặp 2026-11-10).
+- Thay thế: **App roles → Roles → Add People** → thêm tài khoản Facebook thật (của mình hoặc đồng nghiệp) làm **Tester**. Người được mời phải chấp nhận lời mời (thông báo Facebook hoặc developers.facebook.com/requests) và có thể phải đăng ký tài khoản Meta for Developers.
+- Admin tạo app (chính bạn) đăng nhập thử được luôn, không cần thêm.
+- Muốn test ca "tài khoản không có email" → cần một tài khoản Facebook thật đăng ký bằng SĐT, thêm làm Tester.
 
 ---
 
@@ -188,9 +199,11 @@ Không bắt buộc nhưng nên có: **callback gỡ app**: Meta báo khi ngư�
 
 ### Vấn đề 7: Chạy thử ở máy local
 
-- Facebook yêu cầu HTTPS cho redirect URI khi app chạy thật. Với `http://localhost` lúc app còn ở chế độ Development thường vẫn được. 🔍
-- Nếu không được → dùng tunnel (ngrok, cloudflared) để có URL HTTPS.
-- Redirect URI khai báo trên Meta phải **khớp từng ký tự** với `FACEBOOK_REDIRECT_URI`.
+- ✅ Đã xác nhận (2026-11-10): Meta ghi *"http://localhost redirects are automatically allowed while in development mode only and do not need to be added here"*. Nghĩa là:
+  - Khi app ở chế độ **Development**: mọi redirect `http://localhost...` tự được phép, **không cần khai báo** trong Valid OAuth Redirect URIs.
+  - Khi chuyển app sang **Live**: localhost **không còn được phép** → phải khai báo URL HTTPS thật của server (VD `https://<domain-api>/api/auth/oauth-callback`).
+- Dùng đúng `localhost`, không dùng `127.0.0.1`.
+- Môi trường dev/staging trên VPS (không phải localhost) vẫn phải khai báo URL HTTPS của nó.
 
 ---
 
@@ -202,7 +215,7 @@ Không bắt buộc nhưng nên có: **callback gỡ app**: Meta báo khi ngư�
    - Không chọn "Other" (Meta sắp bỏ).
 3. Tạo xong, vào use case Facebook Login:
    - **Permissions**: bấm **Add** cho `email` (`public_profile` có sẵn).
-   - **Settings**: điền **Valid OAuth Redirect URIs** = `http://localhost:8000/api/auth/oauth-callback`, bật **Strict Mode**.
+   - **Settings → Valid OAuth Redirect URIs**: chạy local thì **để trống** (localhost tự được phép ở chế độ Development). Chỉ thêm URL HTTPS của server dev/staging/production khi deploy. Giữ **Strict Mode** bật.
 4. **App settings → Basic**: lấy **App ID** và **App Secret** → cho vào `backend/.env`.
 5. Lúc này app ở chế độ **Development**: chỉ những người có vai trò trong app (Admin/Developer/Tester) đăng nhập được. Thêm tài khoản test ở mục **App roles**.
 6. Khi lên production: điền privacy policy, cách xoá dữ liệu, icon, category → chuyển sang **Live**.
@@ -212,13 +225,14 @@ Không bắt buộc nhưng nên có: **callback gỡ app**: Meta báo khi ngư�
 ## 6. Checklist hoàn thành phần 1
 
 - [x] Chốt L1–L5 (2026-11-10)
-- [ ] Tạo Meta App, lấy App ID/Secret
-- [ ] Backend: interface provider chung + `FacebookOAuthProvider`
-- [ ] Migration thêm cột `users.facebook_id` + `auth_provider = "facebook"`
-- [ ] Sửa `resolve_oauth_user` cho nhiều provider: thiếu email → lỗi; trùng email → lỗi theo cách đăng ký cũ; tạo user với `email_verified_at`; tặng credit + referral
-- [ ] Callback xoá dữ liệu
-- [ ] Frontend: nút + i18n + thông báo lỗi
-- [ ] Tests backend + frontend
-- [ ] `docs/ops/facebook-oauth.md`
+- [x] Tạo Meta App, lấy App ID/Secret
+- [x] Backend: interface provider chung (`OAuthProvider`) + `FacebookOAuthProvider` (2026-11-10)
+- [x] Migration `202611100000_users_facebook_id` thêm cột `users.facebook_id` + `auth_provider = "facebook"`
+- [x] Sửa `resolve_oauth_user` cho nhiều provider: thiếu email → `facebook_email_required`; trùng email → `email_exists_password|google|facebook`; tạo user với `email_verified_at`; tặng credit + referral
+- [x] Đăng ký bằng email trùng tài khoản Facebook → `email_exists_facebook`
+- [ ] Callback xoá dữ liệu (cần trước khi chuyển Live)
+- [x] Frontend: nút Facebook dưới nút Google, i18n vi/en, thông báo lỗi, analytics `provider: facebook`
+- [x] Tests backend (`tests/test_oauth_facebook.py`) + frontend (`Login.test.tsx`)
+- [x] `docs/ops/facebook-oauth.md`
 - [ ] Thử tay: tài khoản có email, không có email, email trùng, bấm Huỷ
 - [ ] Privacy policy + chuyển app sang Live
