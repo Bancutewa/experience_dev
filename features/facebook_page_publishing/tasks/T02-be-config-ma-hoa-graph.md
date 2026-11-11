@@ -39,7 +39,7 @@ cd backend && .venv/Scripts/python -m pytest -q tests/test_facebook_graph.py
 
 ## Kết quả (2026-11-11)
 - `test_facebook_graph.py`: **16 passed**.
-- Full suite so với baseline: _(đang chạy)_
+- Full suite so với baseline: không regression (chi tiết lần chạy ở T03, có 3 test fail sẵn baseline bỏ sót).
 
 ## Xong khi
 Test pass, không test baseline nào fail thêm.
