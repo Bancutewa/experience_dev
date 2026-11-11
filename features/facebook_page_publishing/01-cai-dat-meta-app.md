@@ -81,7 +81,7 @@ Facebook Login for Business **không truyền `scope`** trên URL như login th�
    - Không chọn System-user access token: cái đó bắt người dùng đăng nhập qua business portfolio, không hợp với khách lẻ.
 5. **Assets**: **Pages**.
 6. **Permissions**: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management`.
-7. Tạo xong → copy **Configuration ID**.
+7. Tạo xong → copy **Configuration ID**. 
 
 ---
 

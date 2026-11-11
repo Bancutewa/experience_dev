@@ -110,7 +110,7 @@ Data Deletion callback là **bắt buộc** trước khi chuyển app sang Live.
 
 | Cột | Ý nghĩa |
 |---|---|
-| `user_id` | Người dùng 4KStudio (unique nếu chốt K1 = 1) |
+| `user_id` | Người dùng 4KStudio. **Unique** (K1) |
 | `facebook_user_id` | ID Facebook (app-scoped, khác nhau giữa các Meta App) |
 | `name` | Tên Facebook, để hiện "Đã liên kết với …" |
 | `user_token_encrypted`, `user_token_expires_at` | User token dài hạn đã mã hoá |
@@ -124,7 +124,7 @@ Data Deletion callback là **bắt buộc** trước khi chuyển app sang Live.
 |---|---|
 | `user_id`, `connection_id` | Thuộc ai, từ lần liên kết nào |
 | `platform` | `facebook_page` (sau này có thể thêm `instagram`) |
-| `remote_id`, `name`, `avatar_url` | ID, tên, ảnh Page |
+| `remote_id`, `name`, `avatar_url` | ID, tên, ảnh Page. **Unique (`platform`, `remote_id`)** (K3) |
 | `access_token_encrypted` | Page token đã mã hoá |
 | `status` | `active` / `needs_reconnect` / `revoked` |
 
@@ -134,9 +134,24 @@ Data Deletion callback là **bắt buộc** trước khi chuyển app sang Live.
 
 ## 6. Cần chốt
 
-- ⭐ **K1.** Một người liên kết được mấy tài khoản Facebook? Gợi ý **1**: liên kết lại bằng tài khoản khác thì thay thế cái cũ.
-- **K2.** Lấy tất cả Page người dùng đã cấp quyền trong hộp thoại Facebook, hay sau khi quay về cho tick chọn Page nào dùng trong 4KStudio? Gợi ý: **lấy tất cả**, người dùng đã chọn Page ngay trong hộp thoại Facebook rồi.
-- **K3.** Một Page được liên kết vào nhiều tài khoản 4KStudio không (VD 2 admin cùng 1 Page)? Gợi ý: **cho phép**, mỗi user giữ token riêng.
+✅ Đã chốt (2026-11-11).
+
+**K1. Mỗi người dùng 4KStudio chỉ liên kết 1 tài khoản Facebook.**
+- Liên kết lại **cùng** tài khoản Facebook → cập nhật token, đồng bộ lại danh sách Page.
+- Liên kết tài khoản Facebook **khác** → backend thay thế: thu hồi quyền của tài khoản cũ phía Facebook, xoá token + Page cũ, gắn liên kết mới.
+- Bài hẹn giờ trên Page cũ không còn trong liên kết mới → huỷ, báo người dùng (làm ở phần 3).
+
+**K2. Lấy tất cả Page đã cấp quyền.**
+- Lưu toàn bộ Page người dùng đã đồng ý trong hộp thoại Facebook **và có task `CREATE_CONTENT`**, không bắt chọn lại.
+- Page có trong lần liên kết trước nhưng không còn trong lần này (người dùng bỏ tick, mất quyền admin) → đánh dấu `revoked`.
+
+**K3. 1 Fanpage chỉ thuộc về 1 tài khoản 4KStudio.**
+- Page A đã liên kết với User X, User Y liên kết Page A → **báo lỗi**: "Fanpage này đã được liên kết với một tài khoản khác trong hệ thống". Không ghi đè sở hữu.
+- DB: unique (`platform`, `remote_id`) trong `social_accounts`.
+- Chi tiết cần xác nhận khi code (đề xuất):
+  - Một lần liên kết có nhiều Page, chỉ vài Page bị trùng → **vẫn lưu các Page còn lại**, báo tên các Page bị trùng.
+  - Page chỉ được "nhả" khi User X huỷ liên kết / gỡ app / xoá dữ liệu (xoá dòng). Page của X đang `needs_reconnect` vẫn thuộc X.
+- Lý do: tránh 2 người cùng đặt lịch đăng chồng chéo lên 1 Fanpage.
 
 ---
 
@@ -155,8 +170,8 @@ Luồng đăng nhập Google hiện có (`backend/app/api/auth.py`, `backend/app
 
 ## 8. Checklist phần 2
 
-- [ ] Tạo Meta App mới theo [01](01-cai-dat-meta-app.md), cập nhật `backend/.env`
-- [ ] Chốt K1–K3
+- [x] Tạo Meta App mới theo [01](01-cai-dat-meta-app.md) (**4kstudio-demo**), cập nhật `backend/.env`
+- [x] Chốt K1–K3
 - [ ] Thử nghiệm tay luồng token ([04](04-thu-nghiem-va-lo-trinh.md#1-thử-nghiệm-tay-trước-khi-code))
 - [ ] Config: `FACEBOOK_*`, `FACEBOOK_CONFIG_ID`, `SOCIAL_TOKEN_ENCRYPTION_KEY`
 - [ ] Helper mã hoá token

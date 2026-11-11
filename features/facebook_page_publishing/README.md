@@ -33,9 +33,11 @@ claude --resume 4289a596-326a-4d6f-9f0a-903194448c1a
 
 **Liên kết** ([chi tiết](02-lien-ket-facebook.md#6-cần-chốt))
 
-- ⭐ **K1.** Một người liên kết được mấy tài khoản Facebook? (gợi ý: 1)
-- **K2.** Lấy tất cả Page người dùng cấp quyền, hay cho chọn Page nào dùng trong 4KStudio?
-- **K3.** Một Page có được liên kết vào nhiều tài khoản 4KStudio không?
+✅ Đã chốt hết (2026-11-11):
+
+- ⭐ **K1.** Mỗi người chỉ liên kết **1 tài khoản Facebook**. Liên kết tài khoản khác → **thay thế** cái cũ.
+- **K2.** **Lấy tất cả** Page đã cấp quyền và có quyền đăng bài (`CREATE_CONTENT`), tự lưu, không bắt chọn lại.
+- **K3.** **1 Page chỉ thuộc 1 tài khoản 4KStudio.** Page đã thuộc người khác → **báo lỗi**, không ghi đè.
 
 **Đăng bài** ([chi tiết](03-tu-dong-dang-bai.md#4-các-vấn-đề-cần-giải-quyết))
 
@@ -60,4 +62,8 @@ claude --resume 4289a596-326a-4d6f-9f0a-903194448c1a
 | 2026-11-10 | L1–L5 cho đăng nhập Facebook (từ chối khi không có email, không gộp tài khoản, cột `users.facebook_id`, tặng credit). | **Đã huỷ** cùng chức năng đăng nhập |
 | 2026-11-11 | **Đổi plan: không làm đăng nhập Facebook.** Chức năng thực tế là **liên kết Facebook để đăng bài tự động**. Bỏ 3 commit đăng nhập (BE, FE, tách package `oauth`); DB đã downgrade migration `202611100000`. Branch mới `feat/facebook-page-publishing` từ `develop`. | Sản phẩm chỉ cần đăng bài, không cần thêm cách đăng nhập |
 | 2026-11-11 | Tạo **Meta App mới** với use case "Manage everything on your Page". App cũ bỏ (hoặc xoá). | Use case Login không tương thích với use case Page và không gỡ được |
+| 2026-11-11 | Đã tạo Meta App mới (**4kstudio-demo**) và cập nhật `backend/.env` (App ID, Secret, Redirect URI, `FACEBOOK_CONFIG_ID`). App token hợp lệ. | |
+| 2026-11-11 | **K1:** 1 tài khoản Facebook / người dùng; liên kết tài khoản khác thì thay thế cái cũ. | Đơn giản, đủ dùng |
+| 2026-11-11 | **K2:** Lấy tất cả Page đã cấp quyền và có `CREATE_CONTENT`, tự lưu. | Người dùng đã chọn Page trong hộp thoại Facebook rồi |
+| 2026-11-11 | **K3:** 1 Page chỉ thuộc 1 tài khoản 4KStudio; trùng thì báo lỗi "Fanpage này đã được liên kết với một tài khoản khác trong hệ thống". | Tránh 2 người hẹn giờ đăng chồng chéo lên 1 Page; báo lỗi an toàn hơn ghi đè |
 | | | |
