@@ -1,0 +1,167 @@
+# Phần 2: Liên kết Facebook
+
+[← Phần 1: Meta App](01-cai-dat-meta-app.md) · [Tổng quan](README.md) · [Phần 3: Đăng bài →](03-tu-dong-dang-bai.md)
+
+## 1. Mục tiêu
+
+Người dùng **đã đăng nhập 4KStudio** (email hoặc Google) vào trang **Đăng bài** (`/publishing`) → bấm **"Liên kết Facebook"** → Facebook hỏi quyền quản lý Page → đồng ý → quay về 4KStudio, thấy danh sách Page đã liên kết, sẵn sàng đăng bài.
+
+Liên kết **không phải đăng nhập**:
+
+| | Đăng nhập (đã bỏ) | Liên kết (làm) |
+|---|---|---|
+| Ai bấm | Khách chưa có phiên | Người dùng **đã đăng nhập** |
+| Kết quả | Tạo/tìm user, cấp JWT | Gắn token Page vào `user_id` hiện tại |
+| Cần email Facebook | Có | **Không** |
+| Email trùng, tặng credit, referral | Phải xử lý | **Không liên quan** |
+| Quyền xin | `public_profile`, `email` | Quyền Page (xem [01 §4](01-cai-dat-meta-app.md#4-cấu-hình-quyền-permissions)) |
+
+Hiện tại `/publishing` chỉ là trang "sắp ra mắt" (`frontend/src/features/futurePreview/futureCapabilities.ts`). Backend chưa có gì.
+
+---
+
+## 2. Luồng
+
+```
+FE /publishing                 Backend                              Facebook
+──────────────                 ───────                              ────────
+Bấm "Liên kết Facebook"
+  POST /api/integrations/facebook/connect   (kèm JWT)
+                               Tạo state (gắn user_id, hết hạn 10 phút)
+                               ← trả authorize_url
+  window.location = authorize_url  ───────────────────────────────→  Hộp thoại xin quyền
+                                                                     (chọn Page, đồng ý)
+                               GET /api/integrations/facebook/callback?code&state  ←──
+                               1. Kiểm tra state: còn hạn, chưa dùng, khớp cookie trình duyệt
+                               2. code → user token ngắn hạn
+                               3. Đổi sang user token dài hạn (~60 ngày)
+                               4. GET /me?fields=id,name
+                               5. GET /me/accounts → mỗi Page có page token
+                               6. Mã hoá + lưu token, lưu danh sách Page
+  ← redirect /publishing?facebook=connected   (hoặc ?facebook_error=<mã>)
+Hiện danh sách Page
+```
+
+**Vì sao `connect` là POST trả URL, không phải link thẳng:** trang Facebook là chuyển hẳn trang (full redirect), trình duyệt không gửi kèm header `Authorization: Bearer` được. Nên FE gọi API (có JWT) để backend biết user nào, nhận URL rồi mới chuyển trang. `state` ghi lại `user_id`, callback dựa vào `state` để biết gắn token cho ai.
+
+**Chống giả mạo callback:**
+- `state` ngẫu nhiên, dùng 1 lần, hết hạn 10 phút.
+- Thêm cookie gắn trình duyệt (giống cookie `oauth_browser` của Google login) để kẻ xấu không gửi link callback của họ cho nạn nhân bấm.
+- PKCE nếu Facebook Login for Business hỗ trợ 🔍.
+
+URL hộp thoại (Facebook Login for Business dùng `config_id` thay cho `scope` 🔍):
+```
+https://www.facebook.com/{FACEBOOK_GRAPH_VERSION}/dialog/oauth
+  ?client_id={FACEBOOK_APP_ID}
+  &redirect_uri={FACEBOOK_REDIRECT_URI}
+  &config_id={FACEBOOK_CONFIG_ID}
+  &response_type=code
+  &state=...
+```
+
+---
+
+## 3. Token
+
+### 3.1. Các loại token
+
+| Token | Lấy từ | Hạn | Dùng để |
+|---|---|---|---|
+| User token ngắn hạn | Đổi `code` ở `/oauth/access_token` | 1–2 giờ | Đổi sang dài hạn ngay, không lưu |
+| User token dài hạn | `/oauth/access_token?grant_type=fb_exchange_token` | ~60 ngày (hoặc Never nếu cấu hình cho phép 🔍) | Lấy lại danh sách Page khi cần |
+| **Page token** | `/me/accounts` (gọi bằng user token dài hạn) | Không có hạn cố định | **Đăng bài** |
+
+### 3.2. Page token vẫn bị vô hiệu khi
+
+- Người dùng đổi mật khẩu Facebook.
+- Người dùng gỡ app / thu hồi quyền trong cài đặt Facebook.
+- Người dùng không còn là admin/editor của Page.
+- Facebook reset vì lý do bảo mật.
+
+→ Gọi Graph API bị lỗi token (mã `190`) hoặc thiếu quyền (mã `200`, `10`) → đánh dấu `needs_reconnect` → UI hiện nút **"Liên kết lại"**.
+
+### 3.3. Lưu token an toàn
+
+- **Mã hoá** token trước khi lưu DB (Fernet của thư viện `cryptography`). Khoá mã hoá đặt trong env, VD `SOCIAL_TOKEN_ENCRYPTION_KEY`. Repo hiện **chưa có** helper mã hoá → phải viết mới.
+- **Không bao giờ** ghi token ra log, không trả token về FE.
+- Mỗi lần gọi Graph API gửi kèm `appsecret_proof` = HMAC-SHA256(token, App Secret) (bật "Require App Secret" ở [01 §6](01-cai-dat-meta-app.md#6-basic-settings--bảo-mật)).
+
+### 3.4. Chỉ giữ Page đăng được
+
+`/me/accounts?fields=id,name,picture,access_token,tasks` trả về `tasks` của người dùng trên từng Page. Chỉ giữ Page có task **`CREATE_CONTENT`** 🔍. Page chỉ có quyền xem thì bỏ qua.
+
+---
+
+## 4. Huỷ liên kết + xoá dữ liệu
+
+| Trường hợp | Xử lý |
+|---|---|
+| Người dùng bấm **"Huỷ liên kết"** trong 4KStudio | Gọi `DELETE /{fb-user-id}/permissions` để thu hồi quyền phía Facebook, xoá token khỏi DB, huỷ các bài hẹn giờ chưa đăng |
+| Người dùng gỡ app trong Facebook | Facebook gọi **Deauthorize callback** → đánh dấu `revoked`, xoá token |
+| Người dùng yêu cầu xoá dữ liệu trong Facebook | Facebook gọi **Data Deletion callback** (có `signed_request`, xác thực bằng App Secret) → xoá dữ liệu Facebook của người đó → trả `{url, confirmation_code}` để họ tra cứu |
+
+Data Deletion callback là **bắt buộc** trước khi chuyển app sang Live.
+
+---
+
+## 5. Dữ liệu
+
+**`facebook_connections`**: mỗi tài khoản Facebook đã liên kết
+
+| Cột | Ý nghĩa |
+|---|---|
+| `user_id` | Người dùng 4KStudio (unique nếu chốt K1 = 1) |
+| `facebook_user_id` | ID Facebook (app-scoped, khác nhau giữa các Meta App) |
+| `name` | Tên Facebook, để hiện "Đã liên kết với …" |
+| `user_token_encrypted`, `user_token_expires_at` | User token dài hạn đã mã hoá |
+| `granted_scopes` | Quyền thực tế người dùng cấp (họ có thể bỏ tick bớt) |
+| `status` | `active` / `needs_reconnect` / `revoked` |
+| `connected_at`, `updated_at` | |
+
+**`social_accounts`**: các đích đăng bài (Page). Phần 3 tham chiếu bảng này.
+
+| Cột | Ý nghĩa |
+|---|---|
+| `user_id`, `connection_id` | Thuộc ai, từ lần liên kết nào |
+| `platform` | `facebook_page` (sau này có thể thêm `instagram`) |
+| `remote_id`, `name`, `avatar_url` | ID, tên, ảnh Page |
+| `access_token_encrypted` | Page token đã mã hoá |
+| `status` | `active` / `needs_reconnect` / `revoked` |
+
+**State liên kết**: dùng lại bảng `oauth_sessions` (thêm cột `purpose`, `user_id`) hoặc tạo bảng nhỏ riêng. Chốt khi code.
+
+---
+
+## 6. Cần chốt
+
+- ⭐ **K1.** Một người liên kết được mấy tài khoản Facebook? Gợi ý **1**: liên kết lại bằng tài khoản khác thì thay thế cái cũ.
+- **K2.** Lấy tất cả Page người dùng đã cấp quyền trong hộp thoại Facebook, hay sau khi quay về cho tick chọn Page nào dùng trong 4KStudio? Gợi ý: **lấy tất cả**, người dùng đã chọn Page ngay trong hộp thoại Facebook rồi.
+- **K3.** Một Page được liên kết vào nhiều tài khoản 4KStudio không (VD 2 admin cùng 1 Page)? Gợi ý: **cho phép**, mỗi user giữ token riêng.
+
+---
+
+## 7. Code cũ có thể tham khảo
+
+Code đăng nhập Facebook đã bỏ (commit `4dddc1b7`, chỉ còn trong `git reflog` khoảng 90 ngày). Xem lại khi cần:
+
+```bash
+git show 4dddc1b7:backend/app/services/oauth/providers/facebook.py   # appsecret_proof, gọi Graph, xử lý lỗi
+git show 4dddc1b7:backend/app/services/oauth/session.py              # state, PKCE, cookie gắn trình duyệt
+```
+
+Luồng đăng nhập Google hiện có (`backend/app/api/auth.py`, `backend/app/services/oauth.py`, `backend/app/models/oauth.py`) là mẫu tốt cho state + cookie + callback.
+
+---
+
+## 8. Checklist phần 2
+
+- [ ] Tạo Meta App mới theo [01](01-cai-dat-meta-app.md), cập nhật `backend/.env`
+- [ ] Chốt K1–K3
+- [ ] Thử nghiệm tay luồng token ([04](04-thu-nghiem-va-lo-trinh.md#1-thử-nghiệm-tay-trước-khi-code))
+- [ ] Config: `FACEBOOK_*`, `FACEBOOK_CONFIG_ID`, `SOCIAL_TOKEN_ENCRYPTION_KEY`
+- [ ] Helper mã hoá token
+- [ ] Migration: `facebook_connections`, `social_accounts`, state liên kết
+- [ ] API: `connect`, `callback`, `GET` danh sách Page, `DELETE` huỷ liên kết
+- [ ] Deauthorize + Data Deletion callback
+- [ ] FE `/publishing`: nút Liên kết / Liên kết lại / Huỷ liên kết, danh sách Page, thông báo lỗi
+- [ ] Docs ops: `docs/ops/facebook-publishing.md`

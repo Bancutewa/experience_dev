@@ -1,10 +1,10 @@
-# Phần 2 — Tự động đăng bài lên Facebook
+# Phần 3: Tự động đăng bài lên Facebook
 
-[← Phần 1](01-dang-nhap-facebook.md) · [Tổng quan](README.md) · [Thử nghiệm & lộ trình →](03-thu-nghiem-va-lo-trinh.md)
+[← Phần 2: Liên kết](02-lien-ket-facebook.md) · [Tổng quan](README.md) · [Thử nghiệm & lộ trình →](04-thu-nghiem-va-lo-trinh.md)
 
 ## 1. Mục tiêu
 
-Người dùng render xong video trong Studio → chọn Page → viết caption → bấm **"Đăng ngay"** hoặc **"Hẹn giờ"** → 4KStudio tự upload và đăng lên Page.
+Người dùng đã [liên kết Facebook](02-lien-ket-facebook.md), render xong video trong Studio → chọn Page → viết caption → bấm **"Đăng ngay"** hoặc **"Hẹn giờ"** → 4KStudio tự upload và đăng lên Page.
 
 Hiện tại trang `/publishing` chỉ là trang giới thiệu "sắp ra mắt" (`frontend/src/features/futurePreview/futureCapabilities.ts`). **Backend chưa có gì.**
 
@@ -17,7 +17,7 @@ Hiện tại trang `/publishing` chỉ là trang giới thiệu "sắp ra mắt"
 | Trang cá nhân (profile) | ❌ | Meta khoá từ 2018 |
 | Group | ❌ | Meta khoá từ 2024 |
 | **Facebook Page** mà người dùng là quản trị viên | ✅ | |
-| Instagram tài khoản Business/Creator | ✅ | Xem [mục 7](#7-instagram-tuỳ-chọn) |
+| Instagram tài khoản Business/Creator | ✅ | Xem [mục 7](#6-instagram-tuỳ-chọn) |
 
 → Người dùng chỉ có trang cá nhân, không có Page thì **không dùng được**. Cần ghi rõ trên UI.
 
@@ -25,72 +25,21 @@ Hiện tại trang `/publishing` chỉ là trang giới thiệu "sắp ra mắt"
 
 ---
 
-## 3. Vì sao tách khỏi đăng nhập?
+## 3. Thủ tục với Meta
 
-Đăng nhập chỉ xin **tên + email**. Đăng bài cần **quyền quản lý Page**, là quyền "nặng". Nếu gộp vào nút đăng nhập:
-- Ai đăng nhập cũng bị hỏi quyền Page → nhiều người sợ, không đồng ý.
-- Người đăng nhập bằng Google/email không đăng bài được.
-- Meta duyệt khó hơn.
+Quyền đăng bài lên Page **chỉ dùng được cho người có vai trò trong app** (Admin/Developer/Tester) cho tới khi qua **xác minh doanh nghiệp + App Review**. Đủ để dev và test nội bộ. Các bước chi tiết: [01 §9](01-cai-dat-meta-app.md#9-trước-khi-mở-cho-người-dùng-thật-live).
 
-→ Làm nút **"Kết nối Facebook Page"** riêng trong trang Đăng bài. Người dùng đăng nhập bằng gì cũng kết nối được.
+Quyền cần: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management` (xem [01 §4](01-cai-dat-meta-app.md#4-cấu-hình-quyền-permissions)).
 
 ---
 
-## 4. Thủ tục với Meta (phần mất thời gian nhất)
-
-Quyền đăng bài lên Page **không dùng được ngay** cho mọi người. Phải qua 2 thủ tục:
-
-### 4.1. Xác minh doanh nghiệp (Business Verification)
-
-- Làm trong Meta Business Manager (business.facebook.com).
-- Cần: giấy phép kinh doanh, tên + địa chỉ + SĐT công ty, xác minh domain.
-- **Cần chốt (O1):** công ty nào đứng tên?
-
-### 4.2. Duyệt app (App Review)
-
-- Với mỗi quyền xin, phải viết giải thích + **quay video màn hình** toàn bộ luồng: đăng nhập → kết nối Page → đăng bài → bài hiện trên Page.
-- Người duyệt của Meta phải tự vào app thử được (cần cấp tài khoản test).
-- Mất từ vài ngày đến vài tuần. Bị từ chối thì sửa và nộp lại.
-
-### Trước khi được duyệt thì sao?
-
-App vẫn chạy được, nhưng **chỉ những người có vai trò trong app** (Admin/Developer/Tester) dùng được. Đủ để dev và test nội bộ.
-
-### Các quyền cần xin
-
-| Quyền | Để làm gì |
-|---|---|
-| `pages_show_list` | Lấy danh sách Page người dùng quản lý |
-| `pages_read_engagement` | Đọc thông tin Page (thường bắt buộc đi kèm) |
-| `pages_manage_posts` | Đăng / sửa / xoá bài |
-| `business_management` | 🔍 Có thể cần nếu Page thuộc Business Manager |
-
----
-
-## 5. Các vấn đề cần giải quyết
+## 4. Các vấn đề cần giải quyết
 
 ### Vấn đề 1: Token bị mất hiệu lực
 
-**Token là gì:** "chìa khoá" Facebook cấp để 4KStudio được đăng bài thay người dùng.
-
-**Cách lấy chìa khoá cho Page:**
-```
-Người dùng bấm "Kết nối Page"
-  → nhận token ngắn hạn (hết hạn sau 1–2 giờ)
-  → đổi sang token dài hạn (khoảng 60 ngày)
-  → từ token dài hạn, lấy token của từng Page (không có hạn cố định)
-```
-
-**Nhưng token Page vẫn bị vô hiệu khi:**
-- Người dùng đổi mật khẩu Facebook.
-- Người dùng gỡ app hoặc thu hồi quyền.
-- Người dùng không còn là quản trị viên Page.
-- Facebook reset vì lý do bảo mật.
-
-**Cần làm:**
-- **Mã hoá token** khi lưu DB, không bao giờ ghi token ra log.
-- Khi gọi API bị lỗi token (mã lỗi 190) → đánh dấu tài khoản "cần kết nối lại" → báo người dùng.
-- Có nút **"Kết nối lại"**.
+Lấy, lưu, mã hoá token Page và xử lý khi token hỏng: xem [02 §3](02-lien-ket-facebook.md#3-token). Với đăng bài, chỉ cần nhớ:
+- Worker lỗi token (mã `190`) → **không thử lại**, đánh dấu Page `needs_reconnect`, báo người dùng liên kết lại.
+- Bài hẹn giờ trên Page đó giữ trạng thái chờ, đăng lại được sau khi liên kết lại.
 
 ---
 
@@ -136,8 +85,8 @@ Facebook có 2 kiểu đăng video, **API khác nhau**:
 
 | Lỗi | Xử lý |
 |---|---|
-| Token hết hiệu lực | Báo "cần kết nối lại" |
-| Thiếu quyền | Yêu cầu kết nối lại với đủ quyền |
+| Token hết hiệu lực | Báo "cần liên kết lại" |
+| Thiếu quyền | Yêu cầu liên kết lại với đủ quyền |
 | Gọi API quá nhiều (rate limit) | Chờ rồi thử lại |
 | Video sai thông số | Kiểm tra trước khi upload, báo ngay |
 | Video bị chặn bản quyền / vi phạm tiêu chuẩn cộng đồng | Hiện lý do, **không thử lại** |
@@ -171,22 +120,18 @@ Facebook có 2 kiểu đăng video, **API khác nhau**:
 - Có thu credit mỗi lần đăng không? Bao nhiêu?
 - Đăng lỗi có hoàn credit không?
 
-**Cần chốt (P5):** một người kết nối tối đa bao nhiêu Page? Một video đăng nhiều Page cùng lúc được không?
+**Cần chốt (P5):** một video đăng nhiều Page cùng lúc được không? (Số tài khoản / Page liên kết: xem K1–K3 ở [02](02-lien-ket-facebook.md#6-cần-chốt).)
 
 ---
 
-## 6. Thiết kế sơ bộ
+## 5. Thiết kế sơ bộ
 
 > Chỉ để thảo luận, sẽ chốt sau khi trả lời các câu hỏi trên.
 
 ### Luồng
 
 ```
-1. Kết nối Page
-   Người dùng bấm "Kết nối Facebook Page"
-   → Facebook hỏi quyền Page → đồng ý
-   → Backend lấy token dài hạn → lấy danh sách Page → người dùng chọn Page
-   → Lưu Page + token (mã hoá)
+1. Liên kết Facebook: xem [02 §2](02-lien-ket-facebook.md#2-luồng)
 
 2. Tạo bài đăng
    Người dùng chọn video đã render + Page + caption + giờ đăng
@@ -201,15 +146,7 @@ Facebook có 2 kiểu đăng video, **API khác nhau**:
 
 ### Bảng dữ liệu
 
-**`social_accounts`**: các Page đã kết nối
-
-| Cột | Ý nghĩa |
-|---|---|
-| `user_id` | Người dùng 4KStudio |
-| `platform` | `facebook_page` / `instagram` |
-| `remote_id`, `name`, `avatar_url` | ID, tên, ảnh của Page |
-| `access_token_encrypted` | Token đã mã hoá |
-| `token_status` | `active` / `needs_reconnect` / `revoked` |
+**`social_accounts`**: các Page đã liên kết. Định nghĩa ở [02 §5](02-lien-ket-facebook.md#5-dữ-liệu).
 
 **`publish_jobs`**: các bài đăng
 
@@ -224,11 +161,7 @@ Facebook có 2 kiểu đăng video, **API khác nhau**:
 | `remote_post_id`, `remote_permalink` | ID + link bài trên Facebook |
 | `error_code`, `error_message`, `attempts` | Lỗi, số lần thử |
 
-> Token Page lưu theo `user_id` của 4KStudio, **không phụ thuộc Facebook ID lúc đăng nhập**. Vì vậy phần 2 có thể dùng Meta App riêng mà không ảnh hưởng phần 1.
-
----
-
-## 7. Instagram (tuỳ chọn)
+## 6. Instagram (tuỳ chọn)
 
 Nếu chốt P1 có Instagram:
 
@@ -241,12 +174,13 @@ Nếu chốt P1 có Instagram:
 
 ---
 
-## 8. Checklist hoàn thành phần 2
+## 7. Checklist phần 3
 
 - [ ] Chốt P1–P6, O1–O3
 - [ ] Nộp xác minh doanh nghiệp (càng sớm càng tốt)
-- [ ] Thử nghiệm tay ([03](03-thu-nghiem-va-lo-trinh.md#1-thử-nghiệm-tay-trước-khi-code))
-- [ ] Backend: bảng `social_accounts`, luồng kết nối Page, mã hoá token
+- [ ] Thử nghiệm tay ([04](04-thu-nghiem-va-lo-trinh.md#1-thử-nghiệm-tay-trước-khi-code))
+- [ ] Xong [phần 2: liên kết](02-lien-ket-facebook.md#8-checklist-phần-2)
+- [ ] Bảng `publish_jobs`
 - [ ] Worker đăng bài + kiểm tra video + xử lý lỗi
 - [ ] Đăng ngay → quay video → nộp App Review
 - [ ] Hẹn giờ + trang `/publishing` thật
