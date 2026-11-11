@@ -68,8 +68,8 @@ https://www.facebook.com/{FACEBOOK_GRAPH_VERSION}/dialog/oauth
 | Token | Lấy từ | Hạn | Dùng để |
 |---|---|---|---|
 | User token ngắn hạn | Đổi `code` ở `/oauth/access_token` | 1–2 giờ | Đổi sang dài hạn ngay, không lưu |
-| User token dài hạn | `/oauth/access_token?grant_type=fb_exchange_token` | ~60 ngày (hoặc Never nếu cấu hình cho phép 🔍) | Lấy lại danh sách Page khi cần |
-| **Page token** | `/me/accounts` (gọi bằng user token dài hạn) | Không có hạn cố định | **Đăng bài** |
+| User token dài hạn | `/oauth/access_token?grant_type=fb_exchange_token` | ~60 ngày | Lấy lại danh sách Page khi cần |
+| **Page token** | `/me/accounts` (gọi bằng user token dài hạn) | **Never** (vô thời hạn theo config `Never`) | **Đăng bài** |
 
 ### 3.2. Page token vẫn bị vô hiệu khi
 
