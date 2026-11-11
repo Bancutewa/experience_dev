@@ -10,6 +10,8 @@
 - [ ] Lỗi token/quyền → không retry, gọi hàm `needs_reconnect` (T05); rate limit → retry có giới hạn; bản quyền/vi phạm → `failed`, lưu lý do
 - [ ] `GET /api/publishing/jobs` xem trạng thái
 - [ ] Credit theo P4 (nếu có)
+- [ ] Worker cần **`JWT_SECRET`** để giải mã page token (key Fernet sinh từ nó). Hiện chỉ `docker-compose.yml` / `.env.docker.example` có; các `.env.worker.*.example` chưa có → thêm vào env worker đăng bài. Không giải mã ở Main rồi nhét token vào message RabbitMQ.
+- [ ] Rate limit (mã `4`, `17`, `32`, `613`): thêm `kind` riêng trong `facebook_graph._error_kind` để worker retry
 
 ## Test
 - [ ] Tạo job: Page của người khác → 403; video sai thông số → 400
