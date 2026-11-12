@@ -23,12 +23,12 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ chốt/ch
 | [T07](T07-fe-trang-publishing-lien-ket.md) | FE: `/publishing` nút liên kết + danh sách Page | T05 | vitest + Chrome | ✅ (mobile chưa kiểm Chrome) | `33cc57ba` |
 | [T08](T08-docs-nghiem-thu-gd1.md) | Docs ops + nghiệm thu GĐ1 | T04–T07 | checklist cuối | ⬜ | |
 
-### GĐ2+: Đăng bài (⏸ chờ chốt P1–P6)
+### GĐ2+: Đăng bài (P1–P6 đã chốt ở T09)
 
 | Task | Nội dung | Phụ thuộc | Trạng thái |
 |---|---|---|---|
-| [T09](T09-chot-dang-bai.md) | Chốt P1–P6 (không code) | T01 | ⏸ |
-| [T10](T10-be-dang-ngay.md) | BE: `publish_jobs` + worker đăng ngay | T08, T09 | ⏸ |
+| [T09](T09-chot-dang-bai.md) | Chốt P1–P6 (không code) | T01 | ✅ |
+| [T10](T10-be-dang-ngay.md) | BE: `publish_jobs` + worker đăng ngay | T08, T09 | ⬜ |
 | [T11](T11-fe-dang-ngay-app-review.md) | FE: form đăng ngay + quay video nộp App Review | T10 | ⏸ |
 | [T12](T12-hen-gio.md) | Hẹn giờ + lịch + credit + báo lỗi | T11 | ⏸ |
 
