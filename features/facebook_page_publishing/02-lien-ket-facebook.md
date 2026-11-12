@@ -82,7 +82,7 @@ https://www.facebook.com/{FACEBOOK_GRAPH_VERSION}/dialog/oauth
 
 ### 3.3. Lưu token an toàn
 
-- **Mã hoá** token trước khi lưu DB (Fernet của thư viện `cryptography`). Khoá mã hoá đặt trong env, VD `SOCIAL_TOKEN_ENCRYPTION_KEY`. Repo hiện **chưa có** helper mã hoá → phải viết mới.
+- **Mã hoá** token trước khi lưu DB (Fernet của thư viện `cryptography`). Key sinh từ `JWT_SECRET` (không thêm env mới, xem [tasks/README](tasks/README.md#quyết-định-đã-chốt)). Helper: `services/social_token_crypto.py`.
 - **Không bao giờ** ghi token ra log, không trả token về FE.
 - Mỗi lần gọi Graph API gửi kèm `appsecret_proof` = HMAC-SHA256(token, App Secret) (bật "Require App Secret" ở [01 §6](01-cai-dat-meta-app.md#6-basic-settings--bảo-mật)).
 
@@ -172,11 +172,11 @@ Luồng đăng nhập Google hiện có (`backend/app/api/auth.py`, `backend/app
 
 - [x] Tạo Meta App mới theo [01](01-cai-dat-meta-app.md) (**4kstudio-demo**), cập nhật `backend/.env`
 - [x] Chốt K1–K3
-- [ ] Thử nghiệm tay luồng token ([04](04-thu-nghiem-va-lo-trinh.md#1-thử-nghiệm-tay-trước-khi-code))
-- [ ] Config: `FACEBOOK_*`, `FACEBOOK_CONFIG_ID`, `SOCIAL_TOKEN_ENCRYPTION_KEY`
-- [ ] Helper mã hoá token
-- [ ] Migration: `facebook_connections`, `social_accounts`, state liên kết
-- [ ] API: `connect`, `callback`, `GET` danh sách Page, `DELETE` huỷ liên kết
-- [ ] Deauthorize + Data Deletion callback
+- [x] Thử nghiệm tay luồng token ([04](04-thu-nghiem-va-lo-trinh.md#1-thử-nghiệm-tay-trước-khi-code))
+- [x] Config: `FACEBOOK_*`, `FACEBOOK_CONFIG_ID` (mã hoá dùng `JWT_SECRET`)
+- [x] Helper mã hoá token
+- [x] Migration: `facebook_connections`, `social_accounts`, state liên kết
+- [x] API: `connect`, `callback`, `GET` danh sách Page, `DELETE` huỷ liên kết
+- [x] Deauthorize + Data Deletion callback (điền URL khi deploy)
 - [ ] FE `/publishing`: nút Liên kết / Liên kết lại / Huỷ liên kết, danh sách Page, thông báo lỗi
 - [ ] Docs ops: `docs/ops/facebook-publishing.md`

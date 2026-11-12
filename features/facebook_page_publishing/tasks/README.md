@@ -2,26 +2,26 @@
 
 > Plan đầy đủ: [`../README.md`](../README.md), [01](../01-cai-dat-meta-app.md), [02](../02-lien-ket-facebook.md), [03](../03-tu-dong-dang-bai.md), [04](../04-thu-nghiem-va-lo-trinh.md).
 > Repo `tool-reup-video`, nhánh `feat/facebook-page-publishing` (từ `develop`).
-> **Không commit**: xong mỗi task thì dừng, user đọc diff rồi tự commit.
+> **Commit khi user bảo.** Xong mỗi task thì dừng, user đọc diff. Không commit 3 file vá Windows (`compute_services/utils/cache.py`, `pipeline/asr_job_metrics.py`, `services/download/artifact_cleanup.py`) và `backend/.env`.
 > **Backend trước UI.** Làm hết GĐ1 (liên kết) trước. GĐ2+ chỉ làm khi đã chốt P1–P6.
 
 ## Tiến độ
 
 Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ chốt/chờ user
 
-### GĐ1: Liên kết Facebook (đã chốt K1–K3, làm được ngay)
+### GĐ1: Liên kết Facebook (đã chốt K1–K3)
 
-| Task | Nội dung | Phụ thuộc | Verify chính | Trạng thái |
-|---|---|---|---|---|
-| [T00](T00-chuan-bi.md) | Chuẩn bị: nhánh, baseline test | — | có số test fail sẵn BE/FE | ⬜ |
-| [T01](T01-thu-nghiem-tay.md) | Thử tay token bằng Graph API Explorer, xoá 🔍 | Meta App ✅ | ghi kết quả vào 02/03 | ✅ |
-| [T02](T02-be-config-ma-hoa-graph.md) | BE: config + mã hoá token + gọi Graph API | T00 | pytest helper | ✅ |
-| [T03](T03-be-bang-du-lieu.md) | BE: model + migration `facebook_connections`, `social_accounts` | T02 | alembic up/down + pytest | ✅ |
-| [T04](T04-be-connect-callback.md) | BE: `connect` + `callback` (K1–K3) | T01, T03 | pytest + liên kết thật | 🔄 chờ thử thật |
-| [T05](T05-be-danh-sach-huy-lien-ket.md) | BE: danh sách Page + huỷ liên kết | T04 | pytest | ✅ |
-| [T06](T06-be-deauthorize-data-deletion.md) | BE: Deauthorize + Data Deletion callback | T03 | pytest `signed_request` | ⬜ |
-| [T07](T07-fe-trang-publishing-lien-ket.md) | FE: `/publishing` nút liên kết + danh sách Page | T05 | vitest + Chrome | ⬜ |
-| [T08](T08-docs-nghiem-thu-gd1.md) | Docs ops + nghiệm thu GĐ1 | T04–T07 | checklist cuối | ⬜ |
+| Task | Nội dung | Phụ thuộc | Verify chính | Trạng thái | Commit |
+|---|---|---|---|---|---|
+| [T00](T00-chuan-bi.md) | Chuẩn bị: nhánh, baseline test | — | có số test fail sẵn BE/FE | ✅ | — |
+| [T01](T01-thu-nghiem-tay.md) | Thử tay token bằng Graph API Explorer | Meta App ✅ | ghi kết quả vào 02/03 | ✅ (user) | — |
+| [T02](T02-be-config-ma-hoa-graph.md) | BE: config + mã hoá token + gọi Graph API | T00 | pytest helper | ✅ | `bba93ae0` |
+| [T03](T03-be-bang-du-lieu.md) | BE: model + migration `facebook_connections`, `social_accounts` | T02 | alembic + pytest | ✅ | `c5d8123c` |
+| [T04](T04-be-connect-callback.md) | BE: `connect` + `callback` (K1–K3) | T01, T03 | pytest + liên kết thật | 🔄 code ✅, chờ thử thật | `c8a2eeab` |
+| [T05](T05-be-danh-sach-huy-lien-ket.md) | BE: danh sách Page + huỷ liên kết | T04 | pytest | ✅ | `c1384f52` |
+| [T06](T06-be-deauthorize-data-deletion.md) | BE: Deauthorize + Data Deletion callback | T03 | pytest `signed_request` | ✅ (điền URL khi deploy) | `13496854` |
+| [T07](T07-fe-trang-publishing-lien-ket.md) | FE: `/publishing` nút liên kết + danh sách Page | T05 | vitest + Chrome | ⬜ | |
+| [T08](T08-docs-nghiem-thu-gd1.md) | Docs ops + nghiệm thu GĐ1 | T04–T07 | checklist cuối | ⬜ | |
 
 ### GĐ2+: Đăng bài (⏸ chờ chốt P1–P6)
 
@@ -33,7 +33,40 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ chốt/ch
 | [T12](T12-hen-gio.md) | Hẹn giờ + lịch + credit + báo lỗi | T11 | ⏸ |
 
 Thứ tự: T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → (chốt) T09 → T10 → T11 → T12.
-T06 độc lập với T04/T05 (chỉ cần T03).
+
+## Backend GĐ1 đã có (tóm tắt cho FE / T08)
+
+**API** (`backend/app/api/integrations_facebook.py`, prefix `/api/integrations/facebook`):
+
+| Route | Ai gọi | Kết quả |
+|---|---|---|
+| `GET ""` | SPA, cần JWT | `{ connected, name, status, pages: [{id, name, avatar_url, status}] }`, không có token |
+| `DELETE ""` | SPA, cần JWT | 204. Thu hồi quyền trên FB (lỗi chỉ log), xoá connection + Page |
+| `POST /connect` | SPA, cần JWT | `{ authorize_url }` + cookie `fb_link_browser`. Chưa cấu hình → 503 `not_configured` |
+| `GET /callback` | Facebook redirect | 302 về `/publishing?facebook=connected[&conflicts=n]` hoặc `?facebook_error=cancelled\|invalid_state\|missing_permission\|failed` |
+| `POST /deauthorize` | Facebook (`signed_request`) | Connection + Page → `revoked`, xoá token, giữ dòng |
+| `POST /data-deletion` | Facebook (`signed_request`) | Xoá connection + Page → `{ url, confirmation_code }` |
+| `GET /data-deletion/status?code=` | Người dùng | `{ confirmation_code, status: "deleted" }` |
+
+**Service:**
+- `services/facebook_graph.py`: client gọi Graph API (URL, `appsecret_proof`, phân trang, mã lỗi → `kind`, `parse_signed_request`). Không đụng DB.
+- `services/facebook_link.py`: nghiệp vụ (state, K1–K3, mã hoá, `get_link`, `disconnect`, `deauthorize`, `delete_facebook_data`, `mark_needs_reconnect` cho T10).
+- `services/social_token_crypto.py`: Fernet, key sinh từ `JWT_SECRET`.
+
+**Test:** `test_facebook_graph.py`, `test_social_models.py`, `test_facebook_link_api.py`, `test_facebook_callbacks.py`.
+
+## Quyết định đã chốt
+
+- **K1:** 1 user 4KStudio ↔ 1 tài khoản Facebook. Liên kết tài khoản khác → thu hồi + thay cái cũ.
+- **K2:** Lưu Page có task `CREATE_CONTENT`. Page không còn → `revoked`, xoá token.
+- **K3:** 1 Page chỉ thuộc 1 user. Trùng → bỏ qua Page đó, đếm `conflicts`, vẫn lưu Page còn lại.
+- **Mã hoá token** (T02): không thêm `SOCIAL_TOKEN_ENCRYPTION_KEY`. Key Fernet = `urlsafe_b64(sha256("social-token:" + JWT_SECRET))`. Đổi `JWT_SECRET` → mọi người phải liên kết lại. Worker đăng bài (T10) cần `JWT_SECRET`.
+- **Lỗi Graph** (T02): `190` → `token`; `10`, `200–299` → `permission`; còn lại → `other`. `token`/`permission` → `needs_reconnect`. T10 thêm kind rate-limit (`4`, `17`, `32`, `613`).
+- **State liên kết** (T03/T04): dùng lại `oauth_sessions`, `provider = "facebook_link"`, không đổi schema. PKCE + cookie `fb_link_browser` (path `/api/integrations/facebook`). Callback Google từ chối state không phải provider đăng nhập.
+- **Thiếu quyền** (T04): thiếu `pages_show_list` / `pages_read_engagement` / `pages_manage_posts` → `missing_permission`, không lưu gì.
+- **`pages[].id`** (T05) là id nội bộ `social_accounts`, không phải id Page Facebook.
+- **`needs_reconnect`** (T05) chỉ đánh dấu Page; connection không đổi.
+- **Data deletion** (T06): không lưu `confirmation_code` (xoá chạy ngay trong callback, code chỉ ghi log). Xử lý mọi connection cùng `facebook_user_id`. Thiếu App Secret → từ chối mọi `signed_request`.
 
 ## Việc song song, không code (owner)
 
@@ -42,23 +75,14 @@ T06 độc lập với T04/T05 (chỉ cần T03).
 - [ ] O3: cách giải trình "reup video" với Meta
 - [ ] Privacy Policy URL + Terms of Service URL + app icon (bắt buộc trước khi Live)
 - [ ] Become a Tech Provider ([01 §9](../01-cai-dat-meta-app.md#9-trước-khi-mở-cho-người-dùng-thật-live))
+- [ ] Khi có domain prod: điền Deauthorize + Data Deletion URL vào Meta App ([01 §5.1](../01-cai-dat-meta-app.md#51-settings))
 
-## Quyết định đã chốt
-
-- K1: 1 user 4KStudio ↔ 1 tài khoản Facebook. Liên kết tài khoản khác → thay thế cái cũ.
-- K2: Lưu tất cả Page đã cấp quyền và có task `CREATE_CONTENT`. Page không còn → `revoked`.
-- K3: 1 Page chỉ thuộc 1 user. Trùng → báo lỗi, vẫn lưu các Page còn lại.
-
-## Đề xuất (chốt khi code)
-
-- State liên kết: **dùng lại `oauth_sessions`** với `provider = "facebook_link"`. Bảng đã có sẵn `user_id`, `code_verifier`, `browser_binding_hash`, `consumed_at` → không cần bảng mới, không đổi schema. Chốt ở T03.
-
-## Baseline test (T00)
+## Baseline test (T00, HEAD `a636a5b5`)
 
 | Bộ test | Kết quả trước khi sửa |
 |---|---|
-| BE `pytest -q -n auto` | |
-| FE `npx vitest run` | |
-| FE `npm run build` | |
+| BE `pytest -q -n auto` | 40 failed + 1 error ([danh sách](be-baseline-failed.txt)). Thêm 3 fail có sẵn phát hiện ở T03, 2 fail trong `test_oauth.py` |
+| FE `npx vitest run` | 5 failed (lỗi riêng Windows) |
+| FE `npm run build` | pass |
 
-Cách chạy trên máy này: Postgres test ở cổng **5433**, vitest cần `NODE_OPTIONS=--no-experimental-webstorage` (xem README của Multi_text_images).
+Cách chạy trên máy này: Postgres test ở cổng **5433** (`POSTGRES_TEST_URL=postgresql+psycopg://clipflow_test:clipflow_test@127.0.0.1:5433/clipflow_test`), vitest cần `NODE_OPTIONS=--no-experimental-webstorage`. Chạy `-n auto` có nhiễu do thứ tự; file nghi ngờ thì chạy lại tuần tự.
