@@ -4,28 +4,40 @@
 
 **Mục tiêu:** thay trang "sắp ra mắt" bằng trang có khối liên kết Facebook. Chưa có form đăng bài.
 
-**File:** `frontend/src/features/futurePreview/futureCapabilities.ts` (bỏ `publishing` khỏi danh sách sắp ra mắt), route `/publishing` (`App.tsx`, test ở `App.test.tsx`, `App.lazyRoutes.test.tsx`), feature mới `frontend/src/features/publishing/`, i18n
+## Quyết định (2026-11-12)
+- **Giữ `publishing` trong `FUTURE_CAPABILITIES`**: thẻ trang chủ marketing + nhóm "Sắp tới" ở sidebar không đổi (chưa đăng bài được). Chỉ đổi route `/publishing` sang trang mới. Chuyển ra nhóm chính ở T11.
+- Thông báo thành công dùng `Toast` có sẵn (chỉ có kiểu success). Lỗi hiện khối `form-error` đóng được, không dùng toast.
+- Nút **Liên kết lại** luôn có khi đã liên kết (để thêm Page). Thành nút chính khi connection không `active`, không có Page, hoặc có Page không `active`.
+
+**File:**
+- `frontend/src/api/facebookIntegration.ts` (mới): `getFacebookLink`, `startFacebookConnect`, `disconnectFacebook`
+- `frontend/src/features/publishing/PublishingPage.tsx` (mới, giữ testid `publishing-page`) + `PublishingPage.test.tsx`
+- `frontend/src/App.tsx`: route `publishing` → `PublishingPage` (lazy)
+- `frontend/src/i18n/locales/vi.json`, `en.json`: `publishing.facebook.*`
+- Test cũ: `App.test.tsx` (2 test `/publishing` đổi sang trang mới, mock `@/api/facebookIntegration`), `App.lazyRoutes.test.tsx` (thêm mock + probe `PublishingPage`)
 
 ## Checklist
-
-- [ ] Route `/publishing` render trang mới (giữ testid `publishing-page` để test cũ không vỡ, hoặc sửa test)
-- [ ] Gọi `GET /api/integrations/facebook` khi vào trang
-- [ ] Chưa liên kết: giải thích ngắn "Chỉ đăng được lên Facebook Page bạn quản lý" + nút **Liên kết Facebook** → `POST connect` → `window.location = authorize_url`
-- [ ] Đã liên kết: "Đã liên kết với {name}", danh sách Page (ảnh, tên, trạng thái), nút **Huỷ liên kết** (xác nhận bằng modal của app, không dùng `confirm()`)
-- [ ] `needs_reconnect` → nút **Liên kết lại**
-- [ ] Đọc `?facebook=connected` / `?facebook_error=` → hiện toast, rồi xoá query khỏi URL
-- [ ] Thông báo K3: "Fanpage này đã được liên kết với một tài khoản khác trong hệ thống"
-- [ ] Đủ text i18n (vi + en)
-- [ ] Mobile không vỡ layout
+- [x] Route `/publishing` render trang mới, testid `publishing-page`
+- [x] Gọi `GET /api/integrations/facebook` khi vào trang; lỗi → thông báo + nút Thử lại
+- [x] Chưa liên kết: giải thích + nút **Liên kết Facebook** → `POST connect` → `window.location.assign(authorize_url)`; 503 `not_configured` → báo lỗi
+- [x] Đã liên kết: "Đã liên kết với {name}", danh sách Page (ảnh, tên, badge trạng thái), nút **Huỷ liên kết** qua `ConfirmDialog` (busy / lỗi)
+- [x] `needs_reconnect` / `revoked` → cảnh báo + **Liên kết lại** thành nút chính
+- [x] Đọc `?facebook=connected[&conflicts=n]` / `?facebook_error=` → toast / khối lỗi, xoá query (replace). Mã lạ → `failed`
+- [x] Thông báo K3 (số nhiều vi/en)
+- [x] i18n vi + en
+- [x] Mobile: `flex-wrap`, tên Page `truncate`, không có độ rộng cố định
 
 ## Test
-- [ ] vitest: 3 trạng thái (chưa liên kết / đã liên kết / cần liên kết lại), đọc query lỗi
-- [ ] Chrome: liên kết thật → thấy Page → huỷ liên kết → về trạng thái chưa liên kết
+- [x] vitest `PublishingPage.test.tsx` (12 test): chưa liên kết → chuyển trang; đã liên kết; cần liên kết lại; huỷ liên kết qua dialog; toast + conflicts; 4 mã lỗi; mã lạ; 503; tải lỗi → thử lại
+- [x] Chrome (2026-11-12): query lỗi + toast conflicts; huỷ liên kết qua dialog → về chưa liên kết; Cancel trên Facebook → `cancelled`; liên kết lại, chọn "current Pages only" + 1 Page → chỉ Page đó được lưu
+- [ ] Mobile: chưa kiểm bằng Chrome (cửa sổ không resize được), cần xem bằng DevTools device mode
+
+**Ghi chú:** bước chọn Page của Facebook nằm sau nút "Continue as …". Nếu lần đầu chọn "all current and future Pages" thì Page tạo sau tự được cấp quyền.
 
 ## Verify
-```bash
-cd frontend && npx tsc --noEmit && NODE_OPTIONS=--no-experimental-webstorage npx vitest run src/features/publishing src/App
-```
+- [x] `npm run build` pass
+- [x] `vitest run src/features/publishing src/App` → 59 passed
+- [x] Full vitest: 5 fail = đúng 5 fail baseline (Windows)
 
 ## Xong khi
 tsc + vitest pass, luồng thật chạy trên Chrome.

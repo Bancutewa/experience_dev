@@ -48,7 +48,7 @@
 
 ## Verify
 - [x] `pytest -q tests/test_facebook_link_api.py tests/test_facebook_graph.py tests/test_oauth.py tests/test_api_import_boundaries.py` → 83 passed, 2 fail có sẵn trong `test_oauth.py` (baseline)
-- [ ] Thử thật với Page OnlyZed (user làm, xem hướng dẫn bên dưới)
+- [x] Thử thật (2026-11-12): liên kết được, lưu đúng Page đã chọn; luồng PKCE được Facebook chấp nhận
 
 ### Thử thật (chưa có UI, gọi bằng Console)
 1. Đăng nhập 4KStudio ở `http://localhost:5173`, mở DevTools → Console:

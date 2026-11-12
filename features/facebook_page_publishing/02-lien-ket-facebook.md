@@ -178,5 +178,5 @@ Luồng đăng nhập Google hiện có (`backend/app/api/auth.py`, `backend/app
 - [x] Migration: `facebook_connections`, `social_accounts`, state liên kết
 - [x] API: `connect`, `callback`, `GET` danh sách Page, `DELETE` huỷ liên kết
 - [x] Deauthorize + Data Deletion callback (điền URL khi deploy)
-- [ ] FE `/publishing`: nút Liên kết / Liên kết lại / Huỷ liên kết, danh sách Page, thông báo lỗi
+- [x] FE `/publishing`: nút Liên kết / Liên kết lại / Huỷ liên kết, danh sách Page, thông báo lỗi
 - [ ] Docs ops: `docs/ops/facebook-publishing.md`

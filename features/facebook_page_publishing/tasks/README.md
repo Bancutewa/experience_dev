@@ -17,10 +17,10 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ chốt/ch
 | [T01](T01-thu-nghiem-tay.md) | Thử tay token bằng Graph API Explorer | Meta App ✅ | ghi kết quả vào 02/03 | ✅ (user) | — |
 | [T02](T02-be-config-ma-hoa-graph.md) | BE: config + mã hoá token + gọi Graph API | T00 | pytest helper | ✅ | `bba93ae0` |
 | [T03](T03-be-bang-du-lieu.md) | BE: model + migration `facebook_connections`, `social_accounts` | T02 | alembic + pytest | ✅ | `c5d8123c` |
-| [T04](T04-be-connect-callback.md) | BE: `connect` + `callback` (K1–K3) | T01, T03 | pytest + liên kết thật | 🔄 code ✅, chờ thử thật | `c8a2eeab` |
+| [T04](T04-be-connect-callback.md) | BE: `connect` + `callback` (K1–K3) | T01, T03 | pytest + liên kết thật | ✅ | `c8a2eeab` |
 | [T05](T05-be-danh-sach-huy-lien-ket.md) | BE: danh sách Page + huỷ liên kết | T04 | pytest | ✅ | `c1384f52` |
 | [T06](T06-be-deauthorize-data-deletion.md) | BE: Deauthorize + Data Deletion callback | T03 | pytest `signed_request` | ✅ (điền URL khi deploy) | `13496854` |
-| [T07](T07-fe-trang-publishing-lien-ket.md) | FE: `/publishing` nút liên kết + danh sách Page | T05 | vitest + Chrome | ⬜ | |
+| [T07](T07-fe-trang-publishing-lien-ket.md) | FE: `/publishing` nút liên kết + danh sách Page | T05 | vitest + Chrome | ✅ (mobile chưa kiểm Chrome) | `33cc57ba` |
 | [T08](T08-docs-nghiem-thu-gd1.md) | Docs ops + nghiệm thu GĐ1 | T04–T07 | checklist cuối | ⬜ | |
 
 ### GĐ2+: Đăng bài (⏸ chờ chốt P1–P6)
