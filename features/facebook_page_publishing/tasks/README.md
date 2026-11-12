@@ -18,7 +18,7 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ chốt/ch
 | [T02](T02-be-config-ma-hoa-graph.md) | BE: config + mã hoá token + gọi Graph API | T00 | pytest helper | ✅ |
 | [T03](T03-be-bang-du-lieu.md) | BE: model + migration `facebook_connections`, `social_accounts` | T02 | alembic up/down + pytest | ✅ |
 | [T04](T04-be-connect-callback.md) | BE: `connect` + `callback` (K1–K3) | T01, T03 | pytest + liên kết thật | 🔄 chờ thử thật |
-| [T05](T05-be-danh-sach-huy-lien-ket.md) | BE: danh sách Page + huỷ liên kết | T04 | pytest | ⬜ |
+| [T05](T05-be-danh-sach-huy-lien-ket.md) | BE: danh sách Page + huỷ liên kết | T04 | pytest | ✅ |
 | [T06](T06-be-deauthorize-data-deletion.md) | BE: Deauthorize + Data Deletion callback | T03 | pytest `signed_request` | ⬜ |
 | [T07](T07-fe-trang-publishing-lien-ket.md) | FE: `/publishing` nút liên kết + danh sách Page | T05 | vitest + Chrome | ⬜ |
 | [T08](T08-docs-nghiem-thu-gd1.md) | Docs ops + nghiệm thu GĐ1 | T04–T07 | checklist cuối | ⬜ |
