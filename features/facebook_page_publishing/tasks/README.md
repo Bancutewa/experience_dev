@@ -21,16 +21,16 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ chốt/ch
 | [T05](T05-be-danh-sach-huy-lien-ket.md) | BE: danh sách Page + huỷ liên kết | T04 | pytest | ✅ | `c1384f52` |
 | [T06](T06-be-deauthorize-data-deletion.md) | BE: Deauthorize + Data Deletion callback | T03 | pytest `signed_request` | ✅ (điền URL khi deploy) | `13496854` |
 | [T07](T07-fe-trang-publishing-lien-ket.md) | FE: `/publishing` nút liên kết + danh sách Page | T05 | vitest + Chrome | ✅ (mobile chưa kiểm Chrome) | `33cc57ba` |
-| [T08](T08-docs-nghiem-thu-gd1.md) | Docs ops + nghiệm thu GĐ1 | T04–T07 | checklist cuối | ⬜ | |
+| [T08](T08-docs-nghiem-thu-gd1.md) | Docs ops + nghiệm thu GĐ1 | T04–T07 | checklist cuối | ✅ (K1 thật chưa thử) | |
 
 ### GĐ2+: Đăng bài (P1–P6 đã chốt ở T09)
 
 | Task | Nội dung | Phụ thuộc | Trạng thái |
 |---|---|---|---|
 | [T09](T09-chot-dang-bai.md) | Chốt P1–P6 (không code) | T01 | ✅ |
-| [T10](T10-be-dang-ngay.md) | BE: `publish_jobs` + worker đăng ngay | T08, T09 | ⬜ |
-| [T11](T11-fe-dang-ngay-app-review.md) | FE: form đăng ngay + quay video nộp App Review | T10 | ⏸ |
-| [T12](T12-hen-gio.md) | Hẹn giờ + lịch + credit + báo lỗi | T11 | ⏸ |
+| [T10](T10-be-dang-ngay.md) | BE: `publish_jobs` + đăng ngay (thread trong Main) | T08, T09 | ✅ |
+| [T11](T11-fe-dang-ngay-app-review.md) | FE: form đăng ngay + quay video nộp App Review | T10 | ⬜ |
+| [T12](T12-hen-gio.md) | Hẹn giờ + lịch (credit, báo lỗi dùng lại T10) | T11 | ⬜ |
 
 Thứ tự: T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → (chốt) T09 → T10 → T11 → T12.
 
@@ -48,20 +48,27 @@ Thứ tự: T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 
 | `POST /data-deletion` | Facebook (`signed_request`) | Xoá connection + Page → `{ url, confirmation_code }` |
 | `GET /data-deletion/status?code=` | Người dùng | `{ confirmation_code, status: "deleted" }` |
 
-**Service:**
-- `services/facebook_graph.py`: client gọi Graph API (URL, `appsecret_proof`, phân trang, mã lỗi → `kind`, `parse_signed_request`). Không đụng DB.
-- `services/facebook_link.py`: nghiệp vụ (state, K1–K3, mã hoá, `get_link`, `disconnect`, `deauthorize`, `delete_facebook_data`, `mark_needs_reconnect` cho T10).
+**Code (gom về một chỗ từ 2026-11-12):**
+- `api/integrations_facebook.py`: mọi route Facebook. `router` (`/api/integrations/facebook`: liên kết + callback Meta) và `publishing_router` (`/api/publishing/jobs`: đăng bài, T10).
+- `services/facebook/graph.py`: nơi duy nhất gọi Graph API (URL, `appsecret_proof`, phân trang, mã lỗi → `kind`, `parse_signed_request`, các bước upload / đăng). Không đụng DB.
+- `services/facebook/link.py`: nghiệp vụ liên kết (state, K1–K3, mã hoá, `get_link`, `disconnect`, `deauthorize`, `delete_facebook_data`, `mark_needs_reconnect`).
+- `services/facebook/publish.py`: nghiệp vụ đăng bài (kiểm tra, billing key `facebook.publish`, thread nền, polling, khôi phục khi restart).
+- `models/social.py`, `models/publishing.py`: bảng.
 - `services/social_token_crypto.py`: Fernet, key sinh từ `JWT_SECRET`.
 
-**Test:** `test_facebook_graph.py`, `test_social_models.py`, `test_facebook_link_api.py`, `test_facebook_callbacks.py`.
+Task T02–T06 ghi tên file cũ (`services/facebook_graph.py`, `services/facebook_link.py`) vì đó là tên lúc làm.
+
+**Test:** `test_facebook_graph.py`, `test_social_models.py`, `test_facebook_link_api.py`, `test_facebook_callbacks.py`, `test_facebook_publish.py`.
 
 ## Quyết định đã chốt
+
+- **GĐ2 (P1–P6):** xem [T09](T09-chot-dang-bai.md).
 
 - **K1:** 1 user 4KStudio ↔ 1 tài khoản Facebook. Liên kết tài khoản khác → thu hồi + thay cái cũ.
 - **K2:** Lưu Page có task `CREATE_CONTENT`. Page không còn → `revoked`, xoá token.
 - **K3:** 1 Page chỉ thuộc 1 user. Trùng → bỏ qua Page đó, đếm `conflicts`, vẫn lưu Page còn lại. **Mọi Page đăng được mà user chọn đều đã có chủ** → không liên kết gì (`?facebook_error=pages_taken&owner=******abc@mail.com`), giữ nguyên liên kết cũ của user (2026-11-12, user chốt cách C). Email chủ Page che ở backend, chỉ lộ 3 ký tự cuối + tên miền.
 - **Nick Facebook dùng chung:** 2 user 4KStudio có thể liên kết cùng 1 nick (Page khác nhau). Huỷ liên kết / K1 thay nick **không** gọi `DELETE /permissions` nếu còn user khác dùng nick đó (quyền cấp theo nick, thu hồi sẽ làm hỏng liên kết của họ).
-- **Mã hoá token** (T02): không thêm `SOCIAL_TOKEN_ENCRYPTION_KEY`. Key Fernet = `urlsafe_b64(sha256("social-token:" + JWT_SECRET))`. Đổi `JWT_SECRET` → mọi người phải liên kết lại. Worker đăng bài (T10) cần `JWT_SECRET`.
+- **Mã hoá token** (T02): không thêm `SOCIAL_TOKEN_ENCRYPTION_KEY`. Key Fernet = `urlsafe_b64(sha256("social-token:" + JWT_SECRET))`. Đổi `JWT_SECRET` → mọi người phải liên kết lại. Job đăng bài (T10) chạy trong Main nên dùng sẵn `JWT_SECRET` của Main.
 - **Lỗi Graph** (T02): `190` → `token`; `10`, `200–299` → `permission`; còn lại → `other`. `token`/`permission` → `needs_reconnect`. T10 thêm kind rate-limit (`4`, `17`, `32`, `613`).
 - **State liên kết** (T03/T04): dùng lại `oauth_sessions`, `provider = "facebook_link"`, không đổi schema. PKCE + cookie `fb_link_browser` (path `/api/integrations/facebook`). Callback Google từ chối state không phải provider đăng nhập.
 - **Thiếu quyền** (T04): thiếu `pages_show_list` / `pages_read_engagement` / `pages_manage_posts` → `missing_permission`, không lưu gì.

@@ -17,6 +17,7 @@ claude --resume 4289a596-326a-4d6f-9f0a-903194448c1a
 2. [02-lien-ket-facebook.md](02-lien-ket-facebook.md): luồng liên kết, token, huỷ liên kết, xoá dữ liệu
 3. [03-tu-dong-dang-bai.md](03-tu-dong-dang-bai.md): đăng video, hẹn giờ, lỗi, bản quyền
 4. [04-thu-nghiem-va-lo-trinh.md](04-thu-nghiem-va-lo-trinh.md): thử nghiệm tay, lộ trình, tài liệu
+5. [luong-dang-bai-facebook.html](luong-dang-bai-facebook.html) ([bản xem trên claude.ai](https://claude.ai/artifact/Fhf6CzQ5Lhh1HeuEzpixhm)): luồng đăng bài theo code T10 (token, upload, polling, credit, mã lỗi)
 
 ## 4 điều quan trọng nhất
 

@@ -1,0 +1,391 @@
+<title>Luồng đăng Facebook Page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky table of contents on the left (desktop), one reading column; lanes table for the end-to-end flow. */
+:root {
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --fg: #1b2420;
+  --muted: #5d6a64;
+  --line: #dde3df;
+  --accent: #1f6b57;
+  --accent-soft: #e2f0ea;
+  --warn: #9a5b00;
+  --warn-soft: #fbefdc;
+  --bad: #a12f2f;
+  --bad-soft: #f8e3e3;
+  --code-bg: #eef2ef;
+  --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131816; --surface: #1a211e; --fg: #e3ebe7; --muted: #9aa8a1; --line: #2c3632;
+    --accent: #6cc4a6; --accent-soft: #1e3a31; --warn: #e6b062; --warn-soft: #3a2e1a;
+    --bad: #ee8b8b; --bad-soft: #3d2222; --code-bg: #212a26; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131816; --surface: #1a211e; --fg: #e3ebe7; --muted: #9aa8a1; --line: #2c3632;
+  --accent: #6cc4a6; --accent-soft: #1e3a31; --warn: #e6b062; --warn-soft: #3a2e1a;
+  --bad: #ee8b8b; --bad-soft: #3d2222; --code-bg: #212a26; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body);
+  font-size: 15.5px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; padding-block: 40px 80px; }
+nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 13.5px; }
+nav p { margin: 0 0 8px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+nav ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav a { display: block; padding: 4px 10px; border-radius: 6px; color: var(--muted); text-decoration: none; }
+nav a:hover, nav a:focus-visible { background: var(--accent-soft); color: var(--fg); outline: none; }
+main { min-width: 0; max-width: 760px; }
+header { display: grid; gap: 10px; margin-bottom: 40px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+h1 { font-size: 34px; line-height: 1.2; margin: 0; text-wrap: balance; font-weight: 700; }
+.lede { color: var(--muted); margin: 0; max-width: 62ch; }
+section { padding-top: 36px; margin-top: 36px; border-top: 1px solid var(--line); }
+h2 { font-size: 22px; margin: 0 0 14px; text-wrap: balance; }
+h3 { font-size: 16.5px; margin: 24px 0 8px; }
+p, li { max-width: 68ch; }
+code { font-family: var(--font-mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.scroll { overflow-x: auto; margin: 14px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.lanes { min-width: 640px; }
+.lanes td { width: 33%; }
+.lanes td.on { background: var(--accent-soft); }
+.lanes td.step { width: auto; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { border-left: 3px solid var(--accent); background: var(--surface); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+.note.warn { border-color: var(--warn); }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.ok { background: var(--accent-soft); color: var(--accent); }
+.pill.fix { background: var(--bad-soft); color: var(--bad); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+ol.steps { padding-left: 22px; display: grid; gap: 6px; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.card h3 { margin-top: 0; }
+.card ol { padding-left: 20px; margin: 0; display: grid; gap: 6px; }
+.states { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 13px; }
+.states span.s { background: var(--surface); border: 1px solid var(--line); padding: 3px 10px; border-radius: 6px; }
+.src { font-size: 13px; color: var(--muted); }
+a { color: var(--accent); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px 60px; }
+  nav { position: static; }
+  nav ol { display: flex; flex-wrap: wrap; gap: 4px; }
+  h1 { font-size: 27px; }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<div class="wrap">
+  <nav aria-label="Mục lục">
+    <p>Mục lục</p>
+    <ol>
+      <li><a href="#doi-chieu">Đối chiếu bản giải thích cũ</a></li>
+      <li><a href="#tong-the">Bức tranh tổng thể</a></li>
+      <li><a href="#vi-sao">Vì sao không upload từ trình duyệt</a></li>
+      <li><a href="#token">Hai loại token</a></li>
+      <li><a href="#gd1">1. Tạo bài đăng</a></li>
+      <li><a href="#gd2">2. Lấy file từ kho</a></li>
+      <li><a href="#gd3">3. Gửi lên Facebook</a></li>
+      <li><a href="#gd4">4. Polling</a></li>
+      <li><a href="#ket-qua">5. Kết quả và mã lỗi</a></li>
+      <li><a href="#restart">6. Main khởi động lại</a></li>
+      <li><a href="#tien-do">Polling và % upload</a></li>
+      <li><a href="#doc-code">Đọc code theo luồng</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header>
+      <span class="eyebrow">4KStudio · GĐ2 · T10</span>
+      <h1>Luồng đăng video lên Facebook Page</h1>
+      <p class="lede">Viết theo code T10 trên nhánh <code>feat/facebook-page-publishing</code> (2026-11-12, chưa commit). Mọi bước dưới đây là những gì code đang làm. Phần chưa kiểm chứng được ghi rõ.</p>
+    </header>
+
+    <section id="doi-chieu">
+      <h2>Đối chiếu bản giải thích trước</h2>
+      <p>Bản giải thích anh/chị dán vào đúng phần lớn. Những chỗ dưới đây khác với code đang có:</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Bản trước nói</th><th>Code thật</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>T10 đẩy job vào RabbitMQ, worker đăng</td><td>Không dùng RabbitMQ. Đăng bằng thread nền trong Main (U2).</td><td><span class="pill fix">Sai</span></td></tr>
+          <tr><td>Facebook bắt buộc chia file thành từng phần</td><td>Reels: gửi <b>cả file trong 1 request</b>, chỉ khi đứt mới gửi tiếp từ offset. Video thường: <b>có</b> chia phần 1 MB (sau lần đăng thật, xem mục 3).</td><td><span class="pill warn">Một nửa</span></td></tr>
+          <tr><td>Lấy file bằng <code>materialized_media(asset_id)</code></td><td>Tải thẳng từ kho bằng <code>download_to_file</code> vào một thư mục tạm, xong thì tự xoá.</td><td><span class="pill fix">Sai</span></td></tr>
+          <tr><td>Có khoá <code>_claim_next_item</code> chống đăng trùng khi chạy nhiều Main</td><td>Không dùng. Mỗi job chỉ có 1 thread, do chính request tạo job mở ra. Khoá sẽ cần ở T12, khi có bộ quét hẹn giờ.</td><td><span class="pill fix">Sai</span></td></tr>
+          <tr><td>Restart thì "tự khôi phục", chạy tiếp</td><td>Không chạy tiếp. Hỏi Facebook 1 lần: đã đăng thì tính thành công, chưa thì đánh lỗi và hoàn credit (Q4 b).</td><td><span class="pill fix">Sai</span></td></tr>
+          <tr><td>Giai đoạn 1 mất 0,1 giây</td><td>Video thường thì nhanh. Reels phải chạy ffprobe qua link tạm của kho, mất vài giây.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
+          <tr><td>Lưu <code>remote_post_id</code></td><td>Lưu <code>remote_video_id</code> và <code>remote_permalink</code>.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
+          <tr><td>User token dùng để đồng bộ lại danh sách Page</td><td>Không có tính năng này. Muốn thêm Page thì bấm "Liên kết lại": Facebook cấp token mới, server lấy danh sách Page bằng token mới đó.</td><td><span class="pill fix">Sai</span></td></tr>
+          <tr><td>Facebook chặn CORS nên trình duyệt không gửi được</td><td>Chưa kiểm chứng, nên không dùng lý do này. Lý do chính là token (xem phần dưới).</td><td><span class="pill warn">Chưa kiểm</span></td></tr>
+          <tr><td>"Hoàn 100% credit"</td><td>Hoàn đúng khoản đã giữ khi tạo job, qua billing key như mọi thao tác khác. Giá đang là 0 thì giữ 0, hoàn 0.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
+          <tr><td>Thử lại 3 lần chỉ khi gửi byte</td><td>Áp dụng cho <b>mọi</b> lần gọi Facebook: mở phiên, gửi byte, công bố, hỏi trạng thái.</td><td><span class="pill warn">Thiếu</span></td></tr>
+          <tr><td>Studio upload có % mà không cần polling (<code>xhr.upload.onprogress</code>)</td><td>Đúng: <code>frontend/src/lib/multipartUpload.ts</code>.</td><td><span class="pill ok">Đúng</span></td></tr>
+          <tr><td>Gọi theo chuẩn Graph API v27.0</td><td>Phiên bản lấy từ <code>FACEBOOK_GRAPH_VERSION</code>, dev đang là <code>v26.0</code>. Tài liệu Meta đọc ở v27.0; các endpoint dùng ở đây giống nhau.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
+          <tr><td>Video thường: server tự cắt file thành khúc 1 MB</td><td>Facebook quyết định từng khúc: mỗi lần trả <code>start_offset</code>/<code>end_offset</code> cho khúc kế. Lần thử thật Facebook chọn 1 MB.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
+          <tr><td><code>video_status = ready</code> là thành công</td><td>Chỉ khi không có <code>publish_status</code>. Có <code>publish_status</code> thì phải là <code>published</code>.</td><td><span class="pill warn">Thiếu</span></td></tr>
+          <tr><td>Có <code>processing_phase.error</code> là thất bại</td><td>Thất bại xét theo <code>video_status</code> / <code>publish_status</code>. <code>processing_phase.error</code> chỉ dùng lấy câu lý do.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
+          <tr><td>Token chỉ giải mã đúng lúc gửi byte</td><td>Giải mã một lần khi thread bắt đầu (<code>_target</code>), giữ trong bộ nhớ của thread tới khi xong. Không ghi log, không trả API.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
+          <tr><td>Luôn gửi email khi lỗi</td><td>Chỉ gửi khi đã cấu hình mail (<code>is_mail_configured</code>); gửi lỗi thì chỉ ghi log, kết quả job không đổi.</td><td><span class="pill warn">Thiếu</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Ngoài ra, <code>README.md</code> của thư mục tính năng đang trỏ tới <code>SLIDES-luong-dang-bai-facebook.md</code>, nhưng file đó không tồn tại. Trang này thay cho nó.</p>
+    </section>
+
+    <section id="tong-the">
+      <h2>Bức tranh tổng thể</h2>
+      <p>Người dùng bấm "Đăng ngay" là xong phần của họ. Mọi thứ sau đó chạy trên server.</p>
+      <div class="scroll"><table class="lanes">
+        <thead><tr><th></th><th>Trình duyệt</th><th>Main 4KStudio</th><th>Facebook</th></tr></thead>
+        <tbody>
+          <tr><td class="step">1</td><td class="on">Xin báo giá, rồi gửi <code>POST /api/publishing/jobs</code></td><td></td><td></td></tr>
+          <tr><td class="step">2</td><td></td><td class="on">Kiểm tra, giữ credit, tạo job, mở thread, trả <b>201</b></td><td></td></tr>
+          <tr><td class="step">3</td><td class="on">Hiện "Đang tải lên". Có thể đóng tab.</td><td></td><td></td></tr>
+          <tr><td class="step">4</td><td></td><td class="on">Thread tải file từ kho ra thư mục tạm, giải mã token</td><td></td></tr>
+          <tr><td class="step">5</td><td></td><td class="on">Mở phiên upload</td><td class="on">Trả mã phiên / <code>video_id</code></td></tr>
+          <tr><td class="step">6</td><td></td><td class="on">Gửi byte video (đứt thì gửi tiếp từ offset)</td><td class="on">Nhận file</td></tr>
+          <tr><td class="step">7</td><td></td><td class="on">Công bố bài kèm caption</td><td class="on">Bắt đầu xử lý: nén, quét bản quyền</td></tr>
+          <tr><td class="step">8</td><td></td><td class="on">Mỗi 10 giây hỏi "xong chưa?" (tối đa 30 phút)</td><td class="on">Trả trạng thái</td></tr>
+          <tr><td class="step">9</td><td></td><td class="on">Đã đăng: trừ credit. Lỗi: hoàn credit và gửi email</td><td></td></tr>
+          <tr><td class="step">10</td><td class="on"><code>GET /api/publishing/jobs</code> thấy trạng thái và link bài</td><td></td><td></td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Code: <code>api/integrations_facebook.py</code> (route), <code>services/facebook/publish.py</code> (đăng bài + credit), <code>services/facebook/graph.py</code> (gọi Facebook), <code>services/facebook/link.py</code> (liên kết), <code>models/publishing.py</code>.</p>
+    </section>
+
+    <section id="vi-sao">
+      <h2>Vì sao không upload thẳng từ trình duyệt lên Facebook</h2>
+      <p>Studio upload thẳng lên kho S3 được vì server cấp cho trình duyệt một <b>link ký sẵn</b> (presigned URL). Link chỉ cho ghi đúng 1 file, sống vài phút, và trình duyệt không bao giờ thấy khoá bí mật của kho.</p>
+      <p>Facebook không có loại link như vậy. Mỗi request gửi byte phải kèm header <code>Authorization: OAuth {token}</code>. Muốn trình duyệt tự gửi thì phải đưa token Page xuống trình duyệt, và ai mở F12 cũng copy được. Token Page dùng được để đăng hoặc xoá bài trên Page mà không cần mật khẩu.</p>
+      <div class="cols">
+        <div class="card"><h3>Lý do chính</h3><ol><li>Không lộ token: từ GĐ1 đã chốt token chỉ nằm trên server.</li><li>Video render đã nằm trong kho. Đi qua trình duyệt nghĩa là tải về máy rồi tải lên lại.</li></ol></div>
+        <div class="card"><h3>Lý do thêm</h3><ol><li>Hẹn giờ (T12): đến giờ thì người dùng có thể đã tắt máy.</li><li>Credit và chuẩn Reels phải kiểm ở server; ở trình duyệt thì sửa JavaScript là lách được.</li></ol></div>
+      </div>
+      <p>Video người dùng chọn từ máy (U1 = a) cũng đi đường này: trình duyệt upload lên kho bằng luồng "Tải video lên" có sẵn (tạo Studio project, thu <code>source_intake</code> như cũ), rồi server lấy file từ kho đăng lên Facebook.</p>
+    </section>
+
+    <section id="token">
+      <h2>Hai loại token</h2>
+      <p>Cả hai được mã hoá bằng khoá sinh từ <code>JWT_SECRET</code> và lưu trong DB từ GĐ1. Chỉ được giải mã trong thread đăng bài, không ghi log, không trả về API.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Token</th><th>Lưu ở</th><th>Dùng khi</th></tr></thead>
+        <tbody>
+          <tr><td><b>User token</b><br><span class="src">1 cái cho mỗi lần liên kết</span></td><td><code>facebook_connections.user_token_encrypted</code></td><td>
+            Huỷ liên kết: gọi <code>DELETE /{fb-user}/permissions</code> (bỏ qua nếu nick còn được user khác dùng).<br>
+            <b>Không dùng khi đăng bài.</b> Bản đầu của T10 dùng User token để upload video thường; đăng thật bị Facebook từ chối nên đã bỏ (xem mục 3).
+          </td></tr>
+          <tr><td><b>Page token</b><br><span class="src">1 cái cho mỗi Page</span></td><td><code>social_accounts.access_token_encrypted</code></td><td>
+            Reels: mọi bước (mở phiên, gửi byte, công bố).<br>
+            Video thường: mọi bước (start, transfer, finish).<br>
+            Hỏi trạng thái video khi polling và khi Main khởi động lại.
+          </td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Danh sách Page lấy bằng token mới ngay trong callback liên kết (<code>/me/accounts</code>), không phải bằng user token đã lưu.</p>
+    </section>
+
+    <section id="gd1">
+      <h2>1. Tạo bài đăng</h2>
+      <p>Trước khi tạo job, trình duyệt xin báo giá: <code>POST /api/billing/quote</code> với <code>{"operation_type": "facebook_publish"}</code>. Billing key là <code>facebook.publish</code>, tính 1 <code>request</code> cho mỗi lần đăng, giá do admin đặt (đang là 0).</p>
+      <p>Sau đó gọi <code>POST /api/publishing/jobs</code> với <code>project_id</code>, <code>render_operation_id</code> (bỏ trống thì đăng file gốc của project), <code>social_account_id</code>, <code>post_type</code>, <code>title</code>, <code>caption</code>, <code>quote_id</code>, <code>locale</code>. Server kiểm tra theo thứ tự, sai ở đâu dừng ở đó và không giữ credit:</p>
+      <ol class="steps">
+        <li>Project không thuộc user, hoặc bản render không tồn tại / chưa xong → <b>404</b> <code>video_not_found</code>.</li>
+        <li>Page không thuộc user → <b>403</b> <code>page_forbidden</code>. Page cần liên kết lại → <b>409</b> <code>page_needs_reconnect</code>.</li>
+        <li>Chọn Reels: chạy ffprobe qua link tạm của kho. Sai chuẩn → <b>400</b> <code>reels_spec_invalid</code>, kèm danh sách <code>problems</code>.</li>
+        <li>Tạo dòng <code>publish_jobs</code> (<code>uploading</code>, lưu kèm tên Page), rồi giữ credit theo báo giá. Lỗi credit → xoá job, trả lỗi y như ROI preview (402 / 409 / 400).</li>
+        <li>Mở thread <code>facebook-publish-{id}</code> và trả <b>201</b>.</li>
+      </ol>
+      <h3>Chuẩn Reels (T09 P2, Q6)</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Mã trong <code>problems</code></th><th>Điều kiện đạt</th></tr></thead>
+        <tbody>
+          <tr><td><code>aspect_ratio</code></td><td>9:16, cho lệch dưới 2 % (ví dụ 1080×1918 vẫn đạt)</td></tr>
+          <tr><td><code>resolution</code></td><td>Rộng ≥ 540 và cao ≥ 960</td></tr>
+          <tr><td><code>duration</code></td><td>3 – 90 giây</td></tr>
+          <tr><td><code>frame_rate</code></td><td>24 – 60 fps (đọc từ <code>r_frame_rate</code>, vừa thêm vào <code>probe_media</code>)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Nguồn: <a href="https://developers.facebook.com/documentation/video-api/guides/reels-publishing" target="_blank" rel="noopener">Reels Publishing API – Meta</a>.</p>
+    </section>
+
+    <section id="gd2">
+      <h2>2. Lấy file từ kho</h2>
+      <p>Video đem đăng luôn là <b>1 dòng <code>Asset</code></b>. Với bản render Studio, đó là <code>StudioOperation</code> có <code>node="render"</code> trỏ tới <code>s3:asset:{id}</code>. Với file từ máy, đó là <code>Asset</code> loại <code>source</code> của project. Job chỉ lưu <code>asset_id</code>.</p>
+      <p>Thread tạo một thư mục tạm, tải file từ kho vào đó bằng <code>download_to_file</code>, đăng xong (hoặc lỗi) thì thư mục tự bị xoá. Token được giải mã ngay lúc này và chỉ nằm trong bộ nhớ.</p>
+    </section>
+
+    <section id="gd3">
+      <h2>3. Gửi lên Facebook</h2>
+      <p><b>Reels:</b> server gửi cả file trong một request từ byte 0; đứt thì hỏi Facebook đã nhận bao nhiêu byte rồi gửi tiếp phần còn lại. <b>Video thường:</b> Facebook chia file thành từng phần 1 MB và báo phần kế tiếp sau mỗi lần nhận; đứt thì gửi lại đúng phần đó.</p>
+      <div class="cols">
+        <div class="card">
+          <h3>Reels <span class="pill ok">Page token</span></h3>
+          <ol>
+            <li><code>POST /{page-id}/video_reels</code>, <code>upload_phase=start</code> → <code>video_id</code></li>
+            <li><code>POST rupload.facebook.com/video-upload/{ver}/{video_id}</code>, header <code>offset</code>, <code>file_size</code>, body là byte của file</li>
+            <li>Bị đứt: đọc <code>uploading_phase.bytes_transfered</code> từ trạng thái video, gửi lại bước 2 với <code>offset</code> đó</li>
+            <li><code>POST /{page-id}/video_reels</code>, <code>upload_phase=finish</code>, <code>video_state=PUBLISHED</code>, <code>description</code> = caption</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Video thường <span class="pill ok">Page token</span></h3>
+          <ol>
+            <li><code>POST graph-video.facebook.com/{page-id}/videos</code>, <code>upload_phase=start</code>, <code>file_size</code> → <code>upload_session_id</code>, <code>video_id</code>, offset phần đầu</li>
+            <li><code>upload_phase=transfer</code>, gửi phần <code>[start, end)</code> trong <code>video_file_chunk</code> → Facebook trả offset phần kế (mỗi phần 1 MB). Lặp tới khi start = end</li>
+            <li>Bị đứt: gửi lại đúng phần đó</li>
+            <li><code>upload_phase=finish</code>, <code>title</code>, <code>description</code> → <code>success: true</code></li>
+          </ol>
+        </div>
+      </div>
+      <div class="note"><b>Thử lại:</b> mọi lần gọi Facebook bị lỗi mạng (<code>network</code>) hoặc bị giới hạn (mã <code>4</code>, <code>17</code>, <code>32</code>, <code>613</code>, <code>rate</code>) được thử lại tối đa 3 lần, chờ 30, 60 rồi 120 giây (Q3). Lỗi token hoặc quyền thì <b>không</b> thử lại.</div>
+      <div class="note"><b>Đã đăng thật (2026-11-12):</b> Reels 60 giây (file từ máy, qua luồng upload có sẵn) và video thường 2 phút 41 giây (bản render) đều lên OnlyYasuo, mỗi bài khoảng 1 phút. <code>rupload.facebook.com</code> nhận request có kèm <code>appsecret_proof</code>; chưa thử bỏ nên chưa biết có bắt buộc không.</div>
+      <div class="note warn"><b>Đã thử và bỏ (đăng thật 2026-11-12):</b> upload video thường bằng Resumable Upload API (<code>/{app-id}/uploads</code>, User token) rồi công bố bằng <code>fbuploader_video_file_chunk</code>, theo guide của Meta. Facebook nhận đủ file nhưng bước công bố luôn lỗi <code>390</code> / <code>1363030</code> "Video Upload Time Out". Cách chia phần ở trên đăng thành công ngay lần đầu.</div>
+      <p class="src">Nguồn: <a href="https://developers.facebook.com/docs/graph-api/reference/page/videos/" target="_blank" rel="noopener">Page Videos reference – Meta</a>. Mỗi Page chỉ đăng được 30 Reels qua API trong 24 giờ; vượt thì Facebook báo lỗi, job lỗi và được hoàn credit (Q5).</p>
+    </section>
+
+    <section id="gd4">
+      <h2>4. Polling: chờ Facebook xử lý xong</h2>
+      <p>Gửi xong byte nghĩa là Facebook đã nhận đủ file, nhưng bài chưa hiện trên Page. Facebook còn nén video và quét bản quyền ở phía họ, nên server phải hỏi lại.</p>
+      <p>Job chuyển sang <code>processing</code>. Cứ 10 giây gọi <code>GET /{video_id}?fields=status,permalink_url</code> (Page token), tối đa 30 phút (Q2). Kết quả được đọc như sau:</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Facebook trả về</th><th>Server hiểu là</th></tr></thead>
+        <tbody>
+          <tr><td><code>publishing_phase.publish_status = published</code>, hoặc <code>video_status = ready</code> mà không có <code>publish_status</code></td><td><span class="pill ok">Đã đăng</span></td></tr>
+          <tr><td><code>video_status</code> là <code>error</code> / <code>upload_failed</code> / <code>expired</code>, hoặc <code>publish_status = error</code></td><td><span class="pill fix">Bị từ chối</span> lý do lấy ở <code>processing_phase.error.message</code></td></tr>
+          <tr><td>Còn lại (đang tải lên, đang xử lý…)</td><td>Chờ 10 giây rồi hỏi tiếp</td></tr>
+          <tr><td>Quá 30 phút vẫn chưa xong</td><td><span class="pill fix">Lỗi</span> <code>facebook_timeout</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="ket-qua">
+      <h2>5. Kết quả và mã lỗi</h2>
+      <div class="cols">
+        <div class="card"><h3>Đăng xong</h3><ol><li>Job <code>published</code>, lưu <code>remote_permalink</code> và <code>published_at</code>.</li><li>Trừ khoản credit đã giữ (settle).</li></ol></div>
+        <div class="card"><h3>Lỗi</h3><ol><li>Job <code>failed</code>, lưu <code>error_code</code> và <code>error_message</code>.</li><li>Hoàn khoản credit đã giữ (release).</li><li>Gửi email (nếu đã cấu hình mail): tên Page, lý do, đã hoàn credit.</li><li>Lỗi token / quyền: Page chuyển <code>needs_reconnect</code>.</li></ol></div>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th><code>error_code</code></th><th>Nghĩa</th></tr></thead>
+        <tbody>
+          <tr><td><code>facebook_token</code>, <code>facebook_permission</code></td><td>Token hỏng hoặc thiếu quyền. Người dùng phải liên kết lại.</td></tr>
+          <tr><td><code>facebook_rate</code>, <code>facebook_network</code></td><td>Bị giới hạn hoặc mất mạng, đã thử lại 3 lần vẫn không được.</td></tr>
+          <tr><td><code>facebook_rejected</code></td><td>Facebook từ chối (bản quyền, vi phạm…). Lý do ở <code>error_message</code>.</td></tr>
+          <tr><td><code>facebook_timeout</code></td><td>Quá 30 phút Facebook chưa xử lý xong.</td></tr>
+          <tr><td><code>facebook_other</code></td><td>Lỗi khác từ Facebook.</td></tr>
+          <tr><td><code>page_needs_reconnect</code></td><td>Page mất quyền trước khi thread kịp chạy.</td></tr>
+          <tr><td><code>video_not_found</code></td><td>Video đã bị xoá.</td></tr>
+          <tr><td><code>interrupted</code></td><td>Main khởi động lại giữa chừng và Facebook chưa đăng.</td></tr>
+          <tr><td><code>internal_error</code></td><td>Lỗi trong app, xem log.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Trạng thái của job</h3>
+      <div class="states"><span class="s">uploading</span><span>→</span><span class="s">processing</span><span>→</span><span class="s">published</span><span>hoặc</span><span class="s">failed</span></div>
+      <p class="src"><code>scheduled</code> và huỷ hẹn giờ sẽ thêm ở T12.</p>
+    </section>
+
+    <section id="restart">
+      <h2>6. Main khởi động lại giữa chừng</h2>
+      <p>Thread chết theo process, nên không có gì chạy tiếp. Lúc khởi động, <code>recover_interrupted_jobs()</code> xét mọi job còn <code>uploading</code> hoặc <code>processing</code> (Q4 b):</p>
+      <ol class="steps">
+        <li>Job đã có <code>remote_video_id</code> và Page còn token: hỏi Facebook <b>1 lần</b>. Đã đăng → <code>published</code>, trừ credit.</li>
+        <li>Mọi trường hợp còn lại → <code>failed</code> (<code>interrupted</code>), hoàn credit, gửi email. Người dùng bấm đăng lại.</li>
+      </ol>
+      <p>Nếu lúc restart Facebook vẫn đang xử lý, job bị tính là lỗi và hoàn credit, dù sau đó bài vẫn có thể lên Page. Đây là giới hạn của cách (b) đã chốt.</p>
+    </section>
+
+    <section id="tien-do">
+      <h2>Vì sao gửi byte không cần polling, còn chờ xử lý thì cần</h2>
+      <div class="cols">
+        <div class="card"><h3>Gửi byte</h3><p>Bên gửi tự biết mình đã gửi bao nhiêu. Studio hiện % bằng <code>xhr.upload.onprogress</code> trong <code>frontend/src/lib/multipartUpload.ts</code>. Server gửi sang Facebook cũng vậy: request trả về là biết Facebook đã nhận đủ.</p></div>
+        <div class="card"><h3>Chờ xử lý</h3><p>Nén video và quét bản quyền chạy bên trong Facebook. Server không thấy được, nên phải cầm <code>video_id</code> hỏi lại định kỳ.</p></div>
+      </div>
+      <p class="src">Lưu ý: đăng bài hiện chưa báo % upload cho người dùng. Trang chỉ thấy trạng thái <code>uploading</code> / <code>processing</code> / kết quả.</p>
+    </section>
+
+    <section id="doc-code">
+      <h2>Đọc code theo luồng</h2>
+      <p>Toàn bộ code Facebook nằm ở 4 file cạnh nhau (gom lại ngày 2026-11-12). Số dòng dưới đây đúng tại commit T10; sửa code sau này thì số dòng có thể lệch, tìm theo tên hàm.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>File</th><th>Vai trò</th></tr></thead>
+        <tbody>
+          <tr><td><code>api/integrations_facebook.py</code></td><td>Mọi route Facebook. <code>router</code> = <code>/api/integrations/facebook</code> (liên kết, callback Meta). <code>publishing_router</code> = <code>/api/publishing</code> (đăng bài). Chỉ nhận request, gọi service, trả JSON.</td></tr>
+          <tr><td><code>services/facebook/graph.py</code></td><td>Nơi duy nhất gọi Facebook. Không đụng DB. Lỗi Facebook thành <code>FacebookGraphError(kind, code, message)</code>.</td></tr>
+          <tr><td><code>services/facebook/link.py</code></td><td>Liên kết: state OAuth, K1–K3, lưu token mã hoá, huỷ liên kết, <code>mark_needs_reconnect</code>.</td></tr>
+          <tr><td><code>services/facebook/publish.py</code></td><td>Đăng bài: kiểm tra, credit, thread nền, polling, khôi phục khi restart, danh sách bài.</td></tr>
+          <tr><td><code>models/social.py</code>, <code>models/publishing.py</code></td><td>Bảng <code>facebook_connections</code>, <code>social_accounts</code>, <code>publish_jobs</code>.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Luồng 1: Tạo bài đăng (trong request)</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Dòng</th><th>Hàm</th><th>Làm gì</th></tr></thead>
+        <tbody>
+          <tr><td>api 194</td><td><code>create_publish_job</code></td><td>Nhận body <code>PublishJobCreate</code>, gọi <code>create_job</code>, đổi <code>PublishError</code> và lỗi billing thành HTTP, mở thread, trả 201.</td></tr>
+          <tr><td>147</td><td><code>_video_asset</code></td><td>Có <code>render_operation_id</code>: lấy <code>StudioOperation</code> render <code>done</code> → <code>Asset</code>. Không có: <code>Asset</code> loại <code>source</code> của project. Sai chủ → 404.</td></tr>
+          <tr><td>177, 195</td><td><code>reels_problems</code>, <code>_check_reels_spec</code></td><td>ffprobe qua link tạm của kho (5 phút), đối chiếu 4 điều kiện Reels, sai → 400 kèm <code>problems</code>.</td></tr>
+          <tr><td>203</td><td><code>create_job</code></td><td>Theo thứ tự: video → Page (403/409) → Reels → tạo job <code>uploading</code> → giữ credit. Giữ credit lỗi thì xoá job và ném lỗi tiếp.</td></tr>
+          <tr><td>105</td><td><code>claim_facebook_publish_quote</code></td><td>Giữ credit theo báo giá, khoá idempotency <code>facebook_publish:job:{id}</code>.</td></tr>
+          <tr><td>251</td><td><code>start_job_background</code></td><td>Mở daemon thread <code>facebook-publish-{id}</code> chạy <code>run_job</code>.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Luồng 2: Thread đăng</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Dòng</th><th>Hàm</th><th>Làm gì</th></tr></thead>
+        <tbody>
+          <tr><td>407</td><td><code>run_job</code></td><td>Khung của thread: lấy Page + video, tải file vào thư mục tạm, gọi upload, chuyển <code>processing</code>, chờ kết quả, ghi kết quả. Mọi lỗi bất ngờ → <code>internal_error</code> + hoàn credit, không để job treo.</td></tr>
+          <tr><td>393</td><td><code>_target</code></td><td>Lấy <code>page_id</code> và giải mã Page token. Page mất quyền → <code>None</code> → job lỗi <code>page_needs_reconnect</code>.</td></tr>
+          <tr><td>292</td><td><code>_upload_and_publish</code></td><td>Reels: <code>reels_start</code> → <code>reels_upload</code> → <code>reels_finish</code>. Video thường: <code>page_video_start</code> → <code>page_video_transfer</code> lặp tới hết → <code>page_video_finish</code>. Lưu <code>remote_video_id</code> ngay khi có.</td></tr>
+          <tr><td>266</td><td><code>_retry</code></td><td>Lỗi <code>network</code> / <code>rate</code>: chờ 30, 60, 120 giây rồi thử lại. Lỗi khác ném ra ngay.</td></tr>
+          <tr><td>278</td><td><code>_upload_with_resume</code></td><td>Chỉ dùng cho Reels: đứt thì hỏi Facebook <code>bytes_transfered</code>, gửi tiếp từ đó. Video thường không cần vì gửi lại đúng khúc đang dở.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Luồng 3: Polling và kết quả</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Dòng</th><th>Hàm</th><th>Làm gì</th></tr></thead>
+        <tbody>
+          <tr><td>347</td><td><code>_wait_until_published</code></td><td>Hỏi trạng thái mỗi 10 giây, tối đa 30 phút. Trả <code>published</code> / <code>failed</code> / <code>timeout</code>.</td></tr>
+          <tr><td>331</td><td><code>_read_status</code></td><td>Đọc <code>video_status</code>, <code>publish_status</code>, lý do từ <code>processing_phase.error</code> (bảng ở mục 4).</td></tr>
+          <tr><td>366</td><td><code>_mark_published</code></td><td><code>published</code>, lưu permalink (thêm <code>https://www.facebook.com</code> nếu Facebook trả đường dẫn tương đối), trừ credit.</td></tr>
+          <tr><td>374</td><td><code>_mark_failed</code></td><td><code>failed</code> + mã + lý do, hoàn credit, gửi email.</td></tr>
+          <tr><td>400</td><td><code>_fail_from_graph</code></td><td>Lỗi từ Facebook: token / quyền thì Page → <code>needs_reconnect</code>; mã lỗi job là <code>facebook_{kind}</code>.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Luồng 4 và 5: Khởi động lại, danh sách bài</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Dòng</th><th>Hàm</th><th>Làm gì</th></tr></thead>
+        <tbody>
+          <tr><td>448</td><td><code>recover_interrupted_jobs</code></td><td>Gọi trong <code>lifespan</code> của <code>main.py</code>. Job dở có <code>remote_video_id</code>: hỏi Facebook 1 lần. Còn lại: <code>interrupted</code> + hoàn credit + email.</td></tr>
+          <tr><td>470, api 210</td><td><code>list_jobs</code>, <code>list_publish_jobs</code></td><td>50 bài mới nhất của user: Page, kiểu, trạng thái, link, mã và lý do lỗi.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Gọi Facebook (<code>graph.py</code>)</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Dòng</th><th>Hàm</th><th>Gọi tới</th></tr></thead>
+        <tbody>
+          <tr><td>98</td><td><code>_call</code></td><td>Mọi request đi qua đây; lỗi mạng → <code>network</code>, lỗi Facebook → <code>_error_kind</code> (80).</td></tr>
+          <tr><td>224, 233, 245</td><td><code>reels_start</code>, <code>reels_upload</code>, <code>reels_finish</code></td><td><code>/{page}/video_reels</code>, <code>rupload.facebook.com/video-upload/{ver}/{video}</code></td></tr>
+          <tr><td>285, 298, 318</td><td><code>page_video_start</code>, <code>page_video_transfer</code>, <code>page_video_finish</code></td><td><code>graph-video.facebook.com/{ver}/{page}/videos</code></td></tr>
+          <tr><td>262</td><td><code>get_video_status</code></td><td><code>/{video}?fields=status,permalink_url</code></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Test</h3>
+      <p><code>tests/test_facebook_publish.py</code> (tạo job, thread, polling, retry, restart; Facebook giả lập) và <code>tests/test_facebook_graph.py</code> (URL, header, offset, mã lỗi). Đăng thật đã thử ngày 2026-11-12 trên OnlyYasuo: Reels 60 giây và video thường 2 phút 41 giây.</p>
+    </section>
+  </main>
+</div>
