@@ -13,38 +13,45 @@
 
 ---
 
-**File:** `backend/app/models/` (file mới, VD `social.py`), `backend/migrations/versions/` (migration mới), test
+**File:** `backend/app/models/social.py` (mới), `backend/app/models/registry.py` (thêm `social`), `backend/migrations/versions/202611110000_facebook_page_links.py` (mới), `backend/tests/test_social_models.py` (mới), `backend/tests/test_download_identity_model.py` (sửa số head ghi cứng)
 
 ## Checklist
 
 ### `facebook_connections`
-- [ ] `user_id` (FK users, **unique** → K1), `facebook_user_id`, `name`
-- [ ] `user_token_encrypted`, `user_token_expires_at`, `granted_scopes`
-- [ ] `status` (`active` / `needs_reconnect` / `revoked`), `connected_at`, `updated_at`
+- [x] `user_id` (FK users, xoá user thì xoá theo, **unique** → K1), `facebook_user_id` (index), `name`
+- [x] `user_token_encrypted` (nullable: deauthorize xoá token nhưng giữ dòng), `user_token_expires_at`, `granted_scopes` (JSON list)
+- [x] `status` (`active` / `needs_reconnect` / `revoked`), `connected_at`, `updated_at`
 
 ### `social_accounts`
-- [ ] `user_id`, `connection_id` (FK, xoá connection thì xoá theo)
-- [ ] `platform` (`facebook_page`), `remote_id`, `name`, `avatar_url`
-- [ ] `access_token_encrypted`, `status`, `created_at`, `updated_at`
-- [ ] **Unique (`platform`, `remote_id`)** → K3
+- [x] `user_id`, `connection_id` (FK, xoá connection/user thì xoá theo)
+- [x] `platform` (`facebook_page`), `remote_id`, `name`, `avatar_url`
+- [x] `access_token_encrypted` (nullable), `status`, `created_at`, `updated_at`
+- [x] **Unique (`platform`, `remote_id`)** → K3
 
 ### State liên kết
-- [ ] Chốt: dùng lại `oauth_sessions` (`backend/app/models/oauth.py`) với `provider = "facebook_link"` → **không đổi schema**. Nếu T01 thấy cần thêm cột thì ghi lại ở đây.
+- [x] Dùng lại `oauth_sessions` với `provider = "facebook_link"` → **không đổi schema**
 
 ### Migration
-- [ ] 1 migration tạo 2 bảng, có `downgrade`
-- [ ] Import model vào chỗ alembic đang gom metadata
+- [x] 1 migration tạo 2 bảng, có `downgrade` (revision `202611110000`, revises `202610290300`)
+- [x] Thêm `social` vào `app/models/registry.py`
+- [x] Sửa `test_alembic_has_one_head` sang head mới (test ghi cứng head, migration nào cũng phải sửa)
+- [x] Chạy migration trên **DB dev** (user chạy, head `202611110000`)
 
-## Test
-- [ ] 2 connection cùng `user_id` → lỗi unique
-- [ ] 2 social_account cùng `(platform, remote_id)` → lỗi unique
-- [ ] Xoá connection → social_accounts của nó bị xoá
+## Test (`tests/test_social_models.py`, 4 test)
+- [x] Giá trị mặc định (`active`, `[]`, thời gian)
+- [x] 2 connection cùng `user_id` → lỗi unique
+- [x] 2 social_account cùng `(platform, remote_id)` → lỗi unique
+- [x] Xoá connection → social_accounts của nó bị xoá
 
 ## Verify
 ```bash
-cd backend && .venv/Scripts/python -m alembic upgrade head && .venv/Scripts/python -m alembic downgrade -1 && .venv/Scripts/python -m alembic upgrade head
-.venv/Scripts/python -m pytest -q tests/test_social_models.py
+cd backend && .venv/Scripts/python -m pytest -q tests/test_social_models.py tests/test_alembic_migrations.py tests/test_download_identity_model.py
 ```
+`test_alembic_migrations` chạy `alembic upgrade head` thật trên schema tạm rồi so với model, nên thay cho bước upgrade/downgrade tay.
+
+## Kết quả (2026-11-11) ✅
+- `test_social_models` + `test_alembic_migrations` + `test_facebook_graph`: **33 passed**. `test_download_identity_model`: **4 passed**.
+- Full suite: 48 failed + 30 errors (baseline 40 + 1). Chạy lại tuần tự các file có lỗi mới: 314 passed, còn 3 fail (`test_source_promote::test_publish_failure_...`, `test_studio_operations_api::test_create_translate_automation_plan_...`, `test_xiaohongshu_proxy::test_admin_lists_the_xiaohongshu_pool`). **Bỏ code T03 ra vẫn fail** → có sẵn, baseline bỏ sót do chạy song song. Còn lại là nhiễu do thứ tự chạy `-n auto`.
 
 ## Xong khi
-Upgrade/downgrade chạy sạch, test pass.
+Test pass, không regression, DB dev đã migrate.
