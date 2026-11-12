@@ -92,7 +92,6 @@ html { scroll-behavior: smooth; }
   <nav aria-label="Mục lục">
     <p>Mục lục</p>
     <ol>
-      <li><a href="#doi-chieu">Đối chiếu bản giải thích cũ</a></li>
       <li><a href="#tong-the">Bức tranh tổng thể</a></li>
       <li><a href="#vi-sao">Vì sao không upload từ trình duyệt</a></li>
       <li><a href="#token">Hai loại token</a></li>
@@ -113,35 +112,6 @@ html { scroll-behavior: smooth; }
       <h1>Luồng đăng video lên Facebook Page</h1>
       <p class="lede">Viết theo code T10 trên nhánh <code>feat/facebook-page-publishing</code> (2026-11-12, chưa commit). Mọi bước dưới đây là những gì code đang làm. Phần chưa kiểm chứng được ghi rõ.</p>
     </header>
-
-    <section id="doi-chieu">
-      <h2>Đối chiếu bản giải thích trước</h2>
-      <p>Bản giải thích anh/chị dán vào đúng phần lớn. Những chỗ dưới đây khác với code đang có:</p>
-      <div class="scroll"><table>
-        <thead><tr><th>Bản trước nói</th><th>Code thật</th><th></th></tr></thead>
-        <tbody>
-          <tr><td>T10 đẩy job vào RabbitMQ, worker đăng</td><td>Không dùng RabbitMQ. Đăng bằng thread nền trong Main (U2).</td><td><span class="pill fix">Sai</span></td></tr>
-          <tr><td>Facebook bắt buộc chia file thành từng phần</td><td>Reels: gửi <b>cả file trong 1 request</b>, chỉ khi đứt mới gửi tiếp từ offset. Video thường: <b>có</b> chia phần 1 MB (sau lần đăng thật, xem mục 3).</td><td><span class="pill warn">Một nửa</span></td></tr>
-          <tr><td>Lấy file bằng <code>materialized_media(asset_id)</code></td><td>Tải thẳng từ kho bằng <code>download_to_file</code> vào một thư mục tạm, xong thì tự xoá.</td><td><span class="pill fix">Sai</span></td></tr>
-          <tr><td>Có khoá <code>_claim_next_item</code> chống đăng trùng khi chạy nhiều Main</td><td>Không dùng. Mỗi job chỉ có 1 thread, do chính request tạo job mở ra. Khoá sẽ cần ở T12, khi có bộ quét hẹn giờ.</td><td><span class="pill fix">Sai</span></td></tr>
-          <tr><td>Restart thì "tự khôi phục", chạy tiếp</td><td>Không chạy tiếp. Hỏi Facebook 1 lần: đã đăng thì tính thành công, chưa thì đánh lỗi và hoàn credit (Q4 b).</td><td><span class="pill fix">Sai</span></td></tr>
-          <tr><td>Giai đoạn 1 mất 0,1 giây</td><td>Video thường thì nhanh. Reels phải chạy ffprobe qua link tạm của kho, mất vài giây.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
-          <tr><td>Lưu <code>remote_post_id</code></td><td>Lưu <code>remote_video_id</code> và <code>remote_permalink</code>.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
-          <tr><td>User token dùng để đồng bộ lại danh sách Page</td><td>Không có tính năng này. Muốn thêm Page thì bấm "Liên kết lại": Facebook cấp token mới, server lấy danh sách Page bằng token mới đó.</td><td><span class="pill fix">Sai</span></td></tr>
-          <tr><td>Facebook chặn CORS nên trình duyệt không gửi được</td><td>Chưa kiểm chứng, nên không dùng lý do này. Lý do chính là token (xem phần dưới).</td><td><span class="pill warn">Chưa kiểm</span></td></tr>
-          <tr><td>"Hoàn 100% credit"</td><td>Hoàn đúng khoản đã giữ khi tạo job, qua billing key như mọi thao tác khác. Giá đang là 0 thì giữ 0, hoàn 0.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
-          <tr><td>Thử lại 3 lần chỉ khi gửi byte</td><td>Áp dụng cho <b>mọi</b> lần gọi Facebook: mở phiên, gửi byte, công bố, hỏi trạng thái.</td><td><span class="pill warn">Thiếu</span></td></tr>
-          <tr><td>Studio upload có % mà không cần polling (<code>xhr.upload.onprogress</code>)</td><td>Đúng: <code>frontend/src/lib/multipartUpload.ts</code>.</td><td><span class="pill ok">Đúng</span></td></tr>
-          <tr><td>Gọi theo chuẩn Graph API v27.0</td><td>Phiên bản lấy từ <code>FACEBOOK_GRAPH_VERSION</code>, dev đang là <code>v26.0</code>. Tài liệu Meta đọc ở v27.0; các endpoint dùng ở đây giống nhau.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
-          <tr><td>Video thường: server tự cắt file thành khúc 1 MB</td><td>Facebook quyết định từng khúc: mỗi lần trả <code>start_offset</code>/<code>end_offset</code> cho khúc kế. Lần thử thật Facebook chọn 1 MB.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
-          <tr><td><code>video_status = ready</code> là thành công</td><td>Chỉ khi không có <code>publish_status</code>. Có <code>publish_status</code> thì phải là <code>published</code>.</td><td><span class="pill warn">Thiếu</span></td></tr>
-          <tr><td>Có <code>processing_phase.error</code> là thất bại</td><td>Thất bại xét theo <code>video_status</code> / <code>publish_status</code>. <code>processing_phase.error</code> chỉ dùng lấy câu lý do.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
-          <tr><td>Token chỉ giải mã đúng lúc gửi byte</td><td>Giải mã một lần khi thread bắt đầu (<code>_target</code>), giữ trong bộ nhớ của thread tới khi xong. Không ghi log, không trả API.</td><td><span class="pill warn">Chưa đúng</span></td></tr>
-          <tr><td>Luôn gửi email khi lỗi</td><td>Chỉ gửi khi đã cấu hình mail (<code>is_mail_configured</code>); gửi lỗi thì chỉ ghi log, kết quả job không đổi.</td><td><span class="pill warn">Thiếu</span></td></tr>
-        </tbody>
-      </table></div>
-      <p class="src">Ngoài ra, <code>README.md</code> của thư mục tính năng đang trỏ tới <code>SLIDES-luong-dang-bai-facebook.md</code>, nhưng file đó không tồn tại. Trang này thay cho nó.</p>
-    </section>
 
     <section id="tong-the">
       <h2>Bức tranh tổng thể</h2>
@@ -227,7 +197,8 @@ html { scroll-behavior: smooth; }
 
     <section id="gd3">
       <h2>3. Gửi lên Facebook</h2>
-      <p><b>Reels:</b> server gửi cả file trong một request từ byte 0; đứt thì hỏi Facebook đã nhận bao nhiêu byte rồi gửi tiếp phần còn lại. <b>Video thường:</b> Facebook chia file thành từng phần 1 MB và báo phần kế tiếp sau mỗi lần nhận; đứt thì gửi lại đúng phần đó.</p>
+      <p><b>Reels:</b> server gửi cả file trong một request từ byte 0; đứt thì hỏi Facebook đã nhận bao nhiêu byte rồi gửi tiếp phần còn lại. <b>Video thường:</b> gửi từng khúc 64 MB; sau mỗi khúc Facebook báo khúc kế bắt đầu từ đâu; đứt thì gửi lại đúng khúc đó.</p>
+      <div class="note"><b>Không có quy định 1 MB.</b> Facebook chỉ gợi ý khúc 1 MB (<code>end_offset</code>) nhưng nhận khúc to hơn. Đo 2026-11-12 trên máy dev: 1 MB ≈ 1 MB/s, 16 MB ≈ 7 MB/s, 64 MB ≈ 12,5 MB/s. Gửi cả file một lần (<code>source</code>): 29,9 MB được nhưng 287,8 MB bị 413. Video 287,8 MB với khúc 64 MB: upload ~26 giây (trước đó ~5 phút).</div>
       <div class="cols">
         <div class="card">
           <h3>Reels <span class="pill ok">Page token</span></h3>
@@ -242,7 +213,7 @@ html { scroll-behavior: smooth; }
           <h3>Video thường <span class="pill ok">Page token</span></h3>
           <ol>
             <li><code>POST graph-video.facebook.com/{page-id}/videos</code>, <code>upload_phase=start</code>, <code>file_size</code> → <code>upload_session_id</code>, <code>video_id</code>, offset phần đầu</li>
-            <li><code>upload_phase=transfer</code>, gửi phần <code>[start, end)</code> trong <code>video_file_chunk</code> → Facebook trả offset phần kế (mỗi phần 1 MB). Lặp tới khi start = end</li>
+            <li><code>upload_phase=transfer</code>, gửi khúc <b>64 MB</b> từ <code>start_offset</code> trong <code>video_file_chunk</code> → Facebook trả offset khúc kế. Lặp tới khi start = end</li>
             <li>Bị đứt: gửi lại đúng phần đó</li>
             <li><code>upload_phase=finish</code>, <code>title</code>, <code>description</code> → <code>success: true</code></li>
           </ol>
@@ -264,6 +235,7 @@ html { scroll-behavior: smooth; }
           <tr><td><code>publishing_phase.publish_status = published</code>, hoặc <code>video_status = ready</code> mà không có <code>publish_status</code></td><td><span class="pill ok">Đã đăng</span></td></tr>
           <tr><td><code>video_status</code> là <code>error</code> / <code>upload_failed</code> / <code>expired</code>, hoặc <code>publish_status = error</code></td><td><span class="pill fix">Bị từ chối</span> lý do lấy ở <code>processing_phase.error.message</code></td></tr>
           <tr><td>Còn lại (đang tải lên, đang xử lý…)</td><td>Chờ 10 giây rồi hỏi tiếp</td></tr>
+          <tr><td>Lỗi mã <code>100</code> "Object … does not exist"</td><td>Chưa xong, hỏi tiếp. Video lớn (287,8 MB) bị lỗi này ngay sau <code>finish</code> dù Facebook vẫn đăng bài (2026-11-12).</td></tr>
           <tr><td>Quá 30 phút vẫn chưa xong</td><td><span class="pill fix">Lỗi</span> <code>facebook_timeout</code></td></tr>
         </tbody>
       </table></div>

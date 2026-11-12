@@ -29,7 +29,7 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ chốt/ch
 |---|---|---|---|
 | [T09](T09-chot-dang-bai.md) | Chốt P1–P6 (không code) | T01 | ✅ |
 | [T10](T10-be-dang-ngay.md) | BE: `publish_jobs` + đăng ngay (thread trong Main) | T08, T09 | ✅ |
-| [T11](T11-fe-dang-ngay-app-review.md) | FE: form đăng ngay + quay video nộp App Review | T10 | ⬜ |
+| [T11](T11-fe-dang-ngay-app-review.md) | FE: form đăng ngay + quay video nộp App Review | T10 | 🟡 FE xong, còn quay video + nộp App Review |
 | [T12](T12-hen-gio.md) | Hẹn giờ + lịch (credit, báo lỗi dùng lại T10) | T11 | ⬜ |
 
 Thứ tự: T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → (chốt) T09 → T10 → T11 → T12.

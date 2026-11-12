@@ -136,5 +136,12 @@ Kết quả: `test_facebook_publish.py` 33 pass, `test_facebook_graph.py` 24 pas
 - [x] Đăng thật Reels qua app, **nguồn file từ máy (U1)**: cắt 60 giây đầu của `27.mp4` (720×1280, 30 fps) → upload bằng luồng `POST /api/uploads` có sẵn → project 29 (`manual`, thu `source_intake` 1 credit theo giá hiện có) → job 3 `published` (~60 giây), credit `settled`.
   - `rupload.facebook.com` nhận request có kèm `appsecret_proof` (code đang gửi). Chưa thử không gửi, nên chưa biết có bắt buộc hay không; giữ nguyên.
 
+### Sửa sau khi user test (2026-11-12)
+- Video thường 287,8 MB (project 30, job 5): upload ~5 phút (275 khúc 1 MB), `finish` OK, nhưng lần hỏi trạng thái đầu tiên Facebook trả mã `100` "Object … does not exist" → job bị đánh `failed` oan, **Facebook vẫn đăng bài**. Sửa: trong lúc polling, mã `100` = chưa xong, hỏi tiếp tới giới hạn 30 phút; lỗi khác giữ nguyên. Job 5 để nguyên `failed` trong DB.
+- Thêm log từng bước (không token): bắt đầu + dung lượng, mỗi 10% đã gửi (video thường), "upload done, publishing", trạng thái mỗi lần polling, kết quả.
+- Đo tốc độ trên máy dev: chia khúc 1 MB ~0,9 MB/s (287,8 MB ≈ 5 phút); giữ kết nối ~1,1 MB/s (≈ 4 phút); gửi cả file 1 request (cách Reels) ~2,4 MB/s (≈ 2 phút).
+- **1 MB không phải quy định của Meta.** Facebook chỉ gợi ý khúc 1 MB (`end_offset`) nhưng nhận khúc to hơn và dời `start_offset` theo. Đo: 1 MB ≈ 1 MB/s, 16 MB ≈ 7 MB/s, 64 MB ≈ 12,5 MB/s. Gửi cả file một lần bằng `source`: 29,9 MB OK (4,6 MB/s) nhưng 287,8 MB bị **413**. → Video thường gửi khúc **64 MB** (`PAGE_VIDEO_CHUNK_BYTES`).
+- Chạy lại qua app (job 6, 287,8 MB): upload ~26 giây (trước: ~5 phút), Facebook xử lý thêm ~80 giây → `published`.
+
 ## Xong khi
 Test pass + đăng thật 1 Reels và 1 video thường lên Page test.
