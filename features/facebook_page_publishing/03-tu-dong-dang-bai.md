@@ -257,9 +257,11 @@ Nếu chốt P1 có Instagram:
 - [ ] Nộp xác minh doanh nghiệp (càng sớm càng tốt)
 - [x] Thử nghiệm tay ([04](04-thu-nghiem-va-lo-trinh.md#1-thử-nghiệm-tay-trước-khi-code))
 - [x] Xong [phần 2: liên kết](02-lien-ket-facebook.md#8-checklist-phần-2)
-- [ ] Bảng `publish_jobs`
+- [x] Bảng `publish_jobs` (T10)
 - [x] Chốt U1 (file từ máy dùng luồng upload có sẵn), U2 (thread trong Main): [Vấn đề 3](#vấn-đề-3-tải-video-lên-facebook)
-- [ ] Đăng bài + kiểm tra video + xử lý lỗi
-- [ ] Đăng ngay → quay video → nộp App Review
-- [ ] Hẹn giờ + trang `/publishing` thật
+- [x] Đăng bài + kiểm tra video + xử lý lỗi (T10)
+- [x] Đăng ngay trên `/publishing` (T11)
+- [ ] Hẹn giờ (T12)
+- [ ] Làm lại giao diện (T13)
+- [ ] Kiểm thử toàn bộ → quay video → nộp App Review (T14, cuối cùng)
 - [ ] Điều khoản sử dụng + chính sách bảo mật

@@ -1,7 +1,7 @@
-# T11: FE đăng ngay + nộp App Review
+# T11: FE đăng ngay
 
 > Phụ thuộc: T10. Quyết định: [T09](T09-chot-dang-bai.md).
-> Trạng thái (2026-11-12): **phần FE xong** (code + test + đăng thật qua Chrome). Còn: quay video, nộp App Review (user: làm xong xuôi rồi mới quay).
+> Trạng thái (2026-11-12): **xong** (code + test + đăng thật qua Chrome). Quay video + nộp App Review chuyển sang [T14](T14-kiem-thu-app-review.md), làm cuối cùng.
 
 ## Checklist
 
@@ -10,8 +10,7 @@
 - [x] Danh sách bài đã đăng: trạng thái, link bài, lý do lỗi (P6)
 - [x] Khi đăng được bài: chuyển `publishing` khỏi nhóm "Sắp tới" (quyết định T07)
 - [x] vitest + Chrome đăng thật
-- [ ] Quay video màn hình đủ luồng: đăng nhập 4KStudio → liên kết → chọn Page → đăng → bài hiện trên Page
-- [ ] Nộp App Review xin Advanced Access 4 quyền ([01 §9](../01-cai-dat-meta-app.md#9-trước-khi-mở-cho-người-dùng-thật-live)). Cần O1, O3, Privacy Policy, Data Deletion URL (T06) xong trước
+- Quay video + nộp App Review: chuyển sang [T14](T14-kiem-thu-app-review.md)
 
 ## Đã làm
 
@@ -41,4 +40,4 @@
   - Project 29 (Reels 60 giây, video gốc) → toast "Đã bắt đầu đăng", danh sách tự chuyển "Đang tải lên" → "Facebook đang xử lý" → "Đã đăng" (~70 giây) với link https://www.facebook.com/reel/3432042016976295/
 
 ## Xong khi
-Đăng thật được từ UI, đã nộp App Review.
+Đăng thật được từ UI.

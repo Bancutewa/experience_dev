@@ -21,7 +21,7 @@
 - [x] **U2:** job đăng chạy bằng **thread nền trong Main** (theo mẫu `services/download/batch.py`), không dùng worker RabbitMQ.
 
 ## Rủi ro còn mở
-- O3: cách giải trình nội dung "reup" khi nộp App Review `pages_manage_posts` → chốt trước khi quay video nộp (T11).
+- O3: cách giải trình nội dung "reup" khi nộp App Review `pages_manage_posts` → chốt trước khi quay video nộp (T14).
 
 ---
 
