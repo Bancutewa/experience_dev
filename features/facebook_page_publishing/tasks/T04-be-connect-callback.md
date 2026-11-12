@@ -36,7 +36,13 @@
 - [x] Redirect `{APP_PUBLIC_URL}/publishing?facebook=connected[&conflicts=n]` hoặc `?facebook_error=<mã>`, xoá cookie
 - [x] Log chỉ ghi `kind`/`code` lỗi Graph, không ghi token
 
-**Mã lỗi gửi về SPA (T07 dùng):** `cancelled`, `invalid_state`, `missing_permission`, `failed`.
+**Mã lỗi gửi về SPA (T07 dùng):** `cancelled`, `invalid_state`, `missing_permission`, `pages_taken` (kèm `owner` = email chủ Page đã che), `failed`.
+
+### Bổ sung 2026-11-12 (sau thử thật K3, user chốt cách C)
+- [x] Mọi Page đăng được đều thuộc user khác → `pages_taken`. Kiểm **trước** mọi thao tác ghi / thu hồi: không tạo connection rỗng, giữ liên kết cũ của user
+- [x] `owner` = `mask_email`: `******` + 3 ký tự cuối + `@domain`. Email đầy đủ không rời server
+- [x] `_revoke_quietly` bỏ qua khi còn connection khác cùng `facebook_user_id` (huỷ liên kết / K1 thay nick không làm hỏng liên kết của user khác dùng chung nick)
+- [x] Test +8: `pages_taken` qua API, giữ liên kết cũ, không có Page đăng được ≠ `pages_taken`, `mask_email` (4 case), huỷ liên kết nick dùng chung. BE 118 passed + 2 fail baseline `test_oauth.py`
 
 ## Test (`tests/test_facebook_link_api.py`, 21 test, mock Graph)
 - [x] `connect`: không JWT → 401; chưa cấu hình → 503; URL đủ tham số, cookie đúng path, session đúng provider/user

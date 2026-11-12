@@ -43,7 +43,7 @@ Thứ tự: T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 
 | `GET ""` | SPA, cần JWT | `{ connected, name, status, pages: [{id, name, avatar_url, status}] }`, không có token |
 | `DELETE ""` | SPA, cần JWT | 204. Thu hồi quyền trên FB (lỗi chỉ log), xoá connection + Page |
 | `POST /connect` | SPA, cần JWT | `{ authorize_url }` + cookie `fb_link_browser`. Chưa cấu hình → 503 `not_configured` |
-| `GET /callback` | Facebook redirect | 302 về `/publishing?facebook=connected[&conflicts=n]` hoặc `?facebook_error=cancelled\|invalid_state\|missing_permission\|failed` |
+| `GET /callback` | Facebook redirect | 302 về `/publishing?facebook=connected[&conflicts=n]` hoặc `?facebook_error=cancelled\|invalid_state\|missing_permission\|pages_taken[&owner=…]\|failed` |
 | `POST /deauthorize` | Facebook (`signed_request`) | Connection + Page → `revoked`, xoá token, giữ dòng |
 | `POST /data-deletion` | Facebook (`signed_request`) | Xoá connection + Page → `{ url, confirmation_code }` |
 | `GET /data-deletion/status?code=` | Người dùng | `{ confirmation_code, status: "deleted" }` |
@@ -59,7 +59,8 @@ Thứ tự: T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 
 
 - **K1:** 1 user 4KStudio ↔ 1 tài khoản Facebook. Liên kết tài khoản khác → thu hồi + thay cái cũ.
 - **K2:** Lưu Page có task `CREATE_CONTENT`. Page không còn → `revoked`, xoá token.
-- **K3:** 1 Page chỉ thuộc 1 user. Trùng → bỏ qua Page đó, đếm `conflicts`, vẫn lưu Page còn lại.
+- **K3:** 1 Page chỉ thuộc 1 user. Trùng → bỏ qua Page đó, đếm `conflicts`, vẫn lưu Page còn lại. **Mọi Page đăng được mà user chọn đều đã có chủ** → không liên kết gì (`?facebook_error=pages_taken&owner=******abc@mail.com`), giữ nguyên liên kết cũ của user (2026-11-12, user chốt cách C). Email chủ Page che ở backend, chỉ lộ 3 ký tự cuối + tên miền.
+- **Nick Facebook dùng chung:** 2 user 4KStudio có thể liên kết cùng 1 nick (Page khác nhau). Huỷ liên kết / K1 thay nick **không** gọi `DELETE /permissions` nếu còn user khác dùng nick đó (quyền cấp theo nick, thu hồi sẽ làm hỏng liên kết của họ).
 - **Mã hoá token** (T02): không thêm `SOCIAL_TOKEN_ENCRYPTION_KEY`. Key Fernet = `urlsafe_b64(sha256("social-token:" + JWT_SECRET))`. Đổi `JWT_SECRET` → mọi người phải liên kết lại. Worker đăng bài (T10) cần `JWT_SECRET`.
 - **Lỗi Graph** (T02): `190` → `token`; `10`, `200–299` → `permission`; còn lại → `other`. `token`/`permission` → `needs_reconnect`. T10 thêm kind rate-limit (`4`, `17`, `32`, `613`).
 - **State liên kết** (T03/T04): dùng lại `oauth_sessions`, `provider = "facebook_link"`, không đổi schema. PKCE + cookie `fb_link_browser` (path `/api/integrations/facebook`). Callback Google từ chối state không phải provider đăng nhập.

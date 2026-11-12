@@ -41,3 +41,12 @@
 
 ## Xong khi
 tsc + vitest pass, luồng thật chạy trên Chrome.
+
+## Sửa sau thử thật K3 (2026-11-12)
+User B liên kết cùng nick FB, Page duy nhất đã thuộc user A → B có connection nhưng 0 Page. Trước: toast K3 tự tắt sau 4s, rồi trang hiện "Một số Page đã mất quyền" (sai) + "Bấm Liên kết lại" (vô ích).
+- [x] Cảnh báo "mất quyền" chỉ khi connection/Page thật sự `needs_reconnect` / `revoked`, không tính danh sách trống
+- [x] Thông báo K3 thành khung `form-warning` đứng yên, user tự đóng; nói rõ "mỗi Fanpage chỉ dùng được ở một tài khoản 4KStudio"
+- [x] Câu danh sách trống nêu 2 nguyên nhân (Page thuộc tài khoản khác / chưa cấp quyền đăng)
+- [x] Test: 0 Page + `conflicts=1` → có cảnh báo K3, không có câu "mất quyền" (vitest 60 passed, build pass). Kiểm trên Chrome với user B
+- [x] Cách C: `?facebook_error=pages_taken&owner=…` → 1 khung lỗi duy nhất "Fanpage này đã thuộc về tài khoản 4KStudio {owner}, vui lòng kiểm tra lại.", user vẫn chưa liên kết. Câu danh sách trống rút gọn: "Chưa có Fanpage nào trong danh sách. Bấm "Liên kết lại" để thêm Fanpage bạn quản lý." (vitest 62 passed, build pass)
+- [x] Thử thật trên Chrome (2026-11-12, 2 user): B liên kết khi 1 Page trống + 1 Page của A → lưu Page trống + cảnh báo K3; B huỷ liên kết → Facebook vẫn giữ quyền (A không mất liên kết); B liên kết chỉ với Page của A → 1 khung lỗi "…******min@example.com…", B vẫn chưa liên kết; A vẫn thấy Page "Hoạt động"
