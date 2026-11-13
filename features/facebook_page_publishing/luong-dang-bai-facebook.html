@@ -86,6 +86,8 @@ a { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 html { scroll-behavior: smooth; }
+  pre.code { overflow-x: auto; padding: 12px 14px; border-radius: 8px; background: var(--code-bg, rgba(127,127,127,.12)); font-size: 13px; line-height: 1.5; }
+  pre.code code { padding: 0; background: none; font-size: inherit; white-space: pre; overflow-wrap: normal; }
 </style>
 
 <div class="wrap">
@@ -101,6 +103,7 @@ html { scroll-behavior: smooth; }
       <li><a href="#gd4">4. Polling</a></li>
       <li><a href="#ket-qua">5. Kết quả và mã lỗi</a></li>
       <li><a href="#restart">6. Main khởi động lại</a></li>
+      <li><a href="#hen-gio">7. Hẹn giờ đăng</a></li>
       <li><a href="#tien-do">Polling và % upload</a></li>
       <li><a href="#doc-code">Đọc code theo luồng</a></li>
     </ol>
@@ -108,9 +111,9 @@ html { scroll-behavior: smooth; }
 
   <main>
     <header>
-      <span class="eyebrow">4KStudio · GĐ2 · T10</span>
+      <span class="eyebrow">4KStudio · GĐ2 · T10–T12</span>
       <h1>Luồng đăng video lên Facebook Page</h1>
-      <p class="lede">Viết theo code T10 trên nhánh <code>feat/facebook-page-publishing</code> (2026-11-12, chưa commit). Mọi bước dưới đây là những gì code đang làm. Phần chưa kiểm chứng được ghi rõ.</p>
+      <p class="lede">Viết theo code T10–T12 trên nhánh <code>feat/facebook-page-publishing</code> (cập nhật 2026-11-13). Mọi bước dưới đây là những gì code đang làm. Phần chưa kiểm chứng được ghi rõ.</p>
     </header>
 
     <section id="tong-the">
@@ -131,6 +134,7 @@ html { scroll-behavior: smooth; }
           <tr><td class="step">10</td><td class="on"><code>GET /api/publishing/jobs</code> thấy trạng thái và link bài</td><td></td><td></td></tr>
         </tbody>
       </table></div>
+      <p>Chọn "Hẹn giờ" thì bước 2 chỉ giữ credit và lưu job <code>scheduled</code>, không mở thread. Tới giờ, bộ hẹn giờ chạy tiếp từ bước 4 (mục 7).</p>
       <p class="src">Code: <code>api/integrations_facebook.py</code> (route), <code>services/facebook/publish.py</code> (đăng bài + credit), <code>services/facebook/graph.py</code> (gọi Facebook), <code>services/facebook/link.py</code> (liên kết), <code>models/publishing.py</code>.</p>
     </section>
 
@@ -259,11 +263,12 @@ html { scroll-behavior: smooth; }
           <tr><td><code>video_not_found</code></td><td>Video đã bị xoá.</td></tr>
           <tr><td><code>interrupted</code></td><td>Main khởi động lại giữa chừng và Facebook chưa đăng.</td></tr>
           <tr><td><code>internal_error</code></td><td>Lỗi trong app, xem log.</td></tr>
+          <tr><td><code>page_unlinked</code></td><td>Chỉ với bài hẹn đã <code>cancelled</code>: Page bị gỡ trước giờ đăng (mục 7).</td></tr>
         </tbody>
       </table></div>
       <h3>Trạng thái của job</h3>
-      <div class="states"><span class="s">uploading</span><span>→</span><span class="s">processing</span><span>→</span><span class="s">published</span><span>hoặc</span><span class="s">failed</span></div>
-      <p class="src"><code>scheduled</code> và huỷ hẹn giờ sẽ thêm ở T12.</p>
+      <div class="states"><span class="s">scheduled</span><span>→</span><span class="s">uploading</span><span>→</span><span class="s">processing</span><span>→</span><span class="s">published</span><span>hoặc</span><span class="s">failed</span></div>
+      <p class="src">Bài hẹn giờ còn có thể thành <code>cancelled</code> (người dùng huỷ, hoặc Page bị gỡ). Đăng ngay thì bắt đầu từ <code>uploading</code>.</p>
     </section>
 
     <section id="restart">
@@ -274,6 +279,50 @@ html { scroll-behavior: smooth; }
         <li>Mọi trường hợp còn lại → <code>failed</code> (<code>interrupted</code>), hoàn credit, gửi email. Người dùng bấm đăng lại.</li>
       </ol>
       <p>Nếu lúc restart Facebook vẫn đang xử lý, job bị tính là lỗi và hoàn credit, dù sau đó bài vẫn có thể lên Page. Đây là giới hạn của cách (b) đã chốt.</p>
+    </section>
+
+    <section id="hen-gio">
+      <h2>7. Hẹn giờ đăng (T12)</h2>
+      <p>Người dùng chọn "Hẹn giờ" và một ngày giờ theo giờ máy. Trình duyệt đổi sang UTC và gửi thêm <code>scheduled_at</code> vào <code>POST /api/publishing/jobs</code>. Mọi kiểm tra ở mục 1 vẫn chạy ngay lúc hẹn; khác ở chỗ server <b>không mở thread</b>.</p>
+      <ol class="steps">
+        <li>Giờ hẹn phải sau lúc này ít nhất 5 phút → không thì <b>400</b> <code>schedule_too_soon</code>; muộn nhất 30 ngày → không thì <b>400</b> <code>schedule_too_far</code> (Q2).</li>
+        <li>Video, Page, chuẩn Reels kiểm tra như đăng ngay. Credit <b>giữ ngay lúc hẹn</b> (Q1).</li>
+        <li>Job lưu trạng thái <code>scheduled</code>, <code>scheduled_at</code> (UTC) và <code>render_operation_id</code> (để khi sửa biết đang chọn bản render nào). Trả <b>201</b>.</li>
+      </ol>
+
+      <h3>Sửa và huỷ (chỉ khi còn <code>scheduled</code>)</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Route</th><th>Làm gì</th></tr></thead>
+        <tbody>
+          <tr><td><code>PATCH /api/publishing/jobs/{id}</code></td><td>Sửa mọi thứ: project, bản render, Page, kiểu đăng, tiêu đề, caption, giờ hẹn (Q3). Chỉ gửi trường nào muốn đổi. Đổi video hoặc đổi sang Reels thì chạy lại kiểm tra chuẩn Reels. Có lỗi thì rollback, bài hẹn giữ nguyên như cũ.</td></tr>
+          <tr><td><code>POST /api/publishing/jobs/{id}/cancel</code></td><td>Job → <code>cancelled</code>, hoàn credit (Q4).</td></tr>
+          <tr><td colspan="2">Job không phải của user → <b>404</b> <code>job_not_found</code>. Job đã chạy hoặc đã xong → <b>409</b> <code>job_not_scheduled</code>.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Bộ hẹn giờ</h3>
+      <p>Lúc khởi động, <code>main.py</code> mở daemon thread <code>facebook-publish-scheduler</code> (Q7). Cứ 30 giây nó làm một việc:</p>
+      <pre class="code"><code>UPDATE publish_jobs SET status = 'uploading'
+WHERE status = 'scheduled' AND scheduled_at &lt;= now()
+RETURNING id</code></pre>
+      <p>Một câu SQL vừa lấy vừa đổi trạng thái, nên mỗi bài chỉ được lấy đúng 1 lần. Với mỗi id trả về, nó mở thread đăng y như "Đăng ngay" (mục 2 → 5). Vì quét 30 giây một lần, bài có thể lên muộn tới khoảng 30 giây cộng thời gian upload và xử lý.</p>
+      <div class="cols">
+        <div class="card"><h3>Main tắt lúc tới giờ</h3><p>Job vẫn <code>scheduled</code> trong DB. Bật lại thì lượt quét đầu tiên lấy nó và đăng ngay (Q8 a).</p></div>
+        <div class="card"><h3>Tới giờ mà Page cần liên kết lại</h3><p>Thread đăng thấy Page mất quyền → <code>failed</code> <code>page_needs_reconnect</code>, hoàn credit, gửi email (Q5 b).</p></div>
+      </div>
+
+      <h3>Page bị gỡ khỏi tài khoản</h3>
+      <p>Mọi bài hẹn trên Page đó → <code>cancelled</code>, <code>error_code = page_unlinked</code>, hoàn credit, không gửi email (Q6 a). Gọi ở 5 chỗ trong <code>link.py</code>, trước khi xoá dòng Page:</p>
+      <ol class="steps">
+        <li>Liên kết lại bằng nick Facebook khác (K1): xoá liên kết cũ.</li>
+        <li>Liên kết lại cùng nick nhưng bỏ chọn Page (K2): những Page bị bỏ.</li>
+        <li>Người dùng bấm "Huỷ liên kết".</li>
+        <li>Facebook gọi deauthorize (gỡ app trong cài đặt Facebook).</li>
+        <li>Facebook gọi data deletion.</li>
+      </ol>
+
+      <div class="states"><span class="s">scheduled</span><span>→</span><span class="s">uploading</span><span>→ …</span><span>hoặc</span><span class="s">cancelled</span></div>
+      <div class="note"><b>Đã đăng thật (2026-11-13):</b> job 7, Reels project 29 lên OnlyYasuo. Tạo lúc 09:48 hẹn 09:58, sửa thành 09:57 qua nút Sửa, bài tự lên lúc 09:58:04, trạng thái <code>published</code>.</div>
     </section>
 
     <section id="tien-do">
@@ -287,7 +336,7 @@ html { scroll-behavior: smooth; }
 
     <section id="doc-code">
       <h2>Đọc code theo luồng</h2>
-      <p>Toàn bộ code Facebook nằm ở 4 file cạnh nhau (gom lại ngày 2026-11-12). Số dòng dưới đây đúng tại commit T10; sửa code sau này thì số dòng có thể lệch, tìm theo tên hàm.</p>
+      <p>Toàn bộ code Facebook nằm ở 4 file cạnh nhau (gom lại ngày 2026-11-12). Số dòng dưới đây đúng tại commit T12; sửa code sau này thì số dòng có thể lệch, tìm theo tên hàm.</p>
       <div class="scroll"><table>
         <thead><tr><th>File</th><th>Vai trò</th></tr></thead>
         <tbody>
@@ -303,12 +352,12 @@ html { scroll-behavior: smooth; }
       <div class="scroll"><table>
         <thead><tr><th>Dòng</th><th>Hàm</th><th>Làm gì</th></tr></thead>
         <tbody>
-          <tr><td>api 194</td><td><code>create_publish_job</code></td><td>Nhận body <code>PublishJobCreate</code>, gọi <code>create_job</code>, đổi <code>PublishError</code> và lỗi billing thành HTTP, mở thread, trả 201.</td></tr>
-          <tr><td>147</td><td><code>_video_asset</code></td><td>Có <code>render_operation_id</code>: lấy <code>StudioOperation</code> render <code>done</code> → <code>Asset</code>. Không có: <code>Asset</code> loại <code>source</code> của project. Sai chủ → 404.</td></tr>
-          <tr><td>177, 195</td><td><code>reels_problems</code>, <code>_check_reels_spec</code></td><td>ffprobe qua link tạm của kho (5 phút), đối chiếu 4 điều kiện Reels, sai → 400 kèm <code>problems</code>.</td></tr>
-          <tr><td>203</td><td><code>create_job</code></td><td>Theo thứ tự: video → Page (403/409) → Reels → tạo job <code>uploading</code> → giữ credit. Giữ credit lỗi thì xoá job và ném lỗi tiếp.</td></tr>
-          <tr><td>105</td><td><code>claim_facebook_publish_quote</code></td><td>Giữ credit theo báo giá, khoá idempotency <code>facebook_publish:job:{id}</code>.</td></tr>
-          <tr><td>251</td><td><code>start_job_background</code></td><td>Mở daemon thread <code>facebook-publish-{id}</code> chạy <code>run_job</code>.</td></tr>
+          <tr><td>api 218</td><td><code>create_publish_job</code></td><td>Nhận body <code>PublishJobCreate</code>, gọi <code>create_job</code>, đổi <code>PublishError</code> và lỗi billing thành HTTP, mở thread, trả 201.</td></tr>
+          <tr><td>163</td><td><code>_video_asset</code></td><td>Có <code>render_operation_id</code>: lấy <code>StudioOperation</code> render <code>done</code> → <code>Asset</code>. Không có: <code>Asset</code> loại <code>source</code> của project. Sai chủ → 404.</td></tr>
+          <tr><td>193, 211</td><td><code>reels_problems</code>, <code>_check_reels_spec</code></td><td>ffprobe qua link tạm của kho (5 phút), đối chiếu 4 điều kiện Reels, sai → 400 kèm <code>problems</code>.</td></tr>
+          <tr><td>240</td><td><code>create_job</code></td><td>Theo thứ tự: giờ hẹn (nếu có) → video → Page (403/409) → Reels → tạo job <code>uploading</code> hoặc <code>scheduled</code> → giữ credit. Giữ credit lỗi thì xoá job và ném lỗi tiếp.</td></tr>
+          <tr><td>121</td><td><code>claim_facebook_publish_quote</code></td><td>Giữ credit theo báo giá, khoá idempotency <code>facebook_publish:job:{id}</code>.</td></tr>
+          <tr><td>292</td><td><code>start_job_background</code></td><td>Mở daemon thread <code>facebook-publish-{id}</code> chạy <code>run_job</code>. Route chỉ gọi khi đăng ngay.</td></tr>
         </tbody>
       </table></div>
 
@@ -316,11 +365,11 @@ html { scroll-behavior: smooth; }
       <div class="scroll"><table>
         <thead><tr><th>Dòng</th><th>Hàm</th><th>Làm gì</th></tr></thead>
         <tbody>
-          <tr><td>407</td><td><code>run_job</code></td><td>Khung của thread: lấy Page + video, tải file vào thư mục tạm, gọi upload, chuyển <code>processing</code>, chờ kết quả, ghi kết quả. Mọi lỗi bất ngờ → <code>internal_error</code> + hoàn credit, không để job treo.</td></tr>
-          <tr><td>393</td><td><code>_target</code></td><td>Lấy <code>page_id</code> và giải mã Page token. Page mất quyền → <code>None</code> → job lỗi <code>page_needs_reconnect</code>.</td></tr>
-          <tr><td>292</td><td><code>_upload_and_publish</code></td><td>Reels: <code>reels_start</code> → <code>reels_upload</code> → <code>reels_finish</code>. Video thường: <code>page_video_start</code> → <code>page_video_transfer</code> lặp tới hết → <code>page_video_finish</code>. Lưu <code>remote_video_id</code> ngay khi có.</td></tr>
-          <tr><td>266</td><td><code>_retry</code></td><td>Lỗi <code>network</code> / <code>rate</code>: chờ 30, 60, 120 giây rồi thử lại. Lỗi khác ném ra ngay.</td></tr>
-          <tr><td>278</td><td><code>_upload_with_resume</code></td><td>Chỉ dùng cho Reels: đứt thì hỏi Facebook <code>bytes_transfered</code>, gửi tiếp từ đó. Video thường không cần vì gửi lại đúng khúc đang dở.</td></tr>
+          <tr><td>602</td><td><code>run_job</code></td><td>Khung của thread: lấy Page + video, tải file vào thư mục tạm, gọi upload, chuyển <code>processing</code>, chờ kết quả, ghi kết quả. Mọi lỗi bất ngờ → <code>internal_error</code> + hoàn credit, không để job treo.</td></tr>
+          <tr><td>588</td><td><code>_target</code></td><td>Lấy <code>page_id</code> và giải mã Page token. Page mất quyền → <code>None</code> → job lỗi <code>page_needs_reconnect</code>.</td></tr>
+          <tr><td>466</td><td><code>_upload_and_publish</code></td><td>Reels: <code>reels_start</code> → <code>reels_upload</code> → <code>reels_finish</code>. Video thường: <code>page_video_start</code> → <code>page_video_transfer</code> lặp tới hết → <code>page_video_finish</code>. Lưu <code>remote_video_id</code> ngay khi có.</td></tr>
+          <tr><td>440</td><td><code>_retry</code></td><td>Lỗi <code>network</code> / <code>rate</code>: chờ 30, 60, 120 giây rồi thử lại. Lỗi khác ném ra ngay.</td></tr>
+          <tr><td>452</td><td><code>_upload_with_resume</code></td><td>Chỉ dùng cho Reels: đứt thì hỏi Facebook <code>bytes_transfered</code>, gửi tiếp từ đó. Video thường không cần vì gửi lại đúng khúc đang dở.</td></tr>
         </tbody>
       </table></div>
 
@@ -328,11 +377,11 @@ html { scroll-behavior: smooth; }
       <div class="scroll"><table>
         <thead><tr><th>Dòng</th><th>Hàm</th><th>Làm gì</th></tr></thead>
         <tbody>
-          <tr><td>347</td><td><code>_wait_until_published</code></td><td>Hỏi trạng thái mỗi 10 giây, tối đa 30 phút. Trả <code>published</code> / <code>failed</code> / <code>timeout</code>.</td></tr>
-          <tr><td>331</td><td><code>_read_status</code></td><td>Đọc <code>video_status</code>, <code>publish_status</code>, lý do từ <code>processing_phase.error</code> (bảng ở mục 4).</td></tr>
-          <tr><td>366</td><td><code>_mark_published</code></td><td><code>published</code>, lưu permalink (thêm <code>https://www.facebook.com</code> nếu Facebook trả đường dẫn tương đối), trừ credit.</td></tr>
-          <tr><td>374</td><td><code>_mark_failed</code></td><td><code>failed</code> + mã + lý do, hoàn credit, gửi email.</td></tr>
-          <tr><td>400</td><td><code>_fail_from_graph</code></td><td>Lỗi từ Facebook: token / quyền thì Page → <code>needs_reconnect</code>; mã lỗi job là <code>facebook_{kind}</code>.</td></tr>
+          <tr><td>531</td><td><code>_wait_until_published</code></td><td>Hỏi trạng thái mỗi 10 giây, tối đa 30 phút. Trả <code>published</code> / <code>failed</code> / <code>timeout</code>.</td></tr>
+          <tr><td>515</td><td><code>_read_status</code></td><td>Đọc <code>video_status</code>, <code>publish_status</code>, lý do từ <code>processing_phase.error</code> (bảng ở mục 4).</td></tr>
+          <tr><td>559</td><td><code>_mark_published</code></td><td><code>published</code>, lưu permalink (thêm <code>https://www.facebook.com</code> nếu Facebook trả đường dẫn tương đối), trừ credit.</td></tr>
+          <tr><td>568</td><td><code>_mark_failed</code></td><td><code>failed</code> + mã + lý do, hoàn credit, gửi email.</td></tr>
+          <tr><td>595</td><td><code>_fail_from_graph</code></td><td>Lỗi từ Facebook: token / quyền thì Page → <code>needs_reconnect</code>; mã lỗi job là <code>facebook_{kind}</code>.</td></tr>
         </tbody>
       </table></div>
 
@@ -340,8 +389,21 @@ html { scroll-behavior: smooth; }
       <div class="scroll"><table>
         <thead><tr><th>Dòng</th><th>Hàm</th><th>Làm gì</th></tr></thead>
         <tbody>
-          <tr><td>448</td><td><code>recover_interrupted_jobs</code></td><td>Gọi trong <code>lifespan</code> của <code>main.py</code>. Job dở có <code>remote_video_id</code>: hỏi Facebook 1 lần. Còn lại: <code>interrupted</code> + hoàn credit + email.</td></tr>
-          <tr><td>470, api 210</td><td><code>list_jobs</code>, <code>list_publish_jobs</code></td><td>50 bài mới nhất của user: Page, kiểu, trạng thái, link, mã và lý do lỗi.</td></tr>
+          <tr><td>643</td><td><code>recover_interrupted_jobs</code></td><td>Gọi trong <code>lifespan</code> của <code>main.py</code>. Job dở có <code>remote_video_id</code>: hỏi Facebook 1 lần. Còn lại: <code>interrupted</code> + hoàn credit + email.</td></tr>
+          <tr><td>665, api 266</td><td><code>list_jobs</code>, <code>list_publish_jobs</code></td><td>50 bài mới nhất của user: Page, kiểu, trạng thái, link, mã và lý do lỗi.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Luồng 6: Hẹn giờ (T12)</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Dòng</th><th>Hàm</th><th>Làm gì</th></tr></thead>
+        <tbody>
+          <tr><td>228</td><td><code>_schedule_time</code></td><td>Kiểm giờ hẹn 5 phút – 30 ngày, đổi về UTC không múi giờ để lưu DB.</td></tr>
+          <tr><td>310, 321, api 235</td><td><code>update_job</code>, <code>_apply_changes</code>, <code>update_publish_job</code></td><td>PATCH: chỉ đổi trường được gửi; đổi video / kiểu đăng thì kiểm Reels lại; lỗi thì rollback.</td></tr>
+          <tr><td>350, api 253</td><td><code>cancel_job</code>, <code>cancel_publish_job</code></td><td><code>cancelled</code> + hoàn credit.</td></tr>
+          <tr><td>360</td><td><code>cancel_scheduled_for_pages</code></td><td>Huỷ bài hẹn trên các Page bị gỡ (<code>page_unlinked</code>), hoàn credit. <code>link.py</code> gọi qua <code>_cancel_scheduled_posts</code> (208).</td></tr>
+          <tr><td>380</td><td><code>claim_due_jobs</code></td><td>Câu <code>UPDATE … RETURNING id</code> lấy bài tới giờ, mỗi bài 1 lần.</td></tr>
+          <tr><td>394, 414</td><td><code>run_scheduler_once</code>, <code>start_publish_scheduler</code></td><td>Một lượt quét: lấy bài tới giờ rồi mở thread đăng. Thread <code>facebook-publish-scheduler</code> chạy lượt quét mỗi 30 giây; <code>main.py</code> mở nó trong <code>lifespan</code>.</td></tr>
         </tbody>
       </table></div>
 
@@ -357,7 +419,7 @@ html { scroll-behavior: smooth; }
       </table></div>
 
       <h3>Test</h3>
-      <p><code>tests/test_facebook_publish.py</code> (tạo job, thread, polling, retry, restart; Facebook giả lập) và <code>tests/test_facebook_graph.py</code> (URL, header, offset, mã lỗi). Đăng thật đã thử ngày 2026-11-12 trên OnlyYasuo: Reels 60 giây và video thường 2 phút 41 giây.</p>
+      <p><code>tests/test_facebook_publish.py</code> (tạo job, thread, polling, retry, restart; Facebook giả lập) và <code>tests/test_facebook_graph.py</code> (URL, header, offset, mã lỗi). Đăng thật đã thử ngày 2026-11-12 trên OnlyYasuo: Reels 60 giây và video thường 2 phút 41 giây. Ngày 2026-11-13: 1 bài Reels hẹn giờ tự đăng đúng giờ. <code>test_facebook_publish.py</code> có 18 test cho hẹn giờ (giới hạn giờ, sửa, huỷ, bộ hẹn giờ, 5 chỗ gỡ Page).</p>
     </section>
   </main>
 </div>

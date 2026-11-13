@@ -30,7 +30,7 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ chốt/ch
 | [T09](T09-chot-dang-bai.md) | Chốt P1–P6 (không code) | T01 | ✅ |
 | [T10](T10-be-dang-ngay.md) | BE: `publish_jobs` + đăng ngay (thread trong Main) | T08, T09 | ✅ |
 | [T11](T11-fe-dang-ngay-app-review.md) | FE: form đăng ngay + danh sách bài | T10 | ✅ |
-| [T12](T12-hen-gio.md) | Hẹn giờ + lịch (credit, báo lỗi dùng lại T10) | T11 | ⬜ |
+| [T12](T12-hen-gio.md) | Hẹn giờ + lịch (credit, báo lỗi dùng lại T10) | T11 | ✅ |
 | [T13](T13-lam-lai-giao-dien.md) | Làm lại giao diện `/publishing` | T12 | ⬜ |
 | [T14](T14-kiem-thu-app-review.md) | Kiểm thử toàn bộ + quay video + nộp App Review (**cuối cùng**) | T13 | ⬜ |
 
