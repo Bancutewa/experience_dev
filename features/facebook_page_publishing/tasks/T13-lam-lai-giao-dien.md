@@ -7,8 +7,9 @@
 ## Checklist
 
 - [x] User chốt hướng giao diện (2026-11-13: v2, xem "Quyết định")
-- [ ] Làm lại theo hướng đã chốt, giữ nguyên API của T10–T12
-- [ ] vitest + kiểm tra Chrome (desktop + mobile)
+- [x] Làm lại theo hướng đã chốt, giữ nguyên API của T10–T12
+- [x] vitest + kiểm tra Chrome (desktop + mobile)
+- [x] User duyệt giao diện (2026-11-13: "oke đã ổn")
 
 ## Xong khi
 Giao diện mới được user duyệt, test pass.
@@ -25,7 +26,7 @@ Mock: `../T13-tab-dang-bai-len-lich-v2.png`, `../T13-tabs-quan-ly-va-lich-su-v2.
 - Giữ nguyên API T10–T12, không sửa backend.
 - Khung app (sidebar, thanh credit, bottom nav) giữ như hiện tại; sidebar/header trong mock chỉ là hình minh hoạ.
 
-## Kế hoạch code (chờ user duyệt)
+## Kế hoạch code (user duyệt 2026-11-13: "bắt đầu code")
 
 1. **Tách file** trong `frontend/src/features/publishing/`:
    - `PublishingPage.tsx`: tiêu đề + 3 tab (`HorizontalTabs`), tab lưu ở `?tab=link|post|history`; tải liên kết, danh sách bài, danh sách project 1 lần ở đây; polling 5 s như cũ.
@@ -37,6 +38,35 @@ Mock: `../T13-tab-dang-bai-len-lich-v2.png`, `../T13-tabs-quan-ly-va-lich-su-v2.
 3. **i18n** vi/en cho chữ mới; bỏ key không còn dùng.
 4. **Test:** viết lại `PublishingPage.test.tsx`, `PublishPanel.test.tsx` theo file mới (giữ đủ ca T11/T12: tạo, hẹn giờ, lỗi Reels, sửa, huỷ, polling, page_unlinked) + ca mới (đổi tab, chuyển tab sau khi đăng, lọc lịch sử). `tsc` + vitest.
 5. **Kiểm tra Chrome:** desktop + mobile (390 px), đăng thật 1 bài Reels lên OnlyYasuo.
+
+## Đã làm (2026-11-13)
+
+- `frontend/src/features/publishing/`: `PublishPanel.tsx` (+ test) bỏ, thay bằng:
+  - `PublishingPage.tsx`: 3 tab (`?tab=link|post|history`), mặc định `post` khi đã liên kết, `link` khi chưa; về từ Facebook → tab `link`. Tải liên kết, bài, project 1 lần; polling 5 s như cũ. Mobile dùng nhãn tab ngắn (Liên kết / Đăng & hẹn giờ / Lịch sử) để 3 tab vừa 390 px.
+  - `LinkTab.tsx`, `PostForm.tsx` (dùng chung tạo + sửa), `ScheduleTab.tsx`, `HistoryTab.tsx`, `publishingShared.ts`.
+  - Chọn video bằng thẻ có ảnh bìa + thời lượng; ngày và giờ tách 2 ô + "Giờ trên thiết bị · GMT+7"; xem trước bố cục dùng ảnh bìa project.
+  - Sửa bài hẹn: `BottomSheet` (giữa màn hình trên desktop, từ dưới lên trên mobile). Mobile tạo bài: `FullScreenSheet`, nút đăng dính đáy.
+  - Lịch sử: bảng (desktop) / thẻ (mobile), lọc Fanpage + trạng thái trên trình duyệt, dòng lỗi có nút "Liên kết lại" khi lỗi token / quyền / Page cần liên kết lại.
+- i18n vi/en: thêm `publishing.tabs.*` và chữ mới; bỏ key không dùng (`post.project`, `scheduleAt`, `editing`, `cancelEdit`, `jobsTitle`). Tiêu đề trang đổi thành "Đăng bài & lên lịch".
+- Không đổi backend.
+
+### Vòng 2: thư viện chọn video + 3 lỗi (user yêu cầu 2026-11-13)
+
+Mock: `../T13-chon-video-thu-vien-desktop-mobile-v3.png`.
+
+- **Thư viện chọn video** (`VideoPicker.tsx`): form chỉ hiện 1 thẻ video đang chọn (ảnh bìa lớn, tên 2 dòng, tích xanh, "Đổi video") hoặc ô "Chọn video từ dự án"; dưới thẻ là select "Phiên bản video". Bấm mở modal (desktop, lưới 3 cột, thời lượng đè góc ảnh) / sheet từ đáy (mobile, dạng hàng + nút chọn tròn); có tìm theo tên project, nút "Tải video từ máy", chân "Đã chọn 1 video" + Huỷ + "Dùng video này".
+- **Không làm bộ lọc "Đã có bản render / Tất cả":** `/api/projects` không có thông tin render; lọc được thì phải gọi `listStudioOperations` cho từng project (tới 100 request) hoặc đổi backend. Cần user quyết nếu muốn.
+- **Lỗi gửi nhầm render cũ khi đổi project:** đổi project → `video = null`, select hiện "Đang tải…", nút Đăng khoá đến khi tải xong render của project mới.
+- **Mất bài đang soạn khi chuyển tab:** 3 tabpanel luôn mounted, ẩn bằng `hidden`.
+- **Lỗi mạng hiện như danh sách trống:** `jobsFailed` / `projectsFailed` + `LoadError.tsx` (thông báo + "Thử lại"), không gán `[]`.
+
+## Kết quả
+
+- vitest `features/publishing`: 2 file, 39 test pass (`PublishingPage.test.tsx` 21, `PublishTabs.test.tsx` 18). `tsc -b` pass. Toàn bộ FE: chỉ còn 5 lỗi có từ trước (download thumbnail, MobileShell logout, robots/sitemap ×2, DownloadSingle VIP).
+- Chrome desktop: đăng ngay Reels project 29 ("T13 test giao diện mới") → tự sang tab Lịch sử, `Đang tải lên` → `Đã đăng`. Hẹn 1 bài 15/11 → hiện trong "Bài đang hẹn" → Sửa caption trong modal → Huỷ bài → Lịch sử hiện `Đã huỷ`.
+- Chrome mobile 390 px (iframe): 3 tab, form toàn màn hình, lịch sử dạng thẻ, tab liên kết đều hiển thị đúng.
+- Vòng 2: 45 test pass (thêm: tìm trong thư viện, khoá nút khi đang tải render, lỗi tải project / bài, nháp còn sau khi đổi tab), `tsc -b` pass, FE vẫn chỉ 5 lỗi cũ. Chrome desktop: thư viện, chọn video, thẻ video, nháp còn sau khi đổi tab đều đúng. Mobile vòng 2 chưa xem bằng Chrome (extension khác chặn công cụ).
+- Sửa khi test: thanh nút dính đáy trong sheet để lộ nội dung bên dưới → chỉnh lại; id ô nhập trùng khi form tạo và form sửa cùng mở → dùng `useId`.
 
 ---
 
