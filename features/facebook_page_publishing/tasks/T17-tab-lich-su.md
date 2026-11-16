@@ -52,5 +52,11 @@
 - i18n: bỏ `columns`, `filters.allStatuses`; "Xem bài trên Facebook" → "Mở bài viết".
 - Test: 6 test HistoryTab mới / viết lại + 1 test ScheduleTab nhận `copyRequest`; vitest publishing 69 pass, build pass. Chrome desktop: danh sách, lọc Lỗi, ⋮ → Nhân bản sang form đúng; Chrome mobile (khung 390px): lọc 1 dòng, giờ trên thẻ. Chưa bấm Thử lại thật (sẽ đăng thật); 2 bài lỗi trong DB dev là bài cũ không còn Page/project nên không có nút.
 
+## Sửa thêm: bài cũ mất Page sau khi liên kết lại (user 2026-11-16)
+- Nguyên nhân: huỷ liên kết xoá `social_accounts` (bài đăng `SET NULL`), liên kết lại tạo Page mã mới; bài không lưu mã Page Facebook nên không nối lại được.
+- Sửa (backend): migration `202611160200` thêm `publish_jobs.page_remote_id`; tạo / sửa bài ghi `remote_id`; `link.save_link` gắn lại bài của **cùng user** có `page_remote_id` trùng và đang mất Page. Bài cũ trong DB dev (đã mất mã) được nối theo tên Page với Page hiện tại của cùng user, chỉ khi đúng 1 Page trùng tên (user chọn (a)).
+- Test: liên kết lại → bài cũ có lại Page; user khác liên kết Page đó → không nhận bài; tạo bài lưu `page_remote_id`. pytest Facebook 217 pass. DB dev: 21/21 bài gắn lại OnlyYasuo.
+- Bộ lọc Fanpage vẫn gộp theo tên (không cần đổi).
+
 ## Xong khi
 Tab khớp mockup v3 (trừ số liệu nếu T17d làm sau); vitest publishing + build pass; user duyệt.
