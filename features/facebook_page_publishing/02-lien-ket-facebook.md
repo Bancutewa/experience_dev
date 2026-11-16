@@ -106,12 +106,13 @@ Data Deletion callback là **bắt buộc** trước khi chuyển app sang Live.
 
 ## 5. Dữ liệu
 
-**`facebook_connections`**: mỗi tài khoản Facebook đã liên kết
+**`social_connections`**: mỗi tài khoản mạng xã hội đã liên kết, hiện chỉ có Facebook (đổi tên từ `facebook_connections` ngày 2026-11-16, commit `c76713f0`)
 
 | Cột | Ý nghĩa |
 |---|---|
-| `user_id` | Người dùng 4KStudio. **Unique** (K1) |
-| `facebook_user_id` | ID Facebook (app-scoped, khác nhau giữa các Meta App) |
+| `user_id` | Người dùng 4KStudio. **Unique (`user_id`, `platform`)**: mỗi nền tảng 1 tài khoản (K1) |
+| `platform` | `facebook` (sau này thêm nền tảng khác, ví dụ TikTok, dùng chung bảng) |
+| `remote_user_id` | ID tài khoản trên nền tảng. Facebook: app-scoped, khác nhau giữa các Meta App |
 | `name` | Tên Facebook, để hiện "Đã liên kết với …" |
 | `user_token_encrypted`, `user_token_expires_at` | User token dài hạn đã mã hoá |
 | `granted_scopes` | Quyền thực tế người dùng cấp (họ có thể bỏ tick bớt) |
@@ -175,7 +176,7 @@ Luồng đăng nhập Google hiện có (`backend/app/api/auth.py`, `backend/app
 - [x] Thử nghiệm tay luồng token ([04](04-thu-nghiem-va-lo-trinh.md#1-thử-nghiệm-tay-trước-khi-code))
 - [x] Config: `FACEBOOK_*`, `FACEBOOK_CONFIG_ID` (mã hoá dùng `JWT_SECRET`)
 - [x] Helper mã hoá token
-- [x] Migration: `facebook_connections`, `social_accounts`, state liên kết
+- [x] Migration: `social_connections` (trước là `facebook_connections`), `social_accounts`, state liên kết
 - [x] API: `connect`, `callback`, `GET` danh sách Page, `DELETE` huỷ liên kết
 - [x] Deauthorize + Data Deletion callback (điền URL khi deploy)
 - [x] FE `/publishing`: nút Liên kết / Liên kết lại / Huỷ liên kết, danh sách Page, thông báo lỗi

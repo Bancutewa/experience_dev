@@ -2,6 +2,8 @@
 
 > Plan: [02 §5](../02-lien-ket-facebook.md#5-dữ-liệu). Phụ thuộc: T02.
 
+> **Cập nhật:** bảng `facebook_connections` đã đổi tên thành `social_connections` ngày 2026-11-16, commit `c76713f0`: thêm cột `platform` (`facebook`), `facebook_user_id` → `remote_user_id`, unique `user_id` → (`user_id`, `platform`). Migration của nhánh đã gộp thành `202611110000_facebook_page_publishing.py`.
+
 **Mục tiêu:** tạo 2 bảng lưu liên kết và Page lâu dài, áp đặt ràng buộc K1 và K3 ngay ở tầng Database.
 
 ---

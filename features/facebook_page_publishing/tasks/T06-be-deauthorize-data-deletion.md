@@ -10,7 +10,7 @@
 
 ## Quyết định (2026-11-12)
 - **Không lưu `confirmation_code` vào bảng.** Xoá chạy ngay trong callback, nên khi Facebook nhận code thì đã xoá xong. Trang status trả `deleted` cho mọi code. Code được ghi log (`facebook data deletion done confirmation_code=...`) để tra khi cần.
-- `facebook_user_id` không unique (2 user 4KStudio có thể liên kết cùng 1 nick FB) → xử lý **mọi** connection khớp.
+- `remote_user_id` (ID Facebook) không unique (2 user 4KStudio có thể liên kết cùng 1 nick FB) → xử lý **mọi** connection khớp.
 - Thiếu `FACEBOOK_APP_SECRET` → từ chối mọi `signed_request` (khoá rỗng thì ai cũng ký giả được).
 
 ## Checklist

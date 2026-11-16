@@ -16,7 +16,7 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ chốt/ch
 | [T00](T00-chuan-bi.md) | Chuẩn bị: nhánh, baseline test | — | có số test fail sẵn BE/FE | ✅ | — |
 | [T01](T01-thu-nghiem-tay.md) | Thử tay token bằng Graph API Explorer | Meta App ✅ | ghi kết quả vào 02/03 | ✅ (user) | — |
 | [T02](T02-be-config-ma-hoa-graph.md) | BE: config + mã hoá token + gọi Graph API | T00 | pytest helper | ✅ | `bba93ae0` |
-| [T03](T03-be-bang-du-lieu.md) | BE: model + migration `facebook_connections`, `social_accounts` | T02 | alembic + pytest | ✅ | `c5d8123c` |
+| [T03](T03-be-bang-du-lieu.md) | BE: model + migration `facebook_connections` (nay là `social_connections`), `social_accounts` | T02 | alembic + pytest | ✅ | `c5d8123c` |
 | [T04](T04-be-connect-callback.md) | BE: `connect` + `callback` (K1–K3) | T01, T03 | pytest + liên kết thật | ✅ | `c8a2eeab` |
 | [T05](T05-be-danh-sach-huy-lien-ket.md) | BE: danh sách Page + huỷ liên kết | T04 | pytest | ✅ | `c1384f52` |
 | [T06](T06-be-deauthorize-data-deletion.md) | BE: Deauthorize + Data Deletion callback | T03 | pytest `signed_request` | ✅ (điền URL khi deploy) | `13496854` |
@@ -80,7 +80,7 @@ Task T02–T06 ghi tên file cũ (`services/facebook_graph.py`, `services/facebo
 - **Thiếu quyền** (T04): thiếu `pages_show_list` / `pages_read_engagement` / `pages_manage_posts` → `missing_permission`, không lưu gì.
 - **`pages[].id`** (T05) là id nội bộ `social_accounts`, không phải id Page Facebook.
 - **`needs_reconnect`** (T05) chỉ đánh dấu Page; connection không đổi.
-- **Data deletion** (T06): không lưu `confirmation_code` (xoá chạy ngay trong callback, code chỉ ghi log). Xử lý mọi connection cùng `facebook_user_id`. Thiếu App Secret → từ chối mọi `signed_request`.
+- **Data deletion** (T06): không lưu `confirmation_code` (xoá chạy ngay trong callback, code chỉ ghi log). Xử lý mọi connection cùng `remote_user_id` (ID Facebook). Thiếu App Secret → từ chối mọi `signed_request`.
 
 ## Việc song song, không code (owner)
 

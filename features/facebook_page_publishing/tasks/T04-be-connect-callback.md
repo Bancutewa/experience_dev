@@ -41,7 +41,7 @@
 ### Bổ sung 2026-11-12 (sau thử thật K3, user chốt cách C)
 - [x] Mọi Page đăng được đều thuộc user khác → `pages_taken`. Kiểm **trước** mọi thao tác ghi / thu hồi: không tạo connection rỗng, giữ liên kết cũ của user
 - [x] `owner` = `mask_email`: `******` + 3 ký tự cuối + `@domain`. Email đầy đủ không rời server
-- [x] `_revoke_quietly` bỏ qua khi còn connection khác cùng `facebook_user_id` (huỷ liên kết / K1 thay nick không làm hỏng liên kết của user khác dùng chung nick)
+- [x] `_revoke_quietly` bỏ qua khi còn connection khác cùng `remote_user_id` (ID Facebook) (huỷ liên kết / K1 thay nick không làm hỏng liên kết của user khác dùng chung nick)
 - [x] Test +8: `pages_taken` qua API, giữ liên kết cũ, không có Page đăng được ≠ `pages_taken`, `mask_email` (4 case), huỷ liên kết nick dùng chung. BE 118 passed + 2 fail baseline `test_oauth.py`
 
 ## Test (`tests/test_facebook_link_api.py`, 21 test, mock Graph)
@@ -63,7 +63,7 @@
    location.href = (await r.json()).authorize_url;
    ```
 2. Đồng ý trên Facebook → về `/publishing?facebook=connected` (trang vẫn là "sắp ra mắt", chỉ xem URL).
-3. Kiểm tra DB: `SELECT * FROM facebook_connections; SELECT id, remote_id, name, status FROM social_accounts;`
+3. Kiểm tra DB: `SELECT * FROM social_connections; SELECT id, remote_id, name, status FROM social_accounts;`
 4. Nếu về `?facebook_error=failed` → xem log backend dòng `facebook link failed: ... code=...` (nghi PKCE trước).
 
 ## Xong khi

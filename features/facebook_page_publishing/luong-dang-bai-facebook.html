@@ -155,7 +155,7 @@ html { scroll-behavior: smooth; }
       <div class="scroll"><table>
         <thead><tr><th>Token</th><th>Lưu ở</th><th>Dùng khi</th></tr></thead>
         <tbody>
-          <tr><td><b>User token</b><br><span class="src">1 cái cho mỗi lần liên kết</span></td><td><code>facebook_connections.user_token_encrypted</code></td><td>
+          <tr><td><b>User token</b><br><span class="src">1 cái cho mỗi lần liên kết</span></td><td><code>social_connections.user_token_encrypted</code></td><td>
             Huỷ liên kết: gọi <code>DELETE /{fb-user}/permissions</code> (bỏ qua nếu nick còn được user khác dùng).<br>
             <b>Không dùng khi đăng bài.</b> Bản đầu của T10 dùng User token để upload video thường; đăng thật bị Facebook từ chối nên đã bỏ (xem mục 3).
           </td></tr>
@@ -344,7 +344,7 @@ RETURNING id</code></pre>
           <tr><td><code>services/facebook/graph.py</code></td><td>Nơi duy nhất gọi Facebook. Không đụng DB. Lỗi Facebook thành <code>FacebookGraphError(kind, code, message)</code>.</td></tr>
           <tr><td><code>services/facebook/link.py</code></td><td>Liên kết: state OAuth, K1–K3, lưu token mã hoá, huỷ liên kết, <code>mark_needs_reconnect</code>.</td></tr>
           <tr><td><code>services/facebook/publish.py</code></td><td>Đăng bài: kiểm tra, credit, thread nền, polling, khôi phục khi restart, danh sách bài.</td></tr>
-          <tr><td><code>models/social.py</code>, <code>models/publishing.py</code></td><td>Bảng <code>facebook_connections</code>, <code>social_accounts</code>, <code>publish_jobs</code>.</td></tr>
+          <tr><td><code>models/social.py</code>, <code>models/publishing.py</code></td><td>Bảng <code>social_connections</code>, <code>social_accounts</code>, <code>publish_jobs</code>.</td></tr>
         </tbody>
       </table></div>
 
