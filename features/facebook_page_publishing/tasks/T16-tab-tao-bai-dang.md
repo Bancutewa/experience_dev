@@ -24,7 +24,7 @@
 | ~~T16b~~ | ~~BE: tag~~ | — | ❌ bỏ |
 | ~~T16c~~ | ~~BE: chuyên mục Facebook~~ | — | ❌ bỏ |
 | T16d | FE: khung Xem trước (cột phải, trên) | vitest + Chrome | ✅ chờ duyệt |
-| T16e | FE: danh sách Đã lên lịch có Đăng ngay / ⋮ | vitest + Chrome | ⬜ |
+| T16e | FE: danh sách Đã lên lịch có Đăng ngay / ⋮ | vitest + Chrome | ✅ |
 | T16f | FE: form tạo bài gọn (4 ô) | vitest + Chrome | ⬜ |
 | T16g | FE: đăng 1 video lên nhiều Fanpage | vitest + Chrome | ✅ chờ duyệt |
 | T16h | BE+FE: Xem trước phát video ngay (stream, không tải hết) | pytest + vitest + Chrome | T16h-1 ✅ `f11639a1` · T16h-2 ✅ chờ duyệt |
@@ -46,6 +46,7 @@
 - Mỗi bài: nút **Đăng ngay** (gọi T16a, có xác nhận), ✏️ Sửa (giữ như cũ), ⋮: Nhân bản, Sao chép caption, Huỷ bài (giữ hộp xác nhận cũ).
 - **Nhân bản** = điền sẵn form bên trái bằng dữ liệu bài đó (bài mới, báo giá mới khi đăng). Cơ chế điền sẵn để ở `ScheduleTab` (truyền `initial` vào `PostForm`) — T17 dùng lại.
 - Verify: vitest từng nút; Đăng ngay xong → toast + bài rời danh sách.
+- **Đã làm (2026-11-16):** `publishPublishJobNow` (`api/facebookIntegration.ts`); `RowMenu.tsx` (⋮ dùng chung, T17 dùng lại); mỗi bài: Đăng ngay (hộp xác nhận, báo dùng credit đã giữ) · Sửa · ⋮ Nhân bản / Sao chép caption (ẩn khi caption rỗng) / Huỷ bài. Đăng ngay xong → toast "đang đăng" + sang tab Lịch sử (như Đăng ngay ở form). `PostForm` nhận `initial` (Nhân bản: video, Page, caption; không lấy giờ). 4 test mới, vitest publishing 62 pass, build pass. Chrome (bài hẹn user tạo): menu ⋮, Sao chép caption (toast), Nhân bản (form + preview điền sẵn), hộp Đăng ngay (bấm Hủy, không đăng) đều đúng. Sửa sau khi xem: Nhân bản cuộn lên form (desktop); giờ trong hộp xác nhận / sheet sửa bỏ giây.
 
 ### T16f — FE: Form gọn
 - Thứ tự: Video → Fanpage → Nội dung → Thời điểm đăng (Đăng ngay / Hẹn giờ). Không ô nào khác.
