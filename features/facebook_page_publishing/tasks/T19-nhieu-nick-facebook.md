@@ -14,8 +14,8 @@
 
 | # | Việc | Verify | Trạng thái |
 |---|---|---|---|
-| T19a | DB + BE: nhiều nick + bỏ cookie liên kết | pytest | ✅ chờ duyệt |
-| T19b | FE: mỗi nick 1 thẻ, "+ Kết nối kênh" luôn hiện, ⋮ huỷ từng nick | vitest + Chrome | ⬜ |
+| T19a | DB + BE: nhiều nick + bỏ cookie liên kết | pytest | ✅ `c66956d4` |
+| T19b | FE: mỗi nick 1 thẻ, "+ Kết nối kênh" luôn hiện, ⋮ huỷ từng nick | vitest + Chrome | ✅ |
 
 ### T19a — DB + BE
 - Migration `202611160300`: khoá duy nhất `social_connections` `(user_id, platform)` → `(user_id, platform, remote_user_id)`. Downgrade lỗi nếu còn user có 2 nick.
@@ -25,7 +25,12 @@
 - `disconnect_connection` + `DELETE /api/integrations/facebook/connections/{id}`: thu hồi quyền nick đó (trừ khi user khác còn dùng), huỷ bài hẹn (hoàn credit), xoá nick + Page. Nick user khác → 404 `connection_not_found`. `DELETE /api/integrations/facebook` (huỷ mọi nick) giữ lại.
 - **Đã làm (2026-11-16):** pytest Facebook 227 pass (sửa 5 test giả định K1 / hình dạng API cũ, thêm 6 test). DB dev đã chạy migration. `openapi.json` (path mới) + ops doc (K1 mới, 2 route).
 - Bỏ cookie: `start_link` không tạo token trình duyệt, `/connect` không set cookie, `claim_link_session(db, state)` không đọc cookie, `_back_to_publishing` không xoá cookie. Test: bỏ test "callback từ trình duyệt khác", thêm test state lạ bị từ chối + `/connect` không set cookie. pytest Facebook + OAuth: 294 pass, 2 lỗi có sẵn từ trước ở `test_oauth.py` (Google login, lỗi cả khi bỏ thay đổi).
-- **Frontend đang dùng hình dạng API cũ** → tab Liên kết hỏng cho tới khi làm T19b.
+
+### T19b — FE
+- `FacebookConnectionDto`; `FacebookLinkDto = {connected, connections}`; `disconnectFacebookConnection(id)` thay `disconnectFacebook()`.
+- `LinkTab`: hàng trên cùng "+ Kết nối kênh" (luôn hiện) + "Tạo bài đăng"; mỗi nick 1 thẻ (`AccountCard`): tên nick làm tiêu đề, nhãn trạng thái, ⋮ "Huỷ liên kết tài khoản này", dòng "Facebook · {n} Fanpage", danh sách Page (giữ Mở Page, số bài, ⋮ Gỡ Page), "Liên kết lại".
+- `PublishingPage`: huỷ theo nick (`disconnectTarget`), xong tải lại liên kết + bài; Page cho form / lịch sử gom từ mọi nick. Hộp xác nhận "Huỷ liên kết {tên}?" nói rõ nick khác không ảnh hưởng. `RowMenu` chữ không xuống dòng.
+- **Đã làm (2026-11-16):** vitest publishing + App 115 pass (thêm: 2 nick 2 thẻ, "+ Kết nối kênh" khi đã liên kết, huỷ 1 nick qua ⋮), typecheck + build pass. Chrome: 1 thẻ nick, ⋮ huỷ (không bấm), hộp chọn nền tảng mở từ "+ Kết nối kênh". Chưa thử liên kết nick thứ 2 thật (cần nick Facebook khác).
 
 ## Xong khi
 Liên kết được 2 nick, mỗi nick 1 thẻ, huỷ từng nick; pytest + vitest + build pass; user duyệt.
