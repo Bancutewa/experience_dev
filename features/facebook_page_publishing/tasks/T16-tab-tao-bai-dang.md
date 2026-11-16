@@ -23,11 +23,11 @@
 | T16a | BE: `POST /api/publishing/jobs/{id}/publish-now` | pytest | ✅ `b12886f8` |
 | ~~T16b~~ | ~~BE: tag~~ | — | ❌ bỏ |
 | ~~T16c~~ | ~~BE: chuyên mục Facebook~~ | — | ❌ bỏ |
-| T16d | FE: khung Xem trước (cột phải, trên) | vitest + Chrome | ✅ chờ duyệt |
-| T16e | FE: danh sách Đã lên lịch có Đăng ngay / ⋮ | vitest + Chrome | ✅ |
-| T16f | FE: form tạo bài gọn (4 ô) | vitest + Chrome | ⬜ |
-| T16g | FE: đăng 1 video lên nhiều Fanpage | vitest + Chrome | ✅ chờ duyệt |
-| T16h | BE+FE: Xem trước phát video ngay (stream, không tải hết) | pytest + vitest + Chrome | T16h-1 ✅ `f11639a1` · T16h-2 ✅ chờ duyệt |
+| T16d | FE: khung Xem trước (cột phải, trên) | vitest + Chrome | ✅ `44767e29` |
+| T16e | FE: danh sách Đã lên lịch có Đăng ngay / ⋮ | vitest + Chrome | ✅ `10715e8e` |
+| T16f | FE: form tạo bài gọn (4 ô) | vitest + Chrome | ✅ |
+| T16g | FE: đăng 1 video lên nhiều Fanpage | vitest + Chrome | ✅ `44767e29` |
+| T16h | BE+FE: Xem trước phát video ngay (stream, không tải hết) | pytest + vitest + Chrome | T16h-1 ✅ `f11639a1` · T16h-2 ✅ `4de94a9f` |
 
 ### T16a — BE: Đăng ngay bài đã hẹn giờ
 - `publish.py`: `publish_now(db, user, job_id)` dùng `_scheduled_job` (404 / 409 `job_not_scheduled` như sửa/huỷ) → `status = uploading`, `scheduled_at` giữ nguyên để lịch sử biết là bài hẹn → `start_job_background`.
@@ -51,8 +51,9 @@
 ### T16f — FE: Form gọn
 - Thứ tự: Video → Fanpage → Nội dung → Thời điểm đăng (Đăng ngay / Hẹn giờ). Không ô nào khác.
 - **Đã bỏ ô Tiêu đề (cùng lúc T16d):** form không gửi `title` (tạo bài) và không sửa `title` (sửa bài); backend giữ nguyên trường `title` (gửi Facebook `""`).
-- Ghi chú nhỏ dưới ô Video: "Facebook nén video tối đa 1080p. Nên xuất 1080×1920 hoặc 1920×1080." (đo thực tế 2026-11-16).
+- ~~Ghi chú 1080p dưới ô Video~~: bỏ (user 2026-11-16: không cần).
 - Verify: vitest form chỉ có 4 ô, tạo / sửa bài gửi đúng dữ liệu; Chrome so mockup.
+- **Đã làm (2026-11-16):** 4 ô đã gọn từ T16d/T16g (bỏ Tiêu đề, Fanpage chọn nhiều). Ghi chú 1080p đã thêm rồi bỏ theo user. Chỉ thêm 1 test kiểm 3 bước + chỉ 1 ô chữ (caption); vitest publishing 63 pass, build pass, Chrome desktop đã xem.
 
 ### T16g — FE: Nhiều Fanpage (user 2026-11-16, hướng A sau khi xem Buffer)
 - Tham khảo Buffer: chọn nhiều kênh, mỗi kênh thành 1 bài riêng, 1 nút lên lịch chung. Hướng B (thêm Instagram / TikTok / YouTube…) để giai đoạn sau.
@@ -79,3 +80,5 @@
 
 ## Xong khi
 Tab khớp mockup v3 (không tag / chuyên mục) trên desktop + mobile; pytest Facebook, vitest publishing, `npm run build` pass; user duyệt.
+
+**Kiểm tra cuối (2026-11-16):** pytest Facebook + `test_studio_artifact_url` + head migration: 218 pass. vitest publishing 63 pass, build pass. Chrome desktop: mọi task con. Chrome mobile (khung 390px): nút "Tạo bài đăng" → form toàn màn hình (chọn video, Fanpage chọn nhiều, Nội dung, Xem trước trong form phát được video, Thời điểm đăng, nút đăng ghim đáy). Chưa xem danh sách bài hẹn trên mobile (lúc kiểm tra không còn bài hẹn nào).
