@@ -15,7 +15,7 @@
 | # | Việc | Verify | Trạng thái |
 |---|---|---|---|
 | T18a | BE: `page_url` + `published_count` cho mỗi Page | pytest | ✅ chờ duyệt |
-| T18b | FE: chưa liên kết = nền trống + hộp chọn nền tảng | vitest + Chrome | ⬜ |
+| T18b | FE: chưa liên kết = nền trống + hộp chọn nền tảng | vitest + Chrome | ✅ chờ duyệt (chưa xem Chrome) |
 | T18c | FE: đã liên kết = 1 thẻ | vitest + Chrome | ⬜ (sau T18a) |
 
 ### T18a — BE
@@ -31,6 +31,7 @@
 - Hộp thoại "Kết nối kênh mới" (nút ×, Esc đóng): lưới ô nền tảng; ô Facebook (logo, "Facebook", "Fanpage") → `onConnect`. Ghi chú: "Facebook sẽ mở cửa sổ để bạn chọn Page và cấp quyền."
 - Màu Facebook: token trong `global.css`, không hardcode.
 - Verify: vitest mở / đóng hộp, ô Facebook gọi `onConnect`; Chrome desktop + mobile.
+- **Đã làm (2026-11-16):** `ConnectChannelDialog.tsx` (modal desktop / bottom sheet mobile, theo `VideoPicker`; ×, Esc, bấm nền để đóng; danh sách `PLATFORMS` chỉ có Facebook). Icon dùng `PlatformIcon` (SVG màu thương hiệu có sẵn) nên **không cần** token màu Facebook. `LinkTab` chưa liên kết: "Chưa liên kết kênh nào." + "Kết nối kênh". Bỏ key i18n `notConnected`, `connect`. Test: sửa 4 + thêm 1 (×/Esc đóng, không gọi Facebook); vitest publishing + App 112 pass, build pass. Chưa xem Chrome: tài khoản dev đang liên kết.
 
 ### T18c — FE: Đã liên kết
 - 1 thẻ: logo + "Facebook", nhãn trạng thái, ⋮ → "Ngắt liên kết" (giữ hộp xác nhận cũ).
