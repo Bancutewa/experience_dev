@@ -1,34 +1,44 @@
 # T18: Làm lại tab "Liên kết"
 
-> Phụ thuộc: T17. Mockup: [`../dang-facebook-lien-ket-v3.png`](../dang-facebook-lien-ket-v3.png).
-> Lý do (2026-11-16): mentor chê giao diện liên kết cũ. Cửa sổ của Meta (Login for Business, chọn Page + quyền) **không sửa được**; chỉ làm đẹp phần trong app và báo trước cho người dùng.
+> Phụ thuộc: T17. Mockup: [`../dang-facebook-lien-ket-v4.png`](../dang-facebook-lien-ket-v4.png) (v3 bỏ: user chê xấu, 2026-11-16).
+> Lý do: mentor chê giao diện liên kết cũ. Cửa sổ của Meta (Login for Business, chọn Page + quyền) **không sửa được**; chỉ làm phần trong app.
+> Tham khảo Buffer (user gửi 2026-11-16): hộp thoại gọn (tiêu đề, 1 câu, hàng avatar, 1–2 nút) và hộp "Connect a New Channel" (lưới ô nền tảng).
+
+## Đã chốt (user 2026-11-16)
+- Gọn như Buffer: bỏ 3 bước, bỏ "Quyền sẽ xin", bỏ ô "Sẵn sàng đăng bài" riêng.
+- Chưa liên kết: hộp thoại **chọn nền tảng** (lưới ô), hiện chỉ có ô Facebook (Fanpage). Thêm nền tảng sau = thêm ô.
+- Hộp thoại **không tự mở**: bấm "+ Kết nối kênh" mới mở. "Liên kết lại" (đã liên kết) đi thẳng sang Facebook.
+- Backend trả cả `page_url` và `published_count` (đếm FE từ 50 bài gần nhất sẽ thiếu).
 
 ## Task con
 
 | # | Việc | Verify | Trạng thái |
 |---|---|---|---|
-| T18a | BE: trả `page_url` cho mỗi Page | pytest | ⬜ |
-| T18b | FE: màn "Chưa liên kết" | vitest + Chrome | ⬜ |
-| T18c | FE: màn "Đã liên kết" | vitest + Chrome | ⬜ (sau T18a) |
+| T18a | BE: `page_url` + `published_count` cho mỗi Page | pytest | ✅ chờ duyệt |
+| T18b | FE: chưa liên kết = nền trống + hộp chọn nền tảng | vitest + Chrome | ⬜ |
+| T18c | FE: đã liên kết = 1 thẻ | vitest + Chrome | ⬜ (sau T18a) |
 
-### T18a — BE: link Page
-- `GET /api/integrations/facebook`: mỗi Page thêm `page_url = https://www.facebook.com/{remote_id}`. Không trả token.
-- Verify: pytest có `page_url` đúng.
+### T18a — BE
+- `GET /api/integrations/facebook`: mỗi Page thêm
+  - `page_url = https://www.facebook.com/{remote_id}`;
+  - `published_count` = số `publish_jobs` của Page đó có `status = 'published'` (1 câu `COUNT ... GROUP BY`).
+- Không trả token. Cập nhật `openapi.json` (chỉ phần đổi).
+- Verify: pytest `page_url` đúng, đếm đúng theo Page, chỉ bài đã đăng, không lộ token.
+- **Đã làm (2026-11-16):** `link.get_link` thêm 2 trường (1 câu `COUNT ... GROUP BY social_account_id`). Route trả `dict` không có schema nên `openapi.json` không đổi; ghi vào `docs/ops/facebook-publishing.md`. Test sửa 1 + thêm 1 (đếm theo Page, bỏ bài lỗi / hẹn / huỷ, bỏ bài user khác); pytest Facebook 218 pass. DB dev: OnlyYasuo 17 bài, OnlyZed 0.
 
 ### T18b — FE: Chưa liên kết
-- Logo Facebook, tiêu đề, 1 dòng mô tả.
-- 3 bước: Đăng nhập Facebook → Chọn Page cho phép → Đồng ý quyền đăng bài.
-- "Quyền sẽ xin" (khớp quyền thật trong Facebook Login config): xem danh sách Page, đăng bài và video lên Page, đọc tương tác bài đăng.
-- Ghi chú: Facebook mở cửa sổ riêng để chọn Page; gỡ liên kết bất cứ lúc nào.
-- Nút "Tiếp tục với Facebook" màu Facebook (thêm token màu trong `global.css`, không hardcode).
-- Verify: vitest nút gọi `onConnect`; Chrome desktop + mobile.
+- Nền tab: "Chưa liên kết kênh nào." + nút "+ Kết nối kênh".
+- Hộp thoại "Kết nối kênh mới" (nút ×, Esc đóng): lưới ô nền tảng; ô Facebook (logo, "Facebook", "Fanpage") → `onConnect`. Ghi chú: "Facebook sẽ mở cửa sổ để bạn chọn Page và cấp quyền."
+- Màu Facebook: token trong `global.css`, không hardcode.
+- Verify: vitest mở / đóng hộp, ô Facebook gọi `onConnect`; Chrome desktop + mobile.
 
 ### T18c — FE: Đã liên kết
-- Đầu thẻ: "Đã liên kết với {tên}", nhãn trạng thái, nút "Liên kết lại"; **"Ngắt liên kết" chuyển vào ⋮** (giữ hộp xác nhận cũ).
-- Danh sách Page: avatar, tên, "{n} bài đã đăng" (đếm từ danh sách bài, FE), nhãn trạng thái, "Mở Page" (`page_url`, tab mới).
-- Ô "Sẵn sàng đăng bài" + nút "Tạo bài đăng →" (giữ `onCreatePost`).
+- 1 thẻ: logo + "Facebook", nhãn trạng thái, ⋮ → "Ngắt liên kết" (giữ hộp xác nhận cũ).
+- Dòng phụ: "Đã liên kết với {tên} · {n} Fanpage".
+- Danh sách Page: avatar có huy hiệu Facebook, tên, "{published_count} bài đã đăng", nhãn nếu Page không hoạt động, "Mở Page" (`page_url`, tab mới).
+- Cuối thẻ: "Liên kết lại" (chữ) + "Tạo bài đăng" (giữ `onCreatePost`).
 - Giữ cảnh báo "cần liên kết lại" khi Page mất quyền.
-- Verify: vitest đếm bài theo Page, menu ⋮ mở hộp xác nhận; Chrome desktop + mobile.
+- Verify: vitest số bài, link Mở Page, ⋮ mở hộp xác nhận; Chrome desktop + mobile.
 
 ## Xong khi
-Tab khớp mockup v3; pytest link + vitest publishing + build pass; user duyệt. Sau T18 → T14 (kiểm thử + App Review).
+Tab khớp mockup v4; pytest link + vitest publishing + build pass; user duyệt. Sau T18 → T14 (kiểm thử + App Review).
