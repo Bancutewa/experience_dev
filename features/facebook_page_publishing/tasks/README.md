@@ -34,9 +34,17 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ chốt/ch
 | [T13](T13-lam-lai-giao-dien.md) | Làm lại giao diện `/publishing` (chốt v2: 3 tab) | T12 | ✅ |
 | [T13c](T13c-thanh-tien-do-dang-bai.md) | Thanh tiến độ (%) khi đăng bài | T13 | ✅ |
 | [T13b](T13b-loi-vao-tu-studio.md) | Lối vào Đăng / Hẹn giờ từ hộp Xuất video của Studio | T13 | ⏸ tạm dừng |
-| [T14](T14-kiem-thu-app-review.md) | Kiểm thử toàn bộ + quay video + nộp App Review (**cuối cùng**) | T13c | ⬜ |
+| [T15](T15-bo-reels.md) | Bỏ đăng Reels + `post_type`, mọi video đi `/videos` | T13c | ✅ `69a13ea5` |
+| [T16](T16-tab-tao-bai-dang.md) | Làm lại tab Tạo bài đăng (preview + lịch, Đăng ngay, tag) — task con T16a–f | T15 | ⬜ |
+| [T17](T17-tab-lich-su.md) | Làm lại tab Lịch sử (theo ngày, bộ lọc, Thử lại / Nhân bản) — task con T17a–d | T16 | ⬜ (⏸ Q3, Q4) |
+| [T18](T18-tab-lien-ket.md) | Làm lại tab Liên kết (báo trước quyền, ⋮ ngắt liên kết, Mở Page) — task con T18a–c | T17 | ⬜ |
+| [T14](T14-kiem-thu-app-review.md) | Kiểm thử toàn bộ + quay video + nộp App Review (**cuối cùng**) | T18 | ⬜ |
 
-Thứ tự: T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → (chốt) T09 → T10 → T11 → T12 → T13 → T13c → T14. T13b (Studio) tạm dừng (user 2026-11-13: "việc gì ra việc nấy"), làm sau, không chặn T14.
+Thứ tự: T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → (chốt) T09 → T10 → T11 → T12 → T13 → T13c → T15 → T16 → T17 → T18 → T14. T13b (Studio) tạm dừng (user 2026-11-13: "việc gì ra việc nấy"), làm sau, không chặn T14.
+
+Giao diện v3 (user chốt 2026-11-16, thứ tự: Tạo bài đăng → Lịch sử → Liên kết): mockup [`../dang-facebook-tao-bai-preview-lich-v3.png`](../dang-facebook-tao-bai-preview-lich-v3.png), [`../dang-facebook-lich-su-v3.png`](../dang-facebook-lich-su-v3.png), [`../dang-facebook-lien-ket-v3.png`](../dang-facebook-lien-ket-v3.png).
+
+**Đã chốt (2026-11-16):** Q1 làm chuyên mục Facebook · Q2 tag không giới hạn. **Đang chờ user:** Q3 số liệu bài đăng tách task sau? · Q4 bỏ mục "Chi tiết bài đăng"?
 
 User chốt 2026-11-12: làm chức năng cốt lõi (T12) → làm lại giao diện (T13) → test ổn rồi mới quay video, nộp App Review (T14).
 
