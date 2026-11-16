@@ -36,7 +36,7 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ chốt/ch
 | [T13b](T13b-loi-vao-tu-studio.md) | Lối vào Đăng / Hẹn giờ từ hộp Xuất video của Studio | T13 | ⏸ tạm dừng |
 | [T15](T15-bo-reels.md) | Bỏ đăng Reels + `post_type`, mọi video đi `/videos` | T13c | ✅ `69a13ea5` |
 | [T16](T16-tab-tao-bai-dang.md) | Làm lại tab Tạo bài đăng (preview phát video, Đăng ngay / ⋮, nhiều Fanpage, form gọn) — task con T16a, d–h | T15 | ✅ |
-| [T17](T17-tab-lich-su.md) | Làm lại tab Lịch sử (theo ngày, bộ lọc, Thử lại / Nhân bản) — task con T17a–d (T17d số liệu làm sau) | T16 | ⬜ |
+| [T17](T17-tab-lich-su.md) | Làm lại tab Lịch sử (theo ngày, bộ lọc, Thử lại / Nhân bản) — task con T17a–d (T17d số liệu làm sau) | T16 | ✅ a–c · T17d ⏸ |
 | [T18](T18-tab-lien-ket.md) | Làm lại tab Liên kết (báo trước quyền, ⋮ ngắt liên kết, Mở Page) — task con T18a–c | T17 | ⬜ |
 | [T14](T14-kiem-thu-app-review.md) | Kiểm thử toàn bộ + quay video + nộp App Review (**cuối cùng**) | T18 | ⬜ |
 

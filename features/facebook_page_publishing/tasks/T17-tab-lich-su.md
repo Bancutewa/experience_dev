@@ -13,9 +13,9 @@
 
 | # | Việc | Verify | Trạng thái |
 |---|---|---|---|
-| T17a | FE: danh sách theo ngày + thẻ bài | vitest + Chrome | ⬜ |
-| T17b | FE: bộ lọc trạng thái / Page | vitest | ⬜ |
-| T17c | FE: nút theo trạng thái | vitest + Chrome | ⬜ |
+| T17a | FE: danh sách theo ngày + thẻ bài | vitest + Chrome | ✅ |
+| T17b | FE: bộ lọc trạng thái / Page | vitest | ✅ |
+| T17c | FE: nút theo trạng thái | vitest + Chrome | ✅ |
 | T17d | Nghiên cứu + làm số liệu bài đăng | docs + pytest | ⏸ làm sau |
 
 ### T17a — Danh sách + thẻ
@@ -42,6 +42,15 @@
 ### T17d — Số liệu (làm sau)
 - Bước 1 (không code): đọc docs v27 Video / Page insights, thử Graph API Explorer với 1 video đã đăng; ghi kết quả vào file này.
 - Bước 2: API riêng lấy số liệu cho bài đã đăng, có cache; FE hiện hàng số liệu.
+
+## Đã làm (2026-11-16)
+- `HistoryTab.tsx` viết lại: bỏ bảng, mọi cỡ màn hình dùng thẻ; chia theo ngày (mới nhất trước, theo `published_at` → `scheduled_at` → `created_at`); `byDay` / `dayLabel` chuyển vào `publishingShared` (thêm "Hôm qua"), `ScheduleTab` dùng chung.
+- Cột giờ + "Hẹn giờ" / "Đăng ngay" (mobile: nằm trên thẻ). Thẻ: avatar Page (từ Page đã liên kết), tên, nhãn trạng thái, caption 2 dòng, ảnh bìa project bên phải.
+- Lọc: Tất cả | Đã đăng | Đang đăng (`uploading` + `processing`) | Lỗi; bài huỷ / bài hẹn chỉ ở "Tất cả". Fanpage: select, **gộp theo tên Page** (user 2026-11-16: liên kết lại làm bài cũ mất `social_account_id`, cùng Page hiện 2 lần). Thêm "Múi giờ: GMT+7".
+- Nút: Đã đăng → "Mở bài viết" + ⋮ (Sao chép link, Nhân bản). Lỗi → lý do (giữ `jobErrors`, đã có câu "Credit đã được hoàn" nên không thêm dòng riêng) + Thử lại (báo giá mới + tạo job, đăng ngay) + Sửa & đăng lại. Huỷ / hẹn giờ → ⋮ Nhân bản. Thiếu project hoặc Page (đã xoá / gỡ liên kết) → ẩn Thử lại / Sửa / Nhân bản.
+- Sửa & đăng lại / Nhân bản: `PublishingPage` giữ `copyRequest` → chuyển tab Tạo bài, `ScheduleTab` điền sẵn form (cơ chế T16e). Thử lại xong → tải lại danh sách + toast như Đăng ngay.
+- i18n: bỏ `columns`, `filters.allStatuses`; "Xem bài trên Facebook" → "Mở bài viết".
+- Test: 6 test HistoryTab mới / viết lại + 1 test ScheduleTab nhận `copyRequest`; vitest publishing 69 pass, build pass. Chrome desktop: danh sách, lọc Lỗi, ⋮ → Nhân bản sang form đúng; Chrome mobile (khung 390px): lọc 1 dòng, giờ trên thẻ. Chưa bấm Thử lại thật (sẽ đăng thật); 2 bài lỗi trong DB dev là bài cũ không còn Page/project nên không có nút.
 
 ## Xong khi
 Tab khớp mockup v3 (trừ số liệu nếu T17d làm sau); vitest publishing + build pass; user duyệt.
