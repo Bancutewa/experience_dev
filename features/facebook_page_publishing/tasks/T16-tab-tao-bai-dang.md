@@ -27,7 +27,7 @@
 | T16e | FE: danh sách Đã lên lịch có Đăng ngay / ⋮ | vitest + Chrome | ⬜ |
 | T16f | FE: form tạo bài gọn (4 ô) | vitest + Chrome | ⬜ |
 | T16g | FE: đăng 1 video lên nhiều Fanpage | vitest + Chrome | ✅ chờ duyệt |
-| T16h | BE+FE: Xem trước phát video ngay (stream, không tải hết) | pytest + vitest + Chrome | ⬜ chờ duyệt kế hoạch |
+| T16h | BE+FE: Xem trước phát video ngay (stream, không tải hết) | pytest + vitest + Chrome | T16h-1 ✅ `f11639a1` · T16h-2 ✅ chờ duyệt |
 
 ### T16a — BE: Đăng ngay bài đã hẹn giờ
 - `publish.py`: `publish_now(db, user, job_id)` dùng `_scheduled_job` (404 / 409 `job_not_scheduled` như sửa/huỷ) → `status = uploading`, `scheduled_at` giữ nguyên để lịch sử biết là bài hẹn → `start_job_background`.
@@ -61,7 +61,7 @@
 - Xem trước: hiện Page đầu tiên được tick.
 - **Đã làm (2026-11-16):** 3 test mới (2 Page → 2 báo giá + 2 job; Page thứ 2 lỗi; không tick Page → không bấm được), vitest publishing 54 pass, build pass, Chrome desktop đã xem.
 
-### T16h — Phát video ngay trong Xem trước (kế hoạch, chờ user duyệt)
+### T16h — Phát video ngay trong Xem trước (user duyệt 2026-11-16)
 - **Hiện tại (T16d):** bấm ▶ → tải cả file về trình duyệt (blob, có Bearer) rồi mới phát. File lớn chờ lâu.
 - **Phát hiện (2026-11-16):** video project nằm trên S3/R2 (Main không chạy với `ASSET_STORAGE_BACKEND=local`). App đã có cơ chế link S3 ký sẵn ngắn hạn (TTL `ASSET_S3_SIGNED_URL_TTL_SECONDS`, mặc định 3600 s), trình duyệt stream + tua (Range) thẳng từ S3, không cần token app. **Không cần** `media-access` kiểu Tải xuống (cái đó dành cho file local).
   - Video gốc: `GET /api/projects/{id}` → `source_media_url` **đã là** link ký sẵn → gắn thẳng vào `<video src>`, không cần backend.
@@ -70,8 +70,10 @@
   - Chỉ op `render`, `done`, `artifact_path` là tham chiếu S3; dùng lại `resolve_reference(kind="render_output")` như endpoint `artifact`, trả `target.signed_url`.
   - Không phải chủ → 404 (như `get_owned_project`); chưa xong / không phải render / không phải S3 → 404.
   - pytest: chủ nhận link; user khác 404; op chưa xong 404. Thêm path vào `openapi.json`.
+  - **Đã làm (2026-11-16):** logic ở `application/media_access.render_stream_url` (theo quy ước: router mỏng, đọc media qua `media_access`); lỗi `AppError("render_not_streamable")` → 404 `{code, message}`, message tiếng Anh (user 2026-11-16); router chỉ gọi + đổi lỗi; schema `StudioArtifactUrlResponse`; `tests/test_studio_artifact_url.py` 4 test (chủ nhận link, user khác 404, render chưa xong / render local → `render_not_streamable`); thêm path + schema vào `openapi.json`.
 - **T16h-2 FE:** `PostPreview` → render: gọi `artifact-url`; video gốc: `getProject().source_media_url`; gắn thẳng `<video src>` (bỏ tải blob). Render cũ không có link S3 (404) → dùng lại cách tải blob hiện tại.
   - vitest: render dùng link từ API; video gốc dùng `source_media_url`; 404 → tải blob.
+  - **Đã làm (2026-11-16):** `getStudioArtifactUrl` (`api/studio.ts`); `PostPreview` gắn link thẳng vào `<video>`, chỉ tải blob khi `render_not_streamable`; `<video>` lỗi (vd. link hết hạn) → về ảnh bìa + báo lỗi, ▶ lấy link mới. 4 test thay 2 test cũ, vitest publishing 58 pass, build pass. Chrome: cả render và video gốc đi thẳng tới S3 (`206 Partial Content`), không tải hết file.
 - Lưu ý: link hết hạn sau TTL; dừng video quá lâu rồi tua có thể lỗi → bấm ▶ lại để lấy link mới.
 
 ## Xong khi
