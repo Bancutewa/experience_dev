@@ -119,6 +119,32 @@ Liên quan T20:
 
 ## Luồng sau khi sửa
 
+### Sơ đồ phối hợp giữa Tầng Lưu Trữ (T20a) và Tầng Facebook (T20b)
+
+```mermaid
+flowchart TD
+    A["Job Worker: Cần gửi chunk tiếp theo"] --> B["Gọi storage.read_range(key, start, stop)"]
+    
+    subgraph S3_Storage ["Tầng Lưu Trữ (Đã xong ở T20a)"]
+        B --> C{"start < stop & hợp lệ?"}
+        C -- Không --> D["Ném lỗi ValueError"]
+        C -- Có --> E["Gửi HTTP GET kèm Range: bytes=start-(stop-1)"]
+        E --> F["S3 / Cloudflare R2 chỉ trả về đúng 64MB"]
+        F --> G["Đọc vào RAM Server (~64MB)"]
+    end
+    
+    subgraph FB_Upload ["Tầng Facebook (Đã xong ở T20b)"]
+        G --> H["Bơm 64MB từ RAM sang Facebook POST transfer"]
+        H --> I["Facebook xác nhận đã nhận xong chunk"]
+        I --> J["Giải phóng 64MB khỏi RAM"]
+        J --> K{"Đã hết toàn bộ file chưa?"}
+        K -- Chưa --> A
+        K -- Rồi --> L["Gọi POST finish chốt bài đăng"]
+    end
+```
+
+### Sơ đồ Sequence tuần tự các bước
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -199,9 +225,9 @@ Kết luận:
 
 | # | Việc | Verify | Trạng thái |
 |---|---|---|---|
-| T20a | Lớp lưu trữ: hàm `read_range` | pytest (moto) + live MinIO | ⬜ |
-| T20b | Facebook: đọc từng đoạn từ R2, bỏ file tạm | pytest Facebook | ⬜ |
-| T20c | Tài liệu + đăng thật | đăng 1 bài thật, xem log | ⬜ |
+| T20a | Lớp lưu trữ: hàm `read_range` | pytest (moto) + live MinIO | ✅ `8d67f260` |
+| T20b | Facebook: đọc từng đoạn từ R2, bỏ file tạm | pytest Facebook | ✅ `2fa429d2` |
+| T20c | Tài liệu + đăng thật | đăng 1 bài thật, xem log | ✅ job 27 |
 
 ### T20a: `read_range` trong lớp lưu trữ
 
@@ -238,6 +264,14 @@ Kết luận:
 | File này + `tasks/README.md` | Trạng thái |
 
 Đăng thật: user đăng 1 render ~90 MB qua giao diện → log có `uploaded …%` như cũ, bài `published`, thư mục tạm không có `facebook-publish-*`.
+
+## Ghi chú khi làm (2026-11-17)
+
+- T20a: `storage_call` chỉ nhận nhãn `phase` đã đăng ký, nên phải thêm `"range"` vào `PHASES` (`app/core/storage_telemetry.py`).
+- T20a: test live MinIO 23 pass, 1 fail có từ trước, không liên quan T20: `test_one_process_reads_local_and_s3_rows_without_falling_back` gọi `LocalStorage` (lớp không còn tồn tại) → `NameError`.
+- T20b: `add_s3_source` / `add_s3_asset` (`tests/conftest.py`) đặt `size_bytes=1`. Fixture `setup` của `test_facebook_publish.py` đặt lại đúng số byte thật (gốc 10, render 12). Không sửa `conftest`.
+- T20b: `FakeGraph` báo lỗi trước khi gọi hàm giả, nên test thử lại chứng minh đoạn gửi lại đúng offset + đúng byte, không đếm số lần đọc kho. Việc đọc lại dựa trên cấu trúc: `read` nằm trong `page_video_transfer`, `_retry` gọi lại cả hàm.
+- T20c: đăng thật 2026-11-17, job 27, render project 39 (asset 228, 88.890.075 byte) lên OnlyYasuo. `progress` 10 → 100 % trong ~30 s, `processing` ~70 s, `published` (https://www.facebook.com/reel/1498489582124939/), charge 317 `settled`. Thư mục tạm không có `facebook-publish-*` suốt quá trình.
 
 ## Xong khi
 

@@ -77,7 +77,7 @@ Nguồn: [Reels Publishing API](https://developers.facebook.com/documentation/vi
 **Nguồn 1: video đã render**
 - Studio: mỗi lần render là 1 dòng `StudioOperation` với `node="render"`, `status="done"`. Video nằm ở `artifact_path = "s3:asset:{id}"`, tức 1 dòng `Asset` loại `render_output`. File `api/projects_studio.py` đang trả video render theo đúng cách này.
 - (`Output.video_path` là của workflow highlight/localize cũ, không tạo mới được nữa → không dùng.)
-- Đọc ra file tạm bằng `materialized_media(...)` (`application/media_access.py`), đúng cách nút "tải zip" đang làm (`api/_utils.py::build_project_download_zip`).
+- ~~Đọc ra file tạm bằng `materialized_media(...)`~~. Từ [T20](tasks/T20-stream-r2-len-facebook.md): đọc thẳng từng đoạn 64 MB từ kho (`AssetStorage.read_range`, S3 `GET` có `Range`) rồi gửi lên Facebook, không ghi ổ cứng.
 
 **Nguồn 2: file chọn từ máy**
 - Luồng upload hiện có (`POST /api/uploads` → ký URL từng phần → `/complete`, file `application/direct_upload.py`):
@@ -138,8 +138,8 @@ POST /api/publishing/jobs {video, page, post_type, caption}
   ├─ Giữ credit từ quote (billing key đăng bài, P4)
   ├─ Tạo publish_jobs (status=uploading) → trả 201 ngay
   └─ Mở thread nền
-        ├─ materialized_media → file tạm
-        ├─ Gửi lên Facebook theo §3.2 (đứt → gửi tiếp từ offset)
+        ├─ Gửi lên Facebook theo §3.2, mỗi đoạn đọc thẳng từ kho (read_range, T20), không file tạm
+        │  (đứt → đọc lại + gửi lại đúng đoạn đó)
         ├─ status=processing → hỏi trạng thái định kỳ
         ├─ Xong → published + remote_post_id / permalink → trừ credit
         └─ Lỗi → failed + lý do → hoàn credit → gửi email (P6)
