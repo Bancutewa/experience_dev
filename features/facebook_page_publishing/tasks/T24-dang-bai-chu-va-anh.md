@@ -60,7 +60,7 @@ Docs (đọc 2026-11-18, bản mới nhất v27.0 ra 2026-11-04):
 |---|---|---|---|
 | T24a | BE graph: `page_photo_unpublished`, `page_feed_post`, permalink | pytest (mock HTTP) | ✅ `9c0ee801` |
 | T24b | BE: `post_type` + `image_keys`, `/uploads` nhận ảnh, tạo bài post, `run_job` nhánh post, dọn file tính `image_keys` | pytest | ✅ `f9379cc6` |
-| T24c | FE: chọn loại bài, chọn nhiều ảnh, upload, xem trước, khoá nút Đăng khi bài viết trống, Lịch sử / Hẹn giờ | vitest + thử tay | ⬜ |
+| T24c | FE: chọn loại bài, chọn nhiều ảnh, upload, xem trước, khoá nút Đăng khi bài viết trống, Lịch sử / Hẹn giờ | vitest + thử tay | ✅ `a5f5b53f` (bỏ link BE: `008d9b23`) |
 | T24d | Tài liệu + đăng thật (chữ / 1 ảnh / nhiều ảnh) | đăng thật | ⬜ |
 
 ## 5. Đã thử thêm
@@ -90,4 +90,26 @@ Docs (đọc 2026-11-18, bản mới nhất v27.0 ra 2026-11-04):
 - `job_json` thêm `post_type`, `image_keys`, `link`, `image_urls` (link ký từng ảnh, cho xem trước / danh sách ở T24c).
 - Test (`test_facebook_publish.py`, 11 test): bài chữ → `/feed` → `published` + settle; link + 2 ảnh → 2 lần `/photos` đúng link ký rồi 1 lần `/feed` đúng `media_fbids`; bài chỉ ảnh (không chữ, không link) → published, không gửi `message`; trộn post / video → 422; ảnh người khác / thiếu / không phải ảnh / có `..`; `/uploads` nhận ảnh 20 MB (không chặn cỡ ảnh); `/feed` lỗi → failed + hoàn; thiếu permalink vẫn published; sửa bài hẹn; restart chạy lại; dọn file giữ ảnh bài hẹn.
 - pytest nhóm facebook / publishing / social / migration / retention / s3: 360 passed, 1 failed (`test_one_facebook_connection_per_user`, test cũ T19a).
+
+## Kết quả T24c (2026-11-18)
+- `PostForm.tsx`:
+  - Đầu form: nút chuyển `[ Bài viết ] | [ Video/Reels ]` (radio `post-kind`). Bài mới mở ở **Video/Reels** (form như cũ); sửa / "Sửa & đăng lại" giữ loại của bài, khi sửa không đổi loại được.
+  - Bài viết: bước 1 "Ảnh (không bắt buộc)" — "Thêm ảnh" (`<input type="file" accept="image/*" multiple>`), lưới ảnh có nút bỏ từng ảnh, không giới hạn số; bước 2 thêm ô "Link (không bắt buộc)".
+  - Bấm Đăng: ảnh chưa có key được tải lên lần lượt (`/uploads` + `PUT`, nút hiện "Đang tải ảnh lên… n/N"), key giữ lại nên bấm lại không tải lại → tạo bài `post_type: 'post'`, `image_keys` (đúng thứ tự), `link` (đã trim) cho từng Page. Sửa bài hẹn gửi `image_keys` + `link`.
+  - **Khoá nút Đăng / Hẹn giờ / Lưu khi bài viết trống** (nội dung chỉ khoảng trắng, không link, không ảnh) + dòng gợi ý dưới giá.
+  - Lỗi tải ảnh → "Tải video lên không thành công…" (dùng chung `errors.upload_failed`), giữ ảnh; thêm `errors.image_not_found`.
+- `PostPreview.tsx`: bài viết hiện link + `PhotoGrid` (1 ảnh to; nhiều ảnh lưới 2 cột tối đa 4, "+N" trên ảnh cuối).
+- Lịch sử / Hẹn giờ: thumbnail = ảnh đầu (`image_urls[0]`), bài chỉ chữ hiện icon. Thử lại / Sửa & đăng lại chạy với bài viết (`canPostAgain`, `contentOf` thay `hasVideo` / `videoOf` trong `publishingShared.ts`).
+- API FE: `PublishJobDto` thêm `post_type`, `image_keys`, `image_urls`, `link`; `PublishPostFields`; `UpdatePublishJobBody` thêm `image_keys`, `link`.
+- i18n vi / en: `postKinds.*` (lúc đầu đặt `kinds.*`, trùng key `publishing.post.kinds` có sẵn của Lịch sử nên bị đè, hiện ra key thay vì chữ — đã đổi tên; test giờ so cả chữ thật "Bài viết" / "Video/Reels" / "Loại bài đăng"), `steps.photos`, `addPhotos`, `removePhoto`, `noPhotos`, `link`, `uploadingImages`, `emptyPost`, `errors.image_not_found`; `errors.invalid_upload` nhắc cả đuôi ảnh.
+- Test (`PublishTabs.test.tsx`, 9 test): mặc định Video/Reels, chuyển Bài viết đổi bước 1 + có ô link; bài trống khoá nút, chữ / link / ảnh mở lại; bài chữ không upload; 3 ảnh bỏ 1 → tải 2 ảnh đúng thứ tự, 2 Page cùng `image_keys` + link; tải ảnh lỗi; xem trước 5 ảnh → 4 + "+1" + link; sửa bài hẹn giữ loại, ảnh, link, không tải lại; Thử lại bài viết + thumbnail ảnh đầu.
+- vitest `src/features/publishing` + `src/i18n`: 96 passed; `tsc -p tsconfig.app.json` sạch. Chưa xem trên Chrome (Chrome không phản hồi lúc kiểm).
+
+## Đổi sau khi thử thật (user 2026-11-18)
+- **Bỏ trường `link` (BE + FE).** Thử thật bài link + nhiều ảnh (`https://www.facebook.com/122093788773557208/posts/122096942457557208`): Facebook chỉ hiện thẻ xem trước của link, bỏ hết ảnh đính kèm, không báo lỗi. Docs Feed tách "bài liên kết" (ảnh lấy từ trang web, chỉ đổi được bằng `picture` / `thumbnail`) và "bài ảnh" (link "trong phần mô tả"). User chọn bỏ hẳn link.
+  - BE: xoá cột `publish_jobs.link` (migration `202611110000`, DB dev `DROP COLUMN` — 4 bài thử có link), `page_feed_post` không nhận `link`, API / `job_json` không còn `link`.
+  - FE: bỏ ô link, xem trước không hiện link; bài viết trống = không chữ và không ảnh; i18n bỏ `link`, sửa `noPhotos` / `emptyPost`.
+- **Bài mới mở ở "Bài viết"** (user 2026-11-18); sửa / Sửa & đăng lại vẫn giữ loại của bài.
+- **Giá trên nút như các nút Studio**: "Đăng ngay · 10000 credit" = giá 1 bài × số Page đang tick (mỗi Page 1 bài, tính phí riêng; không tick Page nào thì không hiện giá) (dùng key `studio.billing.ctaCost`, giá 0 hoặc đang sửa bài thì không hiện); bỏ dòng "Mỗi lần đăng: … credit" riêng và key `publishing.post.price_*`.
+- Test: pytest facebook / migration 141 passed; vitest `src/features/publishing` + `src/i18n` 98 passed (giá trên nút so chữ thật "Đăng ngay · 5 credit").
 
