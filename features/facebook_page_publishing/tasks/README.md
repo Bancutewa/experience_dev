@@ -42,7 +42,7 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ chốt/ch
 | [T21](T21-chay-tiep-khi-khoi-dong-lai.md) | Đăng dở mà tắt server: lưu `upload_session_id` + offset, bật lại thì chạy tiếp (task con T21a–c) | T20 | ✅ |
 | [T22](T22-file-url-duoi-1gb.md) | Video < 1 GiB đăng bằng `file_url`; khởi động lại thì tra `/{page}/videos` trước khi gửi lại | T21 | 🔄 code xong, chờ duyệt |
 | [T23](T23-dang-tu-may-tinh.md) | Đăng video từ máy tính: upload thẳng lên R2 (`publish-uploads/`), không tạo project, chỉ phí đăng, tự xoá sau 24 h — task con T23a–d | T22 | ✅ T23a `614f3252` · T23b `cc34b02d` · T23c `54f2fea3` · T23d docs |
-| [T24](T24-dang-bai-chu-va-anh.md) | Đăng bài chỉ có chữ, kèm link, hoặc kèm ảnh (1 ảnh, nhiều ảnh) qua `/{page}/feed` và `/{page}/photos` — task con T24a–e | T23 | ⏸ chờ chốt kế hoạch |
+| [T24](T24-dang-bai-chu-va-anh.md) | Đăng bài viết: chỉ chữ / 1 ảnh / nhiều ảnh qua `POST /{page}/feed` (+ `/photos` `published=false`), `post_type` video/post, không có link — task con T24a–d | T23 | 🔄 T24a `9c0ee801` · T24b `f9379cc6` · bỏ link `008d9b23` · T24c `a5f5b53f` · T24d chưa làm |
 | [T14](T14-kiem-thu-app-review.md) | Kiểm thử toàn bộ + quay video + nộp App Review (**cuối cùng**) | T18 | ⬜ |
 
 Thứ tự: T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → (chốt) T09 → T10 → T11 → T12 → T13 → T13c → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23 → T24 → T14. T13b (Studio) tạm dừng (user 2026-11-13: "việc gì ra việc nấy"), làm sau, không chặn T14.
