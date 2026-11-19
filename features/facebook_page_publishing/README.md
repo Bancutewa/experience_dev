@@ -1,15 +1,15 @@
 claude --resume 4289a596-326a-4d6f-9f0a-903194448c1a
 # Facebook: Liên kết Page + Tự động đăng bài
 
-> Cập nhật: 2026-11-11 · Branch: `feat/facebook-page-publishing`
+> Cập nhật: 2026-11-19 · Branch: `feat/facebook-page-publishing` · Tiến độ: [tasks/README.md](tasks/README.md)
 
-**Không làm đăng nhập bằng Facebook.** Người dùng vẫn đăng nhập 4KStudio như hiện tại (email/mật khẩu hoặc Google). Trong trang Đăng bài, họ bấm **"Liên kết Facebook"** để gắn Facebook Page vào tài khoản, rồi 4KStudio đăng video đã render lên Page đó (ngay hoặc hẹn giờ).
+**Không làm đăng nhập bằng Facebook.** Người dùng vẫn đăng nhập 4KStudio như hiện tại (email/mật khẩu hoặc Google). Trong trang Đăng bài (calendar), họ **liên kết Facebook** để gắn các Facebook Page vào tài khoản, rồi 4KStudio đăng video (của project Studio hoặc từ máy) hay bài viết chữ / ảnh lên Page đó, ngay hoặc hẹn giờ.
 
 | Phần | Làm gì | Phải chờ Meta duyệt? |
 |---|---|---|
 | **1. Cài đặt Meta App** | Tạo app Meta có use case quản lý Page | Không (dev/test bằng tài khoản có vai trò trong app) |
 | **2. Liên kết Facebook** | Người dùng đã đăng nhập bấm "Liên kết Facebook" → chọn Page → lưu token Page | Có, khi mở cho người dùng thật |
-| **3. Tự động đăng bài** | Đăng video lên Page đã liên kết, ngay hoặc hẹn giờ | Có, khi mở cho người dùng thật |
+| **3. Tự động đăng bài** | Đăng video / bài viết chữ, ảnh lên Page đã liên kết, ngay hoặc hẹn giờ | Có, khi mở cho người dùng thật |
 
 ## Đọc theo thứ tự
 
@@ -36,7 +36,7 @@ claude --resume 4289a596-326a-4d6f-9f0a-903194448c1a
 
 ✅ Đã chốt hết (2026-11-11):
 
-- ⭐ **K1.** Mỗi người chỉ liên kết **1 tài khoản Facebook**. Liên kết tài khoản khác → **thay thế** cái cũ.
+- ⭐ **K1.** ~~Mỗi người chỉ liên kết 1 tài khoản Facebook~~ → **đổi 2026-11-16 (T19):** liên kết được **nhiều** tài khoản Facebook; liên kết lại cùng tài khoản thì cập nhật, tài khoản khác thì thêm.
 - **K2.** **Lấy tất cả** Page đã cấp quyền và có quyền đăng bài (`CREATE_CONTENT`), tự lưu, không bắt chọn lại.
 - **K3.** **1 Page chỉ thuộc 1 tài khoản 4KStudio.** Page đã thuộc người khác → **báo lỗi**, không ghi đè.
 
@@ -67,4 +67,8 @@ claude --resume 4289a596-326a-4d6f-9f0a-903194448c1a
 | 2026-11-11 | **K1:** 1 tài khoản Facebook / người dùng; liên kết tài khoản khác thì thay thế cái cũ. | Đơn giản, đủ dùng |
 | 2026-11-11 | **K2:** Lấy tất cả Page đã cấp quyền và có `CREATE_CONTENT`, tự lưu. | Người dùng đã chọn Page trong hộp thoại Facebook rồi |
 | 2026-11-11 | **K3:** 1 Page chỉ thuộc 1 tài khoản 4KStudio; trùng thì báo lỗi "Fanpage này đã được liên kết với một tài khoản khác trong hệ thống". | Tránh 2 người hẹn giờ đăng chồng chéo lên 1 Page; báo lỗi an toàn hơn ghi đè |
-| | | |
+| 2026-11-16 | Bỏ Reels, mọi video đi `/{page}/videos` (T15). | Facebook tự hiện video mới ở tab Reels |
+| 2026-11-16 | **K1 đổi:** nhiều tài khoản Facebook / người dùng (T19). Bỏ cookie trình duyệt ở luồng liên kết, chỉ kiểm `state` + PKCE. | |
+| 2026-11-18 | Đăng file từ máy không tạo project (T23); bài viết chữ / ảnh (T24). | |
+| 2026-11-18 | Trang Đăng bài thành calendar (FullCalendar v7, tháng) + lưới giờ tự làm (tuần / ngày), modal tạo bài, liên kết thành modal; backend tự nhận loại bài từ nội dung (T25). | |
+| 2026-11-19 | Chu kỳ quét bài hẹn giờ đọc từ env `PUBLISH_SCHEDULER_INTERVAL_SECONDS` (mặc định 30). | |

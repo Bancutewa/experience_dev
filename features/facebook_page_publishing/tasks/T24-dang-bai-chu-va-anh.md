@@ -61,7 +61,7 @@ Docs (đọc 2026-11-18, bản mới nhất v27.0 ra 2026-11-04):
 | T24a | BE graph: `page_photo_unpublished`, `page_feed_post`, permalink | pytest (mock HTTP) | ✅ `9c0ee801` |
 | T24b | BE: `post_type` + `image_keys`, `/uploads` nhận ảnh, tạo bài post, `run_job` nhánh post, dọn file tính `image_keys` | pytest | ✅ `f9379cc6` |
 | T24c | FE: chọn loại bài, chọn nhiều ảnh, upload, xem trước, khoá nút Đăng khi bài viết trống, Lịch sử / Hẹn giờ | vitest + thử tay | ✅ `a5f5b53f` (bỏ link BE: `008d9b23`) |
-| T24d | Tài liệu + đăng thật (chữ / 1 ảnh / nhiều ảnh) | đăng thật | ⬜ |
+| T24d | Tài liệu + đăng thật (chữ / 1 ảnh / nhiều ảnh) | đăng thật | ✅ (user đăng thật 2026-11-18) |
 
 ## 5. Đã thử thêm
 - **Bài chỉ có ảnh, không chữ, không link** (user 2026-11-18): `/feed` chỉ `attached_media=[{"media_fbid":"122096920179557208"}]` → `{"id": "1367635529773892_122096920887557208"}` ✅ (docs `/feed` ghi cần `link` hoặc `message`, thực tế không cần khi có ảnh). → Bỏ kiểm "phải có chữ hoặc link"; `page_feed_post` không gửi `message` khi rỗng (đúng như request đã thử).

@@ -4,9 +4,9 @@
 
 ## 1. Mục tiêu
 
-Người dùng đã [liên kết Facebook](02-lien-ket-facebook.md), render xong video trong Studio → chọn Page → viết caption → bấm **"Đăng ngay"** hoặc **"Hẹn giờ"** → 4KStudio tự upload và đăng lên Page.
+Người dùng đã [liên kết Facebook](02-lien-ket-facebook.md) → mở modal tạo bài → chọn Page → chọn nội dung (video của project Studio, hoặc file từ máy: 1 video / nhiều ảnh / chỉ chữ) → viết caption → bấm **"Đăng ngay"** hoặc **"Hẹn giờ"** → 4KStudio tự upload và đăng lên Page.
 
-Hiện tại (2026-11-12): GĐ1 xong. Trang `/publishing` liên kết Facebook và hiện danh sách Page; **chưa đăng bài được**. Quyết định P1–P6: [T09](tasks/T09-chot-dang-bai.md).
+Hiện tại (2026-11-19, T25): đăng ngay + hẹn giờ chạy được, cả video lẫn bài viết (chữ / ảnh). Trang `/publishing` là một calendar ngày / tuần / tháng hiện bài đã đăng, đang hẹn, bị lỗi; bấm ô trống để tạo bài. Quyết định P1–P6: [T09](tasks/T09-chot-dang-bai.md). Chi tiết vận hành, API, mã lỗi: `tool-reup-video/docs/ops/facebook-publishing.md`.
 
 ---
 
@@ -38,8 +38,9 @@ Quyền cần: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`,
 ### Vấn đề 1: Token bị mất hiệu lực
 
 Lấy, lưu, mã hoá token Page và xử lý khi token hỏng: xem [02 §3](02-lien-ket-facebook.md#3-token). Với đăng bài, chỉ cần nhớ:
-- Job đăng lỗi token (mã `190`) → **không thử lại**, đánh dấu Page `needs_reconnect`, báo người dùng liên kết lại.
-- Bài hẹn giờ trên Page đó giữ trạng thái chờ, đăng lại được sau khi liên kết lại.
+- Job đăng lỗi token (mã `190`) / quyền → **không thử lại**: bài `failed`, hoàn credit, email; đánh dấu Page `needs_reconnect`, báo người dùng liên kết lại.
+- Page `needs_reconnect`: không tạo bài mới được (`409 page_needs_reconnect`).
+- Bài hẹn giờ trên Page đó **giữ trạng thái chờ**. Liên kết lại trước giờ hẹn → đăng bình thường. Chưa liên kết lại mà tới giờ → `failed` `page_needs_reconnect`, hoàn credit, email. Chi tiết: [02 §3.2](02-lien-ket-facebook.md#32-page-token-vẫn-bị-vô-hiệu-khi).
 
 ---
 
@@ -58,7 +59,11 @@ Facebook có 2 kiểu đăng video, **API khác nhau**:
 
 Nguồn: [Reels Publishing API](https://developers.facebook.com/documentation/video-api/guides/reels-publishing).
 
-**Đã chốt (P2, [T09](tasks/T09-chot-dang-bai.md)):** người dùng chọn Reels hoặc video thường; chọn Reels mà video không đạt chuẩn → 400.
+~~**Đã chốt (P2, [T09](tasks/T09-chot-dang-bai.md)):** người dùng chọn Reels hoặc video thường; chọn Reels mà video không đạt chuẩn → 400.~~
+
+**Đổi 2026-11-16 ([T15](tasks/T15-bo-reels.md)):** bỏ Reels. Mọi video đăng qua `/{page-id}/videos`; Facebook tự hiện video mới của Page ở tab Reels.
+
+**Thêm 2026-11-18 ([T24](tasks/T24-dang-bai-chu-va-anh.md)):** bài viết chữ / ảnh (`post_type=post`). **T25:** người dùng không chọn loại bài nữa, backend tự nhận từ nội dung (1 video → video; 0..n ảnh → bài viết; video + ảnh hoặc 2 video → lỗi).
 
 ---
 
@@ -83,11 +88,14 @@ Nguồn: [Reels Publishing API](https://developers.facebook.com/documentation/vi
 - Luồng upload hiện có (`POST /api/uploads` → ký URL từng phần → `/complete`, file `application/direct_upload.py`):
   - Trình duyệt upload thẳng lên kho theo từng phần (multipart). Main chỉ mở phiên và ký URL.
   - Luồng này **luôn tạo 1 Studio project** (`workflow_type="manual"`), **thu credit `source_intake`**, kiểm tra giới hạn dung lượng / thời lượng theo gói, rồi chạy ffprobe lấy thời lượng.
-- **Đã chốt (U1 = a, [T09](tasks/T09-chot-dang-bai.md)):** dùng nguyên luồng có sẵn. File từ máy thành 1 Studio project như hiện nay (thu `source_intake`, giới hạn theo gói y như cũ). Lúc đăng thì lấy file nguồn của project đó (`Asset` loại `source`, `SqlAssetRepository.find_source`). Không viết code upload mới.
+- ~~**Đã chốt (U1 = a, [T09](tasks/T09-chot-dang-bai.md)):** dùng nguyên luồng có sẵn. File từ máy thành 1 Studio project như hiện nay.~~ Video gốc của project vẫn đăng được (`project_id` không kèm `render_operation_id`).
+- **Đổi ([T23](tasks/T23-dang-tu-may-tinh.md), [T24](tasks/T24-dang-bai-chu-va-anh.md)):** file từ máy **không tạo project**. `POST /api/publishing/uploads` → trình duyệt `PUT` thẳng lên kho (`publish-uploads/{user_id}/…`), không phí upload; tạo bài bằng `media_keys`. Tự xoá sau `PUBLISH_UPLOAD_RETENTION_HOURS`.
 
-→ Cả 2 nguồn đều là **1 dòng `Asset`** trong kho, nên job đăng chỉ cần trỏ tới `asset_id`.
+→ Video của project là **1 dòng `Asset`** (job trỏ `asset_id`); file từ máy là key trong kho (job lưu `video_key` hoặc `image_keys`).
 
 #### 3.2. Gửi lên Facebook (theo tài liệu Meta, API v27.0)
+
+> Đang chạy (2026-11-19): video < 1 GiB gửi `file_url` (Facebook tự tải từ link ký, [T22](tasks/T22-file-url-duoi-1gb.md)); video ≥ 1 GiB upload chia phần đọc thẳng từ kho ([T20](tasks/T20-stream-r2-len-facebook.md)); bài viết: ảnh lên `/{page}/photos` `published=false` rồi 1 lần `/{page}/feed` ([T24](tasks/T24-dang-bai-chu-va-anh.md)). Phần Reels dưới đây chỉ còn để tham khảo (đã bỏ ở T15).
 
 Cả 2 kiểu đều theo nhịp: **tạo phiên → gửi byte (đứt thì gửi tiếp từ offset) → công bố → hỏi trạng thái**.
 
@@ -127,21 +135,24 @@ Không chạy trong request HTTP được: file có thể vài trăm MB, Faceboo
 
 Lý do không dùng worker RabbitMQ: các worker đó dành cho việc nặng GPU/CPU (whisper, render…). Đăng bài chỉ là đọc file rồi gửi đi. Đưa vào worker phải thêm `JWT_SECRET` và một hàng đợi mới.
 
-Đánh đổi: Main restart giữa lúc đăng thì job đó thành `failed` và được hoàn credit, người dùng bấm đăng lại. Trường hợp cần chốt (Q4 ở [T10](tasks/T10-be-dang-ngay.md)): Facebook có thể đã nhận và đăng xong ngay trước lúc restart.
+~~Đánh đổi: Main restart giữa lúc đăng thì job đó thành `failed` và được hoàn credit.~~ Từ [T21](tasks/T21-chay-tiep-khi-khoi-dong-lai.md): Main khởi động lại thì job `uploading` / `processing` **chạy tiếp** (video chia phần gửi tiếp từ offset; `file_url` tra video trên Page; bài viết chạy lại từ đầu).
 
 #### 3.4. Từng bước của 1 job
 
 ```
-POST /api/publishing/jobs {video, page, post_type, caption}
-  ├─ Kiểm tra: video thuộc user, Page thuộc user + active
-  ├─ post_type=reel → ffprobe; không đạt chuẩn → 400
+POST /api/publishing/jobs {project_id | media_keys, social_account_id, caption, quote_id, scheduled_at?}
+  ├─ _content: nhận loại bài từ nội dung (T25)
+  │    project_id → video · 1 video key → video · 0..n ảnh → post
+  │    video + ảnh → 422 mixed_media · 2 video → 422 multiple_videos
+  ├─ Kiểm tra: nội dung thuộc user, Page thuộc user + active (không → 409 page_needs_reconnect)
   ├─ Giữ credit từ quote (billing key đăng bài, P4)
-  ├─ Tạo publish_jobs (status=uploading) → trả 201 ngay
-  └─ Mở thread nền
-        ├─ Gửi lên Facebook theo §3.2, mỗi đoạn đọc thẳng từ kho (read_range, T20), không file tạm
-        │  (đứt → đọc lại + gửi lại đúng đoạn đó)
-        ├─ status=processing → hỏi trạng thái định kỳ
-        ├─ Xong → published + remote_post_id / permalink → trừ credit
+  ├─ Có scheduled_at → status=scheduled, scheduler mở khi tới giờ
+  │  Không → status=uploading → trả 201 ngay → mở thread nền
+  └─ Thread nền (run_job)
+        ├─ Page không còn active → failed page_needs_reconnect
+        ├─ post: ảnh → /photos (unpublished) → /feed → permalink
+        ├─ video: gửi lên Facebook theo §3.2 → status=processing → hỏi trạng thái định kỳ
+        ├─ Xong → published + permalink → trừ credit
         └─ Lỗi → failed + lý do → hoàn credit → gửi email (P6)
            (lỗi token/quyền → mark_needs_reconnect, không thử lại)
 ```
@@ -156,6 +167,8 @@ POST /api/publishing/jobs {video, page, post_type, caption}
 | b. Tự làm: lưu lịch trong DB, đến giờ worker tự đăng | Dùng chung cho mọi nền tảng sau này (IG, TikTok, YouTube); tự retry được | Phải tự vận hành; video lớn có thể đăng trễ vài phút |
 
 **Đã chốt (P3, [T09](tasks/T09-chot-dang-bai.md)):** (b) tự làm scheduler.
+
+Đang chạy ([T12](tasks/T12-hen-gio.md)): hẹn từ 5 phút tới 30 ngày. Thread nền trong Main quét bài `scheduled` đến giờ mỗi `PUBLISH_SCHEDULER_INTERVAL_SECONDS` (mặc định 30 giây), lượt đầu chạy ngay khi khởi động (bài tới hạn lúc Main tắt sẽ đăng luôn). Giữ credit lúc hẹn; huỷ → hoàn. Sửa được mọi thứ, kể cả đổi nội dung sang loại khác (T25).
 
 ---
 
@@ -196,7 +209,7 @@ POST /api/publishing/jobs {video, page, post_type, caption}
 
 **Đã chốt (P4, [T09](tasks/T09-chot-dang-bai.md)):** thêm 1 billing key cho đăng bài, giữ / trừ / hoàn y như các thao tác khác đang dùng billing key. Giá admin đặt.
 
-**Đã chốt (P5, [T09](tasks/T09-chot-dang-bai.md)):** mỗi lần đăng 1 video lên 1 Page. (Liên kết nhiều Page: xem K1–K3 ở [02](02-lien-ket-facebook.md#6-cần-chốt).)
+**Đã chốt (P5, [T09](tasks/T09-chot-dang-bai.md)):** mỗi job là 1 bài lên 1 Page. Modal tạo bài cho chọn nhiều Page (T25): mỗi Page thành 1 job riêng, giá hiện trên nút = giá 1 Page × số Page. (Liên kết nhiều Page: xem K1–K3 ở [02](02-lien-ket-facebook.md#6-cần-chốt).)
 
 ---
 
@@ -229,13 +242,17 @@ POST /api/publishing/jobs {video, page, post_type, caption}
 | Cột | Ý nghĩa |
 |---|---|
 | `user_id`, `social_account_id` | Ai đăng, đăng lên Page nào |
-| `project_id`, `asset_id` | Video đem đăng: render của Studio (nguồn 1) hoặc file nguồn của project (nguồn 2, U1). Chi tiết cột: [T10 §2](tasks/T10-be-dang-ngay.md#2-dữ-liệu) |
-| `post_type` | `reel` / `video` |
-| `caption`, `title`, `thumbnail` | Nội dung bài |
-| `scheduled_at` | Giờ đăng |
-| `status` | `scheduled` → `uploading` → `processing` → `published` / `failed` / `cancelled` |
-| `remote_post_id`, `remote_permalink` | ID + link bài trên Facebook |
-| `error_code`, `error_message`, `attempts` | Lỗi, số lần thử |
+| `page_name`, `page_remote_id` | Chép từ Page lúc đăng; bài vẫn hiện khi Page bị gỡ, tự gắn lại khi liên kết lại |
+| `project_id`, `asset_id`, `render_operation_id` | Video của project: bản render Studio hoặc video gốc. Chi tiết cột: [T10 §2](tasks/T10-be-dang-ngay.md#2-dữ-liệu) |
+| `video_key`, `video_size_bytes`, `video_name` | Video từ máy (T23) |
+| `image_keys` | Ảnh của bài viết (T24) |
+| `post_type` | `video` / `post` (backend tự đặt theo nội dung, T25) |
+| `caption`, `title` | Nội dung bài |
+| `scheduled_at` | Giờ hẹn |
+| `status` | `scheduled` → `uploading` → `processing` → `published` / `failed` / `cancelled` (bài viết không qua `processing`) |
+| `remote_video_id`, `remote_permalink` | ID video / bài trên Facebook + link |
+| `progress`, `upload_session_id`, `upload_offset` | Tiến độ gửi (T13c) và chỗ gửi tiếp khi Main khởi động lại (T21) |
+| `error_code`, `error_message` | Lỗi |
 
 ## 6. Instagram (tuỳ chọn)
 
@@ -261,7 +278,8 @@ Nếu chốt P1 có Instagram:
 - [x] Chốt U1 (file từ máy dùng luồng upload có sẵn), U2 (thread trong Main): [Vấn đề 3](#vấn-đề-3-tải-video-lên-facebook)
 - [x] Đăng bài + kiểm tra video + xử lý lỗi (T10)
 - [x] Đăng ngay trên `/publishing` (T11)
-- [ ] Hẹn giờ (T12)
-- [ ] Làm lại giao diện (T13)
+- [x] Hẹn giờ (T12)
+- [x] Làm lại giao diện (T13, T16–T18; calendar + modal ở T25)
+- [x] Bỏ Reels (T15), đăng file từ máy (T23), bài viết chữ / ảnh (T24)
 - [ ] Kiểm thử toàn bộ → quay video → nộp App Review (T14, cuối cùng)
 - [ ] Điều khoản sử dụng + chính sách bảo mật

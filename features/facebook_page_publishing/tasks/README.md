@@ -37,15 +37,17 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ chốt/ch
 | [T15](T15-bo-reels.md) | Bỏ đăng Reels + `post_type`, mọi video đi `/videos` | T13c | ✅ `69a13ea5` |
 | [T16](T16-tab-tao-bai-dang.md) | Làm lại tab Tạo bài đăng (preview phát video, Đăng ngay / ⋮, nhiều Fanpage, form gọn) — task con T16a, d–h | T15 | ✅ |
 | [T17](T17-tab-lich-su.md) | Làm lại tab Lịch sử (theo ngày, bộ lọc, Thử lại / Nhân bản) — task con T17a–d (T17d số liệu làm sau) | T16 | ✅ a–c · T17d ⏸ |
-| [T18](T18-tab-lien-ket.md) | Làm lại tab Liên kết (báo trước quyền, ⋮ ngắt liên kết, Mở Page) — task con T18a–c | T17 | ⬜ |
+| [T18](T18-tab-lien-ket.md) | Làm lại tab Liên kết (báo trước quyền, ⋮ ngắt liên kết, Mở Page) — task con T18a–c | T17 | ✅ T18a `655da011` · T18b `70083a39` · T18c `8c4ba16a` · T18d `01885d1f` `56a85898` |
+| [T19](T19-nhieu-nick-facebook.md) | Liên kết nhiều nick Facebook (K1 đổi), bỏ cookie trình duyệt ở luồng liên kết | T18 | ✅ T19a `c66956d4` · T19b `d50140fe` |
 | [T20](T20-stream-r2-len-facebook.md) | Đăng video: đọc từng đoạn 64 MB thẳng từ R2 lên Facebook, bỏ file tạm trên ổ cứng (đã thử và bỏ `file_url`) — task con T20a–c | T15 | ✅ |
 | [T21](T21-chay-tiep-khi-khoi-dong-lai.md) | Đăng dở mà tắt server: lưu `upload_session_id` + offset, bật lại thì chạy tiếp (task con T21a–c) | T20 | ✅ |
-| [T22](T22-file-url-duoi-1gb.md) | Video < 1 GiB đăng bằng `file_url`; khởi động lại thì tra `/{page}/videos` trước khi gửi lại | T21 | 🔄 code xong, chờ duyệt |
+| [T22](T22-file-url-duoi-1gb.md) | Video < 1 GiB đăng bằng `file_url`; khởi động lại thì tra `/{page}/videos` trước khi gửi lại | T21 | ✅ `7667d5e0` |
 | [T23](T23-dang-tu-may-tinh.md) | Đăng video từ máy tính: upload thẳng lên R2 (`publish-uploads/`), không tạo project, chỉ phí đăng, tự xoá sau 24 h — task con T23a–d | T22 | ✅ T23a `614f3252` · T23b `cc34b02d` · T23c `54f2fea3` · T23d docs |
-| [T24](T24-dang-bai-chu-va-anh.md) | Đăng bài viết: chỉ chữ / 1 ảnh / nhiều ảnh qua `POST /{page}/feed` (+ `/photos` `published=false`), `post_type` video/post, không có link — task con T24a–d | T23 | 🔄 T24a `9c0ee801` · T24b `f9379cc6` · bỏ link `008d9b23` · T24c `a5f5b53f` · T24d chưa làm |
+| [T24](T24-dang-bai-chu-va-anh.md) | Đăng bài viết: chỉ chữ / 1 ảnh / nhiều ảnh qua `POST /{page}/feed` (+ `/photos` `published=false`), `post_type` video/post, không có link — task con T24a–d | T23 | ✅ T24a `9c0ee801` · T24b `f9379cc6` · bỏ link `008d9b23` · T24c `a5f5b53f` · T24d ✅ (user) |
+| [T25](T25-calendar-va-modal-tao-bai.md) | Trang Đăng bài dạng calendar (FullCalendar v7 + Tailwind), modal tạo bài, liên kết thành modal; BE tự nhận loại bài từ file (`media_keys`) — task con T25a–e | T24 | ✅ T25a `05501a96` · T25b `b311b6e7` · T25c `740dca8e` · T25d `d6491042` · T25e `9eff19a3` |
 | [T14](T14-kiem-thu-app-review.md) | Kiểm thử toàn bộ + quay video + nộp App Review (**cuối cùng**) | T18 | ⬜ |
 
-Thứ tự: T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → (chốt) T09 → T10 → T11 → T12 → T13 → T13c → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23 → T24 → T14. T13b (Studio) tạm dừng (user 2026-11-13: "việc gì ra việc nấy"), làm sau, không chặn T14.
+Thứ tự: T00 → T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → (chốt) T09 → T10 → T11 → T12 → T13 → T13c → T15 → T16 → T17 → T18 → T19 → T20 → T21 → T22 → T23 → T24 → T25 → T14. T13b (Studio) tạm dừng (user 2026-11-13: "việc gì ra việc nấy"), làm sau, không chặn T14.
 
 Giao diện v3 (user chốt 2026-11-16, thứ tự: Tạo bài đăng → Lịch sử → Liên kết): mockup [`../dang-facebook-tao-bai-preview-lich-v3.png`](../dang-facebook-tao-bai-preview-lich-v3.png), [`../dang-facebook-lich-su-v3.png`](../dang-facebook-lich-su-v3.png), [`../dang-facebook-lien-ket-v3.png`](../dang-facebook-lien-ket-v3.png).
 
@@ -59,9 +61,9 @@ User chốt 2026-11-12: làm chức năng cốt lõi (T12) → làm lại giao d
 
 | Route | Ai gọi | Kết quả |
 |---|---|---|
-| `GET ""` | SPA, cần JWT | `{ connected, name, status, pages: [{id, name, avatar_url, status}] }`, không có token |
+| `GET ""` | SPA, cần JWT | `{ connected, connections: [{id, name, status, pages: [{id, name, avatar_url, status, page_url, published_count}]}] }` (T19), không có token |
 | `DELETE ""` | SPA, cần JWT | 204. Thu hồi quyền trên FB (lỗi chỉ log), xoá connection + Page |
-| `POST /connect` | SPA, cần JWT | `{ authorize_url }` + cookie `fb_link_browser`. Chưa cấu hình → 503 `not_configured` |
+| `POST /connect` | SPA, cần JWT | `{ authorize_url }` (cookie `fb_link_browser` bỏ ở T19a). Chưa cấu hình → 503 `not_configured` |
 | `GET /callback` | Facebook redirect | 302 về `/publishing?facebook=connected[&conflicts=n]` hoặc `?facebook_error=cancelled\|invalid_state\|missing_permission\|pages_taken[&owner=…]\|failed` |
 | `POST /deauthorize` | Facebook (`signed_request`) | Connection + Page → `revoked`, xoá token, giữ dòng |
 | `POST /data-deletion` | Facebook (`signed_request`) | Xoá connection + Page → `{ url, confirmation_code }` |
