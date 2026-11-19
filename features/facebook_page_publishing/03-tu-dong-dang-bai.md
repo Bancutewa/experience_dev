@@ -91,7 +91,9 @@ Nguồn: [Reels Publishing API](https://developers.facebook.com/documentation/vi
 - ~~**Đã chốt (U1 = a, [T09](tasks/T09-chot-dang-bai.md)):** dùng nguyên luồng có sẵn. File từ máy thành 1 Studio project như hiện nay.~~ Video gốc của project vẫn đăng được (`project_id` không kèm `render_operation_id`).
 - **Đổi ([T23](tasks/T23-dang-tu-may-tinh.md), [T24](tasks/T24-dang-bai-chu-va-anh.md)):** file từ máy **không tạo project**. `POST /api/publishing/uploads` → trình duyệt `PUT` thẳng lên kho (`publish-uploads/{user_id}/…`), không phí upload; tạo bài bằng `media_keys`. Tự xoá sau `PUBLISH_UPLOAD_RETENTION_HOURS`.
 
-→ Video của project là **1 dòng `Asset`** (job trỏ `asset_id`); file từ máy là key trong kho (job lưu `video_key` hoặc `image_keys`).
+- **Đổi (user 2026-11-19): bài đăng không trỏ vào project nữa.** Project bị xoá sau `PROJECT_RETENTION_HOURS` (xoá cả file), nên bài hẹn sau mốc đó sẽ mất video. Bấm đăng / hẹn / lưu thì FE gọi `POST /api/publishing/uploads/from-project` `{project_id, render_operation_id?}` → Main copy video (bản gốc hoặc bản render) ngay trong bucket (S3 `CopyObject`, không tải về) sang `publish-uploads/{user_id}/{uuid}.{ext}` → trả `{storage_key}` → tạo bài bằng `media_keys` như file từ máy. Đăng nhiều Page chỉ copy 1 lần. Không lưu tên file (`video_name` bỏ).
+
+→ Mọi file của bài nằm trong `publish-uploads/` (job lưu `video_key` hoặc `image_keys`); không còn cột trỏ project / asset.
 
 #### 3.2. Gửi lên Facebook (theo tài liệu Meta, API v27.0)
 
@@ -140,9 +142,10 @@ Lý do không dùng worker RabbitMQ: các worker đó dành cho việc nặng GP
 #### 3.4. Từng bước của 1 job
 
 ```
-POST /api/publishing/jobs {project_id | media_keys, social_account_id, caption, quote_id, scheduled_at?}
+(video của project: POST /api/publishing/uploads/from-project trước → storage_key)
+POST /api/publishing/jobs {media_keys, social_account_id, caption, quote_id, scheduled_at?}
   ├─ _content: nhận loại bài từ nội dung (T25)
-  │    project_id → video · 1 video key → video · 0..n ảnh → post
+  │    1 video key → video · 0..n ảnh → post
   │    video + ảnh → 422 mixed_media · 2 video → 422 multiple_videos
   ├─ Kiểm tra: nội dung thuộc user, Page thuộc user + active (không → 409 page_needs_reconnect)
   ├─ Giữ credit từ quote (billing key đăng bài, P4)
@@ -243,8 +246,7 @@ POST /api/publishing/jobs {project_id | media_keys, social_account_id, caption, 
 |---|---|
 | `user_id`, `social_account_id` | Ai đăng, đăng lên Page nào |
 | `page_name`, `page_remote_id` | Chép từ Page lúc đăng; bài vẫn hiện khi Page bị gỡ, tự gắn lại khi liên kết lại |
-| `project_id`, `asset_id`, `render_operation_id` | Video của project: bản render Studio hoặc video gốc. Chi tiết cột: [T10 §2](tasks/T10-be-dang-ngay.md#2-dữ-liệu) |
-| `video_key`, `video_size_bytes`, `video_name` | Video từ máy (T23) |
+| `video_key`, `video_size_bytes` | Video trong `publish-uploads/`: từ máy (T23) hoặc copy từ project. `project_id`, `asset_id`, `render_operation_id`, `video_name` đã bỏ (gộp vào migration `202611110000`) |
 | `image_keys` | Ảnh của bài viết (T24) |
 | `post_type` | `video` / `post` (backend tự đặt theo nội dung, T25) |
 | `caption`, `title` | Nội dung bài |
