@@ -38,9 +38,9 @@ Quyền cần: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`,
 ### Vấn đề 1: Token bị mất hiệu lực
 
 Lấy, lưu, mã hoá token Page và xử lý khi token hỏng: xem [02 §3](02-lien-ket-facebook.md#3-token). Với đăng bài, chỉ cần nhớ:
-- Job đăng lỗi token (mã `190`) / quyền → **không thử lại**: bài `failed`, hoàn credit, email; đánh dấu Page `needs_reconnect`, báo người dùng liên kết lại.
+- Job đăng lỗi token (mã `190`) / quyền → **không thử lại**: bài `failed`, hoàn credit; đánh dấu Page `needs_reconnect`, báo người dùng liên kết lại.
 - Page `needs_reconnect`: không tạo bài mới được (`409 page_needs_reconnect`).
-- Bài hẹn giờ trên Page đó **giữ trạng thái chờ**. Liên kết lại trước giờ hẹn → đăng bình thường. Chưa liên kết lại mà tới giờ → `failed` `page_needs_reconnect`, hoàn credit, email. Chi tiết: [02 §3.2](02-lien-ket-facebook.md#32-page-token-vẫn-bị-vô-hiệu-khi).
+- Bài hẹn giờ trên Page đó **giữ trạng thái chờ**. Liên kết lại trước giờ hẹn → đăng bình thường. Chưa liên kết lại mà tới giờ → `failed` `page_needs_reconnect`, hoàn credit. Chi tiết: [02 §3.2](02-lien-ket-facebook.md#32-page-token-vẫn-bị-vô-hiệu-khi).
 
 ---
 
@@ -120,7 +120,7 @@ Cả 2 kiểu đều theo nhịp: **tạo phiên → gửi byte (đứt thì g�
 
 1. `upload_phase=start`, `file_size` → nhận `upload_session_id`, `video_id`, `start_offset`, `end_offset` của phần đầu.
 2. `upload_phase=transfer`, `upload_session_id`, `start_offset`, file `video_file_chunk` (byte `[start, end)`) → Facebook trả offset phần kế. Lặp tới khi `start_offset == end_offset`. Đứt mạng thì gửi lại đúng phần đó.
-3. `upload_phase=finish`, `upload_session_id`, `title`, `description` → `{"success": true}`.
+3. `upload_phase=finish`, `upload_session_id`, `description` (caption; không gửi `title`) → `{"success": true}`.
 4. Hỏi trạng thái `GET /{video_id}?fields=status,permalink_url` như Reels.
 
 > **Đã thử và bỏ (2026-11-12):** cách trong guide [Publish video](https://developers.facebook.com/docs/video-api/guides/publishing): upload bằng Resumable Upload API (`/{app-id}/uploads`, User token) rồi công bố bằng `fbuploader_video_file_chunk=<h>`. Facebook nhận đủ file nhưng bước công bố luôn lỗi `390` / subcode `1363030` ("Video Upload Time Out"), cả trên `graph-video.` lẫn `graph.`. Cách chia phần ở trên đăng thành công ngay lần đầu (Facebook chia phần 1 MB, ~30 giây xử lý cho video 2 phút 41 giây).
@@ -156,7 +156,7 @@ POST /api/publishing/jobs {media_keys, social_account_id, caption, quote_id, sch
         ├─ post: ảnh → /photos (unpublished) → /feed → permalink
         ├─ video: gửi lên Facebook theo §3.2 → status=processing → hỏi trạng thái định kỳ
         ├─ Xong → published + permalink → trừ credit
-        └─ Lỗi → failed + lý do → hoàn credit → gửi email (P6)
+        └─ Lỗi → failed + error_code → hoàn credit (không email, 2026-11-19)
            (lỗi token/quyền → mark_needs_reconnect, không thử lại)
 ```
 
@@ -186,7 +186,7 @@ POST /api/publishing/jobs {media_keys, social_account_id, caption, quote_id, sch
 | Video bị chặn bản quyền / vi phạm tiêu chuẩn cộng đồng | Hiện lý do, **không thử lại** |
 | Upload đứt giữa chừng | Tải tiếp từ chỗ dừng |
 
-**Đã chốt (P6, [T09](tasks/T09-chot-dang-bai.md)):** trong app (trạng thái + lý do lỗi trên `/publishing`) + email khi đăng lỗi. Chuông thông báo để sau.
+~~**Đã chốt (P6, [T09](tasks/T09-chot-dang-bai.md)):** trong app (trạng thái + lý do lỗi trên `/publishing`) + email khi đăng lỗi.~~ **Đổi (user 2026-11-19):** bỏ email. Chỉ báo trong app: API trả `error_code`, FE hiện câu i18n; câu gốc của Facebook (`error_message`) chỉ lưu DB + log. Chuông thông báo để sau.
 
 ---
 
@@ -249,12 +249,12 @@ POST /api/publishing/jobs {media_keys, social_account_id, caption, quote_id, sch
 | `video_key`, `video_size_bytes` | Video trong `publish-uploads/`: từ máy (T23) hoặc copy từ project. `project_id`, `asset_id`, `render_operation_id`, `video_name` đã bỏ (gộp vào migration `202611110000`) |
 | `image_keys` | Ảnh của bài viết (T24) |
 | `post_type` | `video` / `post` (backend tự đặt theo nội dung, T25) |
-| `caption`, `title` | Nội dung bài |
+| `caption` | Nội dung bài (gửi Facebook làm `description`; `title`, `locale` đã bỏ 2026-11-19) |
 | `scheduled_at` | Giờ hẹn |
 | `status` | `scheduled` → `uploading` → `processing` → `published` / `failed` / `cancelled` (bài viết không qua `processing`) |
 | `remote_video_id`, `remote_permalink` | ID video / bài trên Facebook + link |
-| `progress`, `upload_session_id`, `upload_offset` | Tiến độ gửi (T13c) và chỗ gửi tiếp khi Main khởi động lại (T21) |
-| `error_code`, `error_message` | Lỗi |
+| `upload_session_id`, `upload_offset` | Chỗ gửi tiếp khi Main khởi động lại (T21). `progress` (T13c) đã bỏ 2026-11-19: app không hiện %; calendar chỉ poll `GET /api/publishing/jobs/status?ids=…` cho bài đang đăng |
+| `error_code`, `error_message` | Lỗi: API chỉ trả `error_code`; `error_message` (câu của Facebook) chỉ để tra lỗi |
 
 ## 6. Instagram (tuỳ chọn)
 
