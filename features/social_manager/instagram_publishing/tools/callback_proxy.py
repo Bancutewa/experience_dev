@@ -18,8 +18,7 @@ BACKEND = ("127.0.0.1", 8000)
 ALLOWED = {
     "GET": {"/api/integrations/instagram/callback", "/api/integrations/threads/callback"},
     "POST": {
-        "/api/integrations/facebook/deauthorize", "/api/integrations/facebook/data-deletion",
-        "/api/integrations/threads/deauthorize", "/api/integrations/threads/data-deletion",
+        "/api/integrations/facebook/deauthorize", "/api/integrations/facebook/data-deletion",        "/api/integrations/threads/deauthorize", "/api/integrations/threads/data-deletion",
     },
 }
 
