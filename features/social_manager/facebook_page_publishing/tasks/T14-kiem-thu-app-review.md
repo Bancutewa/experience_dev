@@ -3,6 +3,8 @@
 > Phụ thuộc: T13c (T13b tạm dừng, không chặn T14). **Việc cuối cùng** (user chốt 2026-11-12): chỉ quay video và nộp khi chức năng + giao diện đã xong và test ổn. Chuyển từ T11.
 >
 > Plan ghi 2026-11-13, user: "trước mắt cứ ghi vào t14 đi, tôi sẽ triển khai sau". Chưa bắt đầu.
+>
+> **Trạng thái 2026-11-30:** đã dựng xong 3 video (Facebook, Instagram, Threads, đủ 10 quyền), đang điền hồ sơ App Review (Data handling, Reviewer instructions), chưa nộp. App đang Published nhưng quyền chưa duyệt. Chi tiết: [meta-app-setup.md Bước 8](../../meta-app-setup.md#bước-8-app-review-và-mở-cho-người-thật).
 
 ## Checklist
 

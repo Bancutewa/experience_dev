@@ -136,6 +136,8 @@ Làm sau, nhưng nên bắt đầu sớm vì mất vài tuần:
 4. **App Review** (**Review → App Review**): xin **Advanced Access** cho `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management`. Mỗi quyền cần mô tả + **video quay màn hình** đủ luồng: đăng nhập 4KStudio → liên kết Facebook → chọn Page → đăng video → bài hiện trên Page.
 5. **Publish** app (chuyển Live). Cần: icon, Privacy Policy URL, Data Deletion URL/callback.
 
+> Cập nhật 2026-11-30: danh sách quyền đầy đủ (cả Instagram, Threads), video, hồ sơ và việc Published ≠ đã duyệt: [meta-app-setup.md Bước 8](../meta-app-setup.md#bước-8-app-review-và-mở-cho-người-thật).
+
 ## Nguồn
 
 - [Customize a Meta app with the Manage everything on your Page use case](https://developers.facebook.com/documentation/pages-api/create-an-app)

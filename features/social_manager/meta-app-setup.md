@@ -137,7 +137,8 @@ ASSET_S3_SIGNED_URL_TTL_SECONDS=3600
 
 ## Bước 7. Thử ở máy dev
 
-1. App để **Development**: chỉ người có vai trò mới liên kết được.
+1. Khi quyền chưa được duyệt (chưa có Advanced Access), chỉ người có vai trò trong app mới liên kết được, dù app đang Development hay Published (xem Bước 8.1).
+   - Tạo test user đang bị Meta khoá: dùng nick thật được thêm vai trò.
    - Facebook / Instagram: **App roles → Roles** → thêm admin / developer / tester.
    - Threads: **App roles → Roles → Threads Tester**; người đó chấp nhận ở threads.com → Settings → Account → **Website permissions**.
 2. Facebook chạy được với `http://localhost:5173/...`. Instagram / Threads cần tunnel HTTPS:
@@ -153,16 +154,54 @@ ASSET_S3_SIGNED_URL_TTL_SECONDS=3600
 3. Kiểm nhanh tunnel: mở `https://<domain>/api/integrations/instagram/callback` → phải về `/publishing?instagram_error=invalid_state`.
 4. Smoke: `/publishing` → Kết nối kênh → từng nền tảng → đăng 1 bài chữ / ảnh / video → lịch "Đã đăng", "Xem bài" mở đúng bài. Checklist đầy đủ ở cuối mỗi doc ops (`tool-reup-video/docs/ops/*-publishing.md`).
 
-## Bước 8. Mở cho người thật (Live)
+## Bước 8. App Review và mở cho người thật
+
+Hồ sơ nộp chi tiết (từng ô, mô tả quyền, nội dung dán cho người duyệt): Google Doc "Nghiên cứu Xác minh Doanh nghiệp và App review", mục 4.
+
+### 8.1 Published ≠ đã duyệt
+
+- App tạo theo use case (như 4kstudio) **không có** nút gạt Development / Live ở thanh trên. Thay bằng **Review → Publish**: nhãn **Published** = Live, nút **Unpublish** = về Development. Chỉ app kiểu cũ mới có nút gạt.
+- Publish và App Review **độc lập**: publish được trước khi nộp review. Published mà quyền chưa có Advanced Access → người ngoài vẫn không cấp được quyền đăng bài; chỉ người có vai trò (Admin / Developer / Tester, Threads Tester) dùng được.
+- Review duyệt quyền nào thì quyền đó tự mở cho mọi người (app đã Published thì không cần làm gì thêm). Trạng thái duyệt xem ở **Review → App Review**.
+
+### 8.2 Điều kiện trước khi nộp
 
 1. **Business verification** cho business portfolio (giấy tờ công ty, domain).
-2. **App Review** — xin **Advanced Access** cho đúng các quyền code dùng (mỗi quyền cần video quay luồng trong 4KStudio + giải thích):
-   - Facebook: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts` (+ `business_management` nếu Meta yêu cầu cho Page thuộc portfolio). Không xin `pages_manage_engagement`, `pages_manage_metadata` khi chưa dùng.
-   - Instagram: `instagram_basic`, `instagram_content_publish`.
-   - Threads: `threads_basic`, `threads_content_publish`, `threads_manage_replies` (chưa duyệt `threads_content_publish` thì chỉ đăng được cho Threads Tester).
-3. Đủ **Privacy Policy URL**, **Terms URL**, **Data Deletion Request URL** (và Delete Callback URL của Threads), icon, category.
-4. Chuyển app **Development → Live** (thanh trên cùng của App Dashboard).
-5. Đổi mọi redirect / callback sang domain prod (cả 3 chỗ của Instagram), cập nhật env prod, restart.
+2. App thuộc business portfolio **không bị hạn chế**. Portfolio bị Meta hạn chế ("We restricted your business") hiện mờ, không chọn được ở hộp thoại Facebook Login for Business → không quay được video, người duyệt cũng không liên kết được.
+3. Đủ **Privacy Policy URL**, **Terms URL**, **Data Deletion Request URL** (và Delete Callback URL của Threads), icon, category. Privacy cùng domain với site, mở công khai.
+4. Server chạy ổn suốt thời gian duyệt; mọi redirect / callback trỏ đúng domain đó (không dùng ngrok); không chặn IP nước ngoài.
+
+### 8.3 Quyền xin Advanced Access (10 quyền)
+
+| Nền tảng | Quyền |
+|---|---|
+| Facebook | `public_profile`, `pages_show_list`, `business_management`, `pages_manage_posts`, `pages_read_engagement` |
+| Instagram | `instagram_basic`, `instagram_content_publish` |
+| Threads | `threads_basic`, `threads_content_publish`, `threads_manage_replies` |
+
+Không xin `pages_manage_engagement`, `pages_manage_metadata`, `email`… khi chưa có tính năng dùng tới.
+
+### 8.4 Video (mỗi nền tảng 1 video, giao diện tiếng Anh, chú thích tên quyền ở từng bước)
+
+| Video | Nội dung |
+|---|---|
+| Video 1 Facebook | Đăng nhập → Kết nối kênh → Continue as (`public_profile`) → chọn Page (`pages_show_list`) → portfolio (`business_management`) → màn duyệt quyền → Manage links → Đăng ngay (`pages_manage_posts`) → "Posted" + Open post (`pages_read_engagement`) |
+| Video 2 Instagram | 0:49 màn duyệt 2 quyền · 1:01 `instagram_basic` · 1:21 `instagram_content_publish` · 1:32 `instagram_basic` (trạng thái / permalink) · 1:40 kết quả |
+| Video 3 Threads | 0:21 màn đồng ý 3 quyền · 0:32 `threads_basic` · 0:56 `threads_manage_replies` (phần 2/2) · 1:05 `threads_content_publish` · 1:20 `threads_basic` (Posted / Open post) · 1:29 kết quả + reply 2/2 |
+
+File đã dựng (máy dev): `C:\Users\trann\Videos\Screen Recordings\AppReview - Video 1 Facebook.mp4`, `... Video 2 Instagram.mp4`, `... Video 3 Threads.mp4`. Email gợi ý ở form đăng nhập đã được che.
+
+### 8.5 Các ô dễ sai trong hồ sơ
+
+- **Is Facebook Login integrated on this platform?** → **Yes**. Meta gọi mọi hộp thoại đăng nhập Facebook để lấy token là Facebook Login (không chỉ "đăng ký bằng Facebook"); 4KStudio dùng Facebook Login for Business (`config_id`).
+- **Data handling**: có bên xử lý dữ liệu (processor) khi server / DB / S3 thuê cloud hoặc đi qua Cloudflare; mỗi bên khai tên pháp lý, loại dịch vụ, quốc gia xử lý. Data controller = tên pháp lý công ty, **khớp từng chữ** với tên đã xác minh doanh nghiệp; quốc gia Vietnam. Câu cung cấp dữ liệu cho cơ quan nhà nước: No. Phải khớp trang Privacy.
+- **Tài khoản cho người duyệt**: 1 tài khoản 4KStudio riêng, nạp sẵn credit (đăng bài tốn credit), ghi email / mật khẩu vào ô access code (không ghi vào doc / repo).
+  - Test user đang bị khoá → người duyệt dùng tài khoản thử của Meta để liên kết; video là bằng chứng chính. **Không** đưa nick Facebook thật.
+  - Tuỳ chọn: nick Instagram / Threads tạo riêng (Professional, trong portfolio không bị hạn chế, tắt 2FA). Nên có cho Threads vì chưa duyệt thì chỉ Threads Tester cấp quyền được.
+
+### 8.6 Sau khi duyệt
+
+Domain prod khác domain nộp thì đổi mọi redirect / callback sang domain prod (cả 3 chỗ của Instagram), cập nhật env prod, restart.
 
 ## Lỗi thường gặp
 
@@ -179,3 +218,5 @@ ASSET_S3_SIGNED_URL_TTL_SECONDS=3600
 | Instagram `instagram_unreachable` (`9004/2207052`) | Meta không tải được file (storage localhost) | Bước 0: R2 / S3 công khai |
 | `?<platform>_error=invalid_state` | Link liên kết quá 10 phút / đã dùng | Bấm liên kết lại |
 | `ERR_NGROK_320` / `ERR_NGROK_8012` | Sai tài khoản ngrok / ngrok gọi `localhost` (IPv6) | Bước 7.2 |
+| Business portfolio hiện mờ, không chọn được ở hộp thoại Facebook / Instagram | Portfolio bị Meta hạn chế ("We restricted your business"), không phải lỗi cấu hình app | Kháng nghị ở Business Support Home hoặc dùng portfolio khác không bị hạn chế (Bước 8.2) |
+| App báo Published dù chưa nộp review, không có nút gạt Live | App kiểu use case dùng trang Publish thay nút gạt; Published ≠ đã duyệt | Bước 8.1, không cần Unpublish |
