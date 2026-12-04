@@ -5,27 +5,80 @@
 
 **File chính:** `backend/app/pipeline/editor.py` (`transform()`), worker render, `application/studio_operations.py` (operation `subtitle`, export gate / báo giá).
 
+## Luồng render sau E4
+```
+FE bấm Xuất ─ flushTracks() (lưu layer đang chờ) ─ snapshot .ass (operation subtitle, như cũ)
+   └ buildLayerAss(): 1 file ASS cho mỗi layer Transcript / Dịch / Chữ đang bật
+POST operation render { options: { canvas, layer_ass: { <trackId>: <ASS> }, [voice…] } }
+BE _create_render_job ─ current_tracks() (snapshot trong DB; project cũ → tracks mặc định E2)
+   └ plan_render_layers(): bỏ layer tắt → blur_regions, logo_regions, overlays (dưới → trên)
+        source tắt / tắt tiếng → strip_source_audio (+ bỏ 2 stem) · source tắt → hide_video
+        Dub tắt / tắt tiếng → không gắn voiceover
+Worker run.py ─ ghi mỗi ASS ra file, KHÔNG đốt input `subtitle`
+editor._transform_pass ─ blur → (hide_video) → canvas → overlays theo thứ tự → watermark free trên cùng
+```
+
 ## T4.1 Đọc tracks khi render
-- [ ] Render nhận `tracks` (snapshot lúc bấm xuất); project chưa có tracks thì dùng tracks mặc định của E2.
+- [x] Render nhận `tracks` (snapshot lúc bấm xuất); project chưa có tracks thì dùng tracks mặc định của E2.
+
+**Kết quả T4.1**
+- **Ai dựng ASS:** FE. Phụ đề do `buildAssFromStudioState` dựng (`Studio.tsx` `createSubtitleSnapshot`), upload thành operation `subtitle` rồi render lấy làm input `subtitle`; chữ chèn do `buildTextOverlayAss` dựng, gửi kèm `options.text_overlay_ass` (P10). BE chỉ dựng blur / ảnh / âm thanh. → T4.3 phải sửa cả FE; đã làm BE (contract) trước, FE sau.
+- **Contract mới:** render nhận `options.layer_ass`: object `{ id layer: script ASS }` (tối đa 50 key, key 1–64 ký tự, value phải chứa `[Script Info]`; tổng `options` vẫn ≤ 2 MiB). Có `layer_ass` = render theo layer; không có (client cũ) = render như trước.
+- Snapshot: FE `flushTracks()` trước khi tạo render, BE đọc `studio_tracks.current_tracks()` lúc dispatch (project chưa lưu layer → `build_default_tracks`).
+- File: `models/schemas.py` (`_validate_layer_ass`), `application/studio_render_layers.py` (mới, `plan_render_layers`), `application/studio_operations.py` (`_create_render_job`).
 
 ## T4.2 Bỏ layer tắt
-- [ ] Transcript/Dịch tắt: không đốt chữ. Dub tắt hoặc tắt tiếng: không trộn. Ảnh/chữ/blur tắt: bỏ qua.
-- [ ] Video nguồn tắt tiếng: bỏ tiếng gốc.
+- [x] Transcript/Dịch tắt: không đốt chữ. Dub tắt hoặc tắt tiếng: không trộn. Ảnh/chữ/blur tắt: bỏ qua.
+- [x] Video nguồn tắt tiếng: bỏ tiếng gốc.
+
+**Kết quả T4.2**
+- BE chỉ lấy ASS của layer đang bật (script của layer tắt / layer không tồn tại bị bỏ qua); ảnh / blur chỉ lấy clip đang bật của layer đang bật.
+- Dub tắt hoặc tắt tiếng: không gắn `voiceover` / stem (FE cũng không gửi `voice_operation_id`).
+- Video nguồn tắt tiếng hoặc tắt: `strip_source_audio` + bỏ stem nền và vocals (đều là tiếng gốc), giống preview (bgm = vocals = 0). Video nguồn **tắt**: hình video thành nền đen (`hide_video`, `drawbox` đen trước canvas), lớp đè vẫn vẽ — theo luật "layer tắt bị loại khỏi bản xuất" và preview (ẩn video).
+- File: `studio_render_layers.py`, `studio_operations.py`, `compute_services/render/run.py`, `pipeline/editor.py`, `nodes/render/__init__.py`.
 
 ## T4.3 Phụ đề theo layer
-- [ ] Mỗi layer Transcript/Dịch đang bật = 1 dòng phụ đề với kiểu chữ riêng (thay `subtitle_style` chung).
-- [ ] Bật cả hai = song ngữ, hai dòng không đè nhau.
+- [x] Mỗi layer Transcript/Dịch đang bật = 1 dòng phụ đề với kiểu chữ riêng (thay `subtitle_style` chung).
+- [x] Bật cả hai = song ngữ, hai dòng không đè nhau.
+
+**Kết quả T4.3**
+- FE mới `features/studio/studioLayerAss.ts`: `buildLayerAss()` dựng 1 ASS cho mỗi layer Transcript / Dịch / Chữ đang bật (bỏ layer không có gì để vẽ). `subtitleLayerStyle()` là luật kiểu chữ dùng chung cho preview và bản xuất: layer chính (Dịch, không có thì Transcript) dùng `subtitleStyle` của project; layer kia dùng `style` riêng đè lên, chưa có thì đẩy lên 12% (`SECOND_SUBTITLE_OFFSET`) để hai dòng không đè nhau. `Studio.tsx` (`extraSubtitles`) dùng lại hàm này nên preview và file xuất cùng một luật.
+- `Studio.tsx` `renderSubtitleVideo` gửi `layer_ass`, bỏ `text_overlay_ass`. Snapshot `.ass` (operation `subtitle`) vẫn tạo như cũ (bản dịch nếu có, không thì transcript) vì render vẫn cần input này và nó là file .ass tải về; worker không đốt nó khi render theo layer.
 
 ## T4.4 Thứ tự đè
-- [ ] Ảnh, chữ, phụ đề đè theo `order` thay vì thứ tự cố định.
-- [ ] Làm mờ chỉ áp lên video gốc (làm trước các lớp đè), không phụ thuộc `order`.
+- [x] Ảnh, chữ, phụ đề đè theo `order` thay vì thứ tự cố định.
+- [x] Làm mờ chỉ áp lên video gốc (làm trước các lớp đè), không phụ thuộc `order`.
+
+**Kết quả T4.4**
+- `job.config.overlays`: danh sách từ dưới lên, `{type: "ass", script}` (Transcript / Dịch / Chữ) hoặc `{type: "logos", indices}` (layer ảnh, vị trí trong `logo_regions`). `editor._transform_pass(overlays=…)` đốt / dán lần lượt; `_append_logo_regions(indices=…)` dùng nhãn theo vị trí nên gọi nhiều lần không trùng. Region không thuộc layer nào (watermark tài khoản free) dán trên cùng.
+- Blur vẫn làm ngay sau lật, trước canvas và mọi lớp đè, không xét `order`.
+- ⚠️ Preview (E3 T3.7) luôn vẽ phụ đề dưới ảnh/chữ (z cố định), còn file xuất theo `order`. Thứ tự mặc định (Transcript/Dịch dưới Ảnh/Chữ) thì hai bên giống nhau; chỉ lệch khi user kéo layer phụ đề lên trên ảnh/chữ. Chưa sửa preview (ngoài phạm vi E4).
 
 ## T4.5 Export gate / báo giá
-- [ ] "Sẵn sàng xuất" chỉ xét layer đang bật (tắt Dub thì không bắt buộc TTS xong).
+- [x] "Sẵn sàng xuất" chỉ xét layer đang bật (tắt Dub thì không bắt buộc TTS xong).
+
+**Kết quả T4.5**
+- `Studio.tsx`: `translateNeeded` = layer Dịch có và đang bật; `dubNeeded` = có lồng tiếng và layer Dub đang bật, không tắt tiếng. Chỉ khi cần mới chặn xuất (`needTranslate`, `dubNotReady`…). Input phụ đề của render: bản dịch nếu xong, không thì transcript (`renderSubtitleOperation`).
+- Ảnh thiếu file chỉ chặn khi ảnh đó được xuất (layer bật, clip bật).
+- Báo giá render (`render.default`) tính theo thời lượng, không phụ thuộc layer → không đổi.
+- ⚠️ Hệ quả: project chưa dịch (không có layer Dịch) giờ xuất được với phụ đề transcript; trước E4 nút xuất bị chặn đến khi dịch xong.
 
 ## T4.6 Test
-- [ ] pytest: tắt từng loại layer, song ngữ, đổi thứ tự, blur không làm mờ chữ/ảnh.
-- [ ] Render thật 1 project, so preview với file xuất.
+- [x] pytest: tắt từng loại layer, song ngữ, đổi thứ tự, blur không làm mờ chữ/ảnh.
+- [x] Render thật 1 project, so preview với file xuất.
+
+**Kết quả T4.6**
+- `backend/tests/test_studio_render_layers.py` (mới, 39 case, pass): `plan_render_layers` (thứ tự đè, đổi thứ tự, tắt từng loại layer, clip tắt, song ngữ, blur không thành lớp đè, Dub tắt/tắt tiếng, video tắt tiếng/tắt), schema `layer_ass` đúng/sai, dispatch (config job, project chưa lưu layer dùng tracks mặc định, watermark free trên cùng, trộn âm theo layer, client cũ không có `layer_ass`), worker (ghi từng ASS, không đốt input `subtitle`), graph ffmpeg (đè từ dưới lên, region ngoài layer trên cùng, blur trước mọi lớp đè, `hide_video`).
+- FE: `studioLayerAss.test.ts` (mới, 8 test); `Studio.mobileExport.test.tsx` (gửi `layer_ass`, layer tắt không có script, không còn `text_overlay_ass`); `Studio.mobileSubtitle.test.tsx` (layer Dịch bật mà chưa dịch → chặn xuất; tắt Dịch → xuất được).
+- ffmpeg thật trên video tổng hợp (graph mới): đổi thứ tự ảnh/chữ thì lớp trên đổi; blur không làm mờ phụ đề; `hide_video` ra nền đen; `strip_source_audio` ra file không tiếng.
+- Render thật project 1 qua UI (Claude in Chrome, worker render chạy lại với code mới), so khung 00:03.13 preview ↔ file xuất:
+  - A: bật Lời thoại + Dịch (song ngữ), Dub tắt, thêm ảnh và chữ đè lên nhau (chữ trên). Job `overlays` = transcript, dịch, ảnh, chữ. Khung xuất khớp preview: 2 dòng không đè, chữ trên ảnh, blur chỉ dưới phụ đề.
+  - B: tắt Dịch, kéo Ảnh lên trên Chữ, tắt tiếng Video nguồn. Job = transcript, chữ, ảnh; `strip_source_audio`. Khung xuất khớp preview (chỉ dòng transcript, ảnh che chữ); file xuất không có tiếng (0 byte audio khi phát).
+  - Project 1 chưa lồng tiếng nên trường hợp tắt Dub chỉ có pytest. Sau khi thử đã trả layer project 1 về như cũ (ảnh `s3:asset:30` vẫn còn trong asset).
+- Cả bộ:
+  - pytest baseline 46 failed + 3 errors / 8221 passed → sau E4 39 failed + 2 errors / 8267 passed. 3 id không có trong baseline: 2 pass khi chạy lại riêng; `test_audio_separator::test_studio_stop_via_run_registry_raises_project_stopped_not_generic_error` fail cả trên code chưa sửa (git stash) → không có fail mới do E4.
+  - vitest baseline 14 fail / 2847 pass → sau E4 13 fail / 2856 pass (13 fail cũ: `LegalDocument` 2, `seoCrawlFiles` 2, `publicA11y` 9). `tsc` 0 lỗi, `npm run build` pass.
+- Không commit.
 
 ## Xong khi
 Tắt/bật/đổi thứ tự trên UI thì file xuất thay đổi tương ứng.

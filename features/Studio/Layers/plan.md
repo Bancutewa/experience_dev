@@ -181,9 +181,11 @@ Xóa c2:           |── c1 ──|── c3 ──|          ← clip video p
 | **5** | **Cắt ghép clip video**: tách Ctrl+B, sao chép/dán/nhân bản/xóa, xóa đoạn giữa thì dồn (chỉ layer video), kéo thả theo luật 3.5, crop, zoom/xoay/vị trí, độ mờ. Render: `-ss in -t (out−in)` + `concat` | FE + BE (render) | Cắt/ghép/zoom xuất ra đúng |
 | **6** | **Chèn nhiều nguồn** video/mp3/ảnh: thả file → tải ngay lên R2 (multipart, preview bằng blob URL), xong mới ghi clip vào `tracks`; tính credit; dọn asset mồ côi. Render overlay `trim/setpts/overlay enable`, mp3 `atrim/adelay/amix` | FE + BE | Chèn file khác, xuất ra đúng, credit trừ đúng |
 
+| **7** | **Timeline lite / nâng cao**: nút "Edit nâng cao" trên timeline, mặc định lite (video + phụ đề, như timeline cũ), nâng cao = timeline layer hiện tại; 2 component nhận chung data. **Gộp render về một luồng**: bỏ luồng cũ, sửa thẳng vào render hiện có (không giữ file/nhánh render song song) | FE + BE | Người dùng phổ thông thấy timeline đơn giản; render chỉ còn một luồng |
+
 Thứ tự: theo CLAUDE.md, contract đổi thì làm backend trước, nên **GĐ 2 xong trước GĐ 3**. GĐ 1 làm song song được với GĐ 2 vì chưa đổi contract.
 
-Chia task chi tiết: [`README.md`](README.md) (mỗi giai đoạn = 1 epic E1–E6).
+Chia task chi tiết: [`README.md`](README.md) (mỗi giai đoạn = 1 epic E1–E7).
 
 ---
 
@@ -210,5 +212,10 @@ Chốt thêm khi làm E2 (2026-12-03):
 15. **Luật chuyển tiếp (bỏ khi E3 xong):** PATCH `document` có `blurRegions` / `logoRegions` (tab Blur / Logo cũ gửi) thì regions đó thắng `tracks` client gửi kèm, và được đưa vào layer: region về layer đang chứa clip cùng id, id mới vào layer đầu tiên cùng loại (chưa có thì tạo), region bị bỏ thì xóa clip.
 16. **PATCH `{ base_revision, tracks }`** ở top-level là kiểu lưu riêng cho autosave timeline (E3); không gửi kèm `document`.
 17. **Project cũ / file cũ → layer:** mỗi loại (Làm mờ từ `blur.json`, Hình ảnh và Chữ từ `logo.json` theo `type`) là **1 layer chứa mọi region làm clip**, không tách 1 region = 1 layer (tự-blur phụ đề sinh 1 region mỗi câu). Clip giữ nguyên field region cũ (`startTime` / `endTime`). Ghi ngược ra file: `enabled` của region = layer bật **và** clip bật. BE không kiểm tra clip chồng nhau trong layer (luật không chồng chỉ áp khi kéo thả ở FE).
+
+Chốt cho sau này (2026-12-04, E7):
+
+18. **Timeline lite / nâng cao:** 1 nút trên timeline, mặc định lite (video + phụ đề, như timeline cũ); nâng cao = timeline layer hiện tại. 2 component riêng nhận chung data (`tracks`, câu thoại, undo/redo); lite chỉ ít chức năng hơn, dành cho người dùng phổ thông.
+19. **Bỏ luồng render cũ:** sửa thẳng vào code render hiện có, không giữ file / nhánh render mới song song (gộp `studio_render_layers.py` vào `_create_render_job`, bỏ nhánh `text_overlay_ass` / `blur.json` / `logo.json`). Đây là thay đổi code, không phải vá thêm.
 
 Mock dữ liệu sau khi chốt: [`mock.jsonc`](mock.jsonc).
