@@ -20,7 +20,7 @@
 - **Layer nào cũng hiện lên video được.** Bật cả Transcript và Dịch thì ra phụ đề song ngữ, nên **mỗi layer có kiểu chữ và vị trí riêng** (để hai dòng không đè lên nhau).
 - **Nhóm "dữ liệu"** (Transcript, Dịch, Lồng tiếng): **mỗi loại chỉ có 1 layer**. Chạy lại (ví dụ bấm dịch lại) thì file mới thay file cũ, giống hiện tại. Vẫn giữ **tab bên trái** để sửa danh sách câu. Layer trên timeline dùng để hiển thị và bật/tắt.
 - **Backend tự tạo layer** khi transcript, dịch hoặc TTS chạy xong; nếu layer đã có thì giữ nguyên layer đó, chỉ thay nội dung.
-- **Nhóm "overlay"** (Hình ảnh, Chữ, Làm mờ, Âm thanh, Video chèn thêm): **chỉ là layer**, thêm bằng nút "+" và sửa trong modal. Bỏ các tab `blur`, `image`, `text` hiện có.
+- **Nhóm "overlay"** (Hình ảnh, Chữ, Làm mờ, Âm thanh, Video chèn thêm): **chỉ là layer**, sửa trong modal. **Giữ 3 tab `blur`, `image`, `text`**; mỗi tab có nút bấm thêm layer mới của loại đó (thay cho nút "+").
 
 ---
 
@@ -84,11 +84,13 @@ Bấm vào layer/clip → mở panel của đúng loại đó. Tận dụng comp
   { "id": "trk_tr",     "type": "transcript", "order": 1, "enabled": false, "sourceFile": "transcript.json", "style": { /* kiểu phụ đề */ } },
   { "id": "trk_vi",     "type": "translate",  "order": 2, "enabled": true,  "sourceFile": "translate.json",  "style": { /* kiểu phụ đề */ } },
   { "id": "trk_dub",    "type": "dub",        "order": 3, "enabled": true,  "sourceFile": "tts_manifest.json" },
-  { "id": "trk_img1",   "type": "image",      "order": 4, "enabled": true,  "clips": [/* logo region */] },
-  { "id": "trk_txt1",   "type": "text",       "order": 5, "enabled": true,  "clips": [/* text */] },
-  { "id": "trk_blur1",  "type": "blur",       "order": 6, "enabled": true,  "clips": [/* blur region */] }
+  { "id": "trk_img1",   "type": "image",      "order": 4, "enabled": true,  "clips": [/* StudioLogoRegion type "image" */] },
+  { "id": "trk_txt1",   "type": "text",       "order": 5, "enabled": true,  "clips": [/* StudioLogoRegion type "text" */] },
+  { "id": "trk_blur1",  "type": "blur",       "order": 6, "enabled": true,  "clips": [/* StudioBlurRegion */] }
 ]
 ```
+- Clip Ảnh / Chữ / Làm mờ **dùng nguyên field của region cũ** (`StudioLogoRegion` / `StudioBlurRegion`), thời gian là `startTime` / `endTime` (không phải `start` / `end` như clip video/audio). Nhờ vậy sync qua lại `logo.json` / `blur.json` không mất dữ liệu.
+- PATCH: ngoài `document` (cả draft), có thêm kiểu `{ base_revision, tracks }` chỉ thay mảng layer, giữ phần còn lại của draft.
 - **Trong DB** (`tracks`): id, loại, tên, thứ tự, bật/tắt/khóa/tắt tiếng, clip video, clip overlay (ảnh, chữ, blur: ít và nhẹ).
 - **Trong file** (giữ nguyên như hiện tại): danh sách segment Transcript, Dịch, Lồng tiếng, vì có thể tới hàng nghìn câu và đã có PATCH từng phần. Layer chỉ trỏ tới file qua `sourceFile`.
 - Ảnh vẫn lưu trên S3 dạng `s3:asset:{id}` như logo hiện tại.
@@ -174,7 +176,7 @@ Xóa c2:           |── c1 ──|── c3 ──|          ← clip video p
 |---|---|---|---|
 | **1** | **Timeline mới** viết theo OpenReel, thay `@xzdarcy/react-timeline-editor`. Giữ nguyên tính năng cũ (2 hàng phụ đề/dub). Kèm **undo/redo** (RAM, ghi trước/sau từng phần tử, 3.6) + **phím tắt** (Ctrl+Z/Y, Space, Delete…) | FE | Timeline cũ gỡ bỏ, mọi thao tác hiện có chạy được, undo/redo đúng |
 | **2** | **Schema `tracks`** trong `document_json` (không migration) + dựng tracks mặc định cho project cũ + PATCH `tracks` kèm `base_revision` + **BE tự tạo layer** khi transcript/dịch/TTS xong + đọc `blur.json`/`logo.json` thành layer | BE | API trả/nhận `tracks`, project cũ mở được, test pass |
-| **3** | **UI layer**: timeline đọc `tracks`; header bật/tắt, khóa, tắt tiếng; bấm layer → modal theo loại (dùng lại panel có sẵn, 2.3); nút "+" tạo layer Ảnh/Chữ/Làm mờ, bỏ tab tương ứng; style chữ riêng cho layer Transcript/Dịch; **lưu tự động** (~1s, 1 PATCH một lúc, 409 → tải lại + áp lại) | FE | Sửa layer nào cũng lưu DB, tải lại trang vẫn giữ |
+| **3** | **UI layer**: timeline đọc `tracks`; header bật/tắt, khóa, tắt tiếng; bấm layer → modal theo loại (dùng lại panel có sẵn, 2.3); giữ 3 tab Làm mờ/Ảnh/Chữ, mỗi tab có nút thêm layer; style chữ riêng cho layer Transcript/Dịch; **lưu tự động** (~1s, 1 PATCH một lúc, 409 → tải lại + áp lại) | FE | Sửa layer nào cũng lưu DB, tải lại trang vẫn giữ |
 | **4** | **Render theo layer**: bỏ layer tắt, đè theo `order`, phụ đề từ Transcript và/hoặc Dịch theo style từng layer, ảnh/chữ/làm mờ theo layer | BE (render) | File xuất khớp những gì thấy trên preview |
 | **5** | **Cắt ghép clip video**: tách Ctrl+B, sao chép/dán/nhân bản/xóa, xóa đoạn giữa thì dồn (chỉ layer video), kéo thả theo luật 3.5, crop, zoom/xoay/vị trí, độ mờ. Render: `-ss in -t (out−in)` + `concat` | FE + BE (render) | Cắt/ghép/zoom xuất ra đúng |
 | **6** | **Chèn nhiều nguồn** video/mp3/ảnh: thả file → tải ngay lên R2 (multipart, preview bằng blob URL), xong mới ghi clip vào `tracks`; tính credit; dọn asset mồ côi. Render overlay `trim/setpts/overlay enable`, mp3 `atrim/adelay/amix` | FE + BE | Chèn file khác, xuất ra đúng, credit trừ đúng |
@@ -192,7 +194,7 @@ Chia task chi tiết: [`README.md`](README.md) (mỗi giai đoạn = 1 epic E1�
 3. **Layer tắt bị loại khỏi bản xuất.**
 4. **Backend tự tạo layer** khi transcript / dịch / TTS chạy xong.
 5. **Giữ `blur.json` / `logo.json` một thời gian** rồi mới bỏ.
-6. **Hình ảnh / Chữ / Làm mờ: mỗi lần bấm "+" là một layer mới.**
+6. **Hình ảnh / Chữ / Làm mờ: mỗi lần bấm nút thêm layer là một layer mới.** Nút nằm trong tab tương ứng; **giữ 3 tab**, không dùng nút "+" (chốt 2026-12-04).
 7. **Bật layer Transcript thì chữ gốc hiện lên video** (giữ khả năng hiện tại: operation `subtitle` nhận nguồn `whisper` hoặc `translate`).
 8. **Cắt video không copy file**: tách clip = 2 phần tử trong `clips` cùng `src`, khác `in`/`out`.
 9. **Xóa đoạn giữa: chỉ clip trong layer video dồn lên**, các layer khác giữ nguyên, người dùng tự kéo.
@@ -202,5 +204,11 @@ Chia task chi tiết: [`README.md`](README.md) (mỗi giai đoạn = 1 epic E1�
 12. **Layer Làm mờ chỉ làm mờ video gốc.**
 13. **Upload**: chỉ nhận định dạng hệ thống đang hỗ trợ; dung lượng tối đa theo gói của user (`entitlement.max_file_bytes`).
 14. **Credit file chèn thêm**: dùng key `source.storage` như upload video nguồn (quote → reserve → settle/release). **Hỏi xác nhận mỗi lần thêm file.**
+
+Chốt thêm khi làm E2 (2026-12-03):
+
+15. **Luật chuyển tiếp (bỏ khi E3 xong):** PATCH `document` có `blurRegions` / `logoRegions` (tab Blur / Logo cũ gửi) thì regions đó thắng `tracks` client gửi kèm, và được đưa vào layer: region về layer đang chứa clip cùng id, id mới vào layer đầu tiên cùng loại (chưa có thì tạo), region bị bỏ thì xóa clip.
+16. **PATCH `{ base_revision, tracks }`** ở top-level là kiểu lưu riêng cho autosave timeline (E3); không gửi kèm `document`.
+17. **Project cũ / file cũ → layer:** mỗi loại (Làm mờ từ `blur.json`, Hình ảnh và Chữ từ `logo.json` theo `type`) là **1 layer chứa mọi region làm clip**, không tách 1 region = 1 layer (tự-blur phụ đề sinh 1 region mỗi câu). Clip giữ nguyên field region cũ (`startTime` / `endTime`). Ghi ngược ra file: `enabled` của region = layer bật **và** clip bật. BE không kiểm tra clip chồng nhau trong layer (luật không chồng chỉ áp khi kéo thả ở FE).
 
 Mock dữ liệu sau khi chốt: [`mock.jsonc`](mock.jsonc).

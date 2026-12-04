@@ -12,8 +12,8 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ user
 | Epic | Nội dung | Đụng tới | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|
 | [E1](E1-timeline-undo.md) | Timeline mới (theo OpenReel) + undo/redo + phím tắt, giữ tính năng cũ | FE | — | ✅ |
-| [E2](E2-be-tracks.md) | Schema `tracks`, dựng tracks cho project cũ, BE tự tạo layer | BE | — | ⬜ |
-| [E3](E3-fe-layers.md) | UI layer: header, modal theo loại, nút "+", tự lưu + 409 | FE | E1, E2 | ⬜ |
+| [E2](E2-be-tracks.md) | Schema `tracks`, dựng tracks cho project cũ, BE tự tạo layer | BE | — | ✅ |
+| [E3](E3-fe-layers.md) | UI layer: header, modal theo loại, nút thêm layer trong tab, tự lưu + 409 | FE | E1, E2 | ✅ |
 | [E4](E4-be-render-layers.md) | Render theo layer: bỏ layer tắt, thứ tự, phụ đề theo layer | BE | E2 | ⬜ |
 | [E5](E5-clip-editing.md) | Cắt ghép clip video: tách, xóa dồn, kéo thả, crop, transform | BE + FE | E3, E4 | ⬜ |
 | [E6](E6-multi-source.md) | Chèn video / mp3 / ảnh khác: upload, credit, render overlay | BE + FE | E5 | ⬜ |
@@ -27,7 +27,7 @@ Thứ tự: E1 và E2 làm song song được (E1 chưa đổi contract). E3 c�
 - 8 loại layer: Video nguồn, Transcript, Dịch, Lồng tiếng, Hình ảnh, Chữ, Làm mờ, Âm thanh.
 - Transcript / Dịch / Lồng tiếng mỗi loại **1 layer**, **BE tự tạo** khi chạy xong; chạy lại thì thay file.
 - Không có layer Phụ đề riêng: bật Transcript và/hoặc Dịch thì chữ hiện lên video (bật cả hai = song ngữ), mỗi layer kiểu chữ riêng.
-- Ảnh / Chữ / Làm mờ / Âm thanh / Video chèn: mỗi lần "+" là 1 layer mới; bỏ tab blur/ảnh/chữ.
+- Ảnh / Chữ / Làm mờ / Âm thanh / Video chèn: mỗi lần thêm là 1 layer mới. Giữ 3 tab Làm mờ / Ảnh / Chữ, nút thêm layer nằm trong tab.
 - **Layer tắt bị loại khỏi bản xuất.**
 - **Làm mờ chỉ làm mờ video gốc.**
 - Lưu: khung layer trong `document_json.tracks`, câu thoại vẫn trong file; không migration. Giữ `blur.json` / `logo.json` một thời gian.

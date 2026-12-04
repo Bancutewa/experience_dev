@@ -98,7 +98,7 @@
 - Xóa import CSS của thư viện trong `Studio.tsx` và file `src/types/timeline-engine.d.ts`. `themeTokens.test.ts` không còn kiểm tra prop `gridSnap`/`dragLine` nữa mà kiểm tra không còn `@xzdarcy` trong code timeline và `package.json`.
 - `grep xzdarcy src package.json`: chỉ còn trong chính assertion vừa sửa. `tsc -p tsconfig.app.json`: chỉ còn 3 lỗi baseline (`readVideoFps.ts`).
 
-## T1.7 Nghiệm thu
+## T1.7 Nghiệm thu (chuyển sang làm cùng T3.8 của E3, user chốt 2026-12-04)
 - [x] Checklist T1.0 chạy đủ trên Chrome. `tsc`, vitest, build pass, không thêm test fail so với baseline.
 - [x] Test undo/redo: kéo, resize, sửa chữ, undo/redo nhiều lần liên tiếp.
 
@@ -115,6 +115,7 @@
   - **Đồng hồ không cập nhật sau lần ←/→ cuối.** `usePlayheadValue` (`playheadStore.ts`) giờ giữ giá trị bị bỏ trong cửa sổ throttle và giao nó bằng `setTimeout` khi cửa sổ đóng. Timer bị hủy khi hủy đăng ký. Thêm test `shows the last value of a burst once the window closes`. Trên trình duyệt: 7 lần → thì đồng hồ hiện `00:00.23` (= 7/30s).
   - **Phím `?`:** không phải lỗi app. Công cụ tự động gửi `shift+slash` với `key`/`code` rỗng. Gửi `?` thật thì bảng phím tắt mở đúng. Không đổi code.
   - Sau khi sửa: nhóm test Studio/styles **999/999 pass**, `tsc -b` sạch, `npm run build` pass. Cảnh báo `TimeoutOverflowWarning` trong vitest có từ trước (bản HEAD của `playheadStore.ts` cũng ra 128 dòng y vậy).
+- Chạy lại trên Chrome (Claude in Chrome) cùng T3.8 của E3, với timeline theo layer: đủ 17 mục checklist T1.0, undo/redo liên tiếp đều đạt. Chi tiết ở "Kết quả T3.8" trong `E3-fe-layers.md`.
 
 ## Xong khi
 Timeline mới chạy đủ tính năng cũ, undo/redo và phím tắt đúng, thư viện cũ đã gỡ.
