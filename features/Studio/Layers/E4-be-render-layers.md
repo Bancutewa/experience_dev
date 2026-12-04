@@ -52,7 +52,7 @@ editor._transform_pass ─ blur → (hide_video) → canvas → overlays theo th
 **Kết quả T4.4**
 - `job.config.overlays`: danh sách từ dưới lên, `{type: "ass", script}` (Transcript / Dịch / Chữ) hoặc `{type: "logos", indices}` (layer ảnh, vị trí trong `logo_regions`). `editor._transform_pass(overlays=…)` đốt / dán lần lượt; `_append_logo_regions(indices=…)` dùng nhãn theo vị trí nên gọi nhiều lần không trùng. Region không thuộc layer nào (watermark tài khoản free) dán trên cùng.
 - Blur vẫn làm ngay sau lật, trước canvas và mọi lớp đè, không xét `order`.
-- ⚠️ Preview (E3 T3.7) luôn vẽ phụ đề dưới ảnh/chữ (z cố định), còn file xuất theo `order`. Thứ tự mặc định (Transcript/Dịch dưới Ảnh/Chữ) thì hai bên giống nhau; chỉ lệch khi user kéo layer phụ đề lên trên ảnh/chữ. Chưa sửa preview (ngoài phạm vi E4).
+- ~~⚠️ Preview luôn vẽ phụ đề dưới ảnh/chữ, còn file xuất theo `order`.~~ Đã sửa ở T4.7.
 
 ## T4.5 Export gate / báo giá
 - [x] "Sẵn sàng xuất" chỉ xét layer đang bật (tắt Dub thì không bắt buộc TTS xong).
@@ -79,6 +79,21 @@ editor._transform_pass ─ blur → (hide_video) → canvas → overlays theo th
   - pytest baseline 46 failed + 3 errors / 8221 passed → sau E4 39 failed + 2 errors / 8267 passed. 3 id không có trong baseline: 2 pass khi chạy lại riêng; `test_audio_separator::test_studio_stop_via_run_registry_raises_project_stopped_not_generic_error` fail cả trên code chưa sửa (git stash) → không có fail mới do E4.
   - vitest baseline 14 fail / 2847 pass → sau E4 13 fail / 2856 pass (13 fail cũ: `LegalDocument` 2, `seoCrawlFiles` 2, `publicA11y` 9). `tsc` 0 lỗi, `npm run build` pass.
 - Không commit.
+
+## T4.7 Preview đè theo `order` như bản xuất
+- [x] Phụ đề của từng layer Transcript / Dịch, ảnh và chữ trên preview đè theo `order`, giống bản xuất. Làm mờ vẫn chỉ áp lên video gốc.
+- [x] Test: kéo layer Dịch lên trên layer ảnh thì preview vẽ phụ đề trên ảnh.
+- [x] So preview với 1 bản render thật trên Chrome.
+
+**Kết quả T4.7** (user chốt "có sửa đi", 2026-12-04)
+- FE `studioTracks.ts` `overlayStack(tracks)`: hạng từ dưới lên của các layer Transcript / Dịch / Ảnh / Chữ đang bật, theo `order` (cùng thứ tự BE đốt), kèm hạng của từng clip ảnh / chữ. Video, Làm mờ, Dub không có hạng.
+- `StudioVideoPlayer`: prop mới `subtitleRank` (phụ đề chính), `rank` trong `extraSubtitles`, `logoRanks` (theo id region). z = 10 + hạng (tối đa 19, vẫn dưới khung kéo z-20). Không truyền thì giữ cách cũ (phụ đề dưới mọi ảnh/chữ). Làm mờ (z 5–7) không đổi.
+- `Studio.tsx` tính `previewStack` khi đã có layer, truyền cho cả player desktop và mobile.
+- Test (`StudioVideoPlayer.logos.test.tsx`, +3): thứ tự mặc định thì phụ đề dưới ảnh; kéo Dịch lên trên ảnh thì phụ đề Dịch trên ảnh, Transcript vẫn dưới; `overlayStack` bỏ layer tắt và video / blur / dub.
+- Chrome, project 1, khung 00:03.13: Transcript (order 2) → Ảnh to che vùng phụ đề (3) → Dịch (6). Preview: z Transcript 10, ảnh 11, Dịch 12 → thấy dòng Dịch trên ảnh, dòng Transcript bị ảnh che. Render thật (`op_a8b4d5c2…`, job `overlays` = transcript, logos, dịch): khung xuất giống vậy. Sau đó trả layer project 1 về như cũ.
+- ⚠️ Lệch có từ trước, không thuộc T4.7: ảnh tràn khỏi khung (y 0.55, scale 0.9) thì bản xuất đẩy ảnh vào trong khung (`editor` kẹp tọa độ), preview để ảnh tràn và bị cắt. Thứ tự đè hai bên vẫn khớp.
+- Nếu có hơn 10 layer được vẽ thì các layer trên cùng bị dồn chung z 19 (cách tính cũ cũng giới hạn như vậy).
+- vitest 13 fail / 2859 pass (trước T4.7: 13 / 2856; 13 fail cũ giữ nguyên: `LegalDocument` 2, `seoCrawlFiles` 2, `publicA11y` 9). `tsc` 0 lỗi, `npm run build` pass. Không commit.
 
 ## Xong khi
 Tắt/bật/đổi thứ tự trên UI thì file xuất thay đổi tương ứng.
