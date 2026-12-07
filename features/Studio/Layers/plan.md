@@ -134,7 +134,14 @@ Xóa c2:           |── c1 ──|── c3 ──|          ← clip video p
 ]
 ```
 
-**Kéo thả clip:**
+**Layer Video nguồn luôn dính liền (chốt 2026-12-04):**
+- Clip đầu: `start = 0`. Clip sau: `start` = end của clip trước = `start_trước + (out_trước − in_trước)`. Không bao giờ có khoảng trống.
+- Kéo clip trong layer = **đổi thứ tự**, các clip tự xếp liền lại.
+- Kéo mép cắt đầu/cuối clip (đổi `in`/`out`) thì các clip phía sau **dồn theo**.
+- Kéo clip sang layer khác thì chỗ trống **dồn lại**.
+- Luật "nhảy sát mép trước/sau" bên dưới chỉ áp cho các layer khác.
+
+**Kéo thả clip (các layer khác):**
 - **Thả trong cùng một layer, chồng lên clip khác:** không cho chồng. Clip **nhảy sát mép trước hoặc sau** clip bị chồng (phía gần điểm thả hơn). Nếu chỗ đó không đủ trống thì clip **quay về vị trí cũ**.
 - **Thả lên vùng trống phía trên các layer:** **tạo layer mới** cùng loại, đặt clip vào đó. Layer mới nằm trên cùng nên đè lên các layer dưới.
 - **Thả vào một layer khác đang có:** được phép trùng thời gian với clip ở layer khác (layer trên đè lên layer dưới); trong layer đích vẫn áp dụng quy tắc không cho chồng như trên.
@@ -217,5 +224,7 @@ Chốt cho sau này (2026-12-04, E7):
 
 18. **Timeline lite / nâng cao:** 1 nút trên timeline, mặc định lite (video + phụ đề, như timeline cũ); nâng cao = timeline layer hiện tại. 2 component riêng nhận chung data (`tracks`, câu thoại, undo/redo); lite chỉ ít chức năng hơn, dành cho người dùng phổ thông.
 19. **Bỏ luồng render cũ:** sửa thẳng vào code render hiện có, không giữ file / nhánh render mới song song (gộp `studio_render_layers.py` vào `_create_render_job`, bỏ nhánh `text_overlay_ass` / `blur.json` / `logo.json`). Đây là thay đổi code, không phải vá thêm.
+
+20. **Layer Video nguồn luôn dính liền:** `start` clip sau = `start + (out − in)` của clip trước, clip đầu ở 0. Kéo trong layer = đổi thứ tự; cắt mép hay chuyển clip đi thì clip sau dồn theo. Không có khoảng trống nên không cần luật xuất đoạn trống (chốt 2026-12-04).
 
 Mock dữ liệu sau khi chốt: [`mock.jsonc`](mock.jsonc).

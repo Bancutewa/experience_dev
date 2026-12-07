@@ -15,9 +15,10 @@ Ký hiệu: ⬜ chưa làm · 🔄 đang làm · ✅ xong · ⏸ chờ user
 | [E2](E2-be-tracks.md) | Schema `tracks`, dựng tracks cho project cũ, BE tự tạo layer | BE | — | ✅ |
 | [E3](E3-fe-layers.md) | UI layer: header, modal theo loại, nút thêm layer trong tab, tự lưu + 409 | FE | E1, E2 | ✅ |
 | [E4](E4-be-render-layers.md) | Render theo layer: bỏ layer tắt, thứ tự, phụ đề theo layer | BE + FE | E2 | ✅ |
-| [E5](E5-clip-editing.md) | Cắt ghép clip video: tách, xóa dồn, kéo thả, crop, transform | BE + FE | E3, E4 | ⬜ |
+| [E5](E5-clip-editing.md) | Cắt ghép clip video: tách, xóa dồn, kéo thả, crop, transform | BE + FE | E3, E4 | ✅ |
 | [E6](E6-multi-source.md) | Chèn video / mp3 / ảnh khác: upload, credit, render overlay | BE + FE | E5 | ⬜ |
 | [E7](E7-timeline-lite-cleanup.md) | Timeline lite (mặc định) / nâng cao, 2 component chung data; gộp render về một luồng theo layer | FE + BE | E4 | ⬜ |
+| [E8](E8-capcut-ux.md) | Nâng cấp UX chuẩn CapCut Web: snap, chọn trực tiếp trên preview, waveform/filmstrip, chỉnh theo từng clip, transition | FE + BE | E5, E6 | ⬜ |
 
 Thứ tự: E1 và E2 làm song song được (E1 chưa đổi contract). E3 cần cả E1 và E2. E4 làm song song với E3.
 
