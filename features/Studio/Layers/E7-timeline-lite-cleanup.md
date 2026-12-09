@@ -2,7 +2,7 @@
 
 > Plan: §4 (GĐ 7). Phụ thuộc: E4 (và nên sau E5/E6 để timeline nâng cao đã ổn định).
 > Mục tiêu: người dùng phổ thông thấy timeline đơn giản, ai cần thì bật edit nâng cao; render chỉ còn một luồng theo layer.
-> Ghi lại 2026-12-04, **chưa làm**.
+> Ghi lại 2026-12-04. Đã triển khai local ngày 2026-12-08; chưa phát hành production.
 
 ## A. Timeline lite / nâng cao (FE)
 
@@ -19,21 +19,22 @@
 - Dùng lại `timeline/` (`ClipItem`, `TrackLane`, `timelineGeometry`).
 
 ### T7.1 Chốt trước khi làm
-- [ ] ⏸ Layer bị ẩn khỏi timeline lite (ảnh, chữ, làm mờ, Transcript khi song ngữ) vẫn được render. Có báo cho người dùng không (ví dụ "có N layer khác")?
-- [ ] ⏸ Lưu lựa chọn lite / nâng cao ở đâu: trình duyệt (localStorage), tài khoản, hay project (`document_json`)?
-- [ ] ⏸ Lite có cho sửa câu thoại (kéo, kéo mép, tách) + undo như hiện tại, hay chỉ xem và tua?
-- [ ] ⏸ Mobile dùng lite luôn hay giữ giao diện riêng?
+- [x] Layer bị ẩn vẫn preview/render theo `tracks`; tooltip của nút nâng cao cho biết số layer khác.
+- [x] Lưu lựa chọn ở localStorage (`studio.timeline.mode`), mặc định lite.
+- [x] Lite chỉ hiện tổng quan video nguồn và phụ đề chính; sửa phụ đề bằng kéo/trim/tách/xóa, undo/redo dùng chung. Sửa clip video và nhiều layer ở nâng cao.
+- [x] Phụ đề chính: ưu tiên Dịch khi có dữ liệu, nếu chưa có thì Transcript; giữ nguyên trạng thái bật/tắt layer.
+- [x] Mobile giữ nguyên giao diện và hành vi hiện tại.
 
 ### T7.2 Tách khung timeline chung
-- [ ] Toolbar, thước, đầu phát, cuộn thành component chung; timeline nâng cao dùng lại, không đổi hành vi (test E1/E3 vẫn pass).
+- [x] Toolbar, thước, đầu phát, cuộn và logic chỉnh sửa dùng chung trong `StudioTimelineFrame`; hai component lite/nâng cao nhận cùng dữ liệu và handlers.
 
 ### T7.3 Timeline lite
-- [ ] Component lite theo các điểm đã chốt ở T7.1.
-- [ ] Nút chuyển lite / nâng cao trên timeline, mặc định lite. Chữ qua `t()`, không màu cứng.
+- [x] Component lite theo các điểm đã chốt ở T7.1.
+- [x] Nút chuyển lite / nâng cao trên timeline, mặc định lite. Chữ qua `t()`, không màu cứng.
 
 ### T7.4 Test
-- [ ] vitest: chuyển qua lại giữ nguyên dữ liệu, undo/redo chung, lite không hiện header layer.
-- [ ] Chrome: thao tác cơ bản trên lite, chuyển sang nâng cao thấy đủ layer.
+- [x] vitest: chuyển qua lại giữ nguyên dữ liệu, undo/redo chung, lite không hiện header layer; hàng phụ đề chính và highlight theo đầu phát.
+- [x] Chrome: hiển thị hai hàng lite, chuyển nâng cao thấy đủ layer, reload giữ lựa chọn, không ghi lại tracks khi chuyển chế độ.
 
 ## B. Gộp render về một luồng (BE + worker)
 
@@ -46,12 +47,20 @@ Hiện trạng sau E4 (2 luồng, chọn theo `options.layer_ass`):
 - Schema render vẫn nhận `text_overlay_ass`.
 
 ### T7.5 Một luồng render
-- [ ] Gộp logic của `studio_render_layers.py` vào code render hiện có (`_create_render_job`), xóa file riêng.
-- [ ] Bỏ nhánh render cũ ở Main, worker và `editor` (đọc `blur.json`/`logo.json`, `text_overlay_ass`, đốt input `subtitle`). Mọi render đọc `tracks`.
-- [ ] Bỏ `text_overlay_ass` khỏi schema render; `layer_ass` thành phần bắt buộc của contract.
-- [ ] ⏸ Input `subtitle` (snapshot `.ass`): còn cần cho render không, hay chỉ giữ làm file .ass tải về.
-- [ ] Chỉ làm khi bản FE gửi `layer_ass` đã chạy production đủ lâu (không còn tab SPA cũ).
-- [ ] Sửa / xóa test của luồng cũ (`test_editor_text_overlay.py`, phần `text_overlay_ass` trong `test_studio_render_compute_dispatch.py`, `test_render_worker_process.py`).
+- [x] Gộp planner vào `studio_operations.py`, dùng tại `_create_render_job`, xóa `studio_render_layers.py`.
+- [x] Main chỉ lập kế hoạch theo tracks; worker chỉ nhận overlays; editor chỉ vẽ một stack overlays. Các project cũ chưa lưu tracks dùng cơ chế tạo layer mặc định sẵn có.
+- [x] Chuyển localization và project orchestrator sang overlays (phụ đề/logo) trước khi xóa các tham số renderer cũ.
+- [x] Bỏ `text_overlay_ass` khỏi schema; `layer_ass` bắt buộc, cho phép `{}` khi không có script cần vẽ.
+- [x] Giữ chức năng tạo/tải `.ass`; bỏ input Asset `subtitle` khỏi job render. Operation phụ đề vẫn là dependency của luồng Studio hiện tại.
+- [ ] Điều kiện phát hành: FE/Main/worker phải cập nhật đồng bộ; reload tab SPA cũ, restart worker và xử lý hết job theo contract cũ trước khi rollout. Chưa thực hiện production deploy trong task này.
+- [x] Cập nhật test sang contract mới; thêm kiểm tra từ chối contract cũ và watermark qua overlay stack bằng FFmpeg thật.
 
 ## Xong khi
 Mặc định thấy timeline lite, bật nâng cao thấy đủ layer, cùng một dữ liệu; render chỉ còn một luồng theo layer, không còn file / nhánh render song song.
+
+## Kiểm chứng local (2026-12-08)
+- Backend: 453 test liên quan đạt, gồm render layer, nhiều nguồn, cắt/ghép, watermark bằng FFmpeg thật, dispatch/S3 và các caller dùng chung.
+- Frontend: 104 test timeline/helper và 200 test trang Studio đạt (bao gồm 123 test mobile).
+- Chrome E2E: lite/nâng cao, reload giữ lựa chọn, không ghi tracks khi chuyển chế độ; đã xem ảnh kiểm tra bố cục hai hàng.
+- TypeScript, lint các component timeline và build production đạt.
+- Ba test lỗi có sẵn được tái hiện trên HEAD trước E7, không sửa trong task này: provider TTS mặc định, CRLF/LF của snapshot ASS trên Windows, style dịch `natural` cũ. Loại riêng ba test này khỏi lượt regression backend cuối.
