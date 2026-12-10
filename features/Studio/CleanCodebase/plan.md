@@ -2,7 +2,7 @@
 
 > Repo code: `tool-reup-video`, branch `refactor/clean-codebase-studio`.
 > Phạm vi: **chỉ tổ chức lại code, không đổi tính năng**. Mọi endpoint, request, response, status code giữ nguyên.
-> Ghi lại 2026-12-10. **Tiến độ:** Bước 0 ✅, Bước 1 ✅ (commit `8b564e9c`, `845ae513`, chưa push), Bước 2 ✅ (chưa commit). Tiếp theo: Bước 3.
+> Ghi lại 2026-12-10. **Tiến độ:** Bước 0 ✅, Bước 1 ✅ (commit `8b564e9c`, `845ae513`, chưa push), Bước 2 ✅ (`7ae97566`). Tiếp theo: Bước 3.
 
 ## 1. Vấn đề của code hiện tại
 
