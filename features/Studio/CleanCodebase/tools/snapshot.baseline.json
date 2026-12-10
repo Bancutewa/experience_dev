@@ -1,0 +1,1355 @@
+[
+ {
+  "call": "GET /api/projects",
+  "status": 200,
+  "body": [
+   {
+    "automation_plan": null,
+    "automation_state": null,
+    "cover_url": null,
+    "created_at": "<ts>",
+    "duration_seconds": 10,
+    "error_code": null,
+    "error_message": null,
+    "folder_id": null,
+    "id": "<pid2>",
+    "progress": 0,
+    "source_platform": null,
+    "source_type": "url",
+    "source_url": null,
+    "status": "ready",
+    "title": ""
+   },
+   {
+    "automation_plan": null,
+    "automation_state": null,
+    "cover_url": null,
+    "created_at": "<ts>",
+    "duration_seconds": 42,
+    "error_code": null,
+    "error_message": null,
+    "folder_id": null,
+    "id": "<pid>",
+    "progress": 0,
+    "source_platform": null,
+    "source_type": "url",
+    "source_url": null,
+    "status": "ready",
+    "title": ""
+   }
+  ]
+ },
+ {
+  "call": "GET /api/projects/retention",
+  "status": 200,
+  "body": {
+   "retention_hours": 24
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>",
+  "status": 200,
+  "body": {
+   "audio_separation_status": null,
+   "automation_cancel": null,
+   "automation_plan": null,
+   "automation_state": null,
+   "background_audio_url": null,
+   "content_mode": "literal_translate",
+   "cover_output_id": null,
+   "diarization_enabled": false,
+   "diarization_error_code": null,
+   "diarization_error_message": null,
+   "diarization_status": "disabled",
+   "duration_seconds": 42,
+   "error_code": null,
+   "error_message": null,
+   "folder_id": null,
+   "highlights": [],
+   "id": "<pid>",
+   "localization_variants": [],
+   "outputs": [],
+   "poster_url": null,
+   "preset": "quick",
+   "progress": 0,
+   "rights_confirmed": true,
+   "source_language": null,
+   "source_media_url": null,
+   "source_platform": null,
+   "source_type": "url",
+   "source_url": null,
+   "source_vcodec": null,
+   "stage": "ready",
+   "status": "ready",
+   "studio_profile_id": null,
+   "title": "",
+   "transcript_config": {},
+   "transcript_provider": "whisper",
+   "transcript_segments": [],
+   "updated_at": "<ts>",
+   "voice_review_mode": "manual",
+   "workflow_type": "studio"
+  }
+ },
+ {
+  "call": "PATCH /api/projects/<pid>",
+  "status": 200,
+  "body": {
+   "audio_separation_status": null,
+   "automation_cancel": null,
+   "automation_plan": null,
+   "automation_state": null,
+   "background_audio_url": null,
+   "content_mode": "literal_translate",
+   "cover_output_id": null,
+   "diarization_enabled": false,
+   "diarization_error_code": null,
+   "diarization_error_message": null,
+   "diarization_status": "disabled",
+   "duration_seconds": 42.0,
+   "error_code": null,
+   "error_message": null,
+   "folder_id": null,
+   "highlights": [],
+   "id": "<pid>",
+   "localization_variants": [],
+   "outputs": [],
+   "poster_url": null,
+   "preset": "quick",
+   "progress": 0,
+   "rights_confirmed": true,
+   "source_language": null,
+   "source_media_url": null,
+   "source_platform": null,
+   "source_type": "url",
+   "source_url": null,
+   "source_vcodec": null,
+   "stage": "ready",
+   "status": "ready",
+   "studio_profile_id": null,
+   "title": "Renamed",
+   "transcript_config": {},
+   "transcript_provider": "whisper",
+   "transcript_segments": [],
+   "updated_at": "<ts>",
+   "voice_review_mode": "manual",
+   "workflow_type": "studio"
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio",
+  "status": 200,
+  "body": {
+   "active_asset_id": null,
+   "active_tool": "transcript",
+   "document": {
+    "inspector": {},
+    "needsRevoiceIds": [],
+    "selected_segment_id": null,
+    "targetLanguage": "vi",
+    "tracks": [
+     {
+      "clips": [
+       {
+        "id": "clip_source",
+        "in": 0.0,
+        "out": 42.0,
+        "src": "source",
+        "start": 0.0,
+        "volume": 1.0
+       }
+      ],
+      "clipsEdited": false,
+      "enabled": true,
+      "id": "trk_source",
+      "locked": false,
+      "muted": false,
+      "name": "",
+      "order": 0,
+      "type": "video"
+     },
+     {
+      "enabled": false,
+      "id": "trk_transcript",
+      "locked": false,
+      "muted": false,
+      "name": "",
+      "order": 1,
+      "sourceFile": "transcript.json",
+      "type": "transcript"
+     },
+     {
+      "enabled": true,
+      "id": "trk_translate",
+      "locked": false,
+      "muted": false,
+      "name": "",
+      "order": 2,
+      "sourceFile": "translate.json",
+      "type": "translate"
+     }
+    ],
+    "transcriptLanguage": "en",
+    "transcriptSegments": [
+     {
+      "end": 1,
+      "id": "a",
+      "start": 0,
+      "text": "Hello"
+     },
+     {
+      "end": 2,
+      "id": "b",
+      "start": 1,
+      "text": "World"
+     }
+    ],
+    "translateSegments": [
+     {
+      "dub": null,
+      "end": 1,
+      "id": "a",
+      "start": 0,
+      "text": "Xin chao"
+     },
+     {
+      "dub": null,
+      "end": 2,
+      "id": "b",
+      "start": 1,
+      "text": "The gioi"
+     }
+    ],
+    "translateSourceOperationId": "op_whisper",
+    "voiceoverNeedsRebuild": false
+   },
+   "project_id": "<pid>",
+   "revision": 0,
+   "updated_at": null
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio?tab=transcript",
+  "status": 200,
+  "body": {
+   "active_asset_id": null,
+   "active_tool": "transcript",
+   "document": {
+    "inspector": {},
+    "selected_segment_id": null,
+    "targetLanguage": "vi",
+    "tracks": [
+     {
+      "clips": [
+       {
+        "id": "clip_source",
+        "in": 0.0,
+        "out": 42.0,
+        "src": "source",
+        "start": 0.0,
+        "volume": 1.0
+       }
+      ],
+      "clipsEdited": false,
+      "enabled": true,
+      "id": "trk_source",
+      "locked": false,
+      "muted": false,
+      "name": "",
+      "order": 0,
+      "type": "video"
+     },
+     {
+      "enabled": false,
+      "id": "trk_transcript",
+      "locked": false,
+      "muted": false,
+      "name": "",
+      "order": 1,
+      "sourceFile": "transcript.json",
+      "type": "transcript"
+     },
+     {
+      "enabled": true,
+      "id": "trk_translate",
+      "locked": false,
+      "muted": false,
+      "name": "",
+      "order": 2,
+      "sourceFile": "translate.json",
+      "type": "translate"
+     }
+    ],
+    "transcriptLanguage": "en",
+    "transcriptSegments": [
+     {
+      "end": 1,
+      "id": "a",
+      "start": 0,
+      "text": "Hello"
+     },
+     {
+      "end": 2,
+      "id": "b",
+      "start": 1,
+      "text": "World"
+     }
+    ],
+    "translateSourceOperationId": "op_whisper"
+   },
+   "project_id": "<pid>",
+   "revision": 0,
+   "updated_at": null
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio?tab=translate",
+  "status": 200,
+  "body": {
+   "active_asset_id": null,
+   "active_tool": "transcript",
+   "document": {
+    "inspector": {},
+    "needsRevoiceIds": [],
+    "selected_segment_id": null,
+    "targetLanguage": "vi",
+    "tracks": [
+     {
+      "clips": [
+       {
+        "id": "clip_source",
+        "in": 0.0,
+        "out": 42.0,
+        "src": "source",
+        "start": 0.0,
+        "volume": 1.0
+       }
+      ],
+      "clipsEdited": false,
+      "enabled": true,
+      "id": "trk_source",
+      "locked": false,
+      "muted": false,
+      "name": "",
+      "order": 0,
+      "type": "video"
+     },
+     {
+      "enabled": false,
+      "id": "trk_transcript",
+      "locked": false,
+      "muted": false,
+      "name": "",
+      "order": 1,
+      "sourceFile": "transcript.json",
+      "type": "transcript"
+     },
+     {
+      "enabled": true,
+      "id": "trk_translate",
+      "locked": false,
+      "muted": false,
+      "name": "",
+      "order": 2,
+      "sourceFile": "translate.json",
+      "type": "translate"
+     }
+    ],
+    "transcriptLanguage": "en",
+    "translateSegments": [
+     {
+      "dub": null,
+      "end": 1,
+      "id": "a",
+      "start": 0,
+      "text": "Xin chao"
+     },
+     {
+      "dub": null,
+      "end": 2,
+      "id": "b",
+      "start": 1,
+      "text": "The gioi"
+     }
+    ],
+    "translateSourceOperationId": "op_whisper",
+    "voiceoverNeedsRebuild": false
+   },
+   "project_id": "<pid>",
+   "revision": 0,
+   "updated_at": null
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio?tab=bogus",
+  "status": 422,
+  "body": {
+   "detail": [
+    {
+     "ctx": {
+      "expected": "'transcript', 'translate', 'subtitles', 'dub', 'blur', 'canvas', 'brand', 'logo', 'text' or 'image'"
+     },
+     "input": "bogus",
+     "loc": [
+      "query",
+      "tab"
+     ],
+     "msg": "Input should be 'transcript', 'translate', 'subtitles', 'dub', 'blur', 'canvas', 'brand', 'logo', 'text' or 'image'",
+     "type": "literal_error"
+    }
+   ]
+  }
+ },
+ {
+  "call": "PATCH /api/projects/<pid>/studio",
+  "status": 200,
+  "body": {
+   "revision": 1,
+   "status": "ok"
+  }
+ },
+ {
+  "call": "PATCH /api/projects/<pid>/studio",
+  "status": 422,
+  "body": {
+   "detail": [
+    {
+     "ctx": {
+      "error": {}
+     },
+     "input": {
+      "active_tool": "subtitles",
+      "base_revision": 0,
+      "document": null
+     },
+     "loc": [
+      "body"
+     ],
+     "msg": "Value error, Gửi đúng một loại: document, tracks, hoặc thay đổi câu dịch/dub.",
+     "type": "value_error"
+    }
+   ]
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio",
+  "status": 200,
+  "body": {
+   "active_asset_id": null,
+   "active_tool": "subtitles",
+   "document": {
+    "inspector": {
+     "flipHorizontal": true
+    },
+    "needsRevoiceIds": [],
+    "targetLanguage": "vi",
+    "tracks": [
+     {
+      "clips": [
+       {
+        "id": "clip_source",
+        "in": 0.0,
+        "out": 42.0,
+        "src": "source",
+        "start": 0.0,
+        "volume": 1.0
+       }
+      ],
+      "clipsEdited": false,
+      "enabled": true,
+      "id": "trk_source",
+      "locked": false,
+      "muted": false,
+      "name": "",
+      "order": 0,
+      "type": "video"
+     },
+     {
+      "enabled": false,
+      "id": "trk_transcript",
+      "locked": false,
+      "muted": false,
+      "name": "",
+      "order": 1,
+      "sourceFile": "transcript.json",
+      "type": "transcript"
+     },
+     {
+      "enabled": true,
+      "id": "trk_translate",
+      "locked": false,
+      "muted": false,
+      "name": "",
+      "order": 2,
+      "sourceFile": "translate.json",
+      "type": "translate"
+     }
+    ],
+    "transcriptLanguage": "en",
+    "transcriptSegments": [
+     {
+      "end": 1,
+      "id": "a",
+      "start": 0,
+      "text": "Hello"
+     },
+     {
+      "end": 2,
+      "id": "b",
+      "start": 1,
+      "text": "World"
+     }
+    ],
+    "translateSegments": [
+     {
+      "dub": null,
+      "end": 1,
+      "id": "a",
+      "start": 0,
+      "text": "Xin chao"
+     },
+     {
+      "dub": null,
+      "end": 2,
+      "id": "b",
+      "start": 1,
+      "text": "The gioi"
+     }
+    ],
+    "translateSourceOperationId": "op_whisper",
+    "voiceoverNeedsRebuild": false
+   },
+   "project_id": "<pid>",
+   "revision": 1,
+   "updated_at": "<ts>"
+  }
+ },
+ {
+  "call": "PUT /api/projects/<pid>/studio/subtitle-region/mode",
+  "status": 409,
+  "body": {
+   "detail": {
+    "code": "subtitle_region_not_detected",
+    "message": "Video này chưa được dò vùng phụ đề gốc."
+   }
+  }
+ },
+ {
+  "call": "POST /api/projects/<pid>/studio/automation/resume",
+  "status": 409,
+  "body": {
+   "detail": {
+    "code": "automation_resume_invalid",
+    "message": "Dự án chưa được Automation Plan uỷ quyền."
+   }
+  }
+ },
+ {
+  "call": "POST /api/projects/<pid>/studio/automation/cancel",
+  "status": 409,
+  "body": {
+   "detail": {
+    "code": "automation_cancel_invalid",
+    "message": "Luồng tự động không ở trạng thái có thể huỷ."
+   }
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio/operations",
+  "status": 200,
+  "body": [
+   {
+    "artifact": null,
+    "compute_job_id": null,
+    "error_code": "render_failed",
+    "error_message": "boom",
+    "id": "op_failed",
+    "input_operation_id": null,
+    "node": "render",
+    "output": null,
+    "progress": 0,
+    "project_id": "<pid>",
+    "quote_id": null,
+    "stage": "failed",
+    "status": "failed"
+   },
+   {
+    "artifact": null,
+    "compute_job_id": null,
+    "error_code": null,
+    "error_message": null,
+    "id": "op_tts",
+    "input_operation_id": null,
+    "node": "tts",
+    "output": {},
+    "progress": 0,
+    "project_id": "<pid>",
+    "quote_id": null,
+    "stage": "completed",
+    "status": "done"
+   },
+   {
+    "artifact": null,
+    "compute_job_id": null,
+    "error_code": null,
+    "error_message": null,
+    "id": "op_translate",
+    "input_operation_id": "op_whisper",
+    "node": "translate",
+    "output": null,
+    "progress": 0,
+    "project_id": "<pid>",
+    "quote_id": null,
+    "stage": "completed",
+    "status": "done"
+   },
+   {
+    "artifact": null,
+    "compute_job_id": null,
+    "error_code": null,
+    "error_message": null,
+    "id": "op_whisper",
+    "input_operation_id": null,
+    "node": "whisper",
+    "output": {
+     "segments": 2
+    },
+    "progress": 0,
+    "project_id": "<pid>",
+    "quote_id": null,
+    "stage": "completed",
+    "status": "done"
+   }
+  ]
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio/operations/op_tts",
+  "status": 200,
+  "body": {
+   "artifact": null,
+   "compute_job_id": null,
+   "error_code": null,
+   "error_message": null,
+   "id": "op_tts",
+   "input_operation_id": null,
+   "node": "tts",
+   "output": {
+    "dubSegments": [],
+    "needsRevoiceIds": [],
+    "voiceoverNeedsRebuild": false
+   },
+   "progress": 0,
+   "project_id": "<pid>",
+   "quote_id": null,
+   "stage": "completed",
+   "status": "done"
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio/operations/op_failed",
+  "status": 200,
+  "body": {
+   "artifact": null,
+   "compute_job_id": null,
+   "error_code": "render_failed",
+   "error_message": "boom",
+   "id": "op_failed",
+   "input_operation_id": null,
+   "node": "render",
+   "output": null,
+   "progress": 0,
+   "project_id": "<pid>",
+   "quote_id": null,
+   "stage": "failed",
+   "status": "failed"
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio/operations/missing",
+  "status": 404,
+  "body": {
+   "detail": "Không tìm thấy Studio operation"
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio/operations/op_failed/artifact",
+  "status": 404,
+  "body": {
+   "detail": "Studio operation chưa có artifact"
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio/operations/op_failed/artifact-url",
+  "status": 404,
+  "body": {
+   "detail": {
+    "code": "render_not_streamable",
+    "message": "This render cannot be streamed."
+   }
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio/operations/op_failed/segments-pack",
+  "status": 404,
+  "body": {
+   "detail": "Studio TTS operation chưa sẵn sàng"
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio/preview-mix/nokey",
+  "status": 404,
+  "body": {
+   "detail": "Preview mix chưa sẵn sàng"
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio/export-zip",
+  "status": 404,
+  "body": {
+   "detail": "Không có tệp tài nguyên nào để tải"
+  }
+ },
+ {
+  "call": "DELETE /api/projects/<pid>/studio/operations/missing",
+  "status": 400,
+  "body": {
+   "detail": {
+    "code": "studio_operation_invalid",
+    "message": "Operation không tồn tại hoặc không thuộc project này."
+   }
+  }
+ },
+ {
+  "call": "POST /api/projects/<pid>/studio/media-uploads/missing-token/parts",
+  "status": 409,
+  "body": {
+   "detail": {
+    "code": "upload_session_missing",
+    "message": "upload_session_missing"
+   }
+  }
+ },
+ {
+  "call": "POST /api/projects/<pid>/studio/media-uploads/missing-token/complete",
+  "status": 409,
+  "body": {
+   "detail": {
+    "code": "upload_session_missing",
+    "message": "upload_session_missing"
+   }
+  }
+ },
+ {
+  "call": "DELETE /api/projects/<pid>/studio/media-uploads/missing-token",
+  "status": 409,
+  "body": {
+   "detail": {
+    "code": "upload_session_missing",
+    "message": "upload_session_missing"
+   }
+  }
+ },
+ {
+  "call": "POST /api/projects/<pid>/studio/media-uploads/init",
+  "status": 400,
+  "body": {
+   "detail": {
+    "code": "invalid_upload",
+    "message": "Định dạng file không được hỗ trợ cho Studio."
+   }
+  }
+ },
+ {
+  "call": "POST /api/projects/<pid>/studio/media-imports/quote",
+  "status": 404,
+  "body": {
+   "detail": {
+    "code": "video_not_found",
+    "message": "Không tìm thấy video hoặc bạn không có quyền truy cập."
+   }
+  }
+ },
+ {
+  "call": "POST /api/projects/<pid>/studio/profile-logos",
+  "status": 404,
+  "body": {
+   "detail": {
+    "code": "not_found",
+    "message": "Không tìm thấy profile."
+   }
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/assets/missing.png",
+  "status": 404,
+  "body": {
+   "detail": "Asset không tồn tại"
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio/speakers",
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "feature_disabled",
+    "message": "Speaker Intelligence chưa được bật."
+   }
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/studio/translation-context",
+  "status": 422,
+  "body": {
+   "detail": [
+    {
+     "input": null,
+     "loc": [
+      "query",
+      "target_lang"
+     ],
+     "msg": "Field required",
+     "type": "missing"
+    }
+   ]
+  }
+ },
+ {
+  "call": "GET /api/studio-profiles",
+  "status": 200,
+  "body": {
+   "count": 0,
+   "items": []
+  }
+ },
+ {
+  "call": "GET /api/roi-preview/missing",
+  "status": 404,
+  "body": {
+   "detail": {
+    "code": "not_found",
+    "message": "Không tìm thấy tác vụ."
+   }
+  }
+ },
+ {
+  "call": "GET /api/studio/transcript-languages",
+  "status": 200,
+  "body": {
+   "default": "zh-hans",
+   "languages": [
+    {
+     "code": "zh-hans",
+     "label": "Chinese (Simplified)"
+    },
+    {
+     "code": "zh-hant",
+     "label": "Chinese (Traditional)"
+    },
+    {
+     "code": "en",
+     "label": "English"
+    },
+    {
+     "code": "vi",
+     "label": "Vietnamese"
+    },
+    {
+     "code": "ja",
+     "label": "Japanese"
+    },
+    {
+     "code": "ko",
+     "label": "Korean"
+    },
+    {
+     "code": "es",
+     "label": "Spanish"
+    },
+    {
+     "code": "fr",
+     "label": "French"
+    },
+    {
+     "code": "de",
+     "label": "German"
+    },
+    {
+     "code": "ru",
+     "label": "Russian"
+    },
+    {
+     "code": "th",
+     "label": "Thai"
+    },
+    {
+     "code": "id",
+     "label": "Indonesian"
+    },
+    {
+     "code": "pt",
+     "label": "Portuguese"
+    },
+    {
+     "code": "ar",
+     "label": "Arabic"
+    },
+    {
+     "code": "hi",
+     "label": "Hindi"
+    },
+    {
+     "code": "bn",
+     "label": "Bengali"
+    },
+    {
+     "code": "ms",
+     "label": "Malay"
+    },
+    {
+     "code": "nl",
+     "label": "Dutch"
+    },
+    {
+     "code": "it",
+     "label": "Italian"
+    },
+    {
+     "code": "pl",
+     "label": "Polish"
+    },
+    {
+     "code": "lo",
+     "label": "Lao"
+    },
+    {
+     "code": "tr",
+     "label": "Turkish"
+    },
+    {
+     "code": "sv",
+     "label": "Swedish"
+    },
+    {
+     "code": "uk",
+     "label": "Ukrainian"
+    },
+    {
+     "code": "tl",
+     "label": "Tagalog"
+    },
+    {
+     "code": "hu",
+     "label": "Hungarian"
+    },
+    {
+     "code": "ro",
+     "label": "Romanian"
+    },
+    {
+     "code": "el",
+     "label": "Greek"
+    },
+    {
+     "code": "cs",
+     "label": "Czech"
+    },
+    {
+     "code": "km",
+     "label": "Khmer"
+    },
+    {
+     "code": "my",
+     "label": "Burmese"
+    },
+    {
+     "code": "hr",
+     "label": "Croatian"
+    },
+    {
+     "code": "bg",
+     "label": "Bulgarian"
+    },
+    {
+     "code": "no",
+     "label": "Norwegian"
+    },
+    {
+     "code": "fi",
+     "label": "Finnish"
+    },
+    {
+     "code": "da",
+     "label": "Danish"
+    },
+    {
+     "code": "ta",
+     "label": "Tamil"
+    },
+    {
+     "code": "ne",
+     "label": "Nepali"
+    }
+   ]
+  }
+ },
+ {
+  "call": "GET /api/studio/target-languages",
+  "status": 200,
+  "body": {
+   "languages": [
+    {
+     "code": "vi",
+     "label": "Vietnamese"
+    },
+    {
+     "code": "en",
+     "label": "English"
+    },
+    {
+     "code": "zh",
+     "label": "Chinese"
+    },
+    {
+     "code": "ja",
+     "label": "Japanese"
+    },
+    {
+     "code": "ko",
+     "label": "Korean"
+    },
+    {
+     "code": "es",
+     "label": "Spanish"
+    },
+    {
+     "code": "fr",
+     "label": "French"
+    },
+    {
+     "code": "de",
+     "label": "German"
+    },
+    {
+     "code": "ru",
+     "label": "Russian"
+    },
+    {
+     "code": "th",
+     "label": "Thai"
+    },
+    {
+     "code": "id",
+     "label": "Indonesian"
+    },
+    {
+     "code": "pt",
+     "label": "Portuguese"
+    },
+    {
+     "code": "ar",
+     "label": "Arabic"
+    },
+    {
+     "code": "hi",
+     "label": "Hindi"
+    },
+    {
+     "code": "bn",
+     "label": "Bengali"
+    },
+    {
+     "code": "ms",
+     "label": "Malay"
+    },
+    {
+     "code": "nl",
+     "label": "Dutch"
+    },
+    {
+     "code": "it",
+     "label": "Italian"
+    },
+    {
+     "code": "pl",
+     "label": "Polish"
+    },
+    {
+     "code": "lo",
+     "label": "Lao"
+    },
+    {
+     "code": "tr",
+     "label": "Turkish"
+    },
+    {
+     "code": "sv",
+     "label": "Swedish"
+    },
+    {
+     "code": "uk",
+     "label": "Ukrainian"
+    },
+    {
+     "code": "tl",
+     "label": "Tagalog"
+    },
+    {
+     "code": "hu",
+     "label": "Hungarian"
+    },
+    {
+     "code": "ro",
+     "label": "Romanian"
+    },
+    {
+     "code": "el",
+     "label": "Greek"
+    },
+    {
+     "code": "cs",
+     "label": "Czech"
+    },
+    {
+     "code": "km",
+     "label": "Khmer"
+    },
+    {
+     "code": "my",
+     "label": "Burmese"
+    },
+    {
+     "code": "hr",
+     "label": "Croatian"
+    },
+    {
+     "code": "bg",
+     "label": "Bulgarian"
+    },
+    {
+     "code": "no",
+     "label": "Norwegian"
+    },
+    {
+     "code": "fi",
+     "label": "Finnish"
+    },
+    {
+     "code": "da",
+     "label": "Danish"
+    },
+    {
+     "code": "ta",
+     "label": "Tamil"
+    },
+    {
+     "code": "ne",
+     "label": "Nepali"
+    }
+   ]
+  }
+ },
+ {
+  "call": "GET /api/studio/visual-ocr-defaults",
+  "status": 200,
+  "body": {
+   "boundary_precision_ms": 200,
+   "language": "zh-hans",
+   "mode": "fast",
+   "roi": {
+    "height": 0.21,
+    "width": 0.9,
+    "x": 0.05,
+    "y": 0.78
+   },
+   "sample_fps": 2.0
+  }
+ },
+ {
+  "call": "GET /api/tts/personas",
+  "status": 200,
+  "body": [
+   {
+    "edge_voice": "vi-VN-HoaiMyNeural",
+    "gender": "female",
+    "id": "vi_female_warm",
+    "label": "Nữ ấm áp (VI)",
+    "language": "vi"
+   },
+   {
+    "edge_voice": "vi-VN-NamMinhNeural",
+    "gender": "male",
+    "id": "vi_male_news",
+    "label": "Nam tin tức (VI)",
+    "language": "vi"
+   },
+   {
+    "edge_voice": "en-US-AriaNeural",
+    "gender": "female",
+    "id": "en_female_clear",
+    "label": "Female clear (EN)",
+    "language": "en"
+   },
+   {
+    "edge_voice": "en-US-GuyNeural",
+    "gender": "male",
+    "id": "en_male_warm",
+    "label": "Male warm (EN)",
+    "language": "en"
+   },
+   {
+    "edge_voice": "zh-CN-XiaoxiaoNeural",
+    "gender": "female",
+    "id": "zh_female_soft",
+    "label": "女声柔和 (ZH)",
+    "language": "zh"
+   },
+   {
+    "edge_voice": "zh-CN-YunxiNeural",
+    "gender": "male",
+    "id": "zh_male_news",
+    "label": "男声播报 (ZH)",
+    "language": "zh"
+   }
+  ]
+ },
+ {
+  "call": "GET /api/tts/personas?language=vi",
+  "status": 200,
+  "body": [
+   {
+    "edge_voice": "vi-VN-HoaiMyNeural",
+    "gender": "female",
+    "id": "vi_female_warm",
+    "label": "Nữ ấm áp (VI)",
+    "language": "vi"
+   },
+   {
+    "edge_voice": "vi-VN-NamMinhNeural",
+    "gender": "male",
+    "id": "vi_male_news",
+    "label": "Nam tin tức (VI)",
+    "language": "vi"
+   }
+  ]
+ },
+ {
+  "call": "GET /api/projects/<pid2>",
+  "status": 200,
+  "body": {
+   "audio_separation_status": null,
+   "automation_cancel": null,
+   "automation_plan": null,
+   "automation_state": null,
+   "background_audio_url": null,
+   "content_mode": "literal_translate",
+   "cover_output_id": null,
+   "diarization_enabled": false,
+   "diarization_error_code": null,
+   "diarization_error_message": null,
+   "diarization_status": "disabled",
+   "duration_seconds": 10.0,
+   "error_code": null,
+   "error_message": null,
+   "folder_id": null,
+   "highlights": [],
+   "id": "<pid2>",
+   "localization_variants": [],
+   "outputs": [],
+   "poster_url": null,
+   "preset": "quick",
+   "progress": 0,
+   "rights_confirmed": true,
+   "source_language": null,
+   "source_media_url": null,
+   "source_platform": null,
+   "source_type": "url",
+   "source_url": null,
+   "source_vcodec": null,
+   "stage": "ready",
+   "status": "ready",
+   "studio_profile_id": null,
+   "title": "",
+   "transcript_config": {},
+   "transcript_provider": "whisper",
+   "transcript_segments": [],
+   "updated_at": "<ts>",
+   "voice_review_mode": "manual",
+   "workflow_type": "studio"
+  }
+ },
+ {
+  "call": "POST /api/projects/<pid>/retry",
+  "status": 400,
+  "body": {
+   "detail": {
+    "code": "retry_not_allowed",
+    "message": "Chỉ thử lại được khi project đang lỗi hoặc cần xử lý."
+   }
+  }
+ },
+ {
+  "call": "POST /api/projects/<pid>/pause",
+  "status": 400,
+  "body": {
+   "detail": {
+    "code": "pause_not_allowed",
+    "message": "Không tạm dừng được project này (đang chờ bạn duyệt, đã xong, hoặc lỗi)."
+   }
+  }
+ },
+ {
+  "call": "POST /api/projects/<pid>/resume",
+  "status": 400,
+  "body": {
+   "detail": {
+    "code": "resume_not_allowed",
+    "message": "Chỉ tiếp tục được khi project đang tạm dừng và còn mục tiêu xếp hàng hợp lệ."
+   }
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/poster",
+  "status": 404,
+  "body": {
+   "detail": "Không có ảnh xem trước cho dự án này"
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/download.zip",
+  "status": 404,
+  "body": {
+   "detail": "Project chưa có output để tải"
+  }
+ },
+ {
+  "call": "POST /api/projects/<pid>/highlights",
+  "status": 400,
+  "body": {
+   "detail": {
+    "code": "highlight_analysis_failed",
+    "message": "Project không ở bước duyệt."
+   }
+  }
+ },
+ {
+  "call": "GET /api/projects/<pid>/background-audio",
+  "status": 404,
+  "body": {
+   "detail": "File nền audio không tồn tại"
+  }
+ },
+ {
+  "call": "GET /api/localization-variants/999999/voice-preview",
+  "status": 404,
+  "body": {
+   "detail": "Không tìm thấy phiên bản lồng tiếng"
+  }
+ },
+ {
+  "call": "POST /api/outputs/999999/retry",
+  "status": 404,
+  "body": {
+   "detail": "Không tìm thấy output"
+  }
+ }
+]
