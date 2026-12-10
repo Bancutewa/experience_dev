@@ -2,11 +2,11 @@
 
 > Repo code: `tool-reup-video`, branch `refactor/clean-codebase-studio`.
 > Phạm vi: **chỉ tổ chức lại code, không đổi tính năng**. Mọi endpoint, request, response, status code giữ nguyên.
-> Ghi lại 2026-12-10. **Tiến độ:** Bước 0 ✅, Bước 1 ✅ (commit `8b564e9c`, `845ae513`, chưa push), Bước 2 ✅ (`7ae97566`). Tiếp theo: Bước 3.
+> Ghi lại 2026-12-10. **Tiến độ:** Bước 0 ✅, Bước 1 ✅ (commit `8b564e9c`, `845ae513`, chưa push), Bước 2 ✅ (`7ae97566`), Bước 3 ✅ (`9ec8793c`). Tiếp theo: Bước 4.
 
-## 1. Vấn đề của code hiện tại
+## 1. Vấn đề của code (trước refactor)
 
-Số liệu đo ngày 2026-12-10.
+Số liệu đo ngày 2026-12-10, **trước Bước 1**. Đường dẫn trong mục này là vị trí cũ. Sau Bước 3, toàn bộ file Studio trong `application/` đã nằm ở `services/projects/studio/` (bảng đối chiếu ở mục 3).
 
 ### 1.1. Router đang làm việc của service
 
@@ -72,7 +72,7 @@ Số liệu đo ngày 2026-12-10.
 | [zhanymkanov/fastapi-best-practices](https://github.com/zhanymkanov/fastapi-best-practices) | Chia module theo domain: router, schemas (DTO), service |
 | `docs/architecture/backend.md` | Quy ước tầng hiện tại, cập nhật lại sau khi refactor |
 
-## 3. Cấu trúc đích
+## 3. Cấu trúc đích (comment `cũ:` là vị trí trước khi dời)
 
 ```
 backend/app/
@@ -100,9 +100,9 @@ backend/app/
 │       └── media.py             # request model media upload/import (đang inline trong router)
 │
 └── services/projects/studio/
-    ├── document.py              # ← application/studio_document.py + presenter helpers lấy từ router
-    ├── tracks.py                # ← application/studio_tracks.py
-    ├── operations/              # ← application/studio_operations.py (3863 dòng), tách theo phần
+    ├── document.py              # cũ: application/studio_document.py + presenter helpers lấy từ router
+    ├── tracks.py                # cũ: application/studio_tracks.py
+    ├── operations/              # cũ: application/studio_operations.py (3863 dòng). Bước 3 dời thành operations.py, Bước 4 tách theo phần
     │   ├── __init__.py          # export API public: create_operation, run_operation, import_asset, delete_operation, recover_orphaned_operations…
     │   ├── service.py           # create / import / delete / recovery
     │   ├── billing.py           # charge lifecycle, quantity, resolve_studio_billing
@@ -111,17 +111,17 @@ backend/app/
     │   ├── dispatch.py          # handoff RabbitMQ + dispatch compute theo node
     │   ├── render_plan.py       # plan_render_layers, _create_render_job
     │   └── runner.py            # _run_node, run_operation, cancel polling, persist failure
-    ├── automation.py            # ← application/studio_automation.py
-    ├── automation_runner.py     # ← application/studio_automation_runner.py
-    ├── automation_cancel.py     # ← application/studio_automation_cancel.py
-    ├── media_upload.py          # ← application/studio_media_upload.py
-    ├── project_import.py        # ← application/studio_project_import.py
-    ├── preview_mix.py           # ← application/studio_preview_mix.py
-    ├── shorten.py               # ← application/studio_shorten.py
-    ├── shorten_billing.py       # ← application/studio_shorten_billing.py
-    ├── profile_apply.py         # ← application/studio_profile_apply.py
-    ├── subtitle_region.py       # ← application/subtitle_region_apply.py
-    └── nodes.py                 # ← services/studio_nodes.py
+    ├── automation.py            # cũ: application/studio_automation.py
+    ├── automation_runner.py     # cũ: application/studio_automation_runner.py
+    ├── automation_cancel.py     # cũ: application/studio_automation_cancel.py
+    ├── media_upload.py          # cũ: application/studio_media_upload.py
+    ├── project_import.py        # cũ: application/studio_project_import.py
+    ├── preview_mix.py           # cũ: application/studio_preview_mix.py
+    ├── shorten.py               # cũ: application/studio_shorten.py
+    ├── shorten_billing.py       # cũ: application/studio_shorten_billing.py
+    ├── profile_apply.py         # cũ: application/studio_profile_apply.py
+    ├── subtitle_region.py       # cũ: application/subtitle_region_apply.py
+    └── nodes.py                 # cũ: services/studio_nodes.py
 ```
 
 **Chưa làm trong plan này:** `ancillary_persistence.py` (pipeline và project cũng dùng), `pipeline/editor.py`, cùng các router và file của workflow cũ.
@@ -170,14 +170,17 @@ Mỗi bước là một commit, và test phải xanh trước khi sang bước t
 
 **Ngoài phạm vi, để lại:** Pydantic inline trong `studio/profiles.py`, `studio/roi_preview.py`, `studio/translation_context.py` (có thể gom ở Bước 5).
 
-### Bước 3: Dời file service Studio
+### Bước 3: Dời file service Studio ✅
 
-- [ ] `git mv` 14 file Studio từ `application/` và `services/studio_nodes.py` sang `services/projects/studio/`, bỏ tiền tố trong tên
-- [ ] Sửa import ở `api/`, `create_project.py`, `direct_upload.py`, `ai_studio_handoff.py`, `upload_billing.py`, `speaker_*.py`, `translation_context.py`, `api/billing.py`, `services/direct_upload_expiry.py`, `compute_services/infra/studio_map.py`, `main.py` (startup recover)
-- [ ] Sửa test. Có hơn 100 chỗ patch theo string path, nhiều nhất là `studio_nodes` (63), `studio_operations` (39) và `studio_shorten` (7)
-- [ ] pytest xanh
+- [x] `git mv` 13 file Studio từ `application/` và `services/studio_nodes.py` sang `services/projects/studio/`, bỏ tiền tố (`studio_document.py` → `document.py`, `subtitle_region_apply.py` → `subtitle_region.py`, `studio_nodes.py` → `nodes.py`…). `studio_operations.py` tạm thành `operations.py`, Bước 4 mới tách folder
+- [x] Bỏ facade cũ `app/services/projects.py` (chỉ re-export hàm từ `application/`, trùng tên với folder mới). 10 chỗ dùng nó (`pipeline/project_ingest.py` + test) giờ import thẳng từ `application/create_project`, `highlights_render`, `project_lifecycle`, `project_titles`
+- [x] Sửa import ở 95 file bằng `tools/move_services.py`. Giữ nguyên tên biến cục bộ (`from app.services.projects.studio import document as studio_document_uc`) nên **không thân hàm nào phải sửa**. Chuỗi patch (`"app.application.studio_operations.x"`), tên logger và comment đổi theo
+- [x] Sửa rule boundary của compute worker (`test_compute_services_import_boundaries.py`): trước đây rule cấm theo tên module `studio_operations`, sau khi đổi tên thì rule im lặng hết tác dụng. Giờ rule so theo đường dẫn `app.services.projects.studio.operations` và đã thử bắt được cả hai cách import
+- [x] Diff OpenAPI bằng 0, snapshot 50/50 trùng
+- [x] Test liên quan (134 file, `-n 6`): 2556 passed, 10 failed, cả 10 đều đỏ sẵn trên code gốc
+- [x] `docs/architecture/backend.md`, `translation-dialogue-context.md`: đổi đường dẫn file Studio
 
-### Bước 4: Tách `studio_operations.py` thành folder `operations/`
+### Bước 4: Tách `services/projects/studio/operations.py` (3863 dòng) thành folder `operations/`
 
 - [ ] Chia theo các phần đã liệt kê ở mục 3, chỉ dời hàm
 - [ ] `operations/__init__.py` export đúng các tên public mà code và test đang dùng
@@ -194,11 +197,11 @@ Mỗi bước là một commit, và test phải xanh trước khi sang bước t
 
 ### Bước 6: Dọn dẹp
 
-- [ ] Bỏ các lazy import không còn cần, nhất là 20 chỗ import `studio_document` trong `operations`
+- [ ] Bỏ các lazy import không còn cần, nhất là 20 chỗ import `document` (`studio_document_uc`) trong `operations`
 - [ ] Gom query "operation đang chạy" về một hàm
 - [ ] Ghi `transcript.json`, `translate.json`, `tts_manifest.json` chỉ ở một nơi, qua `document.py`
 - [ ] Xoá các re-export tạm
-- [ ] Cập nhật `docs/architecture/backend.md`: bỏ tầng `application/` khỏi sơ đồ, chiều import mới là `api → services → domain | nodes → pipeline`, sửa luôn mục "Thêm tính năng — sửa ở đâu"
+- [ ] Cập nhật `docs/architecture/backend.md`: ghi Studio đã thuộc `services/` (phần khác vẫn ở `application/` tới đợt sau), chiều import mới là `api → services → domain | nodes → pipeline`, sửa luôn mục "Thêm tính năng — sửa ở đâu"
 - [ ] `./scripts/test-all.sh` xanh
 
 ## 5. Rủi ro
@@ -218,7 +221,7 @@ Mỗi bước là một commit, và test phải xanh trước khi sang bước t
   `POSTGRES_TEST_URL="postgresql+psycopg://clipflow_test:clipflow_test@127.0.0.1:5433/clipflow_test"`
 - Chạy toàn bộ suite mất khoảng 15 phút. Mỗi bước chỉ chạy test liên quan: `test_studio_*`, `test_project*`, `test_roi_preview*`, `test_s3_media_access`, `test_s3_studio*`, `test_api_import_boundaries`, `test_compute_services_import_boundaries`, cộng các file test có import/patch module vừa dời. Bước 1 chạy khoảng 2 phút.
 - Không sửa file trong lúc test đang chạy (đã từng làm hỏng một lần chạy baseline).
-- Chạy nhiều file song song mà gặp `Address already in use (10048)` khi nối Postgres thì do Windows hết cổng TCP, không phải lỗi code: chạy lại riêng các file đó với `-n 4`.
+- Chạy nhiều file song song mà gặp `Address already in use (10048)` khi nối Postgres thì do Windows hết cổng TCP, không phải lỗi code: chạy lại riêng các file đó với `-n 4`. Chạy cả nhóm thì dùng `-n 6`.
 
 **Test đỏ sẵn trên code gốc, không phải do refactor (nằm trong nhóm test liên quan):**
 - `test_studio_api::test_get_empty_studio_document_does_not_create_row`
@@ -235,6 +238,7 @@ Mỗi bước là một commit, và test phải xanh trước khi sang bước t
 | `snapshot_studio.py` | Chụp response: `SNAPSHOT_OUT=<file> python -m pytest -p tests.conftest <path>/snapshot_studio.py -q -p no:cacheprovider --rootdir . -c pytest.ini`, rồi so với `snapshot.baseline.json` |
 | `route_match.py` | `python route_match.py <backend_dir> <out.json>`: routing chọn hàm nào cho từng request. Chạy trên code trước/sau rồi so |
 | `split_router.py` | Chép nguyên các hàm/class theo tên sang file mới |
+| `move_services.py` | Bước 3: trỏ import, chuỗi patch, đường dẫn trong comment về `services/projects/studio/`, giữ tên biến cục bộ |
 | `split_schemas.py`, `rewrite_imports.py` | Bước 2: chia `models/schemas.py` theo khối dòng; trỏ `from ... import X` về module mới định nghĩa X |
 | `prune_imports.py`, `check_names.py` | Dọn import thừa; báo import thừa / tên chưa định nghĩa (repo không có ruff) |
 
