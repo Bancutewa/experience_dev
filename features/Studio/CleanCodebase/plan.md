@@ -2,7 +2,7 @@
 
 > Repo code: `tool-reup-video`, branch `refactor/clean-codebase-studio`.
 > Phạm vi: **chỉ tổ chức lại code, không đổi tính năng**. Mọi endpoint, request, response, status code giữ nguyên.
-> Ghi lại 2026-12-10. **Tiến độ:** Bước 0 ✅, Bước 1 ✅ (commit `8b564e9c`, `845ae513`, chưa push). Tiếp theo: Bước 2.
+> Ghi lại 2026-12-10. **Tiến độ:** Bước 0 ✅, Bước 1 ✅ (commit `8b564e9c`, `845ae513`, chưa push), Bước 2 ✅ (chưa commit). Tiếp theo: Bước 3.
 
 ## 1. Vấn đề của code hiện tại
 
@@ -155,12 +155,20 @@ Mỗi bước là một commit, và test phải xanh trước khi sang bước t
 
 **Chỗ tạm để lại cho Bước 5:** `studio/media.py` import `_image_url` từ `studio/document.py`; `legacy.py` import `fail` từ `projects.py`.
 
-### Bước 2: Tách schemas
+### Bước 2: Tách schemas ✅
 
-- [ ] Chuyển các class `Studio*` và `Project*` từ `models/schemas.py` sang `schemas/projects/...`
-- [ ] Đưa Pydantic đang inline trong router sang `schemas/projects/studio/media.py`
-- [ ] Sửa import. Nếu nhiều quá thì tạm re-export trong `models/schemas.py`, xoá ở bước 6
-- [ ] Diff OpenAPI phải bằng 0
+- [x] Chuyển các class `Studio*`, `Project*`, `Folder*`, `Automation*` từ `models/schemas.py` sang `schemas/projects/`, chép nguyên từng khối bằng script:
+  - `schemas/projects/projects.py`: `ProjectCreate/Patch/BulkDelete`, `FolderCreate/Patch`, `RerunRequest`, `Automation*Plan`, `build_automation_state`, `validate_project_transcript_config`, `StudioAudioMixInput`
+  - `schemas/projects/studio/document.py`: `STUDIO_TOOLS`, segment, region, track, `StudioDocumentBody`, `StudioDraftPatch`, `StudioProfileLogosApply`, `StudioSubtitleRegionModeUpdate`
+  - `schemas/projects/studio/operations.py`: `STUDIO_OPERATION_NODES`, `StudioOperationCreate/Response`, `PreviewMix*`, `ArtifactUrlResponse`, `Shorten*`. Chỉ import một chiều từ `document.py` (`STUDIO_MAX_TRACKS`)
+- [x] Đưa 4 Pydantic inline của router media sang `schemas/projects/studio/media.py`
+- [x] Sửa import trực tiếp ở 49 file (`app/` + `tests/`). **Không cần re-export tạm**: `models/schemas.py` chỉ còn schema của workflow cũ (322 dòng)
+- [x] Diff OpenAPI bằng 0
+- [x] Snapshot 50/50 trùng
+- [x] Test liên quan: không có lỗi mới so với baseline. Lần chạy đầu với 80 file song song bị Windows hết cổng TCP khi nối Postgres (`Address already in use`); chạy lại 14 file đó với `-n 4` thì 183/183 qua
+- [x] `docs/architecture/backend.md`: thêm `schemas/` vào sơ đồ tầng, sửa chỗ đặt schema / `STUDIO_OPERATION_NODES`
+
+**Ngoài phạm vi, để lại:** Pydantic inline trong `studio/profiles.py`, `studio/roi_preview.py`, `studio/translation_context.py` (có thể gom ở Bước 5).
 
 ### Bước 3: Dời file service Studio
 
@@ -210,6 +218,7 @@ Mỗi bước là một commit, và test phải xanh trước khi sang bước t
   `POSTGRES_TEST_URL="postgresql+psycopg://clipflow_test:clipflow_test@127.0.0.1:5433/clipflow_test"`
 - Chạy toàn bộ suite mất khoảng 15 phút. Mỗi bước chỉ chạy test liên quan: `test_studio_*`, `test_project*`, `test_roi_preview*`, `test_s3_media_access`, `test_s3_studio*`, `test_api_import_boundaries`, `test_compute_services_import_boundaries`, cộng các file test có import/patch module vừa dời. Bước 1 chạy khoảng 2 phút.
 - Không sửa file trong lúc test đang chạy (đã từng làm hỏng một lần chạy baseline).
+- Chạy nhiều file song song mà gặp `Address already in use (10048)` khi nối Postgres thì do Windows hết cổng TCP, không phải lỗi code: chạy lại riêng các file đó với `-n 4`.
 
 **Test đỏ sẵn trên code gốc, không phải do refactor (nằm trong nhóm test liên quan):**
 - `test_studio_api::test_get_empty_studio_document_does_not_create_row`
@@ -226,6 +235,7 @@ Mỗi bước là một commit, và test phải xanh trước khi sang bước t
 | `snapshot_studio.py` | Chụp response: `SNAPSHOT_OUT=<file> python -m pytest -p tests.conftest <path>/snapshot_studio.py -q -p no:cacheprovider --rootdir . -c pytest.ini`, rồi so với `snapshot.baseline.json` |
 | `route_match.py` | `python route_match.py <backend_dir> <out.json>`: routing chọn hàm nào cho từng request. Chạy trên code trước/sau rồi so |
 | `split_router.py` | Chép nguyên các hàm/class theo tên sang file mới |
+| `split_schemas.py`, `rewrite_imports.py` | Bước 2: chia `models/schemas.py` theo khối dòng; trỏ `from ... import X` về module mới định nghĩa X |
 | `prune_imports.py`, `check_names.py` | Dọn import thừa; báo import thừa / tên chưa định nghĩa (repo không có ruff) |
 
 FastAPI 0.162 lồng router (`_IncludedRouter`), nên `app.routes` không còn là danh sách phẳng. Muốn kiểm thứ tự route thì dùng `route_match.py`, không đọc `app.routes`.
