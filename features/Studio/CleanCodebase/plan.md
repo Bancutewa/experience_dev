@@ -223,6 +223,21 @@ Chia theo **giai đoạn của một operation**: kiểm input → báo giá / g
 - [x] Cập nhật `docs/architecture/backend.md`: ghi Studio đã thuộc `services/` (phần khác vẫn ở `application/` tới đợt sau), chiều import mới là `api → services → domain | nodes → pipeline`, sửa luôn mục "Thêm tính năng — sửa ở đâu"
 - [x] ~~`./scripts/test-all.sh` xanh~~ → thay bằng OpenAPI + snapshot + test Studio/project (không lỗi mới)
 
+### Bước 7: Rà soát lần 2: router mỏng, nghiệp vụ ở service, body ở schemas ✅
+
+- [x] `catalog`: bảng câu mẫu TTS sang `const/tts_samples.py`; tạo/cache giọng mẫu sang `services/tts.voice_sample`
+- [x] `api/project_presenters.py` rời khỏi `api/`: `services/projects/project_view.py` (project), `services/projects/legacy_view.py` (workflow cũ), `storage/media_types.py`
+- [x] `projects`: query danh sách → `project_view.list_projects`; PATCH → `project_update.update_project`; poster 3 tầng + zip tải về → `project_media`. DTO cho project, danh sách, status, bulk-delete, retention
+- [x] `profiles`, `speakers`: CRUD / đọc phân tích sang `services/projects/studio/`, DTO trong `schemas/projects/studio/`
+- [x] `operations`: kiểm file import (cỡ, rỗng) + log tạo operation sang service (`import_uploaded_asset`, `create_requested_operation`); body lỗi dùng `app_error`
+- [x] `media`: upload logo + tìm file asset sang `services/projects/studio/assets.py`, DTO `StudioLogoImageResponse`
+- [x] `roi_preview`: registry task, luồng tải, stream token, dọn scratch sang `services/projects/studio/roi_preview.py`; router còn 3 route
+- [x] Trả DTO qua `dto_response` (giữ cách mã hoá số/NaN của dict cũ; `response_model` chỉ cho OpenAPI)
+- [x] Diff OpenAPI: chỉ đổi schema response (22 endpoint, 21 schema mới), đã xuất lại `docs/api/openapi.json`
+- [x] Snapshot 50/50 trùng
+- [x] Test: chỉ các file gọi/patch module vừa đổi; không lỗi mới so với baseline
+- Không làm: `api/projects/legacy.py` + `legacy_view` vẫn trả dict (workflow cũ đóng băng); dict do `application/` trả về để đợt sau; `get_asset_storage` giữ ở router `projects` vì test patch ở đó
+
 ## 5. Rủi ro
 
 | Rủi ro | Cách chặn |
