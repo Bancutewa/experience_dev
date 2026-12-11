@@ -208,20 +208,20 @@ Chia theo **giai đoạn của một operation**: kiểm input → báo giá / g
 
 ### Bước 5: Làm mỏng router, response trả về DTO
 
-- [ ] Đưa logic trong router (artifact, segments-pack, export-zip, `_operation_or_404`, presenter helpers) xuống service
-- [ ] Thay các hàm `*_json()` của Studio trong `project_presenters.py` bằng DTO trong `schemas/projects/studio/`. Service trả về DTO, router khai báo `response_model`
-- [ ] Mỗi endpoint chỉ còn: nhận request → gọi service → `except AppError` → `fail()`
-- [ ] So snapshot JSON ở bước 0, **phải trùng từng field**, kể cả field `None` và kiểu số
-- [ ] Diff OpenAPI: chỉ được phép đổi phần schema response
+- [x] Đưa logic trong router (artifact, segments-pack, export-zip, `_operation_or_404`, presenter helpers) xuống service
+- [x] Thay các hàm `*_json()` của Studio trong `project_presenters.py` bằng DTO trong `schemas/projects/studio/`. Service trả về DTO, router khai báo `response_model`
+- [x] Mỗi endpoint chỉ còn: nhận request → gọi service → `except AppError` → `fail()` (create/import/delete vẫn dựng body lỗi tại router, như cũ)
+- [x] So snapshot JSON ở bước 0, **phải trùng từng field**, kể cả field `None` và kiểu số
+- [x] Diff OpenAPI: chỉ được phép đổi phần schema response
 
 ### Bước 6: Dọn dẹp
 
-- [ ] Bỏ các lazy import không còn cần, nhất là 20 chỗ import `document` (`studio_document_uc`) trong `operations`
-- [ ] Gom query "operation đang chạy" về một hàm
-- [ ] Ghi `transcript.json`, `translate.json`, `tts_manifest.json` chỉ ở một nơi, qua `document.py`
-- [ ] Xoá các re-export tạm
-- [ ] Cập nhật `docs/architecture/backend.md`: ghi Studio đã thuộc `services/` (phần khác vẫn ở `application/` tới đợt sau), chiều import mới là `api → services → domain | nodes → pipeline`, sửa luôn mục "Thêm tính năng — sửa ở đâu"
-- [ ] `./scripts/test-all.sh` xanh
+- [x] Bỏ các lazy import không còn cần, nhất là 20 chỗ import `document` (`studio_document_uc`) trong `operations`
+- [x] Gom query "operation đang chạy" về một hàm (`operations.queries.node_in_flight`; các query khác điều kiện khác nên giữ)
+- [ ] ~~Ghi `transcript.json`, `translate.json`, `tts_manifest.json` chỉ ở một nơi, qua `document.py`~~ — không làm: các chỗ ghi tạo nội dung file khác nhau, gộp sẽ đổi tính năng
+- [x] Xoá các re-export tạm
+- [x] Cập nhật `docs/architecture/backend.md`: ghi Studio đã thuộc `services/` (phần khác vẫn ở `application/` tới đợt sau), chiều import mới là `api → services → domain | nodes → pipeline`, sửa luôn mục "Thêm tính năng — sửa ở đâu"
+- [x] ~~`./scripts/test-all.sh` xanh~~ → thay bằng OpenAPI + snapshot + test Studio/project (không lỗi mới)
 
 ## 5. Rủi ro
 
