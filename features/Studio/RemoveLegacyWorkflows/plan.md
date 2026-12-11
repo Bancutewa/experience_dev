@@ -180,3 +180,18 @@ Nếu còn row thì báo owner trước, không tự chạy migration.
 | Bookmark `/projects/:id` cũ | Redirect sang `/studio` (A2) |
 | Staging / dev còn row cũ | Migration xoá project workflow cũ trước khi drop bảng; chạy §5 trước deploy |
 | Model và DB lệch sau khi bỏ model | A5 chạy `alembic check` / autogenerate để chắc không còn diff |
+
+## 7. Kết quả thực hiện (2026-12-11)
+
+Đã làm Phần A và Phần B trong một lượt, chưa commit repo code. Khác plan:
+
+- **Không có migration** (owner chốt: chỉ xoá code). Bảng cũ vẫn còn trong DB, nên giữ model ORM `Job`, `Highlight`, `Output`, `OutputVoiceSegment`, `LocalizationVariant`, `LocalizationSegment` cùng relationship, kèm docstring "schema only". Đăng ký chúng trong `app/models/__init__.py`, vì không còn code nào import. `TranscriptSegment` để nguyên chỗ cũ (bỏ bước A1).
+- **Xoá thêm, ngoài danh sách:** `pipeline/script_rewriter.py`, `pipeline/second_pass_timing.py`, `pipeline/llm_provider.py` (facade), `application/transcript_persistence.py`. Sau khi gỡ luồng cũ, các file này không còn ai import (§1.4 ghi nhầm `script_rewriter` là Studio dùng). Gỡ thêm các hàm/hằng thành code chết: `ancillary_persistence` (output thumbnail, voice preview, subtitle, strategy preview, alignment bundle), `asset_keys.final_key`, `domain/options.resolve_preset`, `domain/pause` (`resume_target_for_status`, `raise_if_paused`, `QUEUE_WAIT_STATUSES`), `models/schemas` (request cũ), `source_entitlements.entitlement_for_project`, `project_titles` (title theo metadata) và vài hàm khác.
+- **`workflow_type` của request** vẫn giữ, gửi giá trị thì trả 422 `legacy_workflow_unsupported` như cũ.
+- **`ProjectResponse`** vẫn giữ `transcript_segments` và các field diarization; `workflow_type` chuyển thành string.
+- **`workers/run_registry.py`** vẫn giữ: pipeline (whisper, demucs, ffmpeg, OCR) còn gọi. Nhưng `begin_run` / `end_run` giờ không ai gọi, nên `current_project_id()` luôn `None` và cơ chế dừng theo project không còn tác dụng. Việc sau: gỡ hẳn hoặc nối lại cho Studio.
+
+Test (2026-12-11, Windows):
+
+- **Backend:** full suite `-n 4`. Còn lại toàn lỗi có sẵn trong baseline hoặc lỗi flaky / cạn port (10048) ở nhóm download / identity / publish. Các file liên quan chạy lại riêng đều xanh, trừ `test_list_item_keys_match_exact_set`, cũng đã có trong baseline.
+- **Frontend:** `npm run build` qua. `vitest run` (cần `NODE_OPTIONS=--no-experimental-webstorage` trên Node 26) cho kết quả 3013/3028. 15 fail nằm ở legal / seo (CRLF) / themeTokens / a11y, đều ở file không bị sửa.
