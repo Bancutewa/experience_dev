@@ -2,7 +2,7 @@
 
 > Repo code: `tool-reup-video`, branch `refactor/clean-codebase-studio`.
 > Phạm vi: **chỉ tổ chức lại code, không đổi tính năng**. Mọi endpoint, request, response, status code giữ nguyên.
-> Ghi lại 2026-12-10. **Tiến độ:** Bước 0 ✅, Bước 1 ✅ (commit `8b564e9c`, `845ae513`, chưa push), Bước 2 ✅ (`7ae97566`), Bước 3 ✅ (`9ec8793c`). Tiếp theo: Bước 4.
+> Ghi lại 2026-12-10. **Tiến độ:** Bước 0 ✅, Bước 1 ✅ (commit `8b564e9c`, `845ae513`, chưa push), Bước 2 ✅ (`7ae97566`), Bước 3 ✅ (`9ec8793c`), Bước 4 ✅ (`64cc270d`). Tiếp theo: Bước 5.
 
 ## 1. Vấn đề của code (trước refactor)
 
@@ -180,12 +180,31 @@ Mỗi bước là một commit, và test phải xanh trước khi sang bước t
 - [x] Test liên quan (134 file, `-n 6`): 2556 passed, 10 failed, cả 10 đều đỏ sẵn trên code gốc
 - [x] `docs/architecture/backend.md`, `translation-dialogue-context.md`: đổi đường dẫn file Studio
 
-### Bước 4: Tách `services/projects/studio/operations.py` (3863 dòng) thành folder `operations/`
+### Bước 4: Tách `services/projects/studio/operations.py` (3864 dòng) thành folder `operations/` ✅
 
-- [ ] Chia theo các phần đã liệt kê ở mục 3, chỉ dời hàm
-- [ ] `operations/__init__.py` export đúng các tên public mà code và test đang dùng
-- [ ] Hàm private đang bị module khác gọi (`_release_studio_charge`, `_operation_output`) thì đổi thành tên public
-- [ ] pytest xanh
+Chia theo **giai đoạn của một operation**: kiểm input → báo giá / giữ tiền → gửi worker → chạy → chốt tiền.
+
+| File | Dòng | Chứa gì |
+|---|---|---|
+| `__init__.py` | ~60 | Chỉ export 17 tên public mà app/test dùng. Code gọi `operations.create_operation(...)` không phải sửa |
+| `inputs.py` | 558 | `_validate_create`, `_dependency`, `operation_output`, dub segments, S3 asset refs, job config, `_bound_session_factory`, `translate_mode` |
+| `knowledge.py` | 347 | `_translation_knowledge`, `dialogue_analysis_plan`, `_speaker_context` |
+| `render_plan.py` | 398 | `RenderLayers`, `plan_render_layers`, `_create_render_job` |
+| `billing.py` | 664 | reserve/settle/release, quantity, `resolve_studio_billing`, kiểm Automation Plan được trả cho bước nào |
+| `dispatch.py` | 319 | `_handoff`, `_enqueue_publish`, `_dispatch_*`, đường lỗi khi publish |
+| `runner.py` | 1052 | `run_operation`, `_run_node`, tiến độ, theo dõi huỷ, `_persist_failure` |
+| `service.py` | 753 | `create_operation`, `import_asset`, `delete_operation`, `recover_orphaned_operations` |
+
+- [x] Chia bằng `tools/split_operations.py`, chép nguyên từng khối kèm comment. Đối chiếu AST: **110/110 khối giống hệt** bản gốc (trừ 2 tên đổi public)
+- [x] Import một chiều, không lazy import để né vòng: `inputs` → `knowledge` → `render_plan` → `billing` → `dispatch` → `runner` → `service` (file sau chỉ import file trước). Để được vậy, 9 hàm nhỏ "đọc / chuẩn bị input" được xếp vào `inputs.py` thay vì khối cũ của chúng (`_bound_session_factory`, `_automation_denied`, `_resolve_effective_translate_style`, `_is_visual_ocr`, `_ocr_job_config`, `_whisper_user_config`, `_whisper_job_config`, `subtitle_region_job_config`, `translate_mode`). Đồ thị kiểm bằng `tools/ops_graph.py`
+- [x] Đổi tên public: `_operation_output` → `operation_output` (dùng ở `shorten`, `translation_context`), `_release_studio_charge` → `release_studio_charge` (dùng ở `automation_cancel`)
+- [x] Test: `tools/retarget_tests.py` trỏ 42 chỗ monkeypatch vào **file con đang gọi tên đó** (vd `operations.service.Thread`, `operations.dispatch.RabbitJobQueue`), để patch không im lặng mất tác dụng. 60 chỗ đọc tên private trỏ vào file định nghĩa, 4 câu import, 1 chuỗi patch. Riêng `_bound_session_factory` (dùng ở 4 file) patch vào `runner` vì test nhắm `_persist_failure`
+- [x] Sửa `test_asset_storage_factory.py`: danh sách đường dẫn ghép bằng `/` nên **sót từ Bước 3** (`app/application/studio_operations.py`); giờ quét cả `operations/*.py`
+- [x] Diff OpenAPI bằng 0, snapshot 50/50 trùng
+- [x] Test liên quan (129 file, `-n 6`): không có lỗi mới. 2 test đỏ do hết cổng TCP khi nối Postgres, chạy lại 5 file đó `-n 4`: 168/168 qua
+- [x] Docs: `backend.md`, `compute-plane.md`, `translation-dialogue-context.md`
+
+**Còn lại:** `runner.py` ~1050 dòng vì `_run_node` + `run_operation` là chuỗi `if node == ...` (~700 dòng). Muốn nhỏ hơn phải chuyển sang registry theo node (mục "Sau này"), sẽ đổi logic nên không làm ở bước này.
 
 ### Bước 5: Làm mỏng router, response trả về DTO
 
@@ -238,6 +257,7 @@ Mỗi bước là một commit, và test phải xanh trước khi sang bước t
 | `snapshot_studio.py` | Chụp response: `SNAPSHOT_OUT=<file> python -m pytest -p tests.conftest <path>/snapshot_studio.py -q -p no:cacheprovider --rootdir . -c pytest.ini`, rồi so với `snapshot.baseline.json` |
 | `route_match.py` | `python route_match.py <backend_dir> <out.json>`: routing chọn hàm nào cho từng request. Chạy trên code trước/sau rồi so |
 | `split_router.py` | Chép nguyên các hàm/class theo tên sang file mới |
+| `split_operations.py`, `ops_graph.py`, `ops_usage.py`, `retarget_tests.py` | Bước 4: tách theo dải dòng + kiểm đồ thị một chiều; đo tên nào bên ngoài dùng; trỏ patch/đọc private trong test vào file con |
 | `move_services.py` | Bước 3: trỏ import, chuỗi patch, đường dẫn trong comment về `services/projects/studio/`, giữ tên biến cục bộ |
 | `split_schemas.py`, `rewrite_imports.py` | Bước 2: chia `models/schemas.py` theo khối dòng; trỏ `from ... import X` về module mới định nghĩa X |
 | `prune_imports.py`, `check_names.py` | Dọn import thừa; báo import thừa / tên chưa định nghĩa (repo không có ruff) |
