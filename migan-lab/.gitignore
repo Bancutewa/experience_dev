@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+models/*.onnx
+models/sttn-videowipe/
+models/sttn-videowipe-fp16/
+models/sttn-masked/
+models/sttn-yao-auto/
+benchmarks/
+*.log
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
