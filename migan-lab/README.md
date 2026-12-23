@@ -175,3 +175,16 @@ Chọn **STTN_AUTO ONNX · VideoWipe · FP16** để so với lựa chọn **FP3
 Bản FP16 này yêu cầu CUDA; CPU bị vô hiệu trên UI và API sẽ từ chối CPU thay vì lặng lẽ báo FP16 nhưng chạy FP32. Khi chuyển từ thiết bị CPU sang model FP16, UI đặt lại Auto. Graph không hỗ trợ hoàn toàn FP16 sẽ giữ một số operator FP32 theo block list của converter; manifest ghi đầy đủ tham số, phiên bản công cụ và checksum nguồn/đích. Ba graph đều có IO tensor(float16).
 
 Máy mới: chạy `setup.cmd` rồi `setup-sttn-onnx-fp16.cmd` (onnx1.23.2,onnxconverter-common1.16.0). Hoặc chạy `python -m backend.onnx_fp16` trong .venv sau khi có converter. Build kiểm tra checksum tất cả graph FP32 gốc từ VideoWipe v0.1.0, chạy ONNX checker rồi lưu graph mới; inference kiểm tra bundle hash trước khi nạp. Không ghi đè graph FP32 gốc. [So sánh thực tế](BENCHMARK_ONNX_FP16.md).
+
+
+
+run
+```
+cd C:\project\tool-cutclip\tian-context\migan-lab
+.\run.cmd
+```
+
+stop
+```
+Get-NetTCPConnection -LocalPort 8080,5173 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { taskkill /PID $_.OwningProcess /T /F }
+```
